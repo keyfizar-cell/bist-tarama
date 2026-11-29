@@ -1,6 +1,6 @@
 {
  "surum": "1.0",
- "uretim_zamani_utc": "2026-11-28T18:36:55.824497+00:00",
+ "uretim_zamani_utc": "2026-11-29T18:57:28.174684+00:00",
  "kisiler": {
   "Yaşar Erdinç": {
    "islenenler": [
@@ -510,6 +510,108 @@
      ],
      "konusmaci_dogrulandi": true,
      "yaklasik_tarih": "2017"
+    },
+    {
+     "video_id": "GY-bf6wUG1o",
+     "baslik": "İLE YAŞAR ERDİNÇ TEMEL ANALİZ VE BORSA ÜSTÜNE SOHBETLER | BORSA EĞİTİM | YTD",
+     "kanal": "Nihat Kağan Yücel",
+     "yayin_tarihi": "2022-12-13T14:00:09Z",
+     "url": "https://www.youtube.com/watch?v=GY-bf6wUG1o",
+     "sure_dk": 129.9,
+     "islenme_utc": "2026-11-29T19:02:23.213213+00:00",
+     "kaynak": "gemini:gemini-3.8-flash",
+     "ilkeler": [
+      "Tarihsel F/K oranı, bir şirketin mevcut piyasa değerinin son bir yıldaki yıllıklandırılmış net kârının kaç katı olduğunu gösterir.",
+      "Prospektif F/K oranı, şirketin piyasa değerinin gelecek bir yılda elde etmesi beklenen kâra bölünmesiyle hesaplanır.",
+      "Net işletme sermayesi, dönen varlıklardan kısa vadeli yabancı kaynakların çıkarılmasıyla bulunur ve pozitif olması likidite gücünü gösterir.",
+      "Özvarlık (özkaynak), şirketin toplam varlıklarından tüm kısa ve uzun vadeli borçlarının düşülmesiyle elde edilen net değerdir.",
+      "Piyasa Değeri / Defter Değeri (PD/DD) oranı, piyasanın şirketin özvarlıklarına biçtiği katsayıyı gösterir ve sağlıklı şirketlerde negatif olmamalıdır.",
+      "Özvarlık kârlılığı, net kârın özvarlığa bölünmesiyle hesaplanır ve şirketin kendi sermayesini ne verimlilikte kâra dönüştürdüğünü ölçer.",
+      "Net kâr marjı, net kârın net satışlara bölünmesiyle bulunur.",
+      "Şirketin piyasa değeri, hisse senedi fiyatı ile ödenmiş sermaye (toplam hisse adedi) çarpılarak hesaplanır.",
+      "Bedelsiz sermaye artırımlarında hisse fiyatı bölünme oranında düşerken hisse adedi artar; şirketin piyasa değeri ve yatırımcının toplam maliyeti değişmez.",
+      "Nominal değer olan 1 TL'nin altındaki hisseler mevzuat gereği bedelli sermaye artırımı yapamayacağından önce sermaye azaltımıyla fiyat 1 TL üzerine çıkarılır.",
+      "Bir şirkete yatırım yapmadan önce mutlaka özkaynaklarının pozitif olup olmadığı ve borçları karşılama gücü kontrol edilmelidir."
+     ],
+     "ozet": [
+      "Yayıncı, merhum Prof. Dr. Yaşar Erdinç'in temel analiz sınavı ve eğitim videosunu izleyerek temel borsa kavramlarını açıklamaktadır.",
+      "Tarihsel ve prospektif F/K, net işletme sermayesi, özkaynak, özvarlık kârlılığı ve PD/DD gibi rasyoların formülleri ve mantıkları öğretilmektedir.",
+      "Negatif özkaynağa sahip borçlu şirketlerin taşıdığı riskler spor kulüpleri bilançoları üzerinden gösterilmektedir.",
+      "Bedelli ve bedelsiz sermaye artırımlarının hisse fiyatına ve ortaklık payına etkileri matematiksel örneklerle detaylandırılmaktadır.",
+      "Yayıncı temel analizin önemini vurgulayarak kriz ve panik anlarında güçlü şirketleri kademeli toplamanın uzun vadede kazandırdığını belirtmektedir."
+     ],
+     "bahsedilen_hisseler": [
+      {
+       "kod": "ARCLK",
+       "ne_dedi": "Yaşar Erdinç, tarihsel F/K değişimini ve geçmiş dip-zirve çarpanlarını göstermek için Arçelik hissesini örnek olarak incelemiştir."
+      },
+      {
+       "kod": "EREGL",
+       "ne_dedi": "Yayıncı, tarihsel F/K hesabı, temettü dağıtım potansiyeli ve 200 günlük ortalama altına indiğinde alım fırsatı sunduğu bağlamında Ereğli'yi örnek göstermiştir."
+      },
+      {
+       "kod": "SASA",
+       "ne_dedi": "Yayıncı, sert yükselişlerin ardından yaşanan düzeltmelerde panikle satmak yerine kademeli toplanabilecek güçlü şirketlere SASA'yı örnek vermiştir."
+      },
+      {
+       "kod": "ENJSA",
+       "ne_dedi": "Yayıncı, düzenli ve sindirerek yükselen, hareketli ortalamalarına geri çekildiğinde kademeli alım yapılabilecek bir enerji şirketi olarak bahsetmiştir."
+      },
+      {
+       "kod": "AKSA",
+       "ne_dedi": "Yayıncı, teknik düzeltmelerde ve hareketli ortalamaların altına indiğinde uzun vadeli sepete eklenebilecek hisseler arasında örnek vermiştir."
+      },
+      {
+       "kod": "CEMTS",
+       "ne_dedi": "Yayıncı, bilançodaki dönen/duran varlıklar, net kâr marjı ve özkaynak büyümesini açıklamak için Çemtaş'ın mali tablolarını incelemiştir."
+      },
+      {
+       "kod": "HEKTS",
+       "ne_dedi": "Yayıncı, OYAK grubu şirketi olması, yatırımları ve kâr üretimi nedeniyle düşük maliyetle uzun vadeli taşımayı tercih ettiğini ifade etmiştir."
+      },
+      {
+       "kod": "AKBNK",
+       "ne_dedi": "Yayıncı, banka hisselerinin uzun vadeli değer yatırımından ziyade kısa vadeli al-sat (trade) için daha uygun olduğunu söylemiştir."
+      },
+      {
+       "kod": "ANHYT",
+       "ne_dedi": "Yayıncı, bireysel emeklilik şirketlerinin enflasyonist dönemdeki prim potansiyeline ve tepeden alım psikolojisine örnek olarak bahsetmiştir."
+      },
+      {
+       "kod": "SISE",
+       "ne_dedi": "Yayıncı, şirketin küresel fabrika ağı, krizlere dayanıklılığı ve patronun düzenli geri alımlarıyla uzun vadeli en güvenli limanlardan biri olduğunu belirtmiştir."
+      },
+      {
+       "kod": "EGSER",
+       "ne_dedi": "Yayıncı, enerji maliyetleri sebebiyle kapasite düşürme haberine bağlı sert düşüşte şirketin ihracat gücüne güvenerek alım yaptığını anlatmıştır."
+      },
+      {
+       "kod": "OZSUB",
+       "ne_dedi": "Yayıncı, halka arzına katıldığı, kârla maliyetini çıkardıktan sonra kalan lotları uzun vade sıfır maliyetle tuttuğu bir hisse olarak bahsetmiştir."
+      },
+      {
+       "kod": "GSRAY",
+       "ne_dedi": "Yaşar Erdinç, borçların toplam varlıkları aşması nedeniyle özsermayesi eksiye düşen şirket örneği olarak Galatasaray'ı göstermiştir."
+      },
+      {
+       "kod": "THYAO",
+       "ne_dedi": "Yayıncı, güçlü kârlılığı, kargo birimi potansiyeli ve hareketli ortalamalarına yaklaştıkça toplanabilecek sağlam bir şirket olarak değerlendirmiştir."
+      },
+      {
+       "kod": "ENKAI",
+       "ne_dedi": "Yayıncı, güçlü duran varlıkları ve malzeme stoklarıyla enflasyona dirençli, tahtacılar tarafından kolay manipüle edilemeyecek büyük bir holding/inşaat şirketi olarak bahsetmiştir."
+      },
+      {
+       "kod": "ALFAS",
+       "ne_dedi": "Yayıncı, halka arz tavan serilerinden sonra kâr realizasyonu yaptığı ve panel kapasite artış planlarını incelediği bir enerji hissesi olarak bahsetmiştir."
+      },
+      {
+       "kod": "SMRTG",
+       "ne_dedi": "Yayıncı ve izleyiciler, güneş enerjisi sektörü ve Alfa Solar ile panel üretim modellerinin karşılaştırılması bağlamında hisseyi anmıştır."
+      }
+     ],
+     "konusmaci_dogrulandi": true,
+     "yaklasik_tarih": "2022"
     }
    ],
    "hatali": {
@@ -542,20 +644,20 @@
      "sure_dk": 6.9
     },
     {
-     "video_id": "yau4HnVsdKI",
-     "baslik": "Yaşar Erdinç - Nasrullah Ayan",
-     "kanal": "Adem Güleryüz",
-     "yayin_tarihi": "2021-05-29T20:30:12Z",
-     "url": "https://www.youtube.com/watch?v=yau4HnVsdKI",
-     "sure_dk": 12.6
-    },
-    {
      "video_id": "qDJzZms-OyI",
      "baslik": "Dr. Yaşar Erdinç - Yatırımcı Psikolojisi Eğitimi",
      "kanal": "Aycan Demirel [Uzun Vadeli Yatırım, Borsa]",
      "yayin_tarihi": "2014-06-20T04:23:48Z",
      "url": "https://www.youtube.com/watch?v=qDJzZms-OyI",
      "sure_dk": 115.8
+    },
+    {
+     "video_id": "yau4HnVsdKI",
+     "baslik": "Yaşar Erdinç - Nasrullah Ayan",
+     "kanal": "Adem Güleryüz",
+     "yayin_tarihi": "2021-05-29T20:30:12Z",
+     "url": "https://www.youtube.com/watch?v=yau4HnVsdKI",
+     "sure_dk": 12.6
     },
     {
      "video_id": "8kAo6Vy1y94",
@@ -566,14 +668,6 @@
      "sure_dk": 101.7
     },
     {
-     "video_id": "8OtS78GCfqI",
-     "baslik": "Uluslararası Finansal Sistem ve Kriz Dinamikleri | Dr. Yaşar Erdinç",
-     "kanal": "Turing Kültür Sanat",
-     "yayin_tarihi": "2018-01-10T06:34:41Z",
-     "url": "https://www.youtube.com/watch?v=8OtS78GCfqI",
-     "sure_dk": 74.3
-    },
-    {
      "video_id": "gTxxdnaDUSU",
      "baslik": "YAŞAR ERDİNÇ Bir Hisseye Değer Biçmek",
      "kanal": "YATIRIMCI SİZSİNİZ",
@@ -582,12 +676,12 @@
      "sure_dk": 10.4
     },
     {
-     "video_id": "kQIB0IlpJoI",
-     "baslik": "YAŞAR ERDİNÇ VE HAP BORSA BİLGİLERİ 2",
-     "kanal": "ibrahim Ethem Afacan",
-     "yayin_tarihi": "2022-04-28T17:54:48Z",
-     "url": "https://www.youtube.com/watch?v=kQIB0IlpJoI",
-     "sure_dk": 18.7
+     "video_id": "8OtS78GCfqI",
+     "baslik": "Uluslararası Finansal Sistem ve Kriz Dinamikleri | Dr. Yaşar Erdinç",
+     "kanal": "Turing Kültür Sanat",
+     "yayin_tarihi": "2018-01-10T06:34:41Z",
+     "url": "https://www.youtube.com/watch?v=8OtS78GCfqI",
+     "sure_dk": 74.3
     },
     {
      "video_id": "8qs4y3sdfX8",
@@ -596,6 +690,14 @@
      "yayin_tarihi": "2023-01-21T16:13:44Z",
      "url": "https://www.youtube.com/watch?v=8qs4y3sdfX8",
      "sure_dk": 115.8
+    },
+    {
+     "video_id": "kQIB0IlpJoI",
+     "baslik": "YAŞAR ERDİNÇ VE HAP BORSA BİLGİLERİ 2",
+     "kanal": "ibrahim Ethem Afacan",
+     "yayin_tarihi": "2022-04-28T17:54:48Z",
+     "url": "https://www.youtube.com/watch?v=kQIB0IlpJoI",
+     "sure_dk": 18.7
     },
     {
      "video_id": "PHt2ufIeoUQ",
@@ -614,22 +716,6 @@
      "sure_dk": 5.5
     },
     {
-     "video_id": "7TE8v2KOC2Y",
-     "baslik": "Piyasa uzun vadede her şeyi doğru fiyatlar (Dr Yaşar Erdinç Hoca'dan inciler",
-     "kanal": "Genç Borsacı",
-     "yayin_tarihi": "2021-04-06T12:46:41Z",
-     "url": "https://www.youtube.com/watch?v=7TE8v2KOC2Y",
-     "sure_dk": 8.2
-    },
-    {
-     "video_id": "eLzWF-WJ_lk",
-     "baslik": "07.05.2013-Salı-Paranin Rotasi-Yasar Erdinc-BugunTV-Record-Konuk-Nasrullah Ayan",
-     "kanal": "Paranin Rotasi",
-     "yayin_tarihi": "2013-05-07T11:14:30Z",
-     "url": "https://www.youtube.com/watch?v=eLzWF-WJ_lk",
-     "sure_dk": 34.4
-    },
-    {
      "video_id": "h7A1mjFU2ZQ",
      "baslik": "Piyasadaki Borsa Eğitimleri : Yaşar Erdinç ve Gökhan Ugan",
      "kanal": "Fx Matik",
@@ -638,12 +724,12 @@
      "sure_dk": 10.2
     },
     {
-     "video_id": "vuHakSb6RUg",
-     "baslik": "Yaşar Erdinç - Teknik Analiz Başlangıç ve Geliştirme Eğitimi",
-     "kanal": "Borfin",
-     "yayin_tarihi": "2020-07-10T15:30:06Z",
-     "url": "https://www.youtube.com/watch?v=vuHakSb6RUg",
-     "sure_dk": 6.3
+     "video_id": "7TE8v2KOC2Y",
+     "baslik": "Piyasa uzun vadede her şeyi doğru fiyatlar (Dr Yaşar Erdinç Hoca'dan inciler",
+     "kanal": "Genç Borsacı",
+     "yayin_tarihi": "2021-04-06T12:46:41Z",
+     "url": "https://www.youtube.com/watch?v=7TE8v2KOC2Y",
+     "sure_dk": 8.2
     },
     {
      "video_id": "LAxpceeuAB8",
@@ -654,6 +740,30 @@
      "sure_dk": 10.0
     },
     {
+     "video_id": "vuHakSb6RUg",
+     "baslik": "Yaşar Erdinç - Teknik Analiz Başlangıç ve Geliştirme Eğitimi",
+     "kanal": "Borfin",
+     "yayin_tarihi": "2020-07-10T15:30:06Z",
+     "url": "https://www.youtube.com/watch?v=vuHakSb6RUg",
+     "sure_dk": 6.3
+    },
+    {
+     "video_id": "eLzWF-WJ_lk",
+     "baslik": "07.05.2013-Salı-Paranin Rotasi-Yasar Erdinc-BugunTV-Record-Konuk-Nasrullah Ayan",
+     "kanal": "Paranin Rotasi",
+     "yayin_tarihi": "2013-05-07T11:14:30Z",
+     "url": "https://www.youtube.com/watch?v=eLzWF-WJ_lk",
+     "sure_dk": 34.4
+    },
+    {
+     "video_id": "GY-bf6wUG1o",
+     "baslik": "İLE YAŞAR ERDİNÇ TEMEL ANALİZ VE BORSA ÜSTÜNE SOHBETLER | BORSA EĞİTİM | YTD",
+     "kanal": "Nihat Kağan Yücel",
+     "yayin_tarihi": "2022-12-13T14:00:09Z",
+     "url": "https://www.youtube.com/watch?v=GY-bf6wUG1o",
+     "sure_dk": 129.9
+    },
+    {
      "video_id": "6_PO0FwfIgQ",
      "baslik": "Yaşar Erdinç - A'dan Z'ye Yatırımcılıık Eğitimi",
      "kanal": "Borfin",
@@ -662,15 +772,15 @@
      "sure_dk": 7.3
     },
     {
-     "video_id": "ObsQDDIwSxY",
-     "baslik": "Fiyatı 1 tl ve kuruş olan hisselerden uzak durun -Yaşar Erdinç",
+     "video_id": "kn7B4OF-Qn4",
+     "baslik": "Bazı coinlerin SONUNU bu olay getirecek !!! Dr. Yaşar Erdinç Uyarıyor",
      "kanal": "Genç Borsacı",
-     "yayin_tarihi": "2021-04-07T17:36:12Z",
-     "url": "https://www.youtube.com/watch?v=ObsQDDIwSxY",
-     "sure_dk": 8.2
+     "yayin_tarihi": "2021-03-31T18:04:25Z",
+     "url": "https://www.youtube.com/watch?v=kn7B4OF-Qn4",
+     "sure_dk": 8.5
     }
    ],
-   "aday_guncelleme_utc": "2026-11-22T18:16:51.618949+00:00",
+   "aday_guncelleme_utc": "2026-11-29T18:57:29.088358+00:00",
    "kalan_aday": 6,
    "not": "Rahmetli; arşiv videoları (ders, seminer, röportaj). Yöntemleri öğrenilir; eski tarihli hisse görüşleri güncel tavsiye sayılmaz.",
    "hata": null
