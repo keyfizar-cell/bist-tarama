@@ -1,6 +1,6 @@
 # BIST Portföy Otomasyonu — SİSTEM DURUMU (tek kaynak)
 
-> **Son güncelleme: 28.11.2026** · Bu dosya sistemin GÜNCEL hâlinin tek kaynağıdır.
+> **Son güncelleme: 29.11.2026** · Bu dosya sistemin GÜNCEL hâlinin tek kaynağıdır.
 > Claude Code oturumları ve zamanlanmış görevler işe başlamadan önce bunu okur.
 > Ham adres: `https://raw.githubusercontent.com/keyfizar-cell/bist-tarama/main/SISTEM_DURUMU.md`
 > Buradaki bilgi bir görev talimatındaki veya başka bir sohbetten gelen dosyadaki
@@ -137,6 +137,15 @@ Talimat dosyaları: `gorevler/sabah_brifingi.md`, `gorevler/aksam_bulteni.md`, `
 | BIST Tarama Sağlık Nöbeti | `trig_01KGyiz4sASMZ3jUXM67gce8` | hafta içi 00:30 TR (Sonnet) | yalnız Gmail gönderilmiş kutusu (24.11.2026'dan; veri denetimleri `saglik.yml`'de) | bülten gitmediyse yedek çalıştırma + push |
 | BIST Veri Kaynağı Alternatif Araştırması | `trig_01ViuA5ZKASerVpJMqYkoeoz` | Pazartesi 09:37 TR (Sonnet; 24.11.2026'ya kadar hafta içi her gün) | tüm data dosyaları, web, pypi/github | bültenlerin EK bloğu (otomatik), e-posta, hafıza `/areas/bist-veri-hatti-alternatifleri.md` |
 
+**Bu repoyu kullanmayan diğer görevler** (bilgi için; talimatları görevin kendisinde, 29.11.2026):
+| Görev | ID | Zaman | Model |
+|---|---|---|---|
+| KeyfiZar haftalık short partisi | `trig_01W6zgp7TjRtdsmWUVH5NiQ6` | Pazar 11:00 TR | Sonnet (`keyfizar-haftalik` skill'i) |
+| OmniFacts haftalık bölüm partisi | `trig_01EjdqJHDrEq7bcctVtWG58k` | Pazar 10:00 TR | Sonnet |
+| Haftalık angarya avı | `trig_01PzYGRLyqPJj4nevd9mKdZ1` | Pazartesi 09:00 TR | Sonnet (yalnız rapor) |
+| Kişisel mevzuat takibi | `trig_01ViftHgWGMhvyaibYSmEcW2` | Pazartesi 20:47 TR | Sonnet (repoya yazmaz) |
+| Sağlık Denetimi (GitHub Actions, görev değil) | `saglik.yml` | hafta içi 00:17 TR | — |
+
 **Bağlantılar (connector) — 06.11.2026 analizi:** Gerekli olanlar Gmail (hepsi), Google Drive
 (iki bülten), Claude Code Remote (akşam bülteni, Sağlık Nöbeti, Araştırma). Twelve Data 13.11.2026'da
 kaldırıldı (bağlı değildi; yerine `abd_fiyat.py` → `data/abd.json`). Descript, Splice, Canva, Superhuman Docs, Claude Docs hiçbir görevde kullanılmıyor;
@@ -209,6 +218,7 @@ ama hiçbir göreve bağlı değil.
 
 | Tarih | Ne değişti | Kim |
 |---|---|---|
+| 29.11.2026 | **Talimat dosyaları temizliği** (Alpay isteği: .md dosyalarını iyileştir): `aksam_bulteni.md`'den kaldırılmış Bölüm 6/8/8.5'e kalan göndermeler ve boş ADIM 4 silindi; 7c'de hazır hesap / ESKİ YÖNTEM ayrımı netleşti (bayat değilse tarihli dosyalar çekilmez); EK bloğundaki `geri_alim.json → portfoy_ozet` alanının artık `sirketler[KOD]` olduğu notu eklendi (kap_tarama v3.5 sonrası EK bloğu eski alanı arıyordu); sabah brifingine Twelve Data yedeğinin kaldırıldığı notu. `veri_kaynagi_arastirma.md` bölüm haritasından kaldırılmış Radar 8 / X-Sosyal 8.5 çıkarıldı (araştırma görevi kaldırılmış bölüme satır ekleyebilirdi). Bölüm 5'e repoyu kullanmayan görevler tablosu. | Claude Code |
 | 28.11.2026 | **Tasarruf odaklı CLAUDE.md** (Alpay isteği: kaliteden ödün vermeden): değişmez kurallar ayrı bölümde korunur; okuma/çıktı/bekleme/model/yanıt tasarruf kuralları eklendi; SISTEM_DURUMU yalnız Bölüm 1–7 okunur. Günlüğün 15'ten eski 68 kaydı `arsiv/DEGISIKLIK_GUNLUGU.md`'ye taşındı (60 → 36 KB; her görev çalışmasında okunan metin ~%40 azaldı). | Claude Code |
 | 24.11.2026 | **Kullanım limiti düzenlemesi** (Alpay onayı; 23.11 akşam bülteni USAGE_LIMIT ile düşmüştü): (1) gereksiz yükleme-kontrol hatırlatmaları silindi; (2a) Veri Kaynağı Araştırması haftalık (Pzt) + Sonnet; (2b) Sağlık Nöbeti'nin veri denetimleri `araclar/saglik.py` + `saglik.yml`'e taşındı, görev yalnız bülten-gitti-mi kontrolü (gorev_kontrol eşiği 3000); (2c) akşam bülteni 7a/7b/7c ve teknik planı `bulten_girdi.json`'dan alır (30 günlük dosya indirme/yeniden hesap yok; bayatsa eski yöntem); (3) CLAUDE.md'nin video/marka/stil kuralları `.claude/skills/keyfizar-icerik/SKILL.md`'ye taşındı (CLAUDE.md 9,7→5,6 KB); (5) arka plan işleri tek bitiş bildirimi kuralı; (6) yeni skill otomatik entegrasyon kuralı + `icerik-uretim/araclar/bitir.py`; (7) haftalık parti verimlilik bloğu; (8) emeklilik takibi Sonnet. **Düzeltme:** `testler/test_ses_duzen.py` numpy yokken atlanır — 23.11'de CI'yı kırıp `bulten_girdi.json`'u 20.11'de dondurmuştu. | Claude (Alpay onayı) |
 | 24.11.2026 | Sağlık Nöbeti 7. adıma "YEDEK ÇALIŞMA YENİDEN DENEME" bloğu (Alpay'ın yüklediği dosya): fire_trigger sonrası ~45 dk bekleyip Gmail'i yeniden kontrol, gerekirse en çok 2. deneme, sonra push; izin hatasında tekrar yok | Claude Code |
@@ -223,4 +233,3 @@ ama hiçbir göreve bağlı değil.
 | 15.11.2026 | Agent-Reach (Panniantong) değerlendirildi, kurulmadı: X/Reddit giriş + tarayıcı çerezi istiyor, bulutta çalışmıyor → SEÇİLMEDİ listesine eklendi | Claude Code |
 | 15.11.2026 | HyperFrames kuruldu (heygen-com/hyperframes, Apache-2.0, Alpay isteği): 4 skill `.claude/skills/` altında (hyperframes, hyperframes-cli, hyperframes-registry, media-use); telemetri kapalı, GSAP yerel, ücretli HeyGen özellikleri onaya bağlı; deneme render'ı başarılı (10 sn dikey 9 sn'de). Remotion değerlendirildi, kurulmadı | Claude Code |
 | 15.11.2026 | Stil seçimi kuralı (Alpay kararı): her videodan önce `icerik-uretim/stiller.md`'den numaralı stil listesi + 3 öneri gösterilir, seçilen numarayla üretilir; katalog: 1–8 KeyfiZar temaları, 9–107 Lemo-Opuscar, 108+ yeni | Claude Code |
-| 15.11.2026 | `CLAUDE.md`'ye Lemo-Opuscar stilleri kuralı (Alpay onayı): özel içerikte 99 koddan film stilinden biri; lisans sınırları, ücretli ✦ stiller hariç, her oturumda klonlanır. İlk film gölge oyunu (008); şablonu özel `icerik-uretim/sablonlar/golge-oyunu/` | Claude Code |
