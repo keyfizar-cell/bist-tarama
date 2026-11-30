@@ -1,6 +1,6 @@
 {
  "surum": "1.0",
- "uretim_zamani_utc": "2026-11-29T18:57:28.174684+00:00",
+ "uretim_zamani_utc": "2026-11-30T15:22:49.036338+00:00",
  "kisiler": {
   "Yaşar Erdinç": {
    "islenenler": [
@@ -612,6 +612,33 @@
      ],
      "konusmaci_dogrulandi": true,
      "yaklasik_tarih": "2022"
+    },
+    {
+     "video_id": "kn7B4OF-Qn4",
+     "baslik": "Bazı coinlerin SONUNU bu olay getirecek !!! Dr. Yaşar Erdinç Uyarıyor",
+     "kanal": "Genç Borsacı",
+     "yayin_tarihi": "2021-03-31T18:04:25Z",
+     "url": "https://www.youtube.com/watch?v=kn7B4OF-Qn4",
+     "sure_dk": 8.5,
+     "islenme_utc": "2026-11-30T15:23:48.409819+00:00",
+     "kaynak": "gemini:gemini-flash-lite-latest",
+     "ilkeler": [
+      "Bir şirkete değer belirlemek için geleceğe ilişkin nakit akışı olması gerekir.",
+      "Bitcoin yatırım aracı değildir, para transferi yapmak için bir araçtır."
+     ],
+     "ozet": [
+      "Bitcoin'in bir yatırım aracı olup olmadığı ve gelecekteki değeri tartışılarak para transferi aracı olduğu vurgulandı.",
+      "Bitcoin'in defter değeri ve piyasa değeri arasındaki ilişki incelendi.",
+      "Bitcoin'in spekülatif doğası ve geçmiş borsa balonlarıyla benzerlikleri ele alındı."
+     ],
+     "bahsedilen_hisseler": [
+      {
+       "kod": "BTC",
+       "ne_dedi": "Bitcoin bir yatırım aracı değildir, para transferi yapmak için bir araçtır."
+      }
+     ],
+     "konusmaci_dogrulandi": true,
+     "yaklasik_tarih": "2021"
     }
    ],
    "hatali": {
@@ -781,7 +808,7 @@
     }
    ],
    "aday_guncelleme_utc": "2026-11-29T18:57:29.088358+00:00",
-   "kalan_aday": 6,
+   "kalan_aday": 5,
    "not": "Rahmetli; arşiv videoları (ders, seminer, röportaj). Yöntemleri öğrenilir; eski tarihli hisse görüşleri güncel tavsiye sayılmaz.",
    "hata": null
   }

@@ -1,5 +1,5 @@
 {
-  "uretim_zamani_utc": "2026-11-29T18:45:53.464458+00:00",
+  "uretim_zamani_utc": "2026-11-30T15:21:31.103510+00:00",
   "kanal": "Emir Bozkurt | Stratejik Yatirim",
   "channel_id": "UChiWzAwOe7J67dd5PmmUnnA",
   "video_liste_kaynagi": "rss_kanal",
@@ -95,7 +95,7 @@
     ]
   },
   "transkript_var": true,
-  "son_basarili_utc": "2026-11-29T18:45:53.464477+00:00",
+  "son_basarili_utc": "2026-11-30T15:21:31.103528+00:00",
   "son_videolar": [
     {
       "baslik": "Borsa Bu 10 Şirketi Yanlış mı Fiyatlıyor? | Hisse Düşüyor, Bilanço Güçleniyor",
@@ -141,7 +141,6 @@
   "hata": null,
   "surum": "2.6",
   "denemeler": [
-    "Gemini gemini-3.8-flash hata: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "Gemini gemini-3-flash-preview: 15529 karakter, bitis=STOP"
+    "Ayni video icin transkript zaten var; yeniden cekilmedi."
   ]
 }
