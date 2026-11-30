@@ -1,43 +1,43 @@
 {
  "surum": "1.2",
- "uretim_zamani_utc": "2026-11-29T16:12:27.928490+00:00",
+ "uretim_zamani_utc": "2026-11-30T20:11:08.292011+00:00",
  "video": {
-  "video_id": "G3dXNELe0MQ",
-  "baslik": "Kâr İkiye Katlandı, Hisse Çöktü: Celestica'da Ne Oluyor? | CLS Analiz",
-  "sure_sn": 1167,
+  "video_id": "OWtdFyoJ1d8",
+  "baslik": "Borsa Bu 10 Şirketi Yanlış mı Fiyatlıyor? | Hisse Düşüyor, Bilanço Güçleniyor",
+  "sure_sn": 1038,
   "esik": 1000
  },
  "deneyler": [
   {
    "ad": "gemini_teshis",
    "durum": "basarili",
-   "karakter": 18021,
+   "karakter": 15683,
    "turkce": true,
-   "sure_sn": 74.3,
+   "sure_sn": 157.6,
    "not": "model=gemini-3-flash-preview bitis=STOP",
-   "onizleme": "Bugün muhtemelen ismini çok sık duymadığınız ama Wall Street analistlerinin çok sevdiği ve %90'ın üzerinde al tavsiyesiyle önerdikleri ve getiri potansiyeli oldukça yüksek bir hisse senedinden bahsedeceğim size. O da Celestica. Çok bilinmese de yapay zeka veri merkezlerinin büyümesinde oldukça kritik bir rol oynuyor. Bu nedenle benim dikkatimi çekti. Hazırsanız başlayalım. Şirketin kendisine gelme"
+   "onizleme": "Bir şirketinizin hissesi son 6 ayda tam %40 düşmüş olabilir ama aynı dönemde faaliyet kârını iki katına çıkarmış, marjlarını yükseltmiş ve sermayesini daha verimli hale getirmiş olabilir. Peki o zaman burada yanlış olan şey nedir? Şirketin bilançosunda görmediğimiz bir şey mi var yoksa fiyatlama tarafı tamamen bozulmuş durumda mı? Bugün bu soruya yanıt bulmak için gelişmiş model Excel'imi farklı b"
   },
   {
    "ad": "gemini_parca",
    "durum": "basarili",
-   "karakter": 18079,
+   "karakter": 15870,
    "turkce": true,
-   "sure_sn": 601.9,
-   "not": "gemini-3.8-flash: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in dem",
-   "onizleme": "Bugün muhtemelen ismini çok sık duymadığınız ama Wall Street analistlerinin çok sevdiği ve %90'ın üzerinde al tavsiyesiyle önerdikleri ve getiri potansiyeli oldukça yüksek bir hisse senedinden bahsedeceğim size. O da Celestica. Çok bilinmese de yapay zekâ veri merkezlerinin büyümesinde oldukça kritik bir rol oynuyor. Bu nedenle benim dikkatimi çekti. Hazırsanız başlayalım.\n\nŞirketin kendisine gelm",
+   "sure_sn": 85.1,
+   "not": "gemini-3.8-flash: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in dem; gemini-3.8-flash: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in dem",
+   "onizleme": "Bir şirketinizin hissesi son 6 ayda tam %40 düşmüş olabilir ama aynı dönemde faaliyet kârını iki katına çıkarmış, marjlarını yükseltmiş ve sermayesini daha verimli hale getirmiş olabilir. Peki o zaman burada yanlış olan şey nedir? Şirketin bilançosunda görmediğimiz bir şey mi var yoksa fiyatlama tarafı tamamen bozulmuş durumda mı? Bugün bu soruya yanıt bulmak için gelişmiş model Excel'imi farklı b",
    "parcalar": [
     {
      "bas": 0,
      "bit": 600,
-     "model": "gemini-3.8-flash",
-     "karakter": 9209,
+     "model": "gemini-3-flash-preview",
+     "karakter": 9070,
      "bitis": "STOP"
     },
     {
      "bas": 600,
-     "bit": 1167,
+     "bit": 1038,
      "model": "gemini-3-flash-preview",
-     "karakter": 8869,
+     "karakter": 6799,
      "bitis": "STOP"
     }
    ]
@@ -47,8 +47,8 @@
    "durum": "hata",
    "karakter": 0,
    "turkce": false,
-   "sure_sn": 1.0,
-   "not": "] G3dXNELe0MQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n",
+   "sure_sn": 1.5,
+   "not": "] OWtdFyoJ1d8: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n",
    "onizleme": ""
   },
   {
@@ -56,8 +56,8 @@
    "durum": "hata",
    "karakter": 0,
    "turkce": false,
-   "sure_sn": 1.1,
-   "not": "] G3dXNELe0MQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n",
+   "sure_sn": 1.4,
+   "not": "] OWtdFyoJ1d8: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n",
    "onizleme": ""
   },
   {
@@ -83,8 +83,8 @@
    "durum": "hata",
    "karakter": 0,
    "turkce": false,
-   "sure_sn": 0.5,
-   "not": "model=glm-4.6v-flash HTTP 429 {\"error\":{\"code\":\"1305\",\"message\":\"The service may be temporarily overloaded, please try again later\"}}",
+   "sure_sn": 31.4,
+   "not": "model=glm-4.6v-flash HTTP 400 {\"error\":{\"code\":\"1210\",\"message\":\"图片输入格式/解析错误\"}}",
    "onizleme": ""
   },
   {
@@ -219,6 +219,11 @@
     "tarih": "2026-11-29T16:12:27.928490+00:00",
     "durum": "basarili",
     "karakter": 18021
+   },
+   {
+    "tarih": "2026-11-30T20:11:08.292011+00:00",
+    "durum": "basarili",
+    "karakter": 15683
    }
   ],
   "gemini_parca": [
@@ -311,6 +316,11 @@
     "tarih": "2026-11-29T16:12:27.928490+00:00",
     "durum": "basarili",
     "karakter": 18079
+   },
+   {
+    "tarih": "2026-11-30T20:11:08.292011+00:00",
+    "durum": "basarili",
+    "karakter": 15870
    }
   ],
   "ytdlp_altyazi": [
@@ -401,6 +411,11 @@
    },
    {
     "tarih": "2026-11-29T16:12:27.928490+00:00",
+    "durum": "hata",
+    "karakter": 0
+   },
+   {
+    "tarih": "2026-11-30T20:11:08.292011+00:00",
     "durum": "hata",
     "karakter": 0
    }
@@ -495,6 +510,11 @@
     "tarih": "2026-11-29T16:12:27.928490+00:00",
     "durum": "hata",
     "karakter": 0
+   },
+   {
+    "tarih": "2026-11-30T20:11:08.292011+00:00",
+    "durum": "hata",
+    "karakter": 0
    }
   ],
   "qwen_url": [
@@ -585,6 +605,11 @@
    },
    {
     "tarih": "2026-11-29T16:12:27.928490+00:00",
+    "durum": "anahtar_yok",
+    "karakter": 0
+   },
+   {
+    "tarih": "2026-11-30T20:11:08.292011+00:00",
     "durum": "anahtar_yok",
     "karakter": 0
    }
@@ -679,6 +704,11 @@
     "tarih": "2026-11-29T16:12:27.928490+00:00",
     "durum": "anahtar_yok",
     "karakter": 0
+   },
+   {
+    "tarih": "2026-11-30T20:11:08.292011+00:00",
+    "durum": "anahtar_yok",
+    "karakter": 0
    }
   ],
   "glm_url": [
@@ -769,6 +799,11 @@
    },
    {
     "tarih": "2026-11-29T16:12:27.928490+00:00",
+    "durum": "hata",
+    "karakter": 0
+   },
+   {
+    "tarih": "2026-11-30T20:11:08.292011+00:00",
     "durum": "hata",
     "karakter": 0
    }
@@ -863,6 +898,11 @@
     "tarih": "2026-11-29T16:12:27.928490+00:00",
     "durum": "ses_yok",
     "karakter": 0
+   },
+   {
+    "tarih": "2026-11-30T20:11:08.292011+00:00",
+    "durum": "ses_yok",
+    "karakter": 0
    }
   ],
   "siliconflow_ses": [
@@ -953,6 +993,11 @@
    },
    {
     "tarih": "2026-11-29T16:12:27.928490+00:00",
+    "durum": "anahtar_yok",
+    "karakter": 0
+   },
+   {
+    "tarih": "2026-11-30T20:11:08.292011+00:00",
     "durum": "anahtar_yok",
     "karakter": 0
    }
@@ -1047,6 +1092,11 @@
     "tarih": "2026-11-29T16:12:27.928490+00:00",
     "durum": "anahtar_yok",
     "karakter": 0
+   },
+   {
+    "tarih": "2026-11-30T20:11:08.292011+00:00",
+    "durum": "anahtar_yok",
+    "karakter": 0
    }
   ],
   "deepseek": [
@@ -1137,6 +1187,11 @@
    },
    {
     "tarih": "2026-11-29T16:12:27.928490+00:00",
+    "durum": "uygulanamaz",
+    "karakter": 0
+   },
+   {
+    "tarih": "2026-11-30T20:11:08.292011+00:00",
     "durum": "uygulanamaz",
     "karakter": 0
    }
