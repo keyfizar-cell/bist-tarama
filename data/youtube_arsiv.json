@@ -1,6 +1,6 @@
 {
  "surum": "1.0",
- "uretim_zamani_utc": "2026-11-30T15:22:49.036338+00:00",
+ "uretim_zamani_utc": "2026-12-01T15:35:04.897919+00:00",
  "kisiler": {
   "Yaşar Erdinç": {
    "islenenler": [
@@ -639,6 +639,39 @@
      ],
      "konusmaci_dogrulandi": true,
      "yaklasik_tarih": "2021"
+    },
+    {
+     "video_id": "PHt2ufIeoUQ",
+     "baslik": "RAHMETLİ YAŞAR ERDİNÇ HOCAMIZIN BORSA İLE İLGİLİ BİZLERE NASİHATLERİ..MUTLAKA İZLE PİŞMAN OLMAZSIN.",
+     "kanal": "finans yunus",
+     "yayin_tarihi": "2021-02-24T11:48:02Z",
+     "url": "https://www.youtube.com/watch?v=PHt2ufIeoUQ",
+     "sure_dk": 7.7,
+     "islenme_utc": "2026-12-01T15:36:53.135959+00:00",
+     "kaynak": "gemini:gemini-3-flash-preview",
+     "ilkeler": [
+      "Borsada istikrarlı olunmalı ve stres en aza indirilmelidir.",
+      "Geçmişteki kötü tecrübeler ve olumsuzluklar maziye gömülmelidir.",
+      "Yatırımcının sloganı 'kaybetmeyeceğim' değil 'kazanacağım' olmalıdır.",
+      "Teknik ve temel analiz bilgisi yatırımcının kişilik ve psikolojisiyle uyumlu olmalıdır.",
+      "Hangi araç kullanılırsa kullanılsın sabır, dikkat ve panik yapmamak en önemli silahtır.",
+      "Teknik analiz doğru okunduğunda sürüden farklı düşünmeyi sağlar.",
+      "Önemli olan her pozisyonun karlı kapatılması değil, karların zararlardan fazla olmasıdır.",
+      "Borsaların yatırımcının istediği gibi hareket etmeyeceği bilinçaltına öğretilmelidir.",
+      "Temel analiz geleceği parlak ve ucuz hisseleri bulmayı, teknik analiz ise alım-satım zamanını belirlemeyi sağlar.",
+      "Piyasalarda kalıcı olmak için hisseler bireysel olarak araştırılıp bulunmalıdır.",
+      "Başkalarının tavsiyelerine göre hareket etmekten kaçınılmalıdır."
+     ],
+     "ozet": [
+      "Yaşar Erdinç'in borsa yatırımcılarına yönelik temel tavsiyeleri ve stratejileri ele alınmaktadır.",
+      "Yatırımda psikolojik dayanıklılığın, sabrın ve disiplinin önemi vurgulanmaktadır.",
+      "Teknik ve temel analizin birbirini tamamlayan unsurlar olduğu belirtilmektedir.",
+      "Bireysel araştırmanın ve sürü psikolojisinden uzak durmanın gerekliliği anlatılmaktadır.",
+      "Başarı için karların zararlardan büyük olması gerektiği ve duyguların yönetilmesi gerektiği ifade edilmektedir."
+     ],
+     "bahsedilen_hisseler": [],
+     "konusmaci_dogrulandi": false,
+     "yaklasik_tarih": "2021"
     }
    ],
    "hatali": {
@@ -808,7 +841,7 @@
     }
    ],
    "aday_guncelleme_utc": "2026-11-29T18:57:29.088358+00:00",
-   "kalan_aday": 5,
+   "kalan_aday": 4,
    "not": "Rahmetli; arşiv videoları (ders, seminer, röportaj). Yöntemleri öğrenilir; eski tarihli hisse görüşleri güncel tavsiye sayılmaz.",
    "hata": null
   }
