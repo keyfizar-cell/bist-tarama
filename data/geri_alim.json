@@ -1,13 +1,13 @@
 {
-  "uretim_zamani_utc": "2026-12-01T15:22:21.118755+00:00",
-  "tarih": "2026-12-01",
+  "uretim_zamani_utc": "2026-12-02T15:21:33.252648+00:00",
+  "tarih": "2026-12-02",
   "baslangic": "2026-09-01",
   "kaynak": "KAP (kap-client liste + BildirimPdf/Word belge dışa-aktarma)",
   "aciklama": "Tier-1 (güvenilir): bildirim listesi/sayısı/sınıfı/link. Tier-2 (ikinci yol): her 'işlem' bildiriminin KAP PDF/Word belgesinden lot/tutar/sermaye oranı; yalnız Actions'ta doğrulanır. İlk belgenin metni 'detay_ornek'te (tanı/ince ayar).",
   "detay_denendi": true,
-  "detay_basari_sayisi": 51,
+  "detay_basari_sayisi": 36,
   "detay_kaynak_sayisi": {
-    "pdf": 51,
+    "pdf": 36,
     "word": 0
   },
   "detay_ornek": {
@@ -18,13 +18,13 @@
   },
   "detay_ornek_basarisiz": {
     "kod": "GARAN",
-    "no": 1704023,
+    "no": 1704888,
     "kaynak": "pdf",
-    "metin": "KAP'ta yayınlanma tarihi ve saati: 30.11.2026 23:12:55\nhttps://www.kap.org.tr/tr/Bildirim/1704023\nKAMUYU AYDINLATMA PLATFORMU\nTÜRKİYE GARANTİ BANKASI A.Ş.\nPayların Geri Alınmasına İlişkin Bildirim\nPayların Geri Alınmasına İlişkin Bildirim\nÖzet Bilgi Günlük Pay Geri Alım İşlemleri\nYapılan Açıklama Güncelleme mi ? Evet\nYapılan Açıklama Düzeltme mi ? Hayır\nYapılan Açıklama Ertelenmiş Bir\nHayır\nAçıklama mı ?\nGeri Alım İşlemini Gerçekleştiren\nTÜRKİYE GARANTİ BANKASI A.Ş.\nOrtaklık\nGeri Alım İşlemine Konu Ortaklık TÜRKİYE GARANTİ BANKASI A.Ş.\nGeri Alım İşleminin Niteliği Diğer\nSöz Konusu Geri Alımın Amacı Bankamızın güçlü finansal yapısına, sürdürülebilir kârlılığına ve uzun vadeli değer yaratma potansiyeline duyduğumuz güvenin\nortaya konulması.\nYönetim Kurulu Karar Tarihi 03.11.2026\nGeri Alıma Konu Pay Miktarı (\n85.000.000\nNominal TL)\nÖdenecek Azami Tutar (TL) 11.000.000.000\nGeri Alım İşlemlerinin Detayları\nİşleme Konu Pay İşlem Tarihi İşleme Konu Payların Nominal Tutarı (TL) Sermayeye Oranı (%) İşlem Fiyatı (TL/Adet) Varsa Bu Paylara Bağlı İmtiyazlar\nGARAN, TRAGARAN91N1 04.11.2026 2.474.579 0,05892 137,385 -\nGARAN, TRAGARAN91N1 05.11.2026 2.686.000 0,06395 140,781 -\nGARAN, TRAGARAN91N1 06.11.2026 3.464.211 0,08248 141,966\nGARAN, TRAGARAN91N1 09.11.2026 2.635.128 0,06274 147,883\nGARAN, TRAGARAN91N1 16.11.2026 1.885.000 0,04488 149,536 -\nGARAN, TRAGARAN91N1 17.11.2026 1.980.000 0,04714 149,58\nGARAN, TRAGARAN91N1 18.11.2026 2.159.499 0,05142 148,013\nGARAN, TRAGARAN91N1 19.11.2026 1.893.000 0,04507 147,072\nGARAN, TRAGARAN91N1 20.11.2026 1.636.467 0,03896 144,952\nGARAN, TRAGARAN91N1 23.11.2026 2.446.588 0,05825 145,273 -\nGARAN, TRAGARAN91N1 24.11.2026 3.010.000 0,07167 145,606\nGARAN, TRAGARAN91N1 25.11.2026 3.630.000 0,08643 140,957\nGARAN, TRAGARAN91N1 26.11.2026 1.992.335 0,04744 139,771\nGARAN, TRAGARAN91N1 27.11.2026 3.007.505 0,07161 137,212 -\nGARAN, TRAGARAN91N1 30.11.2026 1.595.549 0,03799 139,01\nEk Açıklamalar\nBankamız Yönetim Kurulu'nun 03.11.2026 tarihli kararı ile başlatılan pay geri alım programı kapsamında, Bankamız tarafından\n30.11.2026 tarihinde Borsa İstanbul'da GARAN paylarına ilişkin 137,10 TL – 140,00 TL fiyat aralığından, ağırlıklı ortalama\n139,0100 TL fiyatla toplam 1.595.549 TL nominal değerli pay geri alınmıştır. Söz konusu işlemlerin toplam bedeli\n221.797.249,20 TL olup, geri alınan payların Bankamız sermayesine oranı %0,0380.\n30.11.2026 tarihi itibarıyla işbu geri alım programı kapsamında geri alınan payların toplam nominal değeri 36.495.861 olup, bu\npayların Bankamız sermayesine oranı %0,8689.\nSaygılarımızla,\nYukarıdaki açıklamalarımızın, Sermaye Piyasası Kurulu‘nun yürürlükteki Özel Durumlar Tebliğinde yer alan esaslara uygun olduğunu, bu\nkonuda/konularda tarafımıza ulaşan bilgileri tam olarak yansıttığını, bilgilerin defter, kayıt ve belgelerimize uygun olduğunu, konuyla ilgili\nbilgileri tam ve doğru olarak elde etmek için gerekli tüm çabaları gösterdiğimizi ve yapılan bu açıklamalardan sorumlu olduğumuzu beyan\nederiz."
+    "metin": "KAP'ta yayınlanma tarihi ve saati: 01.12.2026 20:31:35\nhttps://www.kap.org.tr/tr/Bildirim/1704888\nKAMUYU AYDINLATMA PLATFORMU\nTÜRKİYE GARANTİ BANKASI A.Ş.\nPayların Geri Alınmasına İlişkin Bildirim\nPayların Geri Alınmasına İlişkin Bildirim\nÖzet Bilgi Günlük Pay Geri Alım İşlemleri\nYapılan Açıklama Güncelleme mi ? Evet\nYapılan Açıklama Düzeltme mi ? Hayır\nYapılan Açıklama Ertelenmiş Bir\nHayır\nAçıklama mı ?\nGeri Alım İşlemini Gerçekleştiren\nTÜRKİYE GARANTİ BANKASI A.Ş.\nOrtaklık\nGeri Alım İşlemine Konu Ortaklık TÜRKİYE GARANTİ BANKASI A.Ş.\nGeri Alım İşleminin Niteliği Diğer\nSöz Konusu Geri Alımın Amacı Bankamızın güçlü finansal yapısına, sürdürülebilir kârlılığına ve uzun vadeli değer yaratma potansiyeline duyduğumuz güvenin\nortaya konulması.\nYönetim Kurulu Karar Tarihi 03.11.2026\nGeri Alıma Konu Pay Miktarı (\n85.000.000\nNominal TL)\nÖdenecek Azami Tutar (TL) 11.000.000.000\nGeri Alım İşlemlerinin Detayları\nİşleme Konu Pay İşlem Tarihi İşleme Konu Payların Nominal Tutarı (TL) Sermayeye Oranı (%) İşlem Fiyatı (TL/Adet) Varsa Bu Paylara Bağlı İmtiyazlar\nGARAN, TRAGARAN91N1 04.11.2026 2.474.579 0,05892 137,385 -\nGARAN, TRAGARAN91N1 05.11.2026 2.686.000 0,06395 140,781 -\nGARAN, TRAGARAN91N1 06.11.2026 3.464.211 0,08248 141,966\nGARAN, TRAGARAN91N1 09.11.2026 2.635.128 0,06274 147,883\nGARAN, TRAGARAN91N1 16.11.2026 1.885.000 0,04488 149,536 -\nGARAN, TRAGARAN91N1 17.11.2026 1.980.000 0,04714 149,58\nGARAN, TRAGARAN91N1 18.11.2026 2.159.499 0,05142 148,013\nGARAN, TRAGARAN91N1 19.11.2026 1.893.000 0,04507 147,072\nGARAN, TRAGARAN91N1 20.11.2026 1.636.467 0,03896 144,952\nGARAN, TRAGARAN91N1 23.11.2026 2.446.588 0,05825 145,273 -\nGARAN, TRAGARAN91N1 24.11.2026 3.010.000 0,07167 145,606\nGARAN, TRAGARAN91N1 25.11.2026 3.630.000 0,08643 140,957\nGARAN, TRAGARAN91N1 26.11.2026 1.992.335 0,04744 139,771\nGARAN, TRAGARAN91N1 27.11.2026 3.007.505 0,07161 137,212 -\nGARAN, TRAGARAN91N1 30.11.2026 1.595.549 0,03799 139,01\nGARAN, TRAGARAN91N1 01.12.2026 1.196 0,00003 140 -\nEk Açıklamalar\nBankamız Yönetim Kurulu'nun 03.11.2026 tarihli kararı ile başlatılan pay geri alım programı kapsamında, Bankamız tarafından\n01.12.2026 tarihinde Borsa İstanbul'da GARAN paylarına ilişkin, 140,00 TL fiyatla toplam 1.196 TL nominal değerli pay geri\nalınmıştır. Söz konusu işlemlerin toplam bedeli 167.440,00 TL olup, geri alınan payların Bankamız sermayesine oranı %\n0,00003.\n01.12.2026 tarihi itibarıyla işbu geri alım programı kapsamında geri alınan payların toplam nominal değeri 36.497.057 olup, bu\npayların Bankamız sermayesine oranı %0,8690.\nSaygılarımızla,\nYukarıdaki açıklamalarımızın, Sermaye Piyasası Kurulu‘nun yürürlükteki Özel Durumlar Tebliğinde yer alan esaslara uygun olduğunu, bu\nkonuda/konularda tarafımıza ulaşan bilgileri tam olarak yansıttığını, bilgilerin defter, kayıt ve belgelerimize uygun olduğunu, konuyla ilgili\nbilgileri tam ve doğru olarak elde etmek için gerekli tüm çabaları gösterdiğimizi ve yapılan bu açıklamalardan sorumlu olduğumuzu beyan\nederiz."
   },
-  "toplam_piyasa_satiri": 23870,
-  "geri_alim_bildirim_sayisi": 2160,
-  "sirket_sayisi": 176,
+  "toplam_piyasa_satiri": 24280,
+  "geri_alim_bildirim_sayisi": 2184,
+  "sirket_sayisi": 177,
   "sirketler": {
     "ORGE": {
       "kod": "ORGE",
@@ -240,6 +240,16 @@
       "sirket": "DAGİ GİYİM SANAYİ VE TİCARET A.Ş.",
       "bist30": false,
       "bildirimler": [
+        {
+          "no": 1704883,
+          "tarih": "2026-12-01",
+          "zaman": "2026-12-01T19:28:18",
+          "tur": "CA",
+          "konu": "Payların Geri Alınmasına İlişkin Bildirim",
+          "ozet": "01 Aralık 2026 Tarihli Pay Geri Alım İşlemleri",
+          "sinif": "diğer",
+          "url": "https://www.kap.org.tr/tr/Bildirim/1704883"
+        },
         {
           "no": 1703991,
           "tarih": "2026-11-30",
@@ -683,9 +693,9 @@
       ],
       "islem_bildirim_sayisi": 0,
       "program_bildirim_sayisi": 1,
-      "son_bildirim_tarih": "2026-11-30",
+      "son_bildirim_tarih": "2026-12-01",
       "ilk_bildirim_tarih": "2026-09-02",
-      "toplam_bildirim": 44,
+      "toplam_bildirim": 45,
       "piyasa_degeri": 2095999907.9999998,
       "kapanis": 5.42,
       "kumulatif_lot": "veri yok",
@@ -1857,6 +1867,16 @@
       "bist30": false,
       "bildirimler": [
         {
+          "no": 1704886,
+          "tarih": "2026-12-01",
+          "zaman": "2026-12-01T19:56:17",
+          "tur": "CA",
+          "konu": "Payların Geri Alınmasına İlişkin Bildirim",
+          "ozet": "01 Aralık 2026 tairhli pay geri alım işlemleri",
+          "sinif": "diğer",
+          "url": "https://www.kap.org.tr/tr/Bildirim/1704886"
+        },
+        {
           "no": 1704007,
           "tarih": "2026-11-30",
           "zaman": "2026-11-30T20:26:48",
@@ -2239,9 +2259,9 @@
       ],
       "islem_bildirim_sayisi": 0,
       "program_bildirim_sayisi": 0,
-      "son_bildirim_tarih": "2026-11-30",
+      "son_bildirim_tarih": "2026-12-01",
       "ilk_bildirim_tarih": "2026-09-01",
-      "toplam_bildirim": 38,
+      "toplam_bildirim": 39,
       "piyasa_degeri": null,
       "kapanis": 15.04,
       "kumulatif_lot": "veri yok",
@@ -2651,21 +2671,7 @@
           "konu": "Payların Geri Alınmasına İlişkin Bildirim",
           "ozet": "18.11.2026 Tarihli Pay Geri Alım İşlemleri",
           "sinif": "işlem",
-          "url": "https://www.kap.org.tr/tr/Bildirim/1699975",
-          "detay": {
-            "lot": 27866314.0,
-            "tutar": 41873541.98,
-            "sermaye_orani": 4.97621,
-            "satir": 10,
-            "azami_pay": 30000000.0,
-            "ayrilan_fon": 210000000.0,
-            "zincir_tutarli": true,
-            "beyan_lot": null,
-            "beyan_oran": null,
-            "kaynak": "pdf",
-            "bildirim_no": 1699975,
-            "bildirim_tarih": "2026-11-18"
-          }
+          "url": "https://www.kap.org.tr/tr/Bildirim/1699975"
         },
         {
           "no": 1699200,
@@ -2785,15 +2791,11 @@
       "toplam_bildirim": 12,
       "piyasa_degeri": 2480799904.0,
       "kapanis": 4.5,
-      "kumulatif_lot": 27866314.0,
-      "kumulatif_tutar_tl": 41873541.98,
-      "sermaye_orani_yuzde": 4.97621,
-      "piyasa_degeri_orani_yuzde": 1.6879,
-      "detay_durum": "ok",
-      "program_kumulatif_lot": 27866314.0,
-      "detay_bildirim_tarih": "2026-11-18",
-      "detay_zincir_tutarli": true,
-      "kumulatif_kaynak": "tablo_program"
+      "kumulatif_lot": "veri yok",
+      "kumulatif_tutar_tl": "veri yok",
+      "sermaye_orani_yuzde": "veri yok",
+      "piyasa_degeri_orani_yuzde": "veri yok",
+      "detay_durum": "indirilemedi"
     },
     "INFO": {
       "kod": "INFO",
@@ -3143,21 +3145,7 @@
           "konu": "Payların Geri Alınmasına İlişkin Bildirim",
           "ozet": "Pay Geri Alım İşlemleri",
           "sinif": "diğer",
-          "url": "https://www.kap.org.tr/tr/Bildirim/1688619",
-          "detay": {
-            "lot": 2987417.0,
-            "tutar": 22435167.45,
-            "sermaye_orani": 0.59748,
-            "satir": 16,
-            "azami_pay": 15000000.0,
-            "ayrilan_fon": 150000000.0,
-            "zincir_tutarli": true,
-            "beyan_lot": null,
-            "beyan_oran": null,
-            "kaynak": "pdf",
-            "bildirim_no": 1688619,
-            "bildirim_tarih": "2026-10-28"
-          }
+          "url": "https://www.kap.org.tr/tr/Bildirim/1688619"
         },
         {
           "no": 1686103,
@@ -3307,15 +3295,11 @@
       "toplam_bildirim": 15,
       "piyasa_degeri": 3189827746.0,
       "kapanis": 6.42,
-      "kumulatif_lot": 2987417.0,
-      "kumulatif_tutar_tl": 22435167.45,
-      "sermaye_orani_yuzde": 0.59748,
-      "piyasa_degeri_orani_yuzde": 0.7033,
-      "detay_durum": "ok",
-      "program_kumulatif_lot": 2987417.0,
-      "detay_bildirim_tarih": "2026-10-28",
-      "detay_zincir_tutarli": true,
-      "kumulatif_kaynak": "tablo_program"
+      "kumulatif_lot": "veri yok",
+      "kumulatif_tutar_tl": "veri yok",
+      "sermaye_orani_yuzde": "veri yok",
+      "piyasa_degeri_orani_yuzde": "veri yok",
+      "detay_durum": "indirilemedi"
     },
     "LIDER": {
       "kod": "LIDER",
@@ -4612,6 +4596,16 @@
       "bist30": false,
       "bildirimler": [
         {
+          "no": 1704851,
+          "tarih": "2026-12-01",
+          "zaman": "2026-12-01T18:51:37",
+          "tur": "CA",
+          "konu": "Payların Geri Alınmasına İlişkin Bildirim",
+          "ozet": "01.12.2026 Tarihli Pay Geri Alım İşlemleri",
+          "sinif": "işlem",
+          "url": "https://www.kap.org.tr/tr/Bildirim/1704851"
+        },
+        {
           "no": 1703994,
           "tarih": "2026-11-30",
           "zaman": "2026-11-30T19:31:02",
@@ -4619,21 +4613,7 @@
           "konu": "Payların Geri Alınmasına İlişkin Bildirim",
           "ozet": "30.11.2026 Tarihli Pay Geri Alım İşlemleri",
           "sinif": "işlem",
-          "url": "https://www.kap.org.tr/tr/Bildirim/1703994",
-          "detay": {
-            "lot": 3809179.0,
-            "tutar": 107253069.3,
-            "sermaye_orani": 3.21868,
-            "satir": 53,
-            "azami_pay": 5000000.0,
-            "ayrilan_fon": 175000000.0,
-            "zincir_tutarli": true,
-            "beyan_lot": null,
-            "beyan_oran": null,
-            "kaynak": "pdf",
-            "bildirim_no": 1703994,
-            "bildirim_tarih": "2026-11-30"
-          }
+          "url": "https://www.kap.org.tr/tr/Bildirim/1703994"
         },
         {
           "no": 1703411,
@@ -5136,28 +5116,48 @@
           "url": "https://www.kap.org.tr/tr/Bildirim/1662637"
         }
       ],
-      "islem_bildirim_sayisi": 50,
+      "islem_bildirim_sayisi": 51,
       "program_bildirim_sayisi": 1,
-      "son_bildirim_tarih": "2026-11-30",
+      "son_bildirim_tarih": "2026-12-01",
       "ilk_bildirim_tarih": "2026-09-14",
-      "toplam_bildirim": 51,
+      "toplam_bildirim": 52,
       "piyasa_degeri": 2818399473.0,
       "kapanis": 25.16,
-      "kumulatif_lot": 3809179.0,
-      "kumulatif_tutar_tl": 107253069.3,
-      "sermaye_orani_yuzde": 3.21868,
-      "piyasa_degeri_orani_yuzde": 3.8055,
-      "detay_durum": "ok",
-      "program_kumulatif_lot": 3809179.0,
-      "detay_bildirim_tarih": "2026-11-30",
-      "detay_zincir_tutarli": true,
-      "kumulatif_kaynak": "tablo_program"
+      "kumulatif_lot": "veri yok",
+      "kumulatif_tutar_tl": "veri yok",
+      "sermaye_orani_yuzde": "veri yok",
+      "piyasa_degeri_orani_yuzde": "veri yok",
+      "detay_durum": "indirilemedi"
     },
     "GLYHO": {
       "kod": "GLYHO",
       "sirket": "GLOBAL YATIRIM HOLDİNG A.Ş.",
       "bist30": false,
       "bildirimler": [
+        {
+          "no": 1704853,
+          "tarih": "2026-12-01",
+          "zaman": "2026-12-01T18:54:14",
+          "tur": "CA",
+          "konu": "Payların Geri Alınmasına İlişkin Bildirim",
+          "ozet": "01.12.2026 Tarihli Pay Geri Alım İşlemleri",
+          "sinif": "işlem",
+          "url": "https://www.kap.org.tr/tr/Bildirim/1704853",
+          "detay": {
+            "lot": 43322297.0,
+            "tutar": 438778026.71,
+            "sermaye_orani": 2.22157,
+            "satir": 72,
+            "azami_pay": 195000000.0,
+            "ayrilan_fon": 2500000000.0,
+            "zincir_tutarli": false,
+            "beyan_lot": null,
+            "beyan_oran": null,
+            "kaynak": "pdf",
+            "bildirim_no": 1704853,
+            "bildirim_tarih": "2026-12-01"
+          }
+        },
         {
           "no": 1703420,
           "tarih": "2026-11-27",
@@ -5166,21 +5166,7 @@
           "konu": "Payların Geri Alınmasına İlişkin Bildirim",
           "ozet": "27.11.2026 Tarihli Pay Geri Alım İşlemleri",
           "sinif": "işlem",
-          "url": "https://www.kap.org.tr/tr/Bildirim/1703420",
-          "detay": {
-            "lot": 41822297.0,
-            "tutar": 416743026.71,
-            "sermaye_orani": 2.14465,
-            "satir": 71,
-            "azami_pay": 195000000.0,
-            "ayrilan_fon": 2500000000.0,
-            "zincir_tutarli": false,
-            "beyan_lot": null,
-            "beyan_oran": null,
-            "kaynak": "pdf",
-            "bildirim_no": 1703420,
-            "bildirim_tarih": "2026-11-27"
-          }
+          "url": "https://www.kap.org.tr/tr/Bildirim/1703420"
         },
         {
           "no": 1702702,
@@ -5293,20 +5279,20 @@
           "url": "https://www.kap.org.tr/tr/Bildirim/1662614"
         }
       ],
-      "islem_bildirim_sayisi": 12,
+      "islem_bildirim_sayisi": 13,
       "program_bildirim_sayisi": 0,
-      "son_bildirim_tarih": "2026-11-27",
+      "son_bildirim_tarih": "2026-12-01",
       "ilk_bildirim_tarih": "2026-09-14",
-      "toplam_bildirim": 12,
+      "toplam_bildirim": 13,
       "piyasa_degeri": 28703115015.0,
       "kapanis": 14.59,
-      "kumulatif_lot": 41822297.0,
-      "kumulatif_tutar_tl": 416743026.71,
-      "sermaye_orani_yuzde": 2.14465,
-      "piyasa_degeri_orani_yuzde": 1.4519,
+      "kumulatif_lot": 43322297.0,
+      "kumulatif_tutar_tl": 438778026.71,
+      "sermaye_orani_yuzde": 2.22157,
+      "piyasa_degeri_orani_yuzde": 1.5287,
       "detay_durum": "ok",
-      "program_kumulatif_lot": 41822297.0,
-      "detay_bildirim_tarih": "2026-11-27",
+      "program_kumulatif_lot": 43322297.0,
+      "detay_bildirim_tarih": "2026-12-01",
       "detay_zincir_tutarli": false,
       "kumulatif_kaynak": "tablo_program"
     },
@@ -5638,21 +5624,7 @@
           "konu": "Payların Geri Alınmasına İlişkin Bildirim",
           "ozet": "29.09.2026 Tarihli Pay Geri Alım İşlemleri",
           "sinif": "işlem",
-          "url": "https://www.kap.org.tr/tr/Bildirim/1669747",
-          "detay": {
-            "lot": 37446277.0,
-            "tutar": 42507770.48,
-            "sermaye_orani": 0.18723,
-            "satir": 5,
-            "azami_pay": 500000000.0,
-            "ayrilan_fon": 750000000.0,
-            "zincir_tutarli": true,
-            "beyan_lot": 37446277.0,
-            "beyan_oran": null,
-            "kaynak": "pdf",
-            "bildirim_no": 1669747,
-            "bildirim_tarih": "2026-09-29"
-          }
+          "url": "https://www.kap.org.tr/tr/Bildirim/1669747"
         },
         {
           "no": 1667341,
@@ -5692,15 +5664,11 @@
       "toplam_bildirim": 4,
       "piyasa_degeri": 14400000572.0,
       "kapanis": 0.74,
-      "kumulatif_lot": 37446277.0,
-      "kumulatif_tutar_tl": 42507770.48,
-      "sermaye_orani_yuzde": 0.18723,
-      "piyasa_degeri_orani_yuzde": 0.2952,
-      "detay_durum": "ok",
-      "program_kumulatif_lot": 37446277.0,
-      "detay_bildirim_tarih": "2026-09-29",
-      "detay_zincir_tutarli": true,
-      "kumulatif_kaynak": "sirket_beyani"
+      "kumulatif_lot": "veri yok",
+      "kumulatif_tutar_tl": "veri yok",
+      "sermaye_orani_yuzde": "veri yok",
+      "piyasa_degeri_orani_yuzde": "veri yok",
+      "detay_durum": "indirilemedi"
     },
     "MTRYO": {
       "kod": "MTRYO",
@@ -6072,21 +6040,7 @@
           "konu": "Payların Geri Alınmasına İlişkin Bildirim",
           "ozet": "23 Kasım 2026 tarihli pay geri alım işlemleri",
           "sinif": "diğer",
-          "url": "https://www.kap.org.tr/tr/Bildirim/1701501",
-          "detay": {
-            "lot": 472494.0,
-            "tutar": 6172777.02,
-            "sermaye_orani": 0.31752,
-            "satir": 81,
-            "azami_pay": 13409218.3,
-            "ayrilan_fon": 500000000.0,
-            "zincir_tutarli": false,
-            "beyan_lot": null,
-            "beyan_oran": null,
-            "kaynak": "pdf",
-            "bildirim_no": 1701501,
-            "bildirim_tarih": "2026-11-23"
-          }
+          "url": "https://www.kap.org.tr/tr/Bildirim/1701501"
         },
         {
           "no": 1694316,
@@ -6206,15 +6160,11 @@
       "toplam_bildirim": 12,
       "piyasa_degeri": 1505047832.0,
       "kapanis": 10.46,
-      "kumulatif_lot": 472494.0,
-      "kumulatif_tutar_tl": 6172777.02,
-      "sermaye_orani_yuzde": 0.31752,
-      "piyasa_degeri_orani_yuzde": 0.4101,
-      "detay_durum": "ok",
-      "program_kumulatif_lot": 472494.0,
-      "detay_bildirim_tarih": "2026-11-23",
-      "detay_zincir_tutarli": false,
-      "kumulatif_kaynak": "tablo_program"
+      "kumulatif_lot": "veri yok",
+      "kumulatif_tutar_tl": "veri yok",
+      "sermaye_orani_yuzde": "veri yok",
+      "piyasa_degeri_orani_yuzde": "veri yok",
+      "detay_durum": "indirilemedi"
     },
     "BOBET": {
       "kod": "BOBET",
@@ -7172,6 +7122,26 @@
       "bist30": false,
       "bildirimler": [
         {
+          "no": 1705614,
+          "tarih": "2026-12-02",
+          "zaman": "2026-12-02T18:21:43",
+          "tur": "CA",
+          "konu": "Payların Geri Alınmasına İlişkin Bildirim",
+          "ozet": "Payların Geri Alınmasına İlişkin Bildirim",
+          "sinif": "diğer",
+          "url": "https://www.kap.org.tr/tr/Bildirim/1705614"
+        },
+        {
+          "no": 1704832,
+          "tarih": "2026-12-01",
+          "zaman": "2026-12-01T18:24:52",
+          "tur": "CA",
+          "konu": "Payların Geri Alınmasına İlişkin Bildirim",
+          "ozet": "Payların Geri Alınmasına İlşikin Bildirim",
+          "sinif": "diğer",
+          "url": "https://www.kap.org.tr/tr/Bildirim/1704832"
+        },
+        {
           "no": 1699239,
           "tarih": "2026-11-17",
           "zaman": "2026-11-17T18:26:57",
@@ -7444,9 +7414,9 @@
       ],
       "islem_bildirim_sayisi": 0,
       "program_bildirim_sayisi": 0,
-      "son_bildirim_tarih": "2026-11-17",
+      "son_bildirim_tarih": "2026-12-02",
       "ilk_bildirim_tarih": "2026-09-21",
-      "toplam_bildirim": 27,
+      "toplam_bildirim": 29,
       "piyasa_degeri": 8009999871.0,
       "kapanis": 1.88,
       "kumulatif_lot": "veri yok",
@@ -8214,6 +8184,16 @@
       "bist30": false,
       "bildirimler": [
         {
+          "no": 1705596,
+          "tarih": "2026-12-02",
+          "zaman": "2026-12-02T18:12:01",
+          "tur": "CA",
+          "konu": "Payların Geri Alınmasına İlişkin Bildirim",
+          "ozet": "02.12.2026 Pay Geri Alım İşlemi",
+          "sinif": "diğer",
+          "url": "https://www.kap.org.tr/tr/Bildirim/1705596"
+        },
+        {
           "no": 1703894,
           "tarih": "2026-11-30",
           "zaman": "2026-11-30T18:11:12",
@@ -8436,9 +8416,9 @@
       ],
       "islem_bildirim_sayisi": 10,
       "program_bildirim_sayisi": 0,
-      "son_bildirim_tarih": "2026-11-30",
+      "son_bildirim_tarih": "2026-12-02",
       "ilk_bildirim_tarih": "2026-09-21",
-      "toplam_bildirim": 22,
+      "toplam_bildirim": 23,
       "piyasa_degeri": 1816138720.0,
       "kapanis": 3.28,
       "kumulatif_lot": "veri yok",
@@ -10902,6 +10882,16 @@
       "bist30": false,
       "bildirimler": [
         {
+          "no": 1704829,
+          "tarih": "2026-12-01",
+          "zaman": "2026-12-01T18:23:04",
+          "tur": "CA",
+          "konu": "Payların Geri Alınmasına İlişkin Bildirim",
+          "ozet": "Pay Geri Alım31",
+          "sinif": "diğer",
+          "url": "https://www.kap.org.tr/tr/Bildirim/1704829"
+        },
+        {
           "no": 1703401,
           "tarih": "2026-11-27",
           "zaman": "2026-11-27T18:20:08",
@@ -11204,16 +11194,16 @@
       ],
       "islem_bildirim_sayisi": 0,
       "program_bildirim_sayisi": 2,
-      "son_bildirim_tarih": "2026-11-27",
+      "son_bildirim_tarih": "2026-12-01",
       "ilk_bildirim_tarih": "2026-09-17",
-      "toplam_bildirim": 30,
+      "toplam_bildirim": 31,
       "piyasa_degeri": 1205999994.0,
       "kapanis": 2.16,
       "kumulatif_lot": "veri yok",
       "kumulatif_tutar_tl": "veri yok",
       "sermaye_orani_yuzde": "veri yok",
       "piyasa_degeri_orani_yuzde": "veri yok",
-      "detay_durum": "satir_yok"
+      "detay_durum": "indirilemedi"
     },
     "EUYO": {
       "kod": "EUYO",
@@ -12032,6 +12022,16 @@
       "bist30": false,
       "bildirimler": [
         {
+          "no": 1704837,
+          "tarih": "2026-12-01",
+          "zaman": "2026-12-01T18:31:11",
+          "tur": "CA",
+          "konu": "Payların Geri Alınmasına İlişkin Bildirim",
+          "ozet": "01.12.2026 Tarihli Pay Geri Alım İşlemleri Hakkında",
+          "sinif": "işlem",
+          "url": "https://www.kap.org.tr/tr/Bildirim/1704837"
+        },
+        {
           "no": 1703965,
           "tarih": "2026-11-30",
           "zaman": "2026-11-30T18:42:12",
@@ -12132,11 +12132,11 @@
           "url": "https://www.kap.org.tr/tr/Bildirim/1669162"
         }
       ],
-      "islem_bildirim_sayisi": 8,
+      "islem_bildirim_sayisi": 9,
       "program_bildirim_sayisi": 0,
-      "son_bildirim_tarih": "2026-11-30",
+      "son_bildirim_tarih": "2026-12-01",
       "ilk_bildirim_tarih": "2026-09-28",
-      "toplam_bildirim": 10,
+      "toplam_bildirim": 11,
       "piyasa_degeri": 1040640015.0,
       "kapanis": 5.59,
       "kumulatif_lot": "veri yok",
@@ -12566,7 +12566,7 @@
       "kumulatif_tutar_tl": "veri yok",
       "sermaye_orani_yuzde": "veri yok",
       "piyasa_degeri_orani_yuzde": "veri yok",
-      "detay_durum": "satir_yok"
+      "detay_durum": "indirilemedi"
     },
     "TGSAS": {
       "kod": "TGSAS",
@@ -12581,21 +12581,7 @@
           "konu": "Payların Geri Alınmasına İlişkin Bildirim",
           "ozet": "06.10.2026 Tarihli Pay Geri Alım İşlemleri",
           "sinif": "işlem",
-          "url": "https://www.kap.org.tr/tr/Bildirim/1673980",
-          "detay": {
-            "lot": 99139.0,
-            "tutar": 11164374.77,
-            "sermaye_orani": 0.66092,
-            "satir": 2,
-            "azami_pay": 3000000.0,
-            "ayrilan_fon": 315000000.0,
-            "zincir_tutarli": true,
-            "beyan_lot": null,
-            "beyan_oran": null,
-            "kaynak": "pdf",
-            "bildirim_no": 1673980,
-            "bildirim_tarih": "2026-10-06"
-          }
+          "url": "https://www.kap.org.tr/tr/Bildirim/1673980"
         },
         {
           "no": 1669176,
@@ -12635,15 +12621,11 @@
       "toplam_bildirim": 4,
       "piyasa_degeri": 1600160020.0,
       "kapanis": 110.4,
-      "kumulatif_lot": 99139.0,
-      "kumulatif_tutar_tl": 11164374.77,
-      "sermaye_orani_yuzde": 0.66092,
-      "piyasa_degeri_orani_yuzde": 0.6977,
-      "detay_durum": "ok",
-      "program_kumulatif_lot": 99139.0,
-      "detay_bildirim_tarih": "2026-10-06",
-      "detay_zincir_tutarli": true,
-      "kumulatif_kaynak": "tablo_program"
+      "kumulatif_lot": "veri yok",
+      "kumulatif_tutar_tl": "veri yok",
+      "sermaye_orani_yuzde": "veri yok",
+      "piyasa_degeri_orani_yuzde": "veri yok",
+      "detay_durum": "indirilemedi"
     },
     "TKNKA": {
       "kod": "TKNKA",
@@ -13079,14 +13061,14 @@
       "bist30": false,
       "bildirimler": [
         {
-          "no": 1701497,
-          "tarih": "2026-11-23",
-          "zaman": "2026-11-23T18:28:23",
+          "no": 1705601,
+          "tarih": "2026-12-02",
+          "zaman": "2026-12-02T18:18:51",
           "tur": "CA",
           "konu": "Payların Geri Alınmasına İlişkin Bildirim",
-          "ozet": "23.11.2026 Tarihli Pay Geri Alım İşlemleri",
-          "sinif": "işlem",
-          "url": "https://www.kap.org.tr/tr/Bildirim/1701497",
+          "ozet": "Pay Geri Alım Programının Sonlandırılması",
+          "sinif": "program/karar",
+          "url": "https://www.kap.org.tr/tr/Bildirim/1705601",
           "detay": {
             "lot": 2512468.0,
             "tutar": 289221864.24,
@@ -13098,9 +13080,19 @@
             "beyan_lot": null,
             "beyan_oran": null,
             "kaynak": "pdf",
-            "bildirim_no": 1701497,
-            "bildirim_tarih": "2026-11-23"
+            "bildirim_no": 1705601,
+            "bildirim_tarih": "2026-12-02"
           }
+        },
+        {
+          "no": 1701497,
+          "tarih": "2026-11-23",
+          "zaman": "2026-11-23T18:28:23",
+          "tur": "CA",
+          "konu": "Payların Geri Alınmasına İlişkin Bildirim",
+          "ozet": "23.11.2026 Tarihli Pay Geri Alım İşlemleri",
+          "sinif": "işlem",
+          "url": "https://www.kap.org.tr/tr/Bildirim/1701497"
         },
         {
           "no": 1700402,
@@ -13324,10 +13316,10 @@
         }
       ],
       "islem_bildirim_sayisi": 22,
-      "program_bildirim_sayisi": 1,
-      "son_bildirim_tarih": "2026-11-23",
+      "program_bildirim_sayisi": 2,
+      "son_bildirim_tarih": "2026-12-02",
       "ilk_bildirim_tarih": "2026-09-24",
-      "toplam_bildirim": 23,
+      "toplam_bildirim": 24,
       "piyasa_degeri": 6512499809.0,
       "kapanis": 57.3,
       "kumulatif_lot": 2512468.0,
@@ -13336,7 +13328,7 @@
       "piyasa_degeri_orani_yuzde": 4.441,
       "detay_durum": "ok",
       "program_kumulatif_lot": 2512468.0,
-      "detay_bildirim_tarih": "2026-11-23",
+      "detay_bildirim_tarih": "2026-12-02",
       "detay_zincir_tutarli": true,
       "kumulatif_kaynak": "tablo_program"
     },
@@ -14222,6 +14214,16 @@
       "bist30": false,
       "bildirimler": [
         {
+          "no": 1705605,
+          "tarih": "2026-12-02",
+          "zaman": "2026-12-02T18:20:50",
+          "tur": "CA",
+          "konu": "Payların Geri Alınmasına İlişkin Bildirim",
+          "ozet": "Payların Geri Alınmasına İlişkin Bildirim",
+          "sinif": "diğer",
+          "url": "https://www.kap.org.tr/tr/Bildirim/1705605"
+        },
+        {
           "no": 1704827,
           "tarih": "2026-12-01",
           "zaman": "2026-12-01T18:20:24",
@@ -14374,9 +14376,9 @@
       ],
       "islem_bildirim_sayisi": 0,
       "program_bildirim_sayisi": 0,
-      "son_bildirim_tarih": "2026-12-01",
+      "son_bildirim_tarih": "2026-12-02",
       "ilk_bildirim_tarih": "2026-09-22",
-      "toplam_bildirim": 15,
+      "toplam_bildirim": 16,
       "piyasa_degeri": 5137892776.0,
       "kapanis": 29.12,
       "kumulatif_lot": "veri yok",
@@ -16011,21 +16013,7 @@
           "konu": "Payların Geri Alınmasına İlişkin Bildirim",
           "ozet": "13.10.2026 Tarihli Pay Geri Alım İşlemleri",
           "sinif": "işlem",
-          "url": "https://www.kap.org.tr/tr/Bildirim/1680622",
-          "detay": {
-            "lot": 4540033.0,
-            "tutar": 60970000.0,
-            "sermaye_orani": 0.67265,
-            "satir": 3,
-            "azami_pay": 20000000.0,
-            "ayrilan_fon": 500000000.0,
-            "zincir_tutarli": false,
-            "beyan_lot": 4540033.0,
-            "beyan_oran": 0.6727,
-            "kaynak": "pdf",
-            "bildirim_no": 1680622,
-            "bildirim_tarih": "2026-10-13"
-          }
+          "url": "https://www.kap.org.tr/tr/Bildirim/1680622"
         },
         {
           "no": 1674676,
@@ -16075,15 +16063,11 @@
       "toplam_bildirim": 5,
       "piyasa_degeri": 5345480882.0,
       "kapanis": 8.23,
-      "kumulatif_lot": 4540033.0,
-      "kumulatif_tutar_tl": 60970000.0,
-      "sermaye_orani_yuzde": 0.6727,
-      "piyasa_degeri_orani_yuzde": 1.1406,
-      "detay_durum": "ok",
-      "program_kumulatif_lot": 4540033.0,
-      "detay_bildirim_tarih": "2026-10-13",
-      "detay_zincir_tutarli": false,
-      "kumulatif_kaynak": "sirket_beyani"
+      "kumulatif_lot": "veri yok",
+      "kumulatif_tutar_tl": "veri yok",
+      "sermaye_orani_yuzde": "veri yok",
+      "piyasa_degeri_orani_yuzde": "veri yok",
+      "detay_durum": "indirilemedi"
     },
     "MEPET": {
       "kod": "MEPET",
@@ -16274,21 +16258,7 @@
           "konu": "Payların Geri Alınmasına İlişkin Bildirim",
           "ozet": "30.11.2026 Tarihli Pay Geri Alım İşlemleri Hk.",
           "sinif": "işlem",
-          "url": "https://www.kap.org.tr/tr/Bildirim/1704008",
-          "detay": {
-            "lot": 10852513.0,
-            "tutar": 78904495.23,
-            "sermaye_orani": 2.80863,
-            "satir": 363,
-            "azami_pay": 30000000.0,
-            "ayrilan_fon": 210000000.0,
-            "zincir_tutarli": false,
-            "beyan_lot": null,
-            "beyan_oran": null,
-            "kaynak": "pdf",
-            "bildirim_no": 1704008,
-            "bildirim_tarih": "2026-11-30"
-          }
+          "url": "https://www.kap.org.tr/tr/Bildirim/1704008"
         },
         {
           "no": 1703439,
@@ -16608,21 +16578,27 @@
       "toplam_bildirim": 32,
       "piyasa_degeri": 2469734948.0,
       "kapanis": 6.41,
-      "kumulatif_lot": 10852513.0,
-      "kumulatif_tutar_tl": 78904495.23,
-      "sermaye_orani_yuzde": 2.80863,
-      "piyasa_degeri_orani_yuzde": 3.1949,
-      "detay_durum": "ok",
-      "program_kumulatif_lot": 10852513.0,
-      "detay_bildirim_tarih": "2026-11-30",
-      "detay_zincir_tutarli": false,
-      "kumulatif_kaynak": "tablo_program"
+      "kumulatif_lot": "veri yok",
+      "kumulatif_tutar_tl": "veri yok",
+      "sermaye_orani_yuzde": "veri yok",
+      "piyasa_degeri_orani_yuzde": "veri yok",
+      "detay_durum": "indirilemedi"
     },
     "ULUUN": {
       "kod": "ULUUN",
       "sirket": "ULUSOY UN SANAYİ VE TİCARET A.Ş.",
       "bist30": false,
       "bildirimler": [
+        {
+          "no": 1704848,
+          "tarih": "2026-12-01",
+          "zaman": "2026-12-01T18:48:17",
+          "tur": "CA",
+          "konu": "Payların Geri Alınmasına İlişkin Bildirim",
+          "ozet": "01.12.2026 Tarihli Pay Geri Alım İşlemleri Hk.",
+          "sinif": "işlem",
+          "url": "https://www.kap.org.tr/tr/Bildirim/1704848"
+        },
         {
           "no": 1704006,
           "tarih": "2026-11-30",
@@ -16984,11 +16960,11 @@
           "url": "https://www.kap.org.tr/tr/Bildirim/1672620"
         }
       ],
-      "islem_bildirim_sayisi": 35,
+      "islem_bildirim_sayisi": 36,
       "program_bildirim_sayisi": 1,
-      "son_bildirim_tarih": "2026-11-30",
+      "son_bildirim_tarih": "2026-12-01",
       "ilk_bildirim_tarih": "2026-10-05",
-      "toplam_bildirim": 36,
+      "toplam_bildirim": 37,
       "piyasa_degeri": 4028032578.0,
       "kapanis": 5.45,
       "kumulatif_lot": "veri yok",
@@ -17443,13 +17419,23 @@
       "kumulatif_tutar_tl": "veri yok",
       "sermaye_orani_yuzde": "veri yok",
       "piyasa_degeri_orani_yuzde": "veri yok",
-      "detay_durum": "satir_yok"
+      "detay_durum": "indirilemedi"
     },
     "QUICK": {
       "kod": "QUICK",
       "sirket": "QUİCK SİGORTA A.Ş.",
       "bist30": false,
       "bildirimler": [
+        {
+          "no": 1704842,
+          "tarih": "2026-12-01",
+          "zaman": "2026-12-01T18:39:57",
+          "tur": "CA",
+          "konu": "Payların Geri Alınmasına İlişkin Bildirim",
+          "ozet": "Pay Geri Alım Bildirimi",
+          "sinif": "diğer",
+          "url": "https://www.kap.org.tr/tr/Bildirim/1704842"
+        },
         {
           "no": 1703954,
           "tarih": "2026-11-30",
@@ -17523,16 +17509,16 @@
       ],
       "islem_bildirim_sayisi": 0,
       "program_bildirim_sayisi": 0,
-      "son_bildirim_tarih": "2026-11-30",
+      "son_bildirim_tarih": "2026-12-01",
       "ilk_bildirim_tarih": "2026-10-05",
-      "toplam_bildirim": 7,
+      "toplam_bildirim": 8,
       "piyasa_degeri": 22924775474.0,
       "kapanis": 49.52,
       "kumulatif_lot": "veri yok",
       "kumulatif_tutar_tl": "veri yok",
       "sermaye_orani_yuzde": "veri yok",
       "piyasa_degeri_orani_yuzde": "veri yok",
-      "detay_durum": "satir_yok"
+      "detay_durum": "indirilemedi"
     },
     "KZGYO": {
       "kod": "KZGYO",
@@ -17776,21 +17762,7 @@
           "konu": "Payların Geri Alınmasına İlişkin Bildirim",
           "ozet": "Pay Geri Alım Programının Tamamlanması",
           "sinif": "program/karar",
-          "url": "https://www.kap.org.tr/tr/Bildirim/1697758",
-          "detay": {
-            "lot": 5000000.0,
-            "tutar": 415398319.15,
-            "sermaye_orani": 0.80521,
-            "satir": 4,
-            "azami_pay": 5000000.0,
-            "ayrilan_fon": 600000000.0,
-            "zincir_tutarli": true,
-            "beyan_lot": null,
-            "beyan_oran": null,
-            "kaynak": "pdf",
-            "bildirim_no": 1697758,
-            "bildirim_tarih": "2026-11-12"
-          }
+          "url": "https://www.kap.org.tr/tr/Bildirim/1697758"
         },
         {
           "no": 1672584,
@@ -17830,15 +17802,11 @@
       "toplam_bildirim": 4,
       "piyasa_degeri": 49711051895.0,
       "kapanis": 80.05,
-      "kumulatif_lot": 5000000.0,
-      "kumulatif_tutar_tl": 415398319.15,
-      "sermaye_orani_yuzde": 0.80521,
-      "piyasa_degeri_orani_yuzde": 0.8356,
-      "detay_durum": "ok",
-      "program_kumulatif_lot": 5000000.0,
-      "detay_bildirim_tarih": "2026-11-12",
-      "detay_zincir_tutarli": true,
-      "kumulatif_kaynak": "tablo_program"
+      "kumulatif_lot": "veri yok",
+      "kumulatif_tutar_tl": "veri yok",
+      "sermaye_orani_yuzde": "veri yok",
+      "piyasa_degeri_orani_yuzde": "veri yok",
+      "detay_durum": "indirilemedi"
     },
     "AKHAN": {
       "kod": "AKHAN",
@@ -18092,21 +18060,7 @@
           "konu": "Payların Geri Alınmasına İlişkin Bildirim",
           "ozet": "Payların Geri Alınmasına İlişkin Bildirim",
           "sinif": "diğer",
-          "url": "https://www.kap.org.tr/tr/Bildirim/1697814",
-          "detay": {
-            "lot": 147848267.0,
-            "tutar": 316211707.28,
-            "sermaye_orani": 13.65231,
-            "satir": 4,
-            "azami_pay": 147848267.0,
-            "ayrilan_fon": 349760455.0,
-            "zincir_tutarli": false,
-            "beyan_lot": null,
-            "beyan_oran": null,
-            "kaynak": "pdf",
-            "bildirim_no": 1697814,
-            "bildirim_tarih": "2026-11-12"
-          }
+          "url": "https://www.kap.org.tr/tr/Bildirim/1697814"
         },
         {
           "no": 1697399,
@@ -18226,15 +18180,11 @@
       "toplam_bildirim": 12,
       "piyasa_degeri": 3086550000.0,
       "kapanis": 3.13,
-      "kumulatif_lot": 147848267.0,
-      "kumulatif_tutar_tl": 316211707.28,
-      "sermaye_orani_yuzde": 13.65231,
-      "piyasa_degeri_orani_yuzde": 10.2448,
-      "detay_durum": "ok",
-      "program_kumulatif_lot": 147848267.0,
-      "detay_bildirim_tarih": "2026-11-12",
-      "detay_zincir_tutarli": false,
-      "kumulatif_kaynak": "tablo_program"
+      "kumulatif_lot": "veri yok",
+      "kumulatif_tutar_tl": "veri yok",
+      "sermaye_orani_yuzde": "veri yok",
+      "piyasa_degeri_orani_yuzde": "veri yok",
+      "detay_durum": "indirilemedi"
     },
     "GOLDA": {
       "kod": "GOLDA",
@@ -18336,7 +18286,21 @@
           "konu": "Payların Geri Alınmasına İlişkin Bildirim",
           "ozet": "06.10.2026 Tarihli Pay Geri Alım Bildirimine İlişkin Düzeltme",
           "sinif": "işlem",
-          "url": "https://www.kap.org.tr/tr/Bildirim/1674845"
+          "url": "https://www.kap.org.tr/tr/Bildirim/1674845",
+          "detay": {
+            "lot": 6307105.0,
+            "tutar": 60047392.23,
+            "sermaye_orani": 1.61725,
+            "satir": 9,
+            "azami_pay": 10000000.0,
+            "ayrilan_fon": 100000000.0,
+            "zincir_tutarli": true,
+            "beyan_lot": null,
+            "beyan_oran": null,
+            "kaynak": "pdf",
+            "bildirim_no": 1674845,
+            "bildirim_tarih": "2026-10-07"
+          }
         },
         {
           "no": 1673668,
@@ -18396,11 +18360,15 @@
       "toplam_bildirim": 6,
       "piyasa_degeri": 2405370865.0,
       "kapanis": 6.28,
-      "kumulatif_lot": "veri yok",
-      "kumulatif_tutar_tl": "veri yok",
-      "sermaye_orani_yuzde": "veri yok",
-      "piyasa_degeri_orani_yuzde": "veri yok",
-      "detay_durum": "indirilemedi"
+      "kumulatif_lot": 6307105.0,
+      "kumulatif_tutar_tl": 60047392.23,
+      "sermaye_orani_yuzde": 1.61725,
+      "piyasa_degeri_orani_yuzde": 2.4964,
+      "detay_durum": "ok",
+      "program_kumulatif_lot": 6307105.0,
+      "detay_bildirim_tarih": "2026-10-07",
+      "detay_zincir_tutarli": true,
+      "kumulatif_kaynak": "tablo_program"
     },
     "OMD": {
       "kod": "OMD",
@@ -19763,21 +19731,7 @@
           "konu": "Payların Geri Alınmasına İlişkin Bildirim",
           "ozet": "27.11.2026 Tarihli Pay Geri Alım İşlemleri",
           "sinif": "işlem",
-          "url": "https://www.kap.org.tr/tr/Bildirim/1703402",
-          "detay": {
-            "lot": 1963053.0,
-            "tutar": 1857278.37,
-            "sermaye_orani": 1.31805,
-            "satir": 23,
-            "azami_pay": 7500000.0,
-            "ayrilan_fon": 150000000.0,
-            "zincir_tutarli": false,
-            "beyan_lot": null,
-            "beyan_oran": null,
-            "kaynak": "pdf",
-            "bildirim_no": 1703402,
-            "bildirim_tarih": "2026-11-27"
-          }
+          "url": "https://www.kap.org.tr/tr/Bildirim/1703402"
         },
         {
           "no": 1703070,
@@ -20077,15 +20031,11 @@
       "toplam_bildirim": 30,
       "piyasa_degeri": 2853000069.0,
       "kapanis": 20.2,
-      "kumulatif_lot": 1963053.0,
-      "kumulatif_tutar_tl": 1857278.37,
-      "sermaye_orani_yuzde": 1.31805,
-      "piyasa_degeri_orani_yuzde": 0.0651,
-      "detay_durum": "ok",
-      "program_kumulatif_lot": 1963053.0,
-      "detay_bildirim_tarih": "2026-11-27",
-      "detay_zincir_tutarli": false,
-      "kumulatif_kaynak": "tablo_program"
+      "kumulatif_lot": "veri yok",
+      "kumulatif_tutar_tl": "veri yok",
+      "sermaye_orani_yuzde": "veri yok",
+      "piyasa_degeri_orani_yuzde": "veri yok",
+      "detay_durum": "indirilemedi"
     },
     "BERA": {
       "kod": "BERA",
@@ -20538,6 +20488,16 @@
       "bist30": false,
       "bildirimler": [
         {
+          "no": 1704895,
+          "tarih": "2026-12-01",
+          "zaman": "2026-12-01T21:14:20",
+          "tur": "CA",
+          "konu": "Payların Geri Alınmasına İlişkin Bildirim",
+          "ozet": "Payların Geri Alınmasına İlişkin Bildirim",
+          "sinif": "diğer",
+          "url": "https://www.kap.org.tr/tr/Bildirim/1704895"
+        },
+        {
           "no": 1683415,
           "tarih": "2026-10-19",
           "zaman": "2026-10-19T09:19:38",
@@ -20590,9 +20550,9 @@
       ],
       "islem_bildirim_sayisi": 0,
       "program_bildirim_sayisi": 0,
-      "son_bildirim_tarih": "2026-10-19",
+      "son_bildirim_tarih": "2026-12-01",
       "ilk_bildirim_tarih": "2026-09-30",
-      "toplam_bildirim": 5,
+      "toplam_bildirim": 6,
       "piyasa_degeri": 2497600021.0,
       "kapanis": 2.29,
       "kumulatif_lot": "veri yok",
@@ -20845,7 +20805,7 @@
       "kumulatif_tutar_tl": "veri yok",
       "sermaye_orani_yuzde": "veri yok",
       "piyasa_degeri_orani_yuzde": "veri yok",
-      "detay_durum": "satir_yok"
+      "detay_durum": "indirilemedi"
     },
     "JANTS": {
       "kod": "JANTS",
@@ -21127,7 +21087,7 @@
       "kumulatif_tutar_tl": "veri yok",
       "sermaye_orani_yuzde": "veri yok",
       "piyasa_degeri_orani_yuzde": "veri yok",
-      "detay_durum": "satir_yok"
+      "detay_durum": "indirilemedi"
     },
     "AKSGY": {
       "kod": "AKSGY",
@@ -21606,6 +21566,30 @@
       "bist30": false,
       "bildirimler": [
         {
+          "no": 1704857,
+          "tarih": "2026-12-01",
+          "zaman": "2026-12-01T19:03:11",
+          "tur": "CA",
+          "konu": "Payların Geri Alınmasına İlişkin Bildirim",
+          "ozet": "01.12.2026 Tarihli Pay Geri Alım İşlemleri Hk.",
+          "sinif": "işlem",
+          "url": "https://www.kap.org.tr/tr/Bildirim/1704857",
+          "detay": {
+            "lot": 8404506.0,
+            "tutar": 126581032.8,
+            "sermaye_orani": 0.2202,
+            "satir": 175,
+            "azami_pay": 20000000.0,
+            "ayrilan_fon": 250000000.0,
+            "zincir_tutarli": false,
+            "beyan_lot": null,
+            "beyan_oran": null,
+            "kaynak": "pdf",
+            "bildirim_no": 1704857,
+            "bildirim_tarih": "2026-12-01"
+          }
+        },
+        {
           "no": 1703962,
           "tarih": "2026-11-30",
           "zaman": "2026-11-30T18:41:04",
@@ -21613,21 +21597,7 @@
           "konu": "Payların Geri Alınmasına İlişkin Bildirim",
           "ozet": "30.11.2026 Tarihli Pay Geri Alım İşlemleri Hk.",
           "sinif": "işlem",
-          "url": "https://www.kap.org.tr/tr/Bildirim/1703962",
-          "detay": {
-            "lot": 7654506.0,
-            "tutar": 115261532.8,
-            "sermaye_orani": 0.20055,
-            "satir": 162,
-            "azami_pay": 20000000.0,
-            "ayrilan_fon": 250000000.0,
-            "zincir_tutarli": false,
-            "beyan_lot": null,
-            "beyan_oran": null,
-            "kaynak": "pdf",
-            "bildirim_no": 1703962,
-            "bildirim_tarih": "2026-11-30"
-          }
+          "url": "https://www.kap.org.tr/tr/Bildirim/1703962"
         },
         {
           "no": 1703432,
@@ -21780,20 +21750,20 @@
           "url": "https://www.kap.org.tr/tr/Bildirim/1675349"
         }
       ],
-      "islem_bildirim_sayisi": 14,
+      "islem_bildirim_sayisi": 15,
       "program_bildirim_sayisi": 2,
-      "son_bildirim_tarih": "2026-11-30",
+      "son_bildirim_tarih": "2026-12-01",
       "ilk_bildirim_tarih": "2026-10-07",
-      "toplam_bildirim": 16,
+      "toplam_bildirim": 17,
       "piyasa_degeri": 61803160994.0,
       "kapanis": 16.09,
-      "kumulatif_lot": 7654506.0,
-      "kumulatif_tutar_tl": 115261532.8,
-      "sermaye_orani_yuzde": 0.20055,
-      "piyasa_degeri_orani_yuzde": 0.1865,
+      "kumulatif_lot": 8404506.0,
+      "kumulatif_tutar_tl": 126581032.8,
+      "sermaye_orani_yuzde": 0.2202,
+      "piyasa_degeri_orani_yuzde": 0.2048,
       "detay_durum": "ok",
-      "program_kumulatif_lot": 7654506.0,
-      "detay_bildirim_tarih": "2026-11-30",
+      "program_kumulatif_lot": 8404506.0,
+      "detay_bildirim_tarih": "2026-12-01",
       "detay_zincir_tutarli": false,
       "kumulatif_kaynak": "tablo_program"
     },
@@ -21968,6 +21938,16 @@
       "sirket": "KALYON GÜNEŞ TEKNOLOJİLERİ ÜRETİM A.Ş.",
       "bist30": false,
       "bildirimler": [
+        {
+          "no": 1704890,
+          "tarih": "2026-12-01",
+          "zaman": "2026-12-01T21:07:33",
+          "tur": "CA",
+          "konu": "Payların Geri Alınmasına İlişkin Bildirim",
+          "ozet": "Pay Geri Alım İşlemleri",
+          "sinif": "diğer",
+          "url": "https://www.kap.org.tr/tr/Bildirim/1704890"
+        },
         {
           "no": 1704016,
           "tarih": "2026-11-30",
@@ -22181,9 +22161,9 @@
       ],
       "islem_bildirim_sayisi": 0,
       "program_bildirim_sayisi": 1,
-      "son_bildirim_tarih": "2026-11-30",
+      "son_bildirim_tarih": "2026-12-01",
       "ilk_bildirim_tarih": "2026-10-19",
-      "toplam_bildirim": 21,
+      "toplam_bildirim": 22,
       "piyasa_degeri": 21982543916.0,
       "kapanis": 49.48,
       "kumulatif_lot": "veri yok",
@@ -22613,6 +22593,16 @@
       "bist30": false,
       "bildirimler": [
         {
+          "no": 1705590,
+          "tarih": "2026-12-02",
+          "zaman": "2026-12-02T18:10:22",
+          "tur": "CA",
+          "konu": "Payların Geri Alınmasına İlişkin Bildirim",
+          "ozet": "Payların Geri Alınmasına İlişkin Bildirim",
+          "sinif": "diğer",
+          "url": "https://www.kap.org.tr/tr/Bildirim/1705590"
+        },
+        {
           "no": 1704791,
           "tarih": "2026-12-01",
           "zaman": "2026-12-01T18:11:10",
@@ -22745,9 +22735,9 @@
       ],
       "islem_bildirim_sayisi": 0,
       "program_bildirim_sayisi": 1,
-      "son_bildirim_tarih": "2026-12-01",
+      "son_bildirim_tarih": "2026-12-02",
       "ilk_bildirim_tarih": "2026-10-19",
-      "toplam_bildirim": 13,
+      "toplam_bildirim": 14,
       "piyasa_degeri": 1190025018.0,
       "kapanis": 5.03,
       "kumulatif_lot": "veri yok",
@@ -22821,6 +22811,16 @@
       "bist30": false,
       "bildirimler": [
         {
+          "no": 1704855,
+          "tarih": "2026-12-01",
+          "zaman": "2026-12-01T19:01:13",
+          "tur": "CA",
+          "konu": "Payların Geri Alınmasına İlişkin Bildirim",
+          "ozet": "Pay Geri Alım İşlemleri",
+          "sinif": "diğer",
+          "url": "https://www.kap.org.tr/tr/Bildirim/1704855"
+        },
+        {
           "no": 1704029,
           "tarih": "2026-12-01",
           "zaman": "2026-12-01T00:00:58",
@@ -22828,21 +22828,7 @@
           "konu": "Payların Geri Alınmasına İlişkin Bildirim",
           "ozet": "Pay Geri Alım İşlemleri",
           "sinif": "diğer",
-          "url": "https://www.kap.org.tr/tr/Bildirim/1704029",
-          "detay": {
-            "lot": 731000.0,
-            "tutar": 126240661.9,
-            "sermaye_orani": 0.27983,
-            "satir": 31,
-            "azami_pay": 5500000.0,
-            "ayrilan_fon": 750000000.0,
-            "zincir_tutarli": true,
-            "beyan_lot": null,
-            "beyan_oran": null,
-            "kaynak": "pdf",
-            "bildirim_no": 1704029,
-            "bildirim_tarih": "2026-12-01"
-          }
+          "url": "https://www.kap.org.tr/tr/Bildirim/1704029"
         },
         {
           "no": 1703378,
@@ -23049,18 +23035,14 @@
       "program_bildirim_sayisi": 0,
       "son_bildirim_tarih": "2026-12-01",
       "ilk_bildirim_tarih": "2026-10-13",
-      "toplam_bildirim": 21,
+      "toplam_bildirim": 22,
       "piyasa_degeri": 46144167415.0,
       "kapanis": 178.4,
-      "kumulatif_lot": 731000.0,
-      "kumulatif_tutar_tl": 126240661.9,
-      "sermaye_orani_yuzde": 0.27983,
-      "piyasa_degeri_orani_yuzde": 0.2736,
-      "detay_durum": "ok",
-      "program_kumulatif_lot": 731000.0,
-      "detay_bildirim_tarih": "2026-12-01",
-      "detay_zincir_tutarli": true,
-      "kumulatif_kaynak": "tablo_program"
+      "kumulatif_lot": "veri yok",
+      "kumulatif_tutar_tl": "veri yok",
+      "sermaye_orani_yuzde": "veri yok",
+      "piyasa_degeri_orani_yuzde": "veri yok",
+      "detay_durum": "indirilemedi"
     },
     "MARBL": {
       "kod": "MARBL",
@@ -23146,6 +23128,16 @@
       "sirket": "NETCAD YAZILIM A.Ş.",
       "bist30": false,
       "bildirimler": [
+        {
+          "no": 1704846,
+          "tarih": "2026-12-01",
+          "zaman": "2026-12-01T18:47:19",
+          "tur": "CA",
+          "konu": "Payların Geri Alınmasına İlişkin Bildirim",
+          "ozet": "01.12.2026 Tarihli Pay Geri Alım İşlemleri",
+          "sinif": "işlem",
+          "url": "https://www.kap.org.tr/tr/Bildirim/1704846"
+        },
         {
           "no": 1702735,
           "tarih": "2026-11-25",
@@ -23347,11 +23339,11 @@
           "url": "https://www.kap.org.tr/tr/Bildirim/1683695"
         }
       ],
-      "islem_bildirim_sayisi": 19,
+      "islem_bildirim_sayisi": 20,
       "program_bildirim_sayisi": 1,
-      "son_bildirim_tarih": "2026-11-25",
+      "son_bildirim_tarih": "2026-12-01",
       "ilk_bildirim_tarih": "2026-10-19",
-      "toplam_bildirim": 20,
+      "toplam_bildirim": 21,
       "piyasa_degeri": 11227150000.0,
       "kapanis": 81.1,
       "kumulatif_lot": "veri yok",
@@ -23454,6 +23446,30 @@
       "bist30": false,
       "bildirimler": [
         {
+          "no": 1704899,
+          "tarih": "2026-12-01",
+          "zaman": "2026-12-01T21:53:33",
+          "tur": "CA",
+          "konu": "Payların Geri Alınmasına İlişkin Bildirim",
+          "ozet": "01.12.2026 Tarihli Pay Geri Alım İşlemleri",
+          "sinif": "işlem",
+          "url": "https://www.kap.org.tr/tr/Bildirim/1704899",
+          "detay": {
+            "lot": 13316579.0,
+            "tutar": 5209057.3,
+            "sermaye_orani": 2.66238,
+            "satir": 8,
+            "azami_pay": 15000000.0,
+            "ayrilan_fon": 130000000.0,
+            "zincir_tutarli": true,
+            "beyan_lot": null,
+            "beyan_oran": null,
+            "kaynak": "pdf",
+            "bildirim_no": 1704899,
+            "bildirim_tarih": "2026-12-01"
+          }
+        },
+        {
           "no": 1703446,
           "tarih": "2026-11-27",
           "zaman": "2026-11-27T19:27:02",
@@ -23461,21 +23477,7 @@
           "konu": "Payların Geri Alınmasına İlişkin Bildirim",
           "ozet": "27.11.2026 Tarihli Pay Geri Alım İşlemleri",
           "sinif": "işlem",
-          "url": "https://www.kap.org.tr/tr/Bildirim/1703446",
-          "detay": {
-            "lot": 13222846.0,
-            "tutar": 4609166.1,
-            "sermaye_orani": 2.64364,
-            "satir": 7,
-            "azami_pay": 15000000.0,
-            "ayrilan_fon": 130000000.0,
-            "zincir_tutarli": true,
-            "beyan_lot": null,
-            "beyan_oran": null,
-            "kaynak": "pdf",
-            "bildirim_no": 1703446,
-            "bildirim_tarih": "2026-11-27"
-          }
+          "url": "https://www.kap.org.tr/tr/Bildirim/1703446"
         },
         {
           "no": 1703092,
@@ -23558,20 +23560,20 @@
           "url": "https://www.kap.org.tr/tr/Bildirim/1681681"
         }
       ],
-      "islem_bildirim_sayisi": 8,
+      "islem_bildirim_sayisi": 9,
       "program_bildirim_sayisi": 0,
-      "son_bildirim_tarih": "2026-11-27",
+      "son_bildirim_tarih": "2026-12-01",
       "ilk_bildirim_tarih": "2026-10-14",
-      "toplam_bildirim": 9,
+      "toplam_bildirim": 10,
       "piyasa_degeri": 3200000048.0,
       "kapanis": 6.43,
-      "kumulatif_lot": 13222846.0,
-      "kumulatif_tutar_tl": 4609166.1,
-      "sermaye_orani_yuzde": 2.64364,
-      "piyasa_degeri_orani_yuzde": 0.144,
+      "kumulatif_lot": 13316579.0,
+      "kumulatif_tutar_tl": 5209057.3,
+      "sermaye_orani_yuzde": 2.66238,
+      "piyasa_degeri_orani_yuzde": 0.1628,
       "detay_durum": "ok",
-      "program_kumulatif_lot": 13222846.0,
-      "detay_bildirim_tarih": "2026-11-27",
+      "program_kumulatif_lot": 13316579.0,
+      "detay_bildirim_tarih": "2026-12-01",
       "detay_zincir_tutarli": true,
       "kumulatif_kaynak": "tablo_program"
     },
@@ -23580,6 +23582,16 @@
       "sirket": "ÖZYAŞAR TEL VE GALVANİZLEME SANAYİ A.Ş.",
       "bist30": false,
       "bildirimler": [
+        {
+          "no": 1704921,
+          "tarih": "2026-12-02",
+          "zaman": "2026-12-02T09:18:38",
+          "tur": "CA",
+          "konu": "Payların Geri Alınmasına İlişkin Bildirim",
+          "ozet": "1 Aralık 2026 Tarihli Geri Alım İşlemi",
+          "sinif": "diğer",
+          "url": "https://www.kap.org.tr/tr/Bildirim/1704921"
+        },
         {
           "no": 1704052,
           "tarih": "2026-12-01",
@@ -23598,21 +23610,7 @@
           "konu": "Payların Geri Alınmasına İlişkin Bildirim",
           "ozet": "24 Kasım 2026 Tarihli Geri Alım İşlemi",
           "sinif": "diğer",
-          "url": "https://www.kap.org.tr/tr/Bildirim/1702119",
-          "detay": {
-            "lot": 2662285.0,
-            "tutar": 31418114.63,
-            "sermaye_orani": 0.62921,
-            "satir": 7,
-            "azami_pay": 15000000.0,
-            "ayrilan_fon": 150000000.0,
-            "zincir_tutarli": true,
-            "beyan_lot": null,
-            "beyan_oran": null,
-            "kaynak": "pdf",
-            "bildirim_no": 1702119,
-            "bildirim_tarih": "2026-11-24"
-          }
+          "url": "https://www.kap.org.tr/tr/Bildirim/1702119"
         },
         {
           "no": 1700924,
@@ -23687,20 +23685,16 @@
       ],
       "islem_bildirim_sayisi": 0,
       "program_bildirim_sayisi": 0,
-      "son_bildirim_tarih": "2026-12-01",
+      "son_bildirim_tarih": "2026-12-02",
       "ilk_bildirim_tarih": "2026-10-23",
-      "toplam_bildirim": 9,
+      "toplam_bildirim": 10,
       "piyasa_degeri": 6084465578.0,
       "kapanis": 14.46,
-      "kumulatif_lot": 2662285.0,
-      "kumulatif_tutar_tl": 31418114.63,
-      "sermaye_orani_yuzde": 0.62921,
-      "piyasa_degeri_orani_yuzde": 0.5164,
-      "detay_durum": "ok",
-      "program_kumulatif_lot": 2662285.0,
-      "detay_bildirim_tarih": "2026-11-24",
-      "detay_zincir_tutarli": true,
-      "kumulatif_kaynak": "tablo_program"
+      "kumulatif_lot": "veri yok",
+      "kumulatif_tutar_tl": "veri yok",
+      "sermaye_orani_yuzde": "veri yok",
+      "piyasa_degeri_orani_yuzde": "veri yok",
+      "detay_durum": "indirilemedi"
     },
     "GUBRF": {
       "kod": "GUBRF",
@@ -24043,6 +24037,30 @@
       "bist30": false,
       "bildirimler": [
         {
+          "no": 1704894,
+          "tarih": "2026-12-01",
+          "zaman": "2026-12-01T21:09:47",
+          "tur": "CA",
+          "konu": "Payların Geri Alınmasına İlişkin Bildirim",
+          "ozet": "01.12.2026 Pay geri alım işlemleri",
+          "sinif": "diğer",
+          "url": "https://www.kap.org.tr/tr/Bildirim/1704894",
+          "detay": {
+            "lot": 19200000.0,
+            "tutar": 45112470.76,
+            "sermaye_orani": 0.9143,
+            "satir": 21,
+            "azami_pay": 70000000.0,
+            "ayrilan_fon": 200000000.0,
+            "zincir_tutarli": true,
+            "beyan_lot": null,
+            "beyan_oran": null,
+            "kaynak": "pdf",
+            "bildirim_no": 1704894,
+            "bildirim_tarih": "2026-12-01"
+          }
+        },
+        {
           "no": 1703909,
           "tarih": "2026-11-30",
           "zaman": "2026-11-30T18:14:31",
@@ -24050,21 +24068,7 @@
           "konu": "Payların Geri Alınmasına İlişkin Bildirim",
           "ozet": "30.11.2026 Pay geri alım işlemleri",
           "sinif": "diğer",
-          "url": "https://www.kap.org.tr/tr/Bildirim/1703909",
-          "detay": {
-            "lot": 18800000.0,
-            "tutar": 44207670.76,
-            "sermaye_orani": 0.89526,
-            "satir": 20,
-            "azami_pay": 70000000.0,
-            "ayrilan_fon": 200000000.0,
-            "zincir_tutarli": true,
-            "beyan_lot": null,
-            "beyan_oran": null,
-            "kaynak": "pdf",
-            "bildirim_no": 1703909,
-            "bildirim_tarih": "2026-11-30"
-          }
+          "url": "https://www.kap.org.tr/tr/Bildirim/1703909"
         },
         {
           "no": 1703501,
@@ -24279,18 +24283,18 @@
       ],
       "islem_bildirim_sayisi": 1,
       "program_bildirim_sayisi": 2,
-      "son_bildirim_tarih": "2026-11-30",
+      "son_bildirim_tarih": "2026-12-01",
       "ilk_bildirim_tarih": "2026-10-23",
-      "toplam_bildirim": 22,
+      "toplam_bildirim": 23,
       "piyasa_degeri": 4662000060.0,
       "kapanis": 2.27,
-      "kumulatif_lot": 18800000.0,
-      "kumulatif_tutar_tl": 44207670.76,
-      "sermaye_orani_yuzde": 0.89526,
-      "piyasa_degeri_orani_yuzde": 0.9483,
+      "kumulatif_lot": 19200000.0,
+      "kumulatif_tutar_tl": 45112470.76,
+      "sermaye_orani_yuzde": 0.9143,
+      "piyasa_degeri_orani_yuzde": 0.9677,
       "detay_durum": "ok",
-      "program_kumulatif_lot": 18800000.0,
-      "detay_bildirim_tarih": "2026-11-30",
+      "program_kumulatif_lot": 19200000.0,
+      "detay_bildirim_tarih": "2026-12-01",
       "detay_zincir_tutarli": true,
       "kumulatif_kaynak": "tablo_program"
     },
@@ -24346,21 +24350,7 @@
           "konu": "Payların Geri Alınmasına İlişkin Bildirim",
           "ozet": "Payların Geri Alınmasına İlişkin Bildirim",
           "sinif": "diğer",
-          "url": "https://www.kap.org.tr/tr/Bildirim/1703109",
-          "detay": {
-            "lot": 801981.0,
-            "tutar": 75095892.27,
-            "sermaye_orani": 0.47175,
-            "satir": 7,
-            "azami_pay": 5000000.0,
-            "ayrilan_fon": 700000000.0,
-            "zincir_tutarli": true,
-            "beyan_lot": null,
-            "beyan_oran": null,
-            "kaynak": "pdf",
-            "bildirim_no": 1703109,
-            "bildirim_tarih": "2026-11-27"
-          }
+          "url": "https://www.kap.org.tr/tr/Bildirim/1703109"
         },
         {
           "no": 1702684,
@@ -24450,15 +24440,11 @@
       "toplam_bildirim": 9,
       "piyasa_degeri": 20028818700.0,
       "kapanis": 119.2,
-      "kumulatif_lot": 801981.0,
-      "kumulatif_tutar_tl": 75095892.27,
-      "sermaye_orani_yuzde": 0.47175,
-      "piyasa_degeri_orani_yuzde": 0.3749,
-      "detay_durum": "ok",
-      "program_kumulatif_lot": 801981.0,
-      "detay_bildirim_tarih": "2026-11-27",
-      "detay_zincir_tutarli": true,
-      "kumulatif_kaynak": "tablo_program"
+      "kumulatif_lot": "veri yok",
+      "kumulatif_tutar_tl": "veri yok",
+      "sermaye_orani_yuzde": "veri yok",
+      "piyasa_degeri_orani_yuzde": "veri yok",
+      "detay_durum": "indirilemedi"
     },
     "ISVEA": {
       "kod": "ISVEA",
@@ -24502,21 +24488,7 @@
           "konu": "Payların Geri Alınmasına İlişkin Bildirim",
           "ozet": "27.11.2026 Tarihli Pay Geri Alım İşlemleri",
           "sinif": "işlem",
-          "url": "https://www.kap.org.tr/tr/Bildirim/1703412",
-          "detay": {
-            "lot": 1100000.0,
-            "tutar": 3562241.1,
-            "sermaye_orani": 0.29337,
-            "satir": 9,
-            "azami_pay": 10000000.0,
-            "ayrilan_fon": 30000000.0,
-            "zincir_tutarli": false,
-            "beyan_lot": null,
-            "beyan_oran": null,
-            "kaynak": "pdf",
-            "bildirim_no": 1703412,
-            "bildirim_tarih": "2026-11-27"
-          }
+          "url": "https://www.kap.org.tr/tr/Bildirim/1703412"
         },
         {
           "no": 1702121,
@@ -24616,15 +24588,11 @@
       "toplam_bildirim": 10,
       "piyasa_degeri": 2043749928.0,
       "kapanis": 5.4,
-      "kumulatif_lot": 1100000.0,
-      "kumulatif_tutar_tl": 3562241.1,
-      "sermaye_orani_yuzde": 0.29337,
-      "piyasa_degeri_orani_yuzde": 0.1743,
-      "detay_durum": "ok",
-      "program_kumulatif_lot": 1100000.0,
-      "detay_bildirim_tarih": "2026-11-27",
-      "detay_zincir_tutarli": false,
-      "kumulatif_kaynak": "tablo_program"
+      "kumulatif_lot": "veri yok",
+      "kumulatif_tutar_tl": "veri yok",
+      "sermaye_orani_yuzde": "veri yok",
+      "piyasa_degeri_orani_yuzde": "veri yok",
+      "detay_durum": "indirilemedi"
     },
     "YEOTK": {
       "kod": "YEOTK",
@@ -24692,7 +24660,7 @@
       "kumulatif_tutar_tl": "veri yok",
       "sermaye_orani_yuzde": "veri yok",
       "piyasa_degeri_orani_yuzde": "veri yok",
-      "detay_durum": "satir_yok"
+      "detay_durum": "indirilemedi"
     },
     "SKBNK": {
       "kod": "SKBNK",
@@ -24731,7 +24699,7 @@
       "kumulatif_tutar_tl": "veri yok",
       "sermaye_orani_yuzde": "veri yok",
       "piyasa_degeri_orani_yuzde": "veri yok",
-      "detay_durum": "satir_yok"
+      "detay_durum": "indirilemedi"
     },
     "BAHKM": {
       "kod": "BAHKM",
@@ -25113,6 +25081,16 @@
       "bist30": true,
       "bildirimler": [
         {
+          "no": 1704888,
+          "tarih": "2026-12-01",
+          "zaman": "2026-12-01T20:31:36",
+          "tur": "CA",
+          "konu": "Payların Geri Alınmasına İlişkin Bildirim",
+          "ozet": "Günlük Pay Geri Alım İşlemleri",
+          "sinif": "diğer",
+          "url": "https://www.kap.org.tr/tr/Bildirim/1704888"
+        },
+        {
           "no": 1704023,
           "tarih": "2026-11-30",
           "zaman": "2026-11-30T23:12:56",
@@ -25255,9 +25233,9 @@
       ],
       "islem_bildirim_sayisi": 0,
       "program_bildirim_sayisi": 0,
-      "son_bildirim_tarih": "2026-11-30",
+      "son_bildirim_tarih": "2026-12-01",
       "ilk_bildirim_tarih": "2026-11-05",
-      "toplam_bildirim": 14,
+      "toplam_bildirim": 15,
       "piyasa_degeri": 588839987183.0,
       "kapanis": 140.8,
       "kumulatif_lot": "veri yok",
@@ -25272,6 +25250,16 @@
       "bist30": false,
       "bildirimler": [
         {
+          "no": 1704888,
+          "tarih": "2026-12-01",
+          "zaman": "2026-12-01T20:31:36",
+          "tur": "CA",
+          "konu": "Payların Geri Alınmasına İlişkin Bildirim",
+          "ozet": "Günlük Pay Geri Alım İşlemleri",
+          "sinif": "diğer",
+          "url": "https://www.kap.org.tr/tr/Bildirim/1704888"
+        },
+        {
           "no": 1704023,
           "tarih": "2026-11-30",
           "zaman": "2026-11-30T23:12:56",
@@ -25414,16 +25402,16 @@
       ],
       "islem_bildirim_sayisi": 0,
       "program_bildirim_sayisi": 0,
-      "son_bildirim_tarih": "2026-11-30",
+      "son_bildirim_tarih": "2026-12-01",
       "ilk_bildirim_tarih": "2026-11-05",
-      "toplam_bildirim": 14,
+      "toplam_bildirim": 15,
       "piyasa_degeri": null,
       "kapanis": null,
       "kumulatif_lot": "veri yok",
       "kumulatif_tutar_tl": "veri yok",
       "sermaye_orani_yuzde": "veri yok",
       "piyasa_degeri_orani_yuzde": "veri yok",
-      "detay_durum": "satir_yok"
+      "detay_durum": "indirilemedi"
     },
     "UNLU": {
       "kod": "UNLU",
@@ -26012,21 +26000,7 @@
           "konu": "Payların Geri Alınmasına İlişkin Bildirim",
           "ozet": "26.11.2026 Tarihli Pay Geri Alım İşlemleri",
           "sinif": "işlem",
-          "url": "https://www.kap.org.tr/tr/Bildirim/1703102",
-          "detay": {
-            "lot": 344011.0,
-            "tutar": 5028599.24,
-            "sermaye_orani": 0.07247,
-            "satir": 24,
-            "azami_pay": 4000000.0,
-            "ayrilan_fon": 100000000.0,
-            "zincir_tutarli": false,
-            "beyan_lot": null,
-            "beyan_oran": 0.07,
-            "kaynak": "pdf",
-            "bildirim_no": 1703102,
-            "bildirim_tarih": "2026-11-27"
-          }
+          "url": "https://www.kap.org.tr/tr/Bildirim/1703102"
         },
         {
           "no": 1702837,
@@ -26096,15 +26070,11 @@
       "toplam_bildirim": 7,
       "piyasa_degeri": 6573826853.0,
       "kapanis": 13.9,
-      "kumulatif_lot": 344011.0,
-      "kumulatif_tutar_tl": 5028599.24,
-      "sermaye_orani_yuzde": 0.07,
-      "piyasa_degeri_orani_yuzde": 0.0765,
-      "detay_durum": "ok",
-      "program_kumulatif_lot": 344011.0,
-      "detay_bildirim_tarih": "2026-11-27",
-      "detay_zincir_tutarli": false,
-      "kumulatif_kaynak": "tablo_program"
+      "kumulatif_lot": "veri yok",
+      "kumulatif_tutar_tl": "veri yok",
+      "sermaye_orani_yuzde": "veri yok",
+      "piyasa_degeri_orani_yuzde": "veri yok",
+      "detay_durum": "indirilemedi"
     },
     "BASGZ": {
       "kod": "BASGZ",
@@ -26360,7 +26330,7 @@
       "kumulatif_tutar_tl": "veri yok",
       "sermaye_orani_yuzde": "veri yok",
       "piyasa_degeri_orani_yuzde": "veri yok",
-      "detay_durum": "satir_yok"
+      "detay_durum": "indirilemedi"
     },
     "EFOR": {
       "kod": "EFOR",
@@ -26512,6 +26482,35 @@
       "toplam_bildirim": 1,
       "piyasa_degeri": 8304000092.0,
       "kapanis": 20.36,
+      "kumulatif_lot": "veri yok",
+      "kumulatif_tutar_tl": "veri yok",
+      "sermaye_orani_yuzde": "veri yok",
+      "piyasa_degeri_orani_yuzde": "veri yok",
+      "detay_durum": "indirilemedi"
+    },
+    "DGATE": {
+      "kod": "DGATE",
+      "sirket": "DATAGATE BİLGİSAYAR MALZEMELERİ TİCARET A.Ş.",
+      "bist30": false,
+      "bildirimler": [
+        {
+          "no": 1704949,
+          "tarih": "2026-12-02",
+          "zaman": "2026-12-02T09:37:36",
+          "tur": "CA",
+          "konu": "Payların Geri Alınmasına İlişkin Bildirim",
+          "ozet": "Geri Alımına İlişkin Programın Başlatılması",
+          "sinif": "program/karar",
+          "url": "https://www.kap.org.tr/tr/Bildirim/1704949"
+        }
+      ],
+      "islem_bildirim_sayisi": 0,
+      "program_bildirim_sayisi": 1,
+      "son_bildirim_tarih": "2026-12-02",
+      "ilk_bildirim_tarih": "2026-12-02",
+      "toplam_bildirim": 1,
+      "piyasa_degeri": 1094006282.0,
+      "kapanis": 38.5,
       "kumulatif_lot": "veri yok",
       "kumulatif_tutar_tl": "veri yok",
       "sermaye_orani_yuzde": "veri yok",
