@@ -1,6 +1,6 @@
 {
  "surum": "1.0",
- "uretim_zamani_utc": "2026-12-01T15:35:04.897919+00:00",
+ "uretim_zamani_utc": "2026-12-02T15:45:21.413688+00:00",
  "kisiler": {
   "Yaşar Erdinç": {
    "islenenler": [
@@ -672,6 +672,47 @@
      "bahsedilen_hisseler": [],
      "konusmaci_dogrulandi": false,
      "yaklasik_tarih": "2021"
+    },
+    {
+     "video_id": "6_PO0FwfIgQ",
+     "baslik": "Yaşar Erdinç - A'dan Z'ye Yatırımcılıık Eğitimi",
+     "kanal": "Borfin",
+     "yayin_tarihi": "2012-10-12T07:59:57Z",
+     "url": "https://www.youtube.com/watch?v=6_PO0FwfIgQ",
+     "sure_dk": 7.3,
+     "islenme_utc": "2026-12-02T15:46:11.089005+00:00",
+     "kaynak": "gemini:gemini-flash-lite-latest",
+     "ilkeler": [
+      "Ben Graham kriterlerine gore IMKB'deki hisse senetleri siralanmalidir",
+      "Ben Graham'a gore yatirimcinin uymasi gereken on temel ilke vardir",
+      "Sirketin yoneticileri lider olmali ve sirketleri taklit etmemelidir",
+      "Sirketin ozvarlik karliligi yuksek olmalidir",
+      "Hisse sahibi kar tanimlamasinda net kar, amortisman ve eskime payi dikkate alinmalidir",
+      "Hissenin F/K orani tum hisselerin son bes yildaki F/K orani ortalamasinin yuzde kirk altinda olmalidir",
+      "Toplam borc bolu ozvarlik birden kucuk olmalidir"
+     ],
+     "ozet": [
+      "Benjamin Graham'in basarisi ogrencilerinin yatirim basarisindan gelmektedir",
+      "Likit varliklar cocuklarin gelecegine yatirim, orta vadeli hisse yatirimi ve kisa vadeli hisse yatirimi olarak bolusturulebilir",
+      "Excel tablolari kullanilarak hisselerin endeks uzerinde kac defa getiri sagladigi hesaplanmistir",
+      "Warren Buffett yatirim yontemleri ve bilimsal calismalar incelenmistir"
+     ],
+     "bahsedilen_hisseler": [
+      {
+       "kod": "ACIBADEM",
+       "ne_dedi": "2001 yilinda endexten daha az getiri saglamistir"
+      },
+      {
+       "kod": "SANKO",
+       "ne_dedi": "11 yilda sadece iki defa endexten fazla getiri saglamistir"
+      },
+      {
+       "kod": "PIMAS",
+       "ne_dedi": "11 yilin son iki yilinda endexten fazla getiri saglamistir"
+      }
+     ],
+     "konusmaci_dogrulandi": true,
+     "yaklasik_tarih": "2011"
     }
    ],
    "hatali": {
@@ -841,7 +882,7 @@
     }
    ],
    "aday_guncelleme_utc": "2026-11-29T18:57:29.088358+00:00",
-   "kalan_aday": 4,
+   "kalan_aday": 3,
    "not": "Rahmetli; arşiv videoları (ders, seminer, röportaj). Yöntemleri öğrenilir; eski tarihli hisse görüşleri güncel tavsiye sayılmaz.",
    "hata": null
   }

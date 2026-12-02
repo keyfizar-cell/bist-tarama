@@ -273,7 +273,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-01T15:35:04.815081+00:00"
+      "son_kontrol_utc": "2026-12-02T15:45:21.354377+00:00"
     },
     "@cybist": {
       "ad": "@cybist",
@@ -282,8 +282,50 @@
       "channel_id": "UCf-58-J8D5eXmEpSdyZ0XJA",
       "kanal_adi": "Çağkan Yapıcı",
       "hata": null,
-      "son_basarili_utc": "2026-11-29T18:54:39.607633+00:00",
+      "son_basarili_utc": "2026-12-02T15:27:44.837044+00:00",
       "videolar": [
+        {
+          "video_id": "sBa-gtvD1bc",
+          "baslik": "Borsada fiyatlamalar bozuldu. Bundan sonra ne olabilir?",
+          "yayin_tarihi": "2026-12-02T12:30:11+00:00",
+          "url": "https://www.youtube.com/watch?v=sBa-gtvD1bc",
+          "kanal_adi": "Çağkan Yapıcı",
+          "sure_dk": 25.2,
+          "canli": false,
+          "ana_mesaj": "Borsadaki fiyatlama mekanizmalarının bozulduğu ve fon krizleri ile manipülasyonların piyasayı olumsuz etkilediği bir dönemde, temettü odaklı ve uzun vadeli yatırım stratejileri daha güvenli bir yol sunmaktadır.",
+          "ozet": [
+            "Borsadaki fiyatlamaların bozulması ve fon krizleri yatırımcıları zorlamaktadır.",
+            "Fon krizleri ve fon yönetimindeki sorunlar, piyasalardaki güveni ve fiyatlamaları olumsuz etkilemektedir.",
+            "Borsa İstanbul'daki fiyatlama mekanizmalarının düzgün çalışmaması uzun vadeli bekleyişlere yol açmaktadır.",
+            "Yabancı yatırımcıların ve yerli yatırımcıların fonlara olan güveni sarsılmıştır.",
+            "MSCI süreci ve haziran ayı beklentileri piyasa için kritik önem taşımaktadır.",
+            "Temettü ödeyen şirketler ve düzenli gelir sağlayan yatırımlar bu süreçte daha avantajlı görünmektedir."
+          ],
+          "bahsedilen_hisseler": [
+            {
+              "kod": "DEVA",
+              "ne_dedi": "Fiyatı 15-16 liradan 7 liraya kadar geriledi ve 9 liraya kadar indirildi."
+            },
+            {
+              "kod": "TUPRS",
+              "ne_dedi": "Çok iyi kazanıyor ve temettü mekanizması ile dikkat çekiyor."
+            },
+            {
+              "kod": "AKSEN",
+              "ne_dedi": "Çok iyi kazanan şirketlerden biri olarak değerlendiriliyor."
+            }
+          ],
+          "konusmacinin_riskleri": [
+            "Enflasyon karşısında paranin erimesi",
+            "Fon krizlerinin derinleşmesi ve fon isminin sakıncalı hale gelmesi",
+            "Borsadaki fiyatlama mekanizmalarının bozulması",
+            "Yabancı ve yerli yatırımcının borsaya olan güveninin azalması",
+            "Regülasyon riskleri ve şirketlerin borsadan çıkma ihtimali"
+          ],
+          "icerik_turu": "piyasa_yorumu",
+          "transkript_kaynagi": "gemini:gemini-flash-lite-latest",
+          "islendi_utc": "2026-12-02T15:27:44.837021+00:00"
+        },
         {
           "video_id": "JPiEV2PEGDY",
           "baslik": "Borsada Yatırım ve Diğerleri | Haftalık Borsa Haberleri #68",
@@ -946,9 +988,9 @@
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 0,
+      "aday_sayisi": 1,
       "son7_uzun_video": 2,
-      "son_kontrol_utc": "2026-12-01T15:35:04.815109+00:00"
+      "son_kontrol_utc": "2026-12-02T15:45:21.354409+00:00"
     },
     "@AhmetBeyefendi": {
       "ad": "@AhmetBeyefendi",
@@ -1085,7 +1127,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-01T15:35:04.815118+00:00"
+      "son_kontrol_utc": "2026-12-02T15:45:21.354417+00:00"
     },
     "@birhissebiranalizunverdoktrini": {
       "ad": "@birhissebiranalizunverdoktrini",
@@ -1214,7 +1256,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-01T15:35:04.815123+00:00"
+      "son_kontrol_utc": "2026-12-02T15:45:21.354422+00:00"
     },
     "@cevikfinance": {
       "ad": "@cevikfinance",
@@ -1467,7 +1509,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-01T15:35:04.815130+00:00"
+      "son_kontrol_utc": "2026-12-02T15:45:21.354428+00:00"
     },
     "@DevrimAkyıl": {
       "ad": "@DevrimAkyıl",
@@ -2295,7 +2337,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 3,
-      "son_kontrol_utc": "2026-12-01T15:35:04.815151+00:00"
+      "son_kontrol_utc": "2026-12-02T15:45:21.354465+00:00"
     },
     "@DrSerkanUnal": {
       "ad": "@DrSerkanUnal",
@@ -2311,7 +2353,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-01T15:35:04.815154+00:00"
+      "son_kontrol_utc": "2026-12-02T15:45:21.354467+00:00"
     },
     "@dragonomiYT": {
       "ad": "@dragonomiYT",
@@ -2327,7 +2369,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-01T15:35:04.815156+00:00"
+      "son_kontrol_utc": "2026-12-02T15:45:21.354469+00:00"
     },
     "@efeutkaner": {
       "ad": "@efeutkaner",
@@ -2336,8 +2378,57 @@
       "channel_id": "UCzANlYNW38QH4gchvUk3IsQ",
       "kanal_adi": "Efe Utkaner",
       "hata": null,
-      "son_basarili_utc": "2026-11-28T18:35:50.736425+00:00",
+      "son_basarili_utc": "2026-12-02T15:38:48.346980+00:00",
       "videolar": [
+        {
+          "video_id": "j-4rac6w58A",
+          "baslik": "Tekstil Bilançoları #MAVI #DESA #VAKKO #YUNSA #KOTON #SUWEN | Buradan Döner Mİ?",
+          "yayin_tarihi": "2026-12-01T19:54:48+00:00",
+          "url": "https://www.youtube.com/watch?v=j-4rac6w58A",
+          "kanal_adi": "Efe Utkaner",
+          "sure_dk": 24.9,
+          "canli": false,
+          "ana_mesaj": "Tekstil sektorundeki bazi sirketlerin yuksek maliyetler ve finansal giderler nedeniyle zorlandigi, bazilarinin ise guclu bilancolariyla bu sureci iyi yonettigi anlatilmaktadir.",
+          "ozet": [
+            "Tekstil sektoru genel olarak kotuye gitmekte ve sirketler artan maliyetler ile yuksek faizlerden olumsuz etkilenmektedir.",
+            "Mavi sirketi, yurt ici ve yurt disindaki genislemesi ve guclu bilancosu ile bu surecten sinirli etkilenmistir ve temettu dagitmistir.",
+            "Desa, global markalarla is birlikleri ve yeni magza acilisleriyle buyumesini surdurmektedir.",
+            "Vakko, sektorun zorluklarina ragmen guclu oz kaynaklara sahiptir ve temettu dagitmaya devam etmektedir.",
+            "Yünsa, yuksek enflasyona ve maliyetlere ragmen guclu finansal sonuclar elde etmis ve temettu dagitmistir.",
+            "Koton, yuksek finansal borclari ve zayif halka arz performansi ile zor bir donem gecirmektedir.",
+            "Suwen, koton'a benzer sekilde yuksek borcluluk oranlarina sahip olup finansal giderleri net karini baskilamaktadir."
+          ],
+          "bahsedilen_hisseler": [
+            {
+              "kod": "MAVI",
+              "ne_dedi": "Yurt ici ve yurt disi magzalari, e-ticaret buyumesi ve guclu bilancosu ile enflasyona ragmen basarili bir performans gostermis, temettu dagitmistir."
+            },
+            {
+              "kod": "DESA",
+              "ne_dedi": "Yurt ici ve yurt disinda yeni magza acilisleri, Samsonite ve luks markalarla uretim ortakliklari ile buyumesini surdurmekte, net nakit pozisyonunu korumaktadir."
+            },
+            {
+              "kod": "VAKKO",
+              "ne_dedi": "Sektorun zor sartlarina ragmen guclu oz kaynaklari ve net nakit pozisyonu bulunmakta, temettu dagitmaya devam etmektedir."
+            },
+            {
+              "kod": "YUNSA",
+              "ne_dedi": "Kumas ureticisi olarak gelirlerinin onemli kismini yurt disindan elde etmekte, enflasyon ustu satis artisi ve guclu finansallar sergilemektedir."
+            },
+            {
+              "kod": "KOTON",
+              "ne_dedi": "Halka arzindan bu yana zayif performans gostermis, yuksek finansal borclari ve finansal giderleri net karini olumsuz etkilemistir."
+            },
+            {
+              "kod": "SUWEN",
+              "ne_dedi": "Kadin ic giyim alaninda faaliyet gostermekte, yuksek kisa vadeli finansal borclari ve faiz giderleri bulunmaktadir."
+            }
+          ],
+          "konusmacinin_riskleri": [],
+          "icerik_turu": "piyasa_yorumu",
+          "transkript_kaynagi": "gemini:gemini-flash-lite-latest",
+          "islendi_utc": "2026-12-02T15:38:48.346959+00:00"
+        },
         {
           "video_id": "Qjah30e40V8",
           "baslik": "Çimento Bilançoları #AKCNS #CIMSA #OYAKC #NUHCM #LMKDC #BOBET #GOLTS",
@@ -2701,9 +2792,9 @@
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 0,
-      "son7_uzun_video": 2,
-      "son_kontrol_utc": "2026-12-01T15:35:04.815172+00:00"
+      "aday_sayisi": 1,
+      "son7_uzun_video": 3,
+      "son_kontrol_utc": "2026-12-02T15:45:21.354491+00:00"
     },
     "@erdemkaynar": {
       "ad": "@erdemkaynar",
@@ -2868,8 +2959,8 @@
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
-      "son7_uzun_video": 2,
-      "son_kontrol_utc": "2026-12-01T15:35:04.815180+00:00"
+      "son7_uzun_video": 1,
+      "son_kontrol_utc": "2026-12-02T15:45:21.354499+00:00"
     },
     "@ErkanÖz-i5m": {
       "ad": "@ErkanÖz-i5m",
@@ -3099,7 +3190,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-01T15:35:04.815188+00:00"
+      "son_kontrol_utc": "2026-12-02T15:45:21.354508+00:00"
     },
     "@FinansLabGulsah": {
       "ad": "@FinansLabGulsah",
@@ -3110,6 +3201,16 @@
       "hata": null,
       "son_basarili_utc": "2026-11-28T18:36:55.732388+00:00",
       "videolar": [
+        {
+          "video_id": "tMjdVhSAnEs",
+          "baslik": "FİTCH SASA NOTU AÇIKLANDI",
+          "yayin_tarihi": "2026-12-02T09:00:32+00:00",
+          "url": "https://www.youtube.com/watch?v=tMjdVhSAnEs",
+          "kanal_adi": "FinansLab | Gülşah Bıçkı",
+          "sure_dk": 0.7,
+          "canli": false,
+          "atlandi": "sure 1 dk"
+        },
         {
           "video_id": "cApwDqpCERg",
           "baslik": "SASA ANALİZİ",
@@ -3330,16 +3431,6 @@
           "icerik_turu": "piyasa_yorumu",
           "transkript_kaynagi": "gemini:gemini-3-flash-preview",
           "islendi_utc": "2026-11-14T16:57:18.781471+00:00"
-        },
-        {
-          "video_id": "WvZ3l3QJWP8",
-          "baslik": "SEN HANGİ YATIRIMCISIN",
-          "yayin_tarihi": "2026-11-12T09:00:21+00:00",
-          "url": "https://www.youtube.com/watch?v=WvZ3l3QJWP8",
-          "kanal_adi": "FinansLab | Gülşah Bıçkı",
-          "sure_dk": 0.9,
-          "canli": false,
-          "atlandi": "sure 1 dk"
         }
       ],
       "bekleyenler": [],
@@ -3347,7 +3438,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 1,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-01T15:35:04.815209+00:00"
+      "son_kontrol_utc": "2026-12-02T15:45:21.354531+00:00"
     },
     "@FxMatik": {
       "ad": "@FxMatik",
@@ -3527,9 +3618,9 @@
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 1,
+      "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-01T15:35:04.815224+00:00"
+      "son_kontrol_utc": "2026-12-02T15:45:21.354543+00:00"
     },
     "@KARAOĞLUEKONOMİ": {
       "ad": "@KARAOĞLUEKONOMİ",
@@ -3538,8 +3629,53 @@
       "channel_id": "UCMzqy74hO6HL72B8833hIAA",
       "kanal_adi": "KARAOĞLU EKONOMİ",
       "hata": null,
-      "son_basarili_utc": "2026-11-25T15:33:33.332997+00:00",
+      "son_basarili_utc": "2026-12-02T15:45:21.354341+00:00",
       "videolar": [
+        {
+          "video_id": "6NLFd1KjkUU",
+          "baslik": "Altın, Gümüş, Platin & Bakır - Tepki Yükselişi Başladı - Ne Zaman ve Nereye Kadar?",
+          "yayin_tarihi": "2026-12-01T16:51:53+00:00",
+          "url": "https://www.youtube.com/watch?v=6NLFd1KjkUU",
+          "kanal_adi": "KARAOĞLU EKONOMİ",
+          "sure_dk": 25.9,
+          "canli": false,
+          "ana_mesaj": "Altın, gümüş, platin ve bakırda bir tepki yükselişi beklentisi vardır ve bu yükselişin seviyeleri değerlendirilmektedir.",
+          "ozet": [
+            "Altın, gümüş ve platinde ara yükseliş beklentisi bulunmaktadır.",
+            "Küçük yatırımcıların yaptığı en büyük hatalardan biri hiç satış yapmamak veya düşüşlerde panikle yeniden alım yapmaktır.",
+            "Kıymetli metallerde 8-15 Kasım haftasında büyük oranında değer kaybı yaşanmıştır.",
+            "Matematiğin soyut birer cilvesi olarak finansal piyasalarda asimetrik risk ve sermaye erimesi tanımlanmaktadır.",
+            "Çeşitli örneklerle ve logaritmik ölçeklendirme yöntemiyle kıymetli metallerin grafikleri incelenmiştir.",
+            "Vadeli işlemlerde kullanılan uzun ve kısa pozisyonların izlenmesi piyasa yönü hakkında önemli ipuçları vermektedir.",
+            "Altın ve gümüşte orta vadede yükseliş beklentisi devam etmektedir."
+          ],
+          "bahsedilen_hisseler": [
+            {
+              "kod": "ALTIN",
+              "ne_dedi": "3880.70'den 3532.85'e gerileyen altın, yeniden 3880.70'e çıkabilmesi için %9.85'lik artış gerekmektedir."
+            },
+            {
+              "kod": "GÜMÜŞ",
+              "ne_dedi": "48.74'ten 41.19'a düşen gümüşün eski seviyesine yükselebilmesi için %18.31 artması gerekmektedir."
+            },
+            {
+              "kod": "PLATİN",
+              "ne_dedi": "Platin ve bakırda da tepki yükselişleri beklenmekte ve seviyeler değerlendirilmektedir."
+            },
+            {
+              "kod": "BAKIR",
+              "ne_dedi": "Bakır metalinde de tepki yükselişleri ve potansiyel seviyeler analiz edilmektedir."
+            }
+          ],
+          "konusmacinin_riskleri": [
+            "Yatırımcıların panikle yanlış zamanda alım yapması",
+            "Kıymetli metallerde ani düşüşlerin sermayeyi eritme riski",
+            "Tek bir yatırım aracına bağlı kalmanın getirdiği asimetrik risk"
+          ],
+          "icerik_turu": "piyasa_yorumu",
+          "transkript_kaynagi": "gemini:gemini-flash-lite-latest",
+          "islendi_utc": "2026-12-02T15:45:21.354319+00:00"
+        },
         {
           "video_id": "g4Jpvula1L8",
           "baslik": "Gerçek Dolar ve Euro Değeri - Asgari Ücret, Emekli Maaşı, Erken Seçim Senaryoları - Kasım 2026",
@@ -3717,9 +3853,9 @@
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 0,
+      "aday_sayisi": 1,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-01T15:35:04.815231+00:00"
+      "son_kontrol_utc": "2026-12-02T15:45:21.354551+00:00"
     },
     "@KendineYATIRIMCI": {
       "ad": "@KendineYATIRIMCI",
@@ -3728,8 +3864,134 @@
       "channel_id": "UCGVHUcHKphNmbCuBjMihbSw",
       "kanal_adi": "Kendine Yatırımcı",
       "hata": null,
-      "son_basarili_utc": "2026-11-13T07:19:22.417428+00:00",
+      "son_basarili_utc": "2026-12-02T15:34:21.969197+00:00",
       "videolar": [
+        {
+          "video_id": "tOT_zOQcFt4",
+          "baslik": "ENDEKSTE TEPKİ - ARALIK AÇILIŞI - KASIMA VEDA",
+          "yayin_tarihi": "2026-12-02T08:25:41+00:00",
+          "url": "https://www.youtube.com/watch?v=tOT_zOQcFt4",
+          "kanal_adi": "Kendine Yatırımcı",
+          "sure_dk": 84.7,
+          "canli": false,
+          "ana_mesaj": "Borsa İstanbul'da kasım ayından sonra gelen 8 günlük düşüşün ardından aralık ayına toparlanma ve tepki hareketiyle başlandı, genel olarak hisselerde ve endekste temkinli olunmalı.",
+          "ozet": [
+            "Kasım ayı bitti, aralık ayına 11 bin puanın üzerine doğru bir tepki hareketi ve yükselişle başlandı.",
+            "Borsa İstanbul'da 100 günlük ve 200 günlük hareketli ortalamaların altındayız, genel görünüm hâlâ düşüş trendinde.",
+            "Tüpraş ve diğer bazı şirketlerin bilançoları ile aralık ayı beklentileri değerlendirildi.",
+            "Dolar bazlı ve TL bazlı grafikler üzerinden endeksin direnç ve destek seviyeleri detaylıca ele alındı.",
+            "Piyasada geri alım yapan şirketler ve hisseler tek tek incelenerek yatırımcılar için potansiyel fırsatlar ve riskler konuşuldu.",
+            "Altın, dolar, euro ve yabancı borsalar ile ilgili genel piyasa analizleri ve beklentiler paylaşıldı.",
+            "İzleyicilerden gelen hisse soruları (Orge, Astor, Ardyz, Pegasus, Türk Hava Yolları, Tofaş vb.) teknik ve temel analizlerle yanıtlandı."
+          ],
+          "bahsedilen_hisseler": [
+            {
+              "kod": "XU100",
+              "ne_dedi": "11140 puan seviyesinde, 100 günlük ve 200 günlük hareketli ortalamanın altında düşüş trendinde."
+            },
+            {
+              "kod": "TUPRS",
+              "ne_dedi": "Dördüncü çeyrekte çok iyi gelecek, marjları iyi, kuwetli bir analizi var."
+            },
+            {
+              "kod": "ORGE",
+              "ne_dedi": "Geri alım programı var, hisse fiyatı 17.74 civarında, temel anlamda ucuz görünüyor."
+            },
+            {
+              "kod": "ASTOR",
+              "ne_dedi": "Öz kaynakları ciddi derecede eksildi, piyasa defter değeri hala çok yakın seviyede."
+            },
+            {
+              "kod": "ARDYZ",
+              "ne_dedi": "Sert bir yükseliş yaşadı, sonrasında sert düşüşle eşlik etti, trend kırılmış görünüyor."
+            },
+            {
+              "kod": "PGSUS",
+              "ne_dedi": "150 lira seviyelerinde, 160 liranın altında kalması durumunda aşağı yönlü sert düşüş riski taşıyor."
+            },
+            {
+              "kod": "THYAO",
+              "ne_dedi": "319 lira civarında, 350-360 üzerine çıkarsa trade fırsatı verebilir, bilançosu ucuz."
+            },
+            {
+              "kod": "GARAN",
+              "ne_dedi": "Geri alım yapıyor, halka açıklığı çok az, bankacılık tarafında dikkat çekiyor."
+            },
+            {
+              "kod": "TABGD",
+              "ne_dedi": "Geri alım programında ciddi alımlar yapmış, potansiyeli bulunuyor."
+            },
+            {
+              "kod": "TRCAS",
+              "ne_dedi": "Petrol ve enerji tarafında yer alıyor, net borç ve nakit akış tablosunda bazı soru işaretleri var."
+            },
+            {
+              "kod": "GWIND",
+              "ne_dedi": "Öz sermayesine göre borcu düşük, elektrik şirketleri arasında nispeten daha güçlü."
+            },
+            {
+              "kod": "SMART",
+              "ne_dedi": "Yazılım tarafında sert hareketler yapıyor, volatil bir yapısı var."
+            },
+            {
+              "kod": "GRSEL",
+              "ne_dedi": "Yükselen trendi var ancak son dönemde teknik olarak düzeltme sürecinde."
+            },
+            {
+              "kod": "TCKRC",
+              "ne_dedi": "Kira galveniz tarafında bilançosu ve net kârı güçlü duruyor."
+            },
+            {
+              "kod": "PCILT",
+              "ne_dedi": "Ufak şirket kategorisinde, son dönemde nakit üretimi artmış."
+            },
+            {
+              "kod": "SASA",
+              "ne_dedi": "Borç yükü yüksek, yatırımları devam ediyor ancak piyasada korku yaratıyor."
+            },
+            {
+              "kod": "ULKER",
+              "ne_dedi": "Borç yapısı yüksek, geçmiş yıllara göre hisse fiyatlaması baskı altında."
+            },
+            {
+              "kod": "ENERY",
+              "ne_dedi": "Enerji tarafında faiz indirimlerinden olumlu etkilenmesi bekleniyor, çarpanları cazip."
+            },
+            {
+              "kod": "AHGAZ",
+              "ne_dedi": "Enerji ve gaz tarafında faaliyet gösteriyor, ENERY ile benzer fiyat yapısına sahip."
+            },
+            {
+              "kod": "ISMEN",
+              "ne_dedi": "Temettü verimi yüksek, aracı kurumlar arasında en iyi temettü ödeyenlerden."
+            },
+            {
+              "kod": "EUREN",
+              "ne_dedi": "Geri alım yapıyor, öz sermayesine göre ucuz kalmış şirketlerden."
+            },
+            {
+              "kod": "BIMAS",
+              "ne_dedi": "Güçlü yükselen trendi var, perakende sektöründe en güvenli limanlardan biri."
+            },
+            {
+              "kod": "TRGYO",
+              "ne_dedi": "Gayrimenkul tarafında düzenli temettü veriyor, gayrimenkul şirketleri arasında öne çıkıyor."
+            },
+            {
+              "kod": "AVPGY",
+              "ne_dedi": "Gayrimenkul yatırım ortaklığı, kiralama gelirleri artıyor."
+            }
+          ],
+          "konusmacinin_riskleri": [
+            "Piyasanın genelinde 100 günlük ve 200 günlük hareketli ortalamaların altında düşüş trendinin devam etmesi.",
+            "Dolar ve faiz baskısının borsa üzerinde yaratabileceği olası gerilemeler.",
+            "Şirketlerin borçluluk oranlarının yüksek olması ve yüksek faiz ortamının getirdiği finansman maliyetleri.",
+            "Küresel piyasalardaki belirsizlikler ve enerji sektöründeki dalgalanmalar."
+          ],
+          "icerik_turu": "piyasa_yorumu",
+          "transkript_kaynagi": "gemini:gemini-3.5-flash-lite",
+          "islendi_utc": "2026-12-02T15:34:21.969174+00:00"
+        },
         {
           "video_id": "eW0MyNGOax8",
           "baslik": "UCUZ PİYASADA ILIMLI YÜKSELİŞ YAVAŞTAN DÖNÜYORUZ? 2026/9 BİLANÇO DÖNEMİ",
@@ -4073,9 +4335,9 @@
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 0,
-      "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-01T15:35:04.815237+00:00"
+      "aday_sayisi": 1,
+      "son7_uzun_video": 1,
+      "son_kontrol_utc": "2026-12-02T15:45:21.354560+00:00"
     },
     "@KendineMilyoner": {
       "ad": "@KendineMilyoner",
@@ -4295,7 +4557,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-01T15:35:04.815245+00:00"
+      "son_kontrol_utc": "2026-12-02T15:45:21.354568+00:00"
     },
     "@koraynomi": {
       "ad": "@koraynomi",
@@ -4796,7 +5058,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-01T15:35:04.815263+00:00"
+      "son_kontrol_utc": "2026-12-02T15:45:21.354591+00:00"
     },
     "@MentalYatirim": {
       "ad": "@MentalYatirim",
@@ -4944,7 +5206,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-01T15:35:04.815284+00:00"
+      "son_kontrol_utc": "2026-12-02T15:45:21.354600+00:00"
     },
     "@mr_rakun35": {
       "ad": "@mr_rakun35",
@@ -5005,7 +5267,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-01T15:35:04.815288+00:00"
+      "son_kontrol_utc": "2026-12-02T15:45:21.354604+00:00"
     },
     "@OkanYORGANCI": {
       "ad": "@OkanYORGANCI",
@@ -5104,7 +5366,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-01T15:35:04.815293+00:00"
+      "son_kontrol_utc": "2026-12-02T15:45:21.354608+00:00"
     },
     "@Selcoin": {
       "ad": "@Selcoin",
@@ -5607,7 +5869,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 2,
-      "son_kontrol_utc": "2026-12-01T15:35:04.815309+00:00"
+      "son_kontrol_utc": "2026-12-02T15:45:21.354622+00:00"
     },
     "@borsaciselim": {
       "ad": "@borsaciselim",
@@ -6117,8 +6379,9 @@
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
       "aday_sayisi": 1,
-      "son7_uzun_video": 4,
-      "son_kontrol_utc": "2026-12-01T15:35:04.815331+00:00"
+      "son7_uzun_video": 5,
+      "liste_disi": "her gun video yukluyor (son 7 gunde 5 uzun video)",
+      "son_kontrol_utc": "2026-12-02T15:45:21.354640+00:00"
     },
     "@tanselciftci": {
       "ad": "@tanselciftci",
@@ -6127,8 +6390,84 @@
       "channel_id": "UC79Ph9UMRx83-qQe6n1rbCg",
       "kanal_adi": "TANSEL ÇİFTÇİ ",
       "hata": null,
-      "son_basarili_utc": "2026-11-26T15:26:21.805404+00:00",
+      "son_basarili_utc": "2026-12-02T15:37:56.242631+00:00",
       "videolar": [
+        {
+          "video_id": "hiHMfeyVNnU",
+          "baslik": "YENİ AL SİNYALLERİ GELMEYE BAŞLADI.....",
+          "yayin_tarihi": "2026-12-01T20:23:34+00:00",
+          "url": "https://www.youtube.com/watch?v=hiHMfeyVNnU",
+          "kanal_adi": "TANSEL ÇİFTÇİ ",
+          "sure_dk": 126.2,
+          "canli": false,
+          "ana_mesaj": "Piyasada sadece alım yapmanın değil, doğru zamanda satım yapmanın ve portföyü dolar bazlı varlıklarla çeşitlendirmenin önemi vurgulanmaktadır.",
+          "ozet": [
+            "Kasım ayında yakalanan yükseliş trendlerinin ardından kâr almanın ve nakde geçmenin önemi örneklerle anlatıldı.",
+            "Yapay zeka destekli yeni analiz platformu FinX'in teknik ve temel analizdeki kullanım kolaylıkları tanıtıldı.",
+            "Borsa İstanbul'daki yan tahtalarda uzun vadeli beklemenin riskleri ve hacim yetersizliği tartışıldı.",
+            "ABD borsalarına (S&P 500) ETF'ler üzerinden yatırım yapmanın enflasyona karşı koruma sağladığı belirtildi.",
+            "Türk Hava Yolları, Koç Holding ve Migros gibi hisselerdeki güncel teknik seviyeler ve sinyaller paylaşıldı.",
+            "Trump'ın F-35 açıklamalarının piyasaya olası pozitif etkileri ve VİOP akşam seansı kapanışı değerlendirildi."
+          ],
+          "bahsedilen_hisseler": [
+            {
+              "kod": "KCHOL",
+              "ne_dedi": "190 TL'den takibe alındı, 194-198-201 TL direnç seviyeleri olarak izleniyor."
+            },
+            {
+              "kod": "GESAN",
+              "ne_dedi": "Sert düşüş sonrası yatay bir konsolidasyon sürecinde olduğu ve hacimli mumlar beklendiği belirtildi."
+            },
+            {
+              "kod": "EREGL",
+              "ne_dedi": "TL bazlı 3 yıldır aynı fiyatta olduğu, 33 TL üzerindeki kapanışların önemli olduğu vurgulandı."
+            },
+            {
+              "kod": "EKGYO",
+              "ne_dedi": "19.18 TL direncinden döndüğü, 16.40 TL üzerindeki hareketlerin takip edilmesi gerektiği söylendi."
+            },
+            {
+              "kod": "MGROS",
+              "ne_dedi": "Kasım başında %13 kazanç sağladığı, yeni al sinyallerinin oluşmaya başladığı ifade edildi."
+            },
+            {
+              "kod": "BIMAS",
+              "ne_dedi": "359 TL'den takibe alınıp 386 TL'den çıkıldığı, 370 TL'nin destek seviyesi olduğu belirtildi."
+            },
+            {
+              "kod": "THYAO",
+              "ne_dedi": "252 TL'den alınıp 320 TL'den satılarak %27 kazanç sağlandığı, 331 TL'nin kritik direnç olduğu söylendi."
+            },
+            {
+              "kod": "TSLA",
+              "ne_dedi": "ABD borsalarında hisse bazlı risklere örnek olarak verildi, sert düşüşler yaşayabildiği hatırlatıldı."
+            },
+            {
+              "kod": "SPX",
+              "ne_dedi": "S&P 500 endeksinin uzun vadede dolar bazlı ve enflasyon üstü getiri sağladığı vurgulandı."
+            },
+            {
+              "kod": "TRMET",
+              "ne_dedi": "Yeni bir hisse olduğu, yapay zeka üzerinden teknik ve temel analiz verileri incelendi."
+            },
+            {
+              "kod": "TCELL",
+              "ne_dedi": "96 TL üzerindeki kapanışların düşen trendi kırmak için gerekli olduğu belirtildi."
+            },
+            {
+              "kod": "PGSUS",
+              "ne_dedi": "THY'ye benzer bir yapıda olduğu, maliyeti yüksek olanlar için henüz erken olduğu söylendi."
+            }
+          ],
+          "konusmacinin_riskleri": [
+            "Borsa İstanbul'da hacim yetersizliği ve para girişi olmaması.",
+            "Yan tahtalarda uzun süre yatay seyirde kalma ve enflasyon karşısında erime riski.",
+            "ABD borsalarında endeks yerine tekil hisse (örneğin Tesla) seçmenin getirdiği sert düşüş riskleri."
+          ],
+          "icerik_turu": "piyasa_yorumu",
+          "transkript_kaynagi": "gemini:gemini-3-flash-preview",
+          "islendi_utc": "2026-12-02T15:37:56.242608+00:00"
+        },
         {
           "video_id": "mm9lUBg8YOQ",
           "baslik": "#ISCTR hissesindeki düşüş bir fırsat mı ?#bist100 #kesfet #kesfetteyiz #borsa",
@@ -6401,24 +6740,14 @@
           "sure_dk": 0.8,
           "canli": false,
           "atlandi": "sure 1 dk"
-        },
-        {
-          "video_id": "orIiub2ao7g",
-          "baslik": "#AKBNK da olası alım seviyeleri ve hedefler….#bist100 #borsa #kesfet #kesfetteyiz",
-          "yayin_tarihi": "2026-11-23T18:00:30+00:00",
-          "url": "https://www.youtube.com/watch?v=orIiub2ao7g",
-          "kanal_adi": "TANSEL ÇİFTÇİ ",
-          "sure_dk": 0.7,
-          "canli": false,
-          "atlandi": "sure 1 dk"
         }
       ],
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
       "aday_sayisi": 1,
-      "son7_uzun_video": 2,
-      "son_kontrol_utc": "2026-12-01T15:35:04.815351+00:00"
+      "son7_uzun_video": 3,
+      "son_kontrol_utc": "2026-12-02T15:45:21.354657+00:00"
     },
     "@tuncay-tursucu": {
       "ad": "@tuncay-tursucu",
@@ -6434,7 +6763,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-01T15:35:04.815353+00:00"
+      "son_kontrol_utc": "2026-12-02T15:45:21.354659+00:00"
     },
     "@WallStDiaries": {
       "ad": "@WallStDiaries",
@@ -6450,7 +6779,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-01T15:35:04.815356+00:00"
+      "son_kontrol_utc": "2026-12-02T15:45:21.354661+00:00"
     }
   },
   "hata": null,
@@ -6468,13 +6797,18 @@
   ],
   "butce": {
     "toplam_sinir": 20,
-    "islenen": 2,
+    "islenen": 5,
     "bekleyen": 0,
     "kota_bitti": false,
     "kullanilan_modeller": {
-      "gemini-3-flash-preview": 2
+      "gemini-flash-lite-latest": 3,
+      "gemini-3.5-flash-lite": 1,
+      "gemini-3-flash-preview": 1
     },
-    "kotasi_dolan_modeller": []
+    "kotasi_dolan_modeller": [
+      "gemini-omni-1.2-flash",
+      "gemini-omni-flash-preview"
+    ]
   },
   "kota_gunlugu": [
     {
@@ -6816,14 +7150,47 @@
       },
       "kotasi_dolan_modeller": [],
       "zaman_utc": "2026-12-01T15:35:04.815373+00:00"
+    },
+    {
+      "toplam_sinir": 20,
+      "islenen": 5,
+      "bekleyen": 0,
+      "kota_bitti": false,
+      "kullanilan_modeller": {
+        "gemini-flash-lite-latest": 3,
+        "gemini-3.5-flash-lite": 1,
+        "gemini-3-flash-preview": 1
+      },
+      "kotasi_dolan_modeller": [
+        "gemini-omni-1.2-flash",
+        "gemini-omni-flash-preview"
+      ],
+      "zaman_utc": "2026-12-02T15:45:21.354679+00:00"
     }
   ],
   "surum": "1.2",
-  "uretim_zamani_utc": "2026-12-01T15:35:04.815382+00:00",
+  "uretim_zamani_utc": "2026-12-02T15:45:21.354683+00:00",
   "denemeler": [
+    "Gemini gemini-3.8-flash hata: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "Gemini gemini-3-flash-preview hata: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "Gemini gemini-flash-latest hata: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "Gemini gemini-omni-flash-preview gunluk kota doldu; siradaki model denenecek",
+    "Gemini gemini-omni-1.2-flash gunluk kota doldu; siradaki model denenecek",
+    "Gemini gemini-flash-lite-latest: 0 karakter, bitis=STOP",
+    "Gemini gemini-3.8-flash hata: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "Gemini gemini-3-flash-preview hata: HTTP 500 {\n  \"error\": {\n    \"code\": 500,\n    \"message\": \"Internal error encountered.\",\n    \"status\": \"INTERNAL\"\n  }\n}\n",
+    "Gemini gemini-flash-latest hata: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "Gemini gemini-flash-lite-latest hata: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "Gemini gemini-3.5-flash-lite: 0 karakter, bitis=STOP",
     "Gemini gemini-3.8-flash hata: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
     "Gemini gemini-3-flash-preview: 0 karakter, bitis=STOP",
     "Gemini gemini-3.8-flash hata: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "Gemini gemini-3-flash-preview: 0 karakter, bitis=STOP"
+    "Gemini gemini-3-flash-preview hata: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "Gemini gemini-flash-latest hata: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "Gemini gemini-flash-lite-latest: 0 karakter, bitis=STOP",
+    "Gemini gemini-3.8-flash hata: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "Gemini gemini-3-flash-preview hata: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "Gemini gemini-flash-latest hata: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "Gemini gemini-flash-lite-latest: 0 karakter, bitis=STOP"
   ]
 }
