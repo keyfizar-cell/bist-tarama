@@ -1,6 +1,6 @@
 {
  "surum": "1.0",
- "uretim_zamani_utc": "2026-12-02T15:45:21.413688+00:00",
+ "uretim_zamani_utc": "2026-12-03T15:25:15.361180+00:00",
  "kisiler": {
   "Yaşar Erdinç": {
    "islenenler": [
@@ -713,6 +713,51 @@
      ],
      "konusmaci_dogrulandi": true,
      "yaklasik_tarih": "2011"
+    },
+    {
+     "video_id": "fULrCZFKzx0",
+     "baslik": "Yaşar Erdinç Borsa Yatırımcısına Şu Tavsiyeleri Vermişti!",
+     "kanal": "DENEYİM GÜNLÜĞÜM",
+     "yayin_tarihi": "2022-06-21T16:00:21Z",
+     "url": "https://www.youtube.com/watch?v=fULrCZFKzx0",
+     "sure_dk": 6.9,
+     "islenme_utc": "2026-12-03T15:26:54.106467+00:00",
+     "kaynak": "gemini:gemini-3-flash-preview",
+     "ilkeler": [
+      "İstikrarlı büyüyen ve özvarlıklarını artıran şirketleri en az 3 yıl boyunca biriktirin.",
+      "Şirketin gelecekteki satış ve yatırım beklentilerini takip etmek için faaliyet raporlarını mutlaka okuyun.",
+      "Bir ev veya arsa alırken harcanan zaman kadar borsa şirketi seçerken de araştırma yapın.",
+      "Üretim kapasitesini artırmaya yönelik yatırım yapan şirketlere ortak olmayı tercih edin.",
+      "Fiyat hareketlerinin psikolojinizi etkilememesi için her gün ekran izlemekten kaçının.",
+      "Hisse fiyatı dipteyken pes edip satmayın, aşırı yükselip hayal kurdurduğunda ise satışı düşünün.",
+      "Özvarlığı eksi olan veya her sene düzenli artış göstermeyen şirketlerden uzak durun.",
+      "Çok fazla habere konu olan ve sürü psikolojisiyle hareket edilen hisseleri almayın.",
+      "Seçtiğiniz şirketin ülke ekonomisinin büyüme hızından daha hızlı büyüyeceğinden emin olun.",
+      "Şirket patronlarının dürüstlüğüne, şeffaflığına ve kurumsal yönetim ilkelerine bağlılığına dikkat edin.",
+      "Emeklilik dönemi için düzenli ve yüksek verimli temettü ödeyen hisselere yatırım yapın."
+     ],
+     "ozet": [
+      "Yaşar Erdinç'in uzun vadeli borsa yatırımcıları için hazırladığı 11 temel tavsiye anlatılmaktadır.",
+      "Şirket seçiminde temel analiz verilerinin ve faaliyet raporlarının kritik önemi vurgulanmaktadır.",
+      "Yatırımcı psikolojisinin yönetimi, sabır ve ekran takibinden uzak durmanın gerekliliği üzerinde durulmaktadır.",
+      "Temettü emekliliği ve büyüme odaklı şirketlerin portföydeki stratejik değeri açıklanmaktadır."
+     ],
+     "bahsedilen_hisseler": [
+      {
+       "kod": "SASA",
+       "ne_dedi": "Yatırımlarıyla üretimini artıran ve uzun vadede yüksek kazanç sağlayan şirketlere örnek verilmiştir."
+      },
+      {
+       "kod": "HEKTS",
+       "ne_dedi": "Kârlarını yatırıma dönüştürerek büyüme stratejisi izleyen başarılı şirketler arasında sayılmıştır."
+      },
+      {
+       "kod": "KCHOL",
+       "ne_dedi": "Kurumsallık ve şeffaf yönetim denilince akla gelen örnek şirketlerden biri olarak belirtilmiştir."
+      }
+     ],
+     "konusmaci_dogrulandi": false,
+     "yaklasik_tarih": "2023"
     }
    ],
    "hatali": {
@@ -882,7 +927,7 @@
     }
    ],
    "aday_guncelleme_utc": "2026-11-29T18:57:29.088358+00:00",
-   "kalan_aday": 3,
+   "kalan_aday": 2,
    "not": "Rahmetli; arşiv videoları (ders, seminer, röportaj). Yöntemleri öğrenilir; eski tarihli hisse görüşleri güncel tavsiye sayılmaz.",
    "hata": null
   }
