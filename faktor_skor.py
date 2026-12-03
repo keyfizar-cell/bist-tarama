@@ -96,7 +96,7 @@ def yaz(yol, d):
 
 
 def tv_cek():
-    from tradingview_screener import Query
+    from tv_tarayici import Query
     _, df = Query().select(*ALANLAR).set_markets("turkey").limit(3000).get_scanner_data()
     out = []
     for r in df.to_dict("records"):
