@@ -4,7 +4,7 @@
 degerleme.py  v1.3  (2026-11-11)  — BIST100 adil değer (otomatik, manuel dokunuş yok)
 
 Her akşam ana taramadan sonra GitHub Actions'ta çalışır:
-  - TradingView tarama API'sinden (tradingview-screener) BIST100 üyeleri + tüm BIST (~620 hisse, eş grup
+  - TradingView tarama API'sinden (tv_tarayici.py) BIST100 üyeleri + tüm BIST (~620 hisse, eş grup
     ortancaları için) temel verileri çekilir. Tutarlar TradingView'da USD'dir → DCF dolar bazında yapılır
     (TL enflasyonu / TMS 29 bozulmasından arındırılmış); oran yöntemleri para biriminden bağımsızdır.
     Sonuç her zaman TL fiyatına oranla çevrilir: adil_TL = kapanis_TL × (adil_özkaynak / piyasa_değeri).
@@ -159,7 +159,7 @@ def abd_10y_guncelle(ayar):
 
 # ── VERİ ──
 def tv_cek(endeks=None):
-    from tradingview_screener import Query
+    from tv_tarayici import Query
     q = Query().select(*ALANLAR).set_markets("turkey").limit(3000)
     if endeks:
         q = q.set_index(endeks)

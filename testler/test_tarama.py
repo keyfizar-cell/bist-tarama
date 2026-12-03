@@ -6,7 +6,7 @@ import unittest
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, KOK)
-for ad in ("pandas", "tradingview_screener"):            # CI'da kurulu değil; degerlendir bunları kullanmaz
+for ad in ("pandas",):            # CI'da kurulu değil; degerlendir bunları kullanmaz
     if ad not in sys.modules:
         try:
             __import__(ad)

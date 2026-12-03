@@ -30,7 +30,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Bagimliliklar
-        run: pip install --quiet tradingview-screener pandas
+        run: pip install --quiet pandas
       - name: Adil degeri hesapla
         run: python degerleme.py
       - name: 5 faktor skor + ornek model sepet

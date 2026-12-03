@@ -23,7 +23,7 @@ ana tarama bozulmaz) — bulten o kodlar icin fiyati tekil kaynaktan ceker.
 import json, os, sys, datetime as dt
 
 import pandas as pd
-from tradingview_screener import Query
+from tv_tarayici import Query
 
 # --- Alanlar -------------------------------------------------------------
 CEKIRDEK = [
