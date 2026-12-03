@@ -38,6 +38,7 @@
 ```
 08:00  Sabah Portföy Brifingi  ── latest.json (dünkü kapanış), kap.json, fon.json, geri_alim.json,
                                    Google Drive portföy dosyası, web → e-posta
+09:30  BIST Tarama Sağlık Nöbeti (SABAH MODU) ── brifing gitti mi; gitmediyse yeniden başlatır (en çok 2 deneme, 11:30 sınırı) → push
 09:37  (yalnız Pazartesi) Veri Kaynağı Alternatif Araştırması ── kaynak araştırma → (gerekirse) e-posta
 18:20  Cloudflare Worker "bist-tetik" → GitHub App ile workflow_dispatch
         └─ "BIST Emir Bozkurt Taraması" (tarama.py) → data/latest.json, data/<tarih>.json, data/status.json  (~18:45 iner)
@@ -52,7 +53,7 @@
                  └─ "Bülten Girdisi Hazırla"      (bulten_hazirla.py; ana tarama VE KAP taraması sonrası)
                                                    → data/bulten_girdi.json
 19:05  Günlük Portföy Bülteni ── tarama inene kadar 15 dk'da bir bekler (son 23:45) → e-posta
-00:30  BIST Tarama Sağlık Nöbeti ── tazelik/kalite/bülten gitti mi; gitmediyse bülteni yeniden başlatır → push
+00:30  BIST Tarama Sağlık Nöbeti (AKŞAM MODU) ── akşam bülteni gitti mi; gitmediyse yeniden başlatır (en çok 2 deneme) → push
 ```
 
 BIST tam gün tatillerinde görevler çalışmaz (listeler görev talimatlarında).
@@ -134,7 +135,7 @@ Talimat dosyaları: `gorevler/sabah_brifingi.md`, `gorevler/aksam_bulteni.md`, `
 |---|---|---|---|---|
 | Sabah Portföy Brifingi | `trig_01DaVTFUontesJ7gXp78zAqV` | hafta içi 08:00 TR | latest/kap/fon/geri_alim.json, Drive portföy, web, abd.json (NVO, SPY/QQQ/DIA) | e-posta |
 | Günlük Portföy Bülteni | `trig_01UjjJQe3p9x4D5SZc484Ryt` | hafta içi 19:05 TR | latest/<tarih>/kap/geri_alim.json, youtube_emir.json (7d), youtube_konuk.json (7e), youtube_kanallar.json (7f), adil_deger.json (7g), Drive, web, abd.json (NVO) | e-posta (konu satırı sabit: "📊 Günlük Portföy Bülteni — GG.AA.YYYY") |
-| BIST Tarama Sağlık Nöbeti | `trig_01KGyiz4sASMZ3jUXM67gce8` | hafta içi 00:30 TR (Sonnet) | yalnız Gmail gönderilmiş kutusu (24.11.2026'dan; veri denetimleri `saglik.yml`'de) | bülten gitmediyse yedek çalıştırma + push |
+| BIST Tarama Sağlık Nöbeti | `trig_01KGyiz4sASMZ3jUXM67gce8` | hafta içi 09:30 TR (SABAH MODU) + 00:30 TR (AKŞAM MODU) (Sonnet) | yalnız Gmail gönderilmiş kutusu (24.11.2026'dan; veri denetimleri `saglik.yml`'de) | brifing/bülten gitmediyse yedek çalıştırma (en çok 2 deneme) + push |
 | BIST Veri Kaynağı Alternatif Araştırması | `trig_01ViuA5ZKASerVpJMqYkoeoz` | Pazartesi 09:37 TR (Sonnet; 24.11.2026'ya kadar hafta içi her gün) | tüm data dosyaları, web, pypi/github | bültenlerin EK bloğu (otomatik), e-posta, hafıza `/areas/bist-veri-hatti-alternatifleri.md` |
 
 **Bu repoyu kullanmayan diğer görevler** (bilgi için; talimatları görevin kendisinde, 29.11.2026):
@@ -218,6 +219,7 @@ ama hiçbir göreve bağlı değil.
 
 | Tarih | Ne değişti | Kim |
 |---|---|---|
+| 03.12.2026 | Sabah brifingine aynı yeniden deneme (Alpay isteği): Sağlık Nöbeti günde iki kez çalışır (cron `30 6,21 * * 1-5`); 06:30 UTC SABAH MODU "Sabah Portföy Brifingi"ni kontrol eder, gitmediyse trig_01DaVTFUontesJ7gXp78zAqV'yi aynı kurallarla (erken çıkış, çift e-posta koruması, neden, HIZLI MOD, 2. deneme sınırı 08:30 UTC) yeniden başlatır; gorev_kontrol zorunlu ifadeleri güncellendi | Claude Code |
 | 03.12.2026 | Sağlık Nöbeti yeniden deneme bloğu iyileştirildi (Alpay isteği): 10 dk'lık turlarla bekleyip bülten gelince erken çıkış; 2. denemeden önce ilk yedeğin oturum durumu (get_trigger → get_session; hâlâ çalışıyorsa tekrar tetiklenmez → çift e-posta önlenir); başarısızlık nedeni list_events'ten alınıp push'a eklenir; 2. deneme "HIZLI MOD" (ağır isteğe bağlı bölümler atlanır); 23:30 UTC'den sonra yeni deneme yok; sayaç yalnız başarılı tetiklemeleri sayar; tek push kuralı korunur | Claude Code |
 | 29.11.2026 | Görev EK blokları düzeltildi (update_trigger, Alpay onayı "uygula"): sabah FİYAT YEDEĞİ → abd.json + stockanalysis (Twelve Data çıkarıldı); akşam GERİ ALIM → `sirketler[KOD]` (eski `portfoy_ozet` kaldırıldı). Açık konu 4 kapatıldı (arayüzde bağlayıcı kaldırma yok). | Claude Code |
 | 29.11.2026 | **Talimat dosyaları temizliği** (Alpay isteği: .md dosyalarını iyileştir): `aksam_bulteni.md`'den kaldırılmış Bölüm 6/8/8.5'e kalan göndermeler ve boş ADIM 4 silindi; 7c'de hazır hesap / ESKİ YÖNTEM ayrımı netleşti (bayat değilse tarihli dosyalar çekilmez); EK bloğundaki `geri_alim.json → portfoy_ozet` alanının artık `sirketler[KOD]` olduğu notu eklendi (kap_tarama v3.5 sonrası EK bloğu eski alanı arıyordu); sabah brifingine Twelve Data yedeğinin kaldırıldığı notu. `veri_kaynagi_arastirma.md` bölüm haritasından kaldırılmış Radar 8 / X-Sosyal 8.5 çıkarıldı (araştırma görevi kaldırılmış bölüme satır ekleyebilirdi). Bölüm 5'e repoyu kullanmayan görevler tablosu. | Claude Code |

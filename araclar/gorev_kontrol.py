@@ -39,7 +39,7 @@ KURALLAR = {
     },
     "saglik_nobeti.md": {
         "min": 3000,   # 24.11.2026: veri denetimleri araclar/saglik.py'ye taşındı; görevde yalnız bülten kontrolü
-        "zorunlu": ["trig_01UjjJQe3p9x4D5SZc484Ryt", "fire_trigger", "PushNotification",
+        "zorunlu": ["trig_01UjjJQe3p9x4D5SZc484Ryt", "trig_01DaVTFUontesJ7gXp78zAqV", "SABAH MODU", "fire_trigger", "PushNotification",
                     "Portföy Bülteni", "Sağlık Denetimi"],
         "ek_yasak": False,
     },
