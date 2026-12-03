@@ -1,43 +1,50 @@
 {
  "surum": "1.2",
- "uretim_zamani_utc": "2026-12-02T04:21:37.560137+00:00",
+ "uretim_zamani_utc": "2026-12-03T08:58:25.269226+00:00",
  "video": {
-  "video_id": "vzmxJyJ3CGs",
-  "baslik": "Borsada Zor Günler! 3 Hisseyi Değiştirdim | Aralık 2026 Portföyüm",
-  "sure_sn": 665,
+  "video_id": "UcmfC0qxp-g",
+  "baslik": "Herkes Satıyor, Şirket Rekor Kırıyor: Bloom Energy'de Neler Oluyor? | BE Analiz",
+  "sure_sn": 1239,
   "esik": 1000
  },
  "deneyler": [
   {
    "ad": "gemini_teshis",
    "durum": "basarili",
-   "karakter": 10960,
+   "karakter": 18454,
    "turkce": true,
-   "sure_sn": 31.9,
+   "sure_sn": 64.9,
    "not": "model=gemini-3-flash-preview bitis=STOP",
-   "onizleme": "Kasım ayında her üç hisseden ikisi endeksten kötü performans gösterdi. Fon soruşturmaları altında endeksler kötü giderken benim stratejik yatırım portföyüm ne yaptı? Kasım ayında nasıl bir performans sergiledi? Önce onu inceleyeceğiz. Sonrasında ise aralık ayında hangi hisseleri seçtim, hangi temalarla seçtim onlara bir göz atacağız. Hadi başlayalım. Şimdi önce Yıldız Pazar'a bakalım. Önce BIST 30"
+   "onizleme": "Düşünün ki bir şirket yıl içerisinde üç kez büyüme beklentisini yukarı revize ediyor. Son çeyrekte gelirini tam %138 arttırıyor, düzeltilmiş hisse başı kârını ise 6 katına yükseltiyor. Ama bütün bunlar olurken şirketin hissesi zirveden tam %54 düşüyor. Bugün Amerikan borsasında işlem gören Bloom Energy'yi inceleyeceğiz. Yapay zeka yatırımları dediğimizde akla hep çipler geliyor ama bu veri merkezl"
   },
   {
    "ad": "gemini_parca",
    "durum": "basarili",
-   "karakter": 10965,
+   "karakter": 18539,
    "turkce": true,
-   "sure_sn": 109.9,
-   "not": "gemini-3.8-flash: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in dem; gemini-3.8-flash: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in dem",
-   "onizleme": "Kasım ayında her üç hisseden ikisi endeksten kötü performans gösterdi. Fon soruşturmaları altında endeksler kötü giderken benim stratejik yatırım portföyüm ne yaptı? Kasım ayında nasıl bir performans sergiledi? Önce onu inceleyeceğiz. Sonrasında ise aralık ayında hangi hisseleri seçtim, hangi temalarla seçtim onlara bir göz atacağız. Hadi başlayalım.\n\nŞimdi önce Yıldız Pazar'a bakalım. Önce BIST 3",
+   "sure_sn": 250.1,
+   "not": "gemini-3.8-flash: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in dem; gemini-3.8-flash: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in dem; gemini-3-flash-preview: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing hi",
+   "onizleme": "Düşünün ki bir şirket yıl içerisinde üç kez büyüme beklentisini yukarı revize ediyor. Son çeyrekte gelirini tam %138 arttırıyor. Düzeltilmiş hisse başı kârını ise 6 katına yükseltiyor. Ama bütün bunlar olurken şirketin hissesi zirveden tam %54 düşüyor. Bugün Amerikan borsasında işlem gören Bloom Energy'yi inceleyeceğiz. Yapay zeka yatırımları dediğimizde akla hep çipler geliyor ama bu veri merkezl",
    "parcalar": [
     {
      "bas": 0,
      "bit": 600,
      "model": "gemini-3-flash-preview",
-     "karakter": 9799,
+     "karakter": 9078,
      "bitis": "STOP"
     },
     {
      "bas": 600,
-     "bit": 665,
+     "bit": 1200,
+     "model": "gemini-flash-lite-latest",
+     "karakter": 8780,
+     "bitis": "STOP"
+    },
+    {
+     "bas": 1200,
+     "bit": 1239,
      "model": "gemini-3-flash-preview",
-     "karakter": 1165,
+     "karakter": 679,
      "bitis": "STOP"
     }
    ]
@@ -47,8 +54,8 @@
    "durum": "hata",
    "karakter": 0,
    "turkce": false,
-   "sure_sn": 1.0,
-   "not": "] vzmxJyJ3CGs: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n",
+   "sure_sn": 1.1,
+   "not": "] UcmfC0qxp-g: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n",
    "onizleme": ""
   },
   {
@@ -56,8 +63,8 @@
    "durum": "hata",
    "karakter": 0,
    "turkce": false,
-   "sure_sn": 0.9,
-   "not": "] vzmxJyJ3CGs: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n",
+   "sure_sn": 1.1,
+   "not": "] UcmfC0qxp-g: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n",
    "onizleme": ""
   },
   {
@@ -83,7 +90,7 @@
    "durum": "hata",
    "karakter": 0,
    "turkce": false,
-   "sure_sn": 0.6,
+   "sure_sn": 0.5,
    "not": "model=glm-4.6v-flash HTTP 429 {\"error\":{\"code\":\"1305\",\"message\":\"The service may be temporarily overloaded, please try again later\"}}",
    "onizleme": ""
   },
@@ -229,6 +236,11 @@
     "tarih": "2026-12-02T04:21:37.560137+00:00",
     "durum": "basarili",
     "karakter": 10960
+   },
+   {
+    "tarih": "2026-12-03T08:58:25.269226+00:00",
+    "durum": "basarili",
+    "karakter": 18454
    }
   ],
   "gemini_parca": [
@@ -331,6 +343,11 @@
     "tarih": "2026-12-02T04:21:37.560137+00:00",
     "durum": "basarili",
     "karakter": 10965
+   },
+   {
+    "tarih": "2026-12-03T08:58:25.269226+00:00",
+    "durum": "basarili",
+    "karakter": 18539
    }
   ],
   "ytdlp_altyazi": [
@@ -431,6 +448,11 @@
    },
    {
     "tarih": "2026-12-02T04:21:37.560137+00:00",
+    "durum": "hata",
+    "karakter": 0
+   },
+   {
+    "tarih": "2026-12-03T08:58:25.269226+00:00",
     "durum": "hata",
     "karakter": 0
    }
@@ -535,6 +557,11 @@
     "tarih": "2026-12-02T04:21:37.560137+00:00",
     "durum": "hata",
     "karakter": 0
+   },
+   {
+    "tarih": "2026-12-03T08:58:25.269226+00:00",
+    "durum": "hata",
+    "karakter": 0
    }
   ],
   "qwen_url": [
@@ -635,6 +662,11 @@
    },
    {
     "tarih": "2026-12-02T04:21:37.560137+00:00",
+    "durum": "anahtar_yok",
+    "karakter": 0
+   },
+   {
+    "tarih": "2026-12-03T08:58:25.269226+00:00",
     "durum": "anahtar_yok",
     "karakter": 0
    }
@@ -739,6 +771,11 @@
     "tarih": "2026-12-02T04:21:37.560137+00:00",
     "durum": "anahtar_yok",
     "karakter": 0
+   },
+   {
+    "tarih": "2026-12-03T08:58:25.269226+00:00",
+    "durum": "anahtar_yok",
+    "karakter": 0
    }
   ],
   "glm_url": [
@@ -839,6 +876,11 @@
    },
    {
     "tarih": "2026-12-02T04:21:37.560137+00:00",
+    "durum": "hata",
+    "karakter": 0
+   },
+   {
+    "tarih": "2026-12-03T08:58:25.269226+00:00",
     "durum": "hata",
     "karakter": 0
    }
@@ -943,6 +985,11 @@
     "tarih": "2026-12-02T04:21:37.560137+00:00",
     "durum": "ses_yok",
     "karakter": 0
+   },
+   {
+    "tarih": "2026-12-03T08:58:25.269226+00:00",
+    "durum": "ses_yok",
+    "karakter": 0
    }
   ],
   "siliconflow_ses": [
@@ -1043,6 +1090,11 @@
    },
    {
     "tarih": "2026-12-02T04:21:37.560137+00:00",
+    "durum": "anahtar_yok",
+    "karakter": 0
+   },
+   {
+    "tarih": "2026-12-03T08:58:25.269226+00:00",
     "durum": "anahtar_yok",
     "karakter": 0
    }
@@ -1147,6 +1199,11 @@
     "tarih": "2026-12-02T04:21:37.560137+00:00",
     "durum": "anahtar_yok",
     "karakter": 0
+   },
+   {
+    "tarih": "2026-12-03T08:58:25.269226+00:00",
+    "durum": "anahtar_yok",
+    "karakter": 0
    }
   ],
   "deepseek": [
@@ -1247,6 +1304,11 @@
    },
    {
     "tarih": "2026-12-02T04:21:37.560137+00:00",
+    "durum": "uygulanamaz",
+    "karakter": 0
+   },
+   {
+    "tarih": "2026-12-03T08:58:25.269226+00:00",
     "durum": "uygulanamaz",
     "karakter": 0
    }
