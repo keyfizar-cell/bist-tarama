@@ -1,6 +1,6 @@
 {
  "surum": "1.0",
- "uretim_zamani_utc": "2026-12-03T15:25:15.361180+00:00",
+ "uretim_zamani_utc": "2026-12-04T15:24:13.986416+00:00",
  "kisiler": {
   "Yaşar Erdinç": {
    "islenenler": [
@@ -758,6 +758,31 @@
      ],
      "konusmaci_dogrulandi": false,
      "yaklasik_tarih": "2023"
+    },
+    {
+     "video_id": "vuHakSb6RUg",
+     "baslik": "Yaşar Erdinç - Teknik Analiz Başlangıç ve Geliştirme Eğitimi",
+     "kanal": "Borfin",
+     "yayin_tarihi": "2020-07-10T15:30:06Z",
+     "url": "https://www.youtube.com/watch?v=vuHakSb6RUg",
+     "sure_dk": 6.3,
+     "islenme_utc": "2026-12-04T15:27:44.969514+00:00",
+     "kaynak": "gemini:gemini-flash-latest",
+     "ilkeler": [
+      "Teknik analiz formüllerini ve göstergelerini eksiksiz ezberlemek tek başına piyasada para kazanmayı sağlamaz.",
+      "Teknik analiz kitaplardaki teorik bilgilerle birebir uygulanmamalı, gerçek piyasa şartları ve strateji göz önünde bulundurulmalıdır.",
+      "Sanal para ile yapılan teknik analiz denemeleri yanıltıcı güven yarattığından, gerçek paranın getirdiği psikolojik baskı doğru yönetilmelidir.",
+      "Teknik analiz tek başına her şey olarak görülmemelidir."
+     ],
+     "ozet": [
+      "Yaşar Erdinç, teknik analize hiç bilmeyen veya yeni başlayanlar için hazırladığı yeni eğitim programının tanıtımını yapmaktadır.",
+      "Kitaplardan teknik analiz öğrenip aynen uygulamaya çalışmanın, kitaptan yüzme öğrenip suya atlamaya benzediğini ve pratikte sorunlara yol açtığını ifade etmektedir.",
+      "Göstergeleri ve formülleri çok iyi bilmenin para kazanmak için yeterli olmadığını, sanal portföy başarısının gerçek parayla işlem yaparken yanıltıcı mesajlar verebileceğini vurgulamaktadır.",
+      "Eğitimin göstergelerin ezberlenmesinden ziyade, teknik analizi öğrenmeyi öğrenmek ve psikolojik sorunlarla baş ederek doğru stratejiyi kurmak üzerine odaklandığını belirtmektedir."
+     ],
+     "bahsedilen_hisseler": [],
+     "konusmaci_dogrulandi": true,
+     "yaklasik_tarih": ""
     }
    ],
    "hatali": {
@@ -927,7 +952,7 @@
     }
    ],
    "aday_guncelleme_utc": "2026-11-29T18:57:29.088358+00:00",
-   "kalan_aday": 2,
+   "kalan_aday": 1,
    "not": "Rahmetli; arşiv videoları (ders, seminer, röportaj). Yöntemleri öğrenilir; eski tarihli hisse görüşleri güncel tavsiye sayılmaz.",
    "hata": null
   }

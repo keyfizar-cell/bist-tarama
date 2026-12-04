@@ -273,7 +273,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-03T15:25:15.274530+00:00"
+      "son_kontrol_utc": "2026-12-04T15:24:13.895314+00:00"
     },
     "@cybist": {
       "ad": "@cybist",
@@ -945,44 +945,6 @@
           "sure_dk": 0.9,
           "canli": false,
           "atlandi": "sure 1 dk"
-        },
-        {
-          "video_id": "155IQ99kHzQ",
-          "baslik": "Borsa nedir, ne değildir?",
-          "yayin_tarihi": "2026-11-04T12:15:26+00:00",
-          "url": "https://www.youtube.com/watch?v=155IQ99kHzQ",
-          "kanal_adi": "Çağkan Yapıcı",
-          "sure_dk": 21.7,
-          "canli": false,
-          "ana_mesaj": "Borsa, şirketlerin sermaye ihtiyacı ile tasarruf sahiplerinin kazanç arayışını buluşturan, hem yatırım hem de spekülasyon barındıran bir ortaklık platformudur.",
-          "ozet": [
-            "Şirketler büyüme ve yeni yatırımlar için sermayeye ihtiyaç duyar; borsa bu ihtiyacı karşılayan bir ortaklık yapısıdır.",
-            "Borsanın temeli 16. yüzyılda Hollanda'daki baharat ticareti ve dünyanın ilk halka arz edilen anonim şirketinin kurulmasına dayanır.",
-            "Birincil piyasa halka arz yoluyla şirkete doğrudan kaynak sağlarken, ikincil piyasa (borsa) hissedarların kendi aralarındaki alım satımıdır.",
-            "Hisse senedi fiyatı; manipülasyon, likidite krizleri, zorunlu satışlar ve yatırımcı psikolojisi gibi faktörlerle şirketin faaliyetlerinden bağımsız hareket edebilir.",
-            "Hisse senedi sahibi olmanın temel hakları; genel kurulda oy kullanmak ve şirketin dağıttığı kâr payından (temettü) yararlanmaktır.",
-            "Uzun vadeli yatırımcı için asıl olan şirketin ürettiği değer ve nakit akışıyken, kısa vadeli fiyat hareketleri fırsat veya risk yaratabilir.",
-            "Borsa İstanbul'da manipülatif şirketlerin sayısının arttığı ancak bunun seçici davranan yatırımcılar için hala fırsatlar barındırdığı belirtilmektedir."
-          ],
-          "bahsedilen_hisseler": [
-            {
-              "kod": "BIST",
-              "ne_dedi": "600'den fazla şirketin olduğu piyasada şu an manipülasyon kısmının yatırım kısmına göre çok daha ağır bastığı ifade edildi."
-            },
-            {
-              "kod": "Hollanda Doğu Hindistan Şirketi",
-              "ne_dedi": "Dünyanın ilk halka arz edilen şirketi olarak örnek verildi ve 1799'daki iflasına kadar uzun süre hissedarlarına yüksek kâr payı dağıttığı belirtildi."
-            }
-          ],
-          "konusmacinin_riskleri": [
-            "Manipülasyon ve fiyatların yapay şekilde aşağı çekilmesi riski.",
-            "Likidite krizleri ve zorunlu satışlar nedeniyle fiyatların gerçek değerinin çok altına inmesi.",
-            "Şirketlerin faaliyetlerinin zamanla kötüye gitmesi veya iflas etmesi.",
-            "Hisselerin çok yüksek fiyatlardan alınması durumunda temettü verimliliğinin ciddi oranda düşmesi."
-          ],
-          "icerik_turu": "egitim",
-          "transkript_kaynagi": "gemini:gemini-3-flash-preview",
-          "islendi_utc": "2026-11-08T09:49:51.160072+00:00"
         }
       ],
       "bekleyenler": [],
@@ -990,7 +952,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 2,
-      "son_kontrol_utc": "2026-12-03T15:25:15.274569+00:00"
+      "son_kontrol_utc": "2026-12-04T15:24:13.895354+00:00"
     },
     "@AhmetBeyefendi": {
       "ad": "@AhmetBeyefendi",
@@ -1127,7 +1089,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-03T15:25:15.274580+00:00"
+      "son_kontrol_utc": "2026-12-04T15:24:13.895365+00:00"
     },
     "@birhissebiranalizunverdoktrini": {
       "ad": "@birhissebiranalizunverdoktrini",
@@ -1256,7 +1218,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-03T15:25:15.274586+00:00"
+      "son_kontrol_utc": "2026-12-04T15:24:13.895372+00:00"
     },
     "@cevikfinance": {
       "ad": "@cevikfinance",
@@ -1509,7 +1471,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-03T15:25:15.274596+00:00"
+      "son_kontrol_utc": "2026-12-04T15:24:13.895415+00:00"
     },
     "@DevrimAkyıl": {
       "ad": "@DevrimAkyıl",
@@ -2337,7 +2299,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 3,
-      "son_kontrol_utc": "2026-12-03T15:25:15.274644+00:00"
+      "son_kontrol_utc": "2026-12-04T15:24:13.895450+00:00"
     },
     "@DrSerkanUnal": {
       "ad": "@DrSerkanUnal",
@@ -2353,7 +2315,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-03T15:25:15.274649+00:00"
+      "son_kontrol_utc": "2026-12-04T15:24:13.895453+00:00"
     },
     "@dragonomiYT": {
       "ad": "@dragonomiYT",
@@ -2369,7 +2331,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-03T15:25:15.274653+00:00"
+      "son_kontrol_utc": "2026-12-04T15:24:13.895456+00:00"
     },
     "@efeutkaner": {
       "ad": "@efeutkaner",
@@ -2794,7 +2756,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 2,
-      "son_kontrol_utc": "2026-12-03T15:25:15.274680+00:00"
+      "son_kontrol_utc": "2026-12-04T15:24:13.895480+00:00"
     },
     "@erdemkaynar": {
       "ad": "@erdemkaynar",
@@ -2960,7 +2922,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-03T15:25:15.274692+00:00"
+      "son_kontrol_utc": "2026-12-04T15:24:13.895490+00:00"
     },
     "@ErkanÖz-i5m": {
       "ad": "@ErkanÖz-i5m",
@@ -3190,7 +3152,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-03T15:25:15.274705+00:00"
+      "son_kontrol_utc": "2026-12-04T15:24:13.895502+00:00"
     },
     "@FinansLabGulsah": {
       "ad": "@FinansLabGulsah",
@@ -3411,9 +3373,9 @@
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 1,
+      "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-03T15:25:15.274738+00:00"
+      "son_kontrol_utc": "2026-12-04T15:24:13.895533+00:00"
     },
     "@FxMatik": {
       "ad": "@FxMatik",
@@ -3578,16 +3540,6 @@
           "sure_dk": 1.6,
           "canli": false,
           "atlandi": "sure 2 dk"
-        },
-        {
-          "video_id": "gO8mqLlcMfM",
-          "baslik": "XAUUSD 3935’ten 4042’ye Geldi! Altında Ara Kanal Başladı",
-          "yayin_tarihi": "2026-11-04T14:10:06+00:00",
-          "url": "https://www.youtube.com/watch?v=gO8mqLlcMfM",
-          "kanal_adi": "Fx Matik",
-          "sure_dk": 1.7,
-          "canli": false,
-          "atlandi": "sure 2 dk"
         }
       ],
       "bekleyenler": [],
@@ -3595,7 +3547,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-03T15:25:15.274760+00:00"
+      "son_kontrol_utc": "2026-12-04T15:24:13.895552+00:00"
     },
     "@KARAOĞLUEKONOMİ": {
       "ad": "@KARAOĞLUEKONOMİ",
@@ -3830,7 +3782,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-03T15:25:15.274773+00:00"
+      "son_kontrol_utc": "2026-12-04T15:24:13.895564+00:00"
     },
     "@KendineYATIRIMCI": {
       "ad": "@KendineYATIRIMCI",
@@ -4312,7 +4264,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-03T15:25:15.274787+00:00"
+      "son_kontrol_utc": "2026-12-04T15:24:13.895590+00:00"
     },
     "@KendineMilyoner": {
       "ad": "@KendineMilyoner",
@@ -4320,7 +4272,7 @@
       "not": "",
       "channel_id": "UCjdUCRPvoqvTVBJZfEZrd1A",
       "kanal_adi": "Kendine Milyoner",
-      "hata": null,
+      "hata": "gemini: RuntimeError: Gemini basarisiz: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again late",
       "son_basarili_utc": "2026-11-27T15:26:48.791509+00:00",
       "videolar": [
         {
@@ -4527,12 +4479,20 @@
           "islendi_utc": "2026-11-08T09:34:51.044701+00:00"
         }
       ],
-      "bekleyenler": [],
+      "bekleyenler": [
+        {
+          "video_id": "Pa6YxLhRbxQ",
+          "baslik": "BES'te 2026'nın Son Fırsatları! 2027'ye Nasıl Bir Portföyle Girmeliyiz?",
+          "url": "https://www.youtube.com/watch?v=Pa6YxLhRbxQ",
+          "yayin_tarihi": "2026-12-04T14:30:28+00:00",
+          "sure_dk": 22.5
+        }
+      ],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 0,
+      "aday_sayisi": 1,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-03T15:25:15.274799+00:00"
+      "son_kontrol_utc": "2026-12-04T15:24:13.895604+00:00"
     },
     "@koraynomi": {
       "ad": "@koraynomi",
@@ -5041,9 +5001,9 @@
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 1,
+      "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-03T15:25:15.274831+00:00"
+      "son_kontrol_utc": "2026-12-04T15:24:13.895633+00:00"
     },
     "@MentalYatirim": {
       "ad": "@MentalYatirim",
@@ -5191,7 +5151,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-03T15:25:15.274841+00:00"
+      "son_kontrol_utc": "2026-12-04T15:24:13.895643+00:00"
     },
     "@mr_rakun35": {
       "ad": "@mr_rakun35",
@@ -5252,7 +5212,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-03T15:25:15.274848+00:00"
+      "son_kontrol_utc": "2026-12-04T15:24:13.895649+00:00"
     },
     "@OkanYORGANCI": {
       "ad": "@OkanYORGANCI",
@@ -5350,8 +5310,8 @@
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
-      "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-03T15:25:15.274855+00:00"
+      "son7_uzun_video": 0,
+      "son_kontrol_utc": "2026-12-04T15:24:13.895657+00:00"
     },
     "@Selcoin": {
       "ad": "@Selcoin",
@@ -5919,9 +5879,9 @@
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 1,
+      "aday_sayisi": 0,
       "son7_uzun_video": 2,
-      "son_kontrol_utc": "2026-12-03T15:25:15.274881+00:00"
+      "son_kontrol_utc": "2026-12-04T15:24:13.895679+00:00"
     },
     "@borsaciselim": {
       "ad": "@borsaciselim",
@@ -6430,10 +6390,10 @@
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 2,
-      "son7_uzun_video": 5,
-      "liste_disi": "her gun video yukluyor (son 7 gunde 5 uzun video)",
-      "son_kontrol_utc": "2026-12-03T15:25:15.274911+00:00"
+      "aday_sayisi": 3,
+      "son7_uzun_video": 6,
+      "liste_disi": "her gun video yukluyor (son 7 gunde 6 uzun video)",
+      "son_kontrol_utc": "2026-12-04T15:24:13.895706+00:00"
     },
     "@tanselciftci": {
       "ad": "@tanselciftci",
@@ -6444,6 +6404,36 @@
       "hata": null,
       "son_basarili_utc": "2026-12-03T15:25:15.274488+00:00",
       "videolar": [
+        {
+          "video_id": "IopvtCdasUo",
+          "baslik": "HİSSE İLE EVLENMEYECEKSİN ? #ekgyo #bist100 #borsa #kesfet #kesfetteyiz",
+          "yayin_tarihi": "2026-12-04T15:14:13+00:00",
+          "url": "https://www.youtube.com/watch?v=IopvtCdasUo",
+          "kanal_adi": "TANSEL ÇİFTÇİ ",
+          "sure_dk": 1.4,
+          "canli": false,
+          "atlandi": "sure 1 dk"
+        },
+        {
+          "video_id": "_pihmqHkwzo",
+          "baslik": "Tüm portföy Borsa İstsnbul’da olmamalı…#bist100 #borsa #kesfet #kesfetteyiz",
+          "yayin_tarihi": "2026-12-04T14:57:03+00:00",
+          "url": "https://www.youtube.com/watch?v=_pihmqHkwzo",
+          "kanal_adi": "TANSEL ÇİFTÇİ ",
+          "sure_dk": 1.5,
+          "canli": false,
+          "atlandi": "sure 2 dk"
+        },
+        {
+          "video_id": "bV0YppHHkYE",
+          "baslik": "Çin çok iddialı geliyor #keşfet #keşfetteyiz #araba #elektrik",
+          "yayin_tarihi": "2026-12-04T07:28:15+00:00",
+          "url": "https://www.youtube.com/watch?v=bV0YppHHkYE",
+          "kanal_adi": "TANSEL ÇİFTÇİ ",
+          "sure_dk": 2.3,
+          "canli": false,
+          "atlandi": "sure 2 dk"
+        },
         {
           "video_id": "R1DpGGa0Og8",
           "baslik": "Türkiye’de temettü yatırımına inanıyor musunuz ? #bist100 #borsa #temettü #kesfet #kesfetteyiz",
@@ -6766,44 +6756,14 @@
           "sure_dk": 1.1,
           "canli": false,
           "atlandi": "sure 1 dk"
-        },
-        {
-          "video_id": "F7smrzG9VRg",
-          "baslik": "#THYAO hissesinde trend bitti mi ? #bist100 #borsa #kesfet #kesfetteyiz",
-          "yayin_tarihi": "2026-11-25T09:45:03+00:00",
-          "url": "https://www.youtube.com/watch?v=F7smrzG9VRg",
-          "kanal_adi": "TANSEL ÇİFTÇİ ",
-          "sure_dk": 1.0,
-          "canli": false,
-          "atlandi": "sure 1 dk"
-        },
-        {
-          "video_id": "md8iyeXnt9o",
-          "baslik": "#THYAO hissesinde bahsettiğimiz sıkışma gerçekleşti #bist100 #borsa #kesfet #kesfetteyiz",
-          "yayin_tarihi": "2026-11-25T06:10:18+00:00",
-          "url": "https://www.youtube.com/watch?v=md8iyeXnt9o",
-          "kanal_adi": "TANSEL ÇİFTÇİ ",
-          "sure_dk": 1.4,
-          "canli": false,
-          "atlandi": "sure 1 dk"
-        },
-        {
-          "video_id": "GwcG5eHp0gY",
-          "baslik": "#KCHOL de olası alım seviyeleri #bist100 #borsa #kesfet #keşfetteyiz",
-          "yayin_tarihi": "2026-11-24T09:57:34+00:00",
-          "url": "https://www.youtube.com/watch?v=GwcG5eHp0gY",
-          "kanal_adi": "TANSEL ÇİFTÇİ ",
-          "sure_dk": 0.6,
-          "canli": false,
-          "atlandi": "sure 1 dk"
         }
       ],
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 2,
+      "aday_sayisi": 3,
       "son7_uzun_video": 3,
-      "son_kontrol_utc": "2026-12-03T15:25:15.274946+00:00"
+      "son_kontrol_utc": "2026-12-04T15:24:13.895740+00:00"
     },
     "@tuncay-tursucu": {
       "ad": "@tuncay-tursucu",
@@ -6819,7 +6779,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-03T15:25:15.274949+00:00"
+      "son_kontrol_utc": "2026-12-04T15:24:13.895743+00:00"
     },
     "@WallStDiaries": {
       "ad": "@WallStDiaries",
@@ -6835,7 +6795,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-03T15:25:15.274954+00:00"
+      "son_kontrol_utc": "2026-12-04T15:24:13.895747+00:00"
     }
   },
   "hata": null,
@@ -6853,26 +6813,16 @@
   ],
   "butce": {
     "toplam_sinir": 20,
-    "islenen": 2,
-    "bekleyen": 0,
+    "islenen": 0,
+    "bekleyen": 1,
     "kota_bitti": false,
-    "kullanilan_modeller": {
-      "gemini-3-flash-preview": 2
-    },
-    "kotasi_dolan_modeller": []
+    "kullanilan_modeller": {},
+    "kotasi_dolan_modeller": [
+      "gemini-omni-1.2-flash",
+      "gemini-omni-flash-preview"
+    ]
   },
   "kota_gunlugu": [
-    {
-      "toplam_sinir": 20,
-      "islenen": 2,
-      "bekleyen": 0,
-      "kota_bitti": false,
-      "kullanilan_modeller": {
-        "gemini-3-flash-preview": 2
-      },
-      "kotasi_dolan_modeller": [],
-      "zaman_utc": "2026-11-08T16:41:31.744326+00:00"
-    },
     {
       "toplam_sinir": 20,
       "islenen": 2,
@@ -7217,14 +7167,30 @@
       },
       "kotasi_dolan_modeller": [],
       "zaman_utc": "2026-12-03T15:25:15.274972+00:00"
+    },
+    {
+      "toplam_sinir": 20,
+      "islenen": 0,
+      "bekleyen": 1,
+      "kota_bitti": false,
+      "kullanilan_modeller": {},
+      "kotasi_dolan_modeller": [
+        "gemini-omni-1.2-flash",
+        "gemini-omni-flash-preview"
+      ],
+      "zaman_utc": "2026-12-04T15:24:13.895763+00:00"
     }
   ],
   "surum": "1.2",
-  "uretim_zamani_utc": "2026-12-03T15:25:15.274977+00:00",
+  "uretim_zamani_utc": "2026-12-04T15:24:13.895768+00:00",
   "denemeler": [
     "Gemini gemini-3.8-flash hata: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "Gemini gemini-3-flash-preview: 0 karakter, bitis=STOP",
-    "Gemini gemini-3.8-flash hata: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "Gemini gemini-3-flash-preview: 0 karakter, bitis=STOP"
+    "Gemini gemini-3-flash-preview hata: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "Gemini gemini-flash-latest hata: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "Gemini gemini-omni-flash-preview gunluk kota doldu; siradaki model denenecek",
+    "Gemini gemini-omni-1.2-flash gunluk kota doldu; siradaki model denenecek",
+    "Gemini gemini-flash-lite-latest hata: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "Gemini gemini-3.5-flash-lite hata: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "@KendineMilyoner / Pa6YxLhRbxQ Gemini hatasi: gemini: RuntimeError: Gemini basarisiz: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again late"
   ]
 }
