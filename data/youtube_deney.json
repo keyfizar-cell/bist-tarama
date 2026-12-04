@@ -1,6 +1,6 @@
 {
  "surum": "1.2",
- "uretim_zamani_utc": "2026-12-03T08:58:25.269226+00:00",
+ "uretim_zamani_utc": "2026-12-04T15:53:01.184804+00:00",
  "video": {
   "video_id": "UcmfC0qxp-g",
   "baslik": "Herkes Satıyor, Şirket Rekor Kırıyor: Bloom Energy'de Neler Oluyor? | BE Analiz",
@@ -11,19 +11,19 @@
   {
    "ad": "gemini_teshis",
    "durum": "basarili",
-   "karakter": 18454,
+   "karakter": 18531,
    "turkce": true,
-   "sure_sn": 64.9,
+   "sure_sn": 347.6,
    "not": "model=gemini-3-flash-preview bitis=STOP",
    "onizleme": "Düşünün ki bir şirket yıl içerisinde üç kez büyüme beklentisini yukarı revize ediyor. Son çeyrekte gelirini tam %138 arttırıyor, düzeltilmiş hisse başı kârını ise 6 katına yükseltiyor. Ama bütün bunlar olurken şirketin hissesi zirveden tam %54 düşüyor. Bugün Amerikan borsasında işlem gören Bloom Energy'yi inceleyeceğiz. Yapay zeka yatırımları dediğimizde akla hep çipler geliyor ama bu veri merkezl"
   },
   {
    "ad": "gemini_parca",
    "durum": "basarili",
-   "karakter": 18539,
+   "karakter": 18551,
    "turkce": true,
-   "sure_sn": 250.1,
-   "not": "gemini-3.8-flash: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in dem; gemini-3.8-flash: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in dem; gemini-3-flash-preview: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing hi",
+   "sure_sn": 615.6,
+   "not": "gemini-3.8-flash: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in dem; gemini-3.8-flash: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in dem; gemini-3.8-flash: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high dem",
    "onizleme": "Düşünün ki bir şirket yıl içerisinde üç kez büyüme beklentisini yukarı revize ediyor. Son çeyrekte gelirini tam %138 arttırıyor. Düzeltilmiş hisse başı kârını ise 6 katına yükseltiyor. Ama bütün bunlar olurken şirketin hissesi zirveden tam %54 düşüyor. Bugün Amerikan borsasında işlem gören Bloom Energy'yi inceleyeceğiz. Yapay zeka yatırımları dediğimizde akla hep çipler geliyor ama bu veri merkezl",
    "parcalar": [
     {
@@ -36,15 +36,15 @@
     {
      "bas": 600,
      "bit": 1200,
-     "model": "gemini-flash-lite-latest",
-     "karakter": 8780,
+     "model": "gemini-3-flash-preview",
+     "karakter": 8793,
      "bitis": "STOP"
     },
     {
      "bas": 1200,
      "bit": 1239,
-     "model": "gemini-3-flash-preview",
-     "karakter": 679,
+     "model": "gemini-flash-latest",
+     "karakter": 678,
      "bitis": "STOP"
     }
    ]
@@ -90,8 +90,8 @@
    "durum": "hata",
    "karakter": 0,
    "turkce": false,
-   "sure_sn": 0.5,
-   "not": "model=glm-4.6v-flash HTTP 429 {\"error\":{\"code\":\"1305\",\"message\":\"The service may be temporarily overloaded, please try again later\"}}",
+   "sure_sn": 32.1,
+   "not": "model=glm-4.6v-flash HTTP 400 {\"error\":{\"code\":\"1210\",\"message\":\"图片输入格式/解析错误\"}}",
    "onizleme": ""
   },
   {
@@ -241,6 +241,11 @@
     "tarih": "2026-12-03T08:58:25.269226+00:00",
     "durum": "basarili",
     "karakter": 18454
+   },
+   {
+    "tarih": "2026-12-04T15:53:01.184804+00:00",
+    "durum": "basarili",
+    "karakter": 18531
    }
   ],
   "gemini_parca": [
@@ -348,6 +353,11 @@
     "tarih": "2026-12-03T08:58:25.269226+00:00",
     "durum": "basarili",
     "karakter": 18539
+   },
+   {
+    "tarih": "2026-12-04T15:53:01.184804+00:00",
+    "durum": "basarili",
+    "karakter": 18551
    }
   ],
   "ytdlp_altyazi": [
@@ -453,6 +463,11 @@
    },
    {
     "tarih": "2026-12-03T08:58:25.269226+00:00",
+    "durum": "hata",
+    "karakter": 0
+   },
+   {
+    "tarih": "2026-12-04T15:53:01.184804+00:00",
     "durum": "hata",
     "karakter": 0
    }
@@ -562,6 +577,11 @@
     "tarih": "2026-12-03T08:58:25.269226+00:00",
     "durum": "hata",
     "karakter": 0
+   },
+   {
+    "tarih": "2026-12-04T15:53:01.184804+00:00",
+    "durum": "hata",
+    "karakter": 0
    }
   ],
   "qwen_url": [
@@ -667,6 +687,11 @@
    },
    {
     "tarih": "2026-12-03T08:58:25.269226+00:00",
+    "durum": "anahtar_yok",
+    "karakter": 0
+   },
+   {
+    "tarih": "2026-12-04T15:53:01.184804+00:00",
     "durum": "anahtar_yok",
     "karakter": 0
    }
@@ -776,6 +801,11 @@
     "tarih": "2026-12-03T08:58:25.269226+00:00",
     "durum": "anahtar_yok",
     "karakter": 0
+   },
+   {
+    "tarih": "2026-12-04T15:53:01.184804+00:00",
+    "durum": "anahtar_yok",
+    "karakter": 0
    }
   ],
   "glm_url": [
@@ -881,6 +911,11 @@
    },
    {
     "tarih": "2026-12-03T08:58:25.269226+00:00",
+    "durum": "hata",
+    "karakter": 0
+   },
+   {
+    "tarih": "2026-12-04T15:53:01.184804+00:00",
     "durum": "hata",
     "karakter": 0
    }
@@ -990,6 +1025,11 @@
     "tarih": "2026-12-03T08:58:25.269226+00:00",
     "durum": "ses_yok",
     "karakter": 0
+   },
+   {
+    "tarih": "2026-12-04T15:53:01.184804+00:00",
+    "durum": "ses_yok",
+    "karakter": 0
    }
   ],
   "siliconflow_ses": [
@@ -1095,6 +1135,11 @@
    },
    {
     "tarih": "2026-12-03T08:58:25.269226+00:00",
+    "durum": "anahtar_yok",
+    "karakter": 0
+   },
+   {
+    "tarih": "2026-12-04T15:53:01.184804+00:00",
     "durum": "anahtar_yok",
     "karakter": 0
    }
@@ -1204,6 +1249,11 @@
     "tarih": "2026-12-03T08:58:25.269226+00:00",
     "durum": "anahtar_yok",
     "karakter": 0
+   },
+   {
+    "tarih": "2026-12-04T15:53:01.184804+00:00",
+    "durum": "anahtar_yok",
+    "karakter": 0
    }
   ],
   "deepseek": [
@@ -1309,6 +1359,11 @@
    },
    {
     "tarih": "2026-12-03T08:58:25.269226+00:00",
+    "durum": "uygulanamaz",
+    "karakter": 0
+   },
+   {
+    "tarih": "2026-12-04T15:53:01.184804+00:00",
     "durum": "uygulanamaz",
     "karakter": 0
    }
