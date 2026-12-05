@@ -1,6 +1,6 @@
 {
  "surum": "1.2",
- "uretim_zamani_utc": "2026-12-04T15:53:01.184804+00:00",
+ "uretim_zamani_utc": "2026-12-05T16:19:03.292640+00:00",
  "video": {
   "video_id": "UcmfC0qxp-g",
   "baslik": "Herkes Satıyor, Şirket Rekor Kırıyor: Bloom Energy'de Neler Oluyor? | BE Analiz",
@@ -11,19 +11,19 @@
   {
    "ad": "gemini_teshis",
    "durum": "basarili",
-   "karakter": 18531,
+   "karakter": 18454,
    "turkce": true,
-   "sure_sn": 347.6,
+   "sure_sn": 77.5,
    "not": "model=gemini-3-flash-preview bitis=STOP",
    "onizleme": "Düşünün ki bir şirket yıl içerisinde üç kez büyüme beklentisini yukarı revize ediyor. Son çeyrekte gelirini tam %138 arttırıyor, düzeltilmiş hisse başı kârını ise 6 katına yükseltiyor. Ama bütün bunlar olurken şirketin hissesi zirveden tam %54 düşüyor. Bugün Amerikan borsasında işlem gören Bloom Energy'yi inceleyeceğiz. Yapay zeka yatırımları dediğimizde akla hep çipler geliyor ama bu veri merkezl"
   },
   {
    "ad": "gemini_parca",
    "durum": "basarili",
-   "karakter": 18551,
+   "karakter": 18562,
    "turkce": true,
-   "sure_sn": 615.6,
-   "not": "gemini-3.8-flash: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in dem; gemini-3.8-flash: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in dem; gemini-3.8-flash: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high dem",
+   "sure_sn": 591.3,
+   "not": "gemini-3.8-flash: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in dem",
    "onizleme": "Düşünün ki bir şirket yıl içerisinde üç kez büyüme beklentisini yukarı revize ediyor. Son çeyrekte gelirini tam %138 arttırıyor. Düzeltilmiş hisse başı kârını ise 6 katına yükseltiyor. Ama bütün bunlar olurken şirketin hissesi zirveden tam %54 düşüyor. Bugün Amerikan borsasında işlem gören Bloom Energy'yi inceleyeceğiz. Yapay zeka yatırımları dediğimizde akla hep çipler geliyor ama bu veri merkezl",
    "parcalar": [
     {
@@ -36,15 +36,15 @@
     {
      "bas": 600,
      "bit": 1200,
-     "model": "gemini-3-flash-preview",
-     "karakter": 8793,
+     "model": "gemini-3.8-flash",
+     "karakter": 8806,
      "bitis": "STOP"
     },
     {
      "bas": 1200,
      "bit": 1239,
-     "model": "gemini-flash-latest",
-     "karakter": 678,
+     "model": "gemini-3.8-flash",
+     "karakter": 676,
      "bitis": "STOP"
     }
    ]
@@ -63,7 +63,7 @@
    "durum": "hata",
    "karakter": 0,
    "turkce": false,
-   "sure_sn": 1.1,
+   "sure_sn": 1.0,
    "not": "] UcmfC0qxp-g: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n",
    "onizleme": ""
   },
@@ -90,8 +90,8 @@
    "durum": "hata",
    "karakter": 0,
    "turkce": false,
-   "sure_sn": 32.1,
-   "not": "model=glm-4.6v-flash HTTP 400 {\"error\":{\"code\":\"1210\",\"message\":\"图片输入格式/解析错误\"}}",
+   "sure_sn": 0.7,
+   "not": "model=glm-4.6v-flash HTTP 429 {\"error\":{\"code\":\"1305\",\"message\":\"The service may be temporarily overloaded, please try again later\"}}",
    "onizleme": ""
   },
   {
@@ -246,6 +246,11 @@
     "tarih": "2026-12-04T15:53:01.184804+00:00",
     "durum": "basarili",
     "karakter": 18531
+   },
+   {
+    "tarih": "2026-12-05T16:19:03.292640+00:00",
+    "durum": "basarili",
+    "karakter": 18454
    }
   ],
   "gemini_parca": [
@@ -358,6 +363,11 @@
     "tarih": "2026-12-04T15:53:01.184804+00:00",
     "durum": "basarili",
     "karakter": 18551
+   },
+   {
+    "tarih": "2026-12-05T16:19:03.292640+00:00",
+    "durum": "basarili",
+    "karakter": 18562
    }
   ],
   "ytdlp_altyazi": [
@@ -468,6 +478,11 @@
    },
    {
     "tarih": "2026-12-04T15:53:01.184804+00:00",
+    "durum": "hata",
+    "karakter": 0
+   },
+   {
+    "tarih": "2026-12-05T16:19:03.292640+00:00",
     "durum": "hata",
     "karakter": 0
    }
@@ -582,6 +597,11 @@
     "tarih": "2026-12-04T15:53:01.184804+00:00",
     "durum": "hata",
     "karakter": 0
+   },
+   {
+    "tarih": "2026-12-05T16:19:03.292640+00:00",
+    "durum": "hata",
+    "karakter": 0
    }
   ],
   "qwen_url": [
@@ -692,6 +712,11 @@
    },
    {
     "tarih": "2026-12-04T15:53:01.184804+00:00",
+    "durum": "anahtar_yok",
+    "karakter": 0
+   },
+   {
+    "tarih": "2026-12-05T16:19:03.292640+00:00",
     "durum": "anahtar_yok",
     "karakter": 0
    }
@@ -806,6 +831,11 @@
     "tarih": "2026-12-04T15:53:01.184804+00:00",
     "durum": "anahtar_yok",
     "karakter": 0
+   },
+   {
+    "tarih": "2026-12-05T16:19:03.292640+00:00",
+    "durum": "anahtar_yok",
+    "karakter": 0
    }
   ],
   "glm_url": [
@@ -916,6 +946,11 @@
    },
    {
     "tarih": "2026-12-04T15:53:01.184804+00:00",
+    "durum": "hata",
+    "karakter": 0
+   },
+   {
+    "tarih": "2026-12-05T16:19:03.292640+00:00",
     "durum": "hata",
     "karakter": 0
    }
@@ -1030,6 +1065,11 @@
     "tarih": "2026-12-04T15:53:01.184804+00:00",
     "durum": "ses_yok",
     "karakter": 0
+   },
+   {
+    "tarih": "2026-12-05T16:19:03.292640+00:00",
+    "durum": "ses_yok",
+    "karakter": 0
    }
   ],
   "siliconflow_ses": [
@@ -1140,6 +1180,11 @@
    },
    {
     "tarih": "2026-12-04T15:53:01.184804+00:00",
+    "durum": "anahtar_yok",
+    "karakter": 0
+   },
+   {
+    "tarih": "2026-12-05T16:19:03.292640+00:00",
     "durum": "anahtar_yok",
     "karakter": 0
    }
@@ -1254,6 +1299,11 @@
     "tarih": "2026-12-04T15:53:01.184804+00:00",
     "durum": "anahtar_yok",
     "karakter": 0
+   },
+   {
+    "tarih": "2026-12-05T16:19:03.292640+00:00",
+    "durum": "anahtar_yok",
+    "karakter": 0
    }
   ],
   "deepseek": [
@@ -1364,6 +1414,11 @@
    },
    {
     "tarih": "2026-12-04T15:53:01.184804+00:00",
+    "durum": "uygulanamaz",
+    "karakter": 0
+   },
+   {
+    "tarih": "2026-12-05T16:19:03.292640+00:00",
     "durum": "uygulanamaz",
     "karakter": 0
    }
