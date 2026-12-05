@@ -1,6 +1,6 @@
 {
  "surum": "1.0",
- "uretim_zamani_utc": "2026-12-04T15:24:13.986416+00:00",
+ "uretim_zamani_utc": "2026-12-05T18:54:47.934446+00:00",
  "kisiler": {
   "Yaşar Erdinç": {
    "islenenler": [
@@ -783,6 +783,35 @@
      "bahsedilen_hisseler": [],
      "konusmaci_dogrulandi": true,
      "yaklasik_tarih": ""
+    },
+    {
+     "video_id": "6Y_Bqb1oaks",
+     "baslik": "YATIRIMCI TEKNİK ANALİZ SORGULANIYOR:  Yaşar ERDİNÇ",
+     "kanal": "FİNANSIN ŞİFRELERİ",
+     "yayin_tarihi": "2025-12-13T07:38:56Z",
+     "url": "https://www.youtube.com/watch?v=6Y_Bqb1oaks",
+     "sure_dk": 5.5,
+     "islenme_utc": "2026-12-05T18:55:55.233738+00:00",
+     "kaynak": "gemini:gemini-3.8-flash",
+     "ilkeler": [
+      "Borsada kaybettiren asıl unsur teknik bilgi eksikliği değil, yönetilemeyen yatırımcı psikolojisidir.",
+      "Kusursuz al-sat sinyali veren sihirli bir teknik formül arayışı yerine zihinsel disiplin ve sabır geliştirilmelidir.",
+      "Kaybetmeme korkusuna odaklanarak yarışmak enerjiyi tüketir; yatırımcı bitiş çizgisine ve hedefine odaklanmalıdır.",
+      "İlk işlemlerdeki tesadüfi kârların yarattığı aşırı özgüven tuzağına düşülmemelidir.",
+      "Kalabalığın oluşturduğu FOMO (trene binme arzusu) veya panik havasına kapılarak tepeye yakın alıp dipte satmaktan kaçınılmalıdır.",
+      "Portföyünüz zarar görürken ve herkes panikle satarken plana sadık kalarak soğukkanlılığı korumak gerekir.",
+      "En iyi strateji genelgeçer olan değil, yatırımcının kendi karakteri, risk toleransı ve sabır seviyesiyle örtüşen stratejidir.",
+      "Başarılı yatırımcılık bir teknik analiz uzmanlığından çok korku, açgözlülük ve sabırsızlığı yönetme (öz yönetim) sanatıdır."
+     ],
+     "ozet": [
+      "Piyasada başarısızlığın ana sebebi grafik ve teknik analiz eksikliğinden ziyade yatırımcının kendi bilinçaltı ve duygusal tepkileridir.",
+      "Yatırımcılar genellikle kalabalığın hissiyatına uyarak tepeden alma ve panikle dipte satma kısır döngüsüne girerler.",
+      "Piyasadaki asıl mucizevi formül göstergelerde değil; disiplin, sabır ve kriz anında sakin kalabilme iradesindedir.",
+      "Kişinin kendi psikolojisine ve sınırlarına uymayan hiçbir yatırım planı uzun vadede başarılı olamaz."
+     ],
+     "bahsedilen_hisseler": [],
+     "konusmaci_dogrulandi": false,
+     "yaklasik_tarih": "2024"
     }
    ],
    "hatali": {
@@ -952,7 +981,7 @@
     }
    ],
    "aday_guncelleme_utc": "2026-11-29T18:57:29.088358+00:00",
-   "kalan_aday": 1,
+   "kalan_aday": 0,
    "not": "Rahmetli; arşiv videoları (ders, seminer, röportaj). Yöntemleri öğrenilir; eski tarihli hisse görüşleri güncel tavsiye sayılmaz.",
    "hata": null
   }
