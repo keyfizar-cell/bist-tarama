@@ -13,6 +13,7 @@ description: KeyfiZar YouTube içerik kuralları (marka yazımı, 3 marka katman
 
 ## Verimlilik (Alpay kararı 24.11.2026)
 - Hazır şablonu kullan (`icerik-uretim/sablonlar/`, `stiller.md` şablon sütunu); yeni keşif yalnız yeni stilde.
+- Opuscar Canvas2D filmleri (stil 10, 59, 60, 66, 110; short ve yatay): `icerik-uretim/sablonlar/opuscar-canvas/` — `README.md` akışı (XTTS → `hazirla.py` → render → `bitir.py` → `kalite_kontrol.py`) ve öğrenilen dersleri (yıllar seste yazıyla, telaffuz hataları, kontrolün beklenen ✗'leri) içerir; önce o okunur.
 - Uzun işler (seslendirme, render, indirme) arka planda tek bitiş bildirimiyle beklenir; satır satır izleme yok.
 - Kontrol: video başına bir temas kâğıdı (contact sheet) + Whisper denetimi; kareleri tek tek inceleme yalnız sorun çıkarsa.
 - Render + ses + filigran tek komut: `python icerik-uretim/araclar/bitir.py --video <render.mp4> --hedef videolar/NNN-ad [--ses mix.wav] [--imza 0] [--kapak kapak.jpg]`.
