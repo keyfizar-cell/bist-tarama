@@ -1,6 +1,6 @@
 {
  "surum": "1.1",
- "uretim_zamani_utc": "2026-11-29T15:36:54+00:00",
+ "uretim_zamani_utc": "2026-12-06T15:42:12+00:00",
  "hata": null,
  "hisseler": {
   "AHGAZ": {
@@ -620,7 +620,7 @@
      "pddd": 0.43
     }
    },
-   "guncelleme": "2026-11-29",
+   "guncelleme": "2026-12-06",
    "fk_bant": null,
    "pddd_bant": null
   },
@@ -670,7 +670,7 @@
      "pddd": 2.56
     }
    },
-   "guncelleme": "2026-11-29",
+   "guncelleme": "2026-12-06",
    "fk_bant": null,
    "pddd_bant": null
   },
@@ -909,7 +909,7 @@
      "pddd": 1.55
     }
    },
-   "guncelleme": "2026-11-29",
+   "guncelleme": "2026-12-06",
    "fk_bant": null,
    "pddd_bant": null
   },
@@ -1039,7 +1039,7 @@
      "pddd": 1.68
     }
    },
-   "guncelleme": "2026-11-29",
+   "guncelleme": "2026-12-06",
    "fk_bant": null,
    "pddd_bant": null
   },
@@ -1127,7 +1127,7 @@
      "pddd": 0.63
     }
    },
-   "guncelleme": "2026-11-29",
+   "guncelleme": "2026-12-06",
    "fk_bant": null,
    "pddd_bant": null
   },
@@ -1214,7 +1214,7 @@
      "pddd": 0.28
     }
    },
-   "guncelleme": "2026-11-29",
+   "guncelleme": "2026-12-06",
    "fk_bant": null,
    "pddd_bant": null
   },
@@ -1450,7 +1450,7 @@
      "pddd": 1.55
     }
    },
-   "guncelleme": "2026-11-29",
+   "guncelleme": "2026-12-06",
    "fk_bant": null,
    "pddd_bant": null
   },
@@ -2140,7 +2140,7 @@
      "pddd": 2.55
     }
    },
-   "guncelleme": "2026-11-29",
+   "guncelleme": "2026-12-06",
    "fk_bant": null,
    "pddd_bant": null
   },
@@ -2741,7 +2741,7 @@
      "pddd": 1.62
     }
    },
-   "guncelleme": "2026-11-29",
+   "guncelleme": "2026-12-06",
    "fk_bant": null,
    "pddd_bant": null
   },
@@ -3377,6 +3377,120 @@
     "max": 1.05,
     "n": 5
    }
+  },
+  "EKGYO": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 5.67,
+     "pddd": 0.51
+    },
+    "2022": {
+     "fk": 25.18,
+     "pddd": 0.53
+    },
+    "2023": {
+     "fk": null,
+     "pddd": 0.31
+    },
+    "2024": {
+     "fk": 3.09,
+     "pddd": 0.41
+    },
+    "2025": {
+     "fk": 13.06,
+     "pddd": 0.48
+    }
+   },
+   "guncelleme": "2026-12-06",
+   "fk_bant": {
+    "min": 3.09,
+    "ortanca": 9.37,
+    "max": 25.18,
+    "n": 4
+   },
+   "pddd_bant": {
+    "min": 0.31,
+    "ortanca": 0.48,
+    "max": 0.53,
+    "n": 5
+   }
+  },
+  "ISCTR": {
+   "grup": "UFRS",
+   "yillar": {
+    "2021": {
+     "fk": 2.4,
+     "pddd": 0.37
+    },
+    "2022": {
+     "fk": 2.08,
+     "pddd": 0.67
+    },
+    "2023": {
+     "fk": 3.23,
+     "pddd": 0.87
+    },
+    "2024": {
+     "fk": 7.44,
+     "pddd": 1.06
+    },
+    "2025": {
+     "fk": 5.22,
+     "pddd": 0.82
+    }
+   },
+   "guncelleme": "2026-12-06",
+   "fk_bant": {
+    "min": 2.08,
+    "ortanca": 3.23,
+    "max": 7.44,
+    "n": 5
+   },
+   "pddd_bant": {
+    "min": 0.37,
+    "ortanca": 0.82,
+    "max": 1.06,
+    "n": 5
+   }
+  },
+  "KRDMD": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 2.73,
+     "pddd": 1.06
+    },
+    "2022": {
+     "fk": 18.51,
+     "pddd": 0.56
+    },
+    "2023": {
+     "fk": 11.81,
+     "pddd": 0.51
+    },
+    "2024": {
+     "fk": null,
+     "pddd": 0.46
+    },
+    "2025": {
+     "fk": null,
+     "pddd": 0.27
+    }
+   },
+   "guncelleme": "2026-12-06",
+   "fk_bant": {
+    "min": 2.73,
+    "ortanca": 11.81,
+    "max": 18.51,
+    "n": 3
+   },
+   "pddd_bant": {
+    "min": 0.27,
+    "ortanca": 0.51,
+    "max": 1.06,
+    "n": 5
+   }
   }
  },
  "not": "Yıl sonu PD / yıllık net kâr ve özkaynak (İş Yatırım). 2023+ TMS 29: eski yıllarla kıyas sınırlı.",
@@ -3387,6 +3501,6 @@
   2024,
   2025
  ],
- "basari": 88,
+ "basari": 91,
  "hata_sayisi": 0
 }
