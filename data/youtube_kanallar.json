@@ -273,7 +273,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-05T18:54:47.871311+00:00"
+      "son_kontrol_utc": "2026-12-06T18:59:29.451674+00:00"
     },
     "@cybist": {
       "ad": "@cybist",
@@ -282,8 +282,80 @@
       "channel_id": "UCf-58-J8D5eXmEpSdyZ0XJA",
       "kanal_adi": "Çağkan Yapıcı",
       "hata": null,
-      "son_basarili_utc": "2026-12-05T18:54:19.172704+00:00",
+      "son_basarili_utc": "2026-12-06T18:55:58.188379+00:00",
       "videolar": [
+        {
+          "video_id": "a5hM0DraWTk",
+          "baslik": "Buffett'tan ne öğrenmeliyiz? | Bitcoin'de sert düşüş | Haftalık Borsa Haberleri",
+          "yayin_tarihi": "2026-12-06T06:30:25+00:00",
+          "url": "https://www.youtube.com/watch?v=a5hM0DraWTk",
+          "kanal_adi": "Çağkan Yapıcı",
+          "sure_dk": 51.1,
+          "canli": false,
+          "ana_mesaj": "Warren Buffett'ın hendek, yüksek sermaye getirisi ve dürüst yönetim ilkelerine dayanan yatırım felsefesini benimsemek, yapay zekanın iş modellerini kökten sarstığı ve piyasa belirsizliklerinin arttığı dönemlerde en güvenli yoldur.",
+          "ozet": [
+            "Warren Buffett ve Charlie Munger'ın ortaklık tecrübesinden yola çıkılarak kaldıraçlı işlemlerin tehlikelerine ve nakit akışı ile sermaye tahsisinin önemine değinilmiştir.",
+            "Bir şirkette yüksek brüt kâr marjı, güçlü fiyatlama gücü, yüksek sermaye getirisi (ROIC), düşük yatırım harcaması (CAPEX) ve dürüst yönetim yapısının kritik olduğu vurgulanmıştır.",
+            "Yapay zekanın matematiksel problemleri ve şifreleme sistemlerini çözme ihtimalinin Bitcoin ve genel finansal güvenlik üzerinde yarattığı siber tehditler tartışılmıştır.",
+            "Borsa İstanbul'da devre kesici bildirim kuralının yüzde 5 yükselişleri de kapsayacak şekilde değiştiği ve Polisan Holding'de gün içinde beş kez devre kesici çalıştığı belirtilmiştir.",
+            "Polisan Holding'in liman satışı onayının ardından 25,27 TL çağrı fiyatı oluştuğu, liman dönüşümünün uzun vadede şirkete değer katacağı ifade edilmiştir.",
+            "AVM ciro endeksinde reel daralma gözlense de kira çarpanlarının ev yatırımlarına kıyasla halen ucuz kaldığı ve temettü dağıtan AVM GYO'larının öne çıktığı aktarılmıştır.",
+            "Tüpraş ürün marjlarının tarihsel ortalamaların üzerinde seyrettiği; Efes ve Tuborg cephesinde ise bira sektöründeki daralmaya rağmen Tuborg'un pazar payı kazandığı açıklanmıştır.",
+            "Orzax İlaç'ın halka arz raporunda yer almayan yeni ürün onaylarının şirkete ek ciro sağlayacağı, Panelsan tarafında ise panel PMI verisinin tarihi diplere indiği bildirilmiştir."
+          ],
+          "bahsedilen_hisseler": [
+            {
+              "kod": "BTC",
+              "ne_dedi": "Yapay zekanın şifreleme yöntemlerini kırma endişesiyle son bir haftada 45.000 dolar seviyelerine sert düşüş yaşadığı ve nakit akışı üretmediği için tercih edilmediği belirtilmiştir."
+            },
+            {
+              "kod": "POLHO",
+              "ne_dedi": "Corex'e liman devri onaylanarak karar öncesi yatırımcılar için 25,27 TL çağrı fiyatı oluştuğu ve liman operasyonunun en az 1 yıl vadede şirkete değer katmasının beklendiği ifade edilmiştir."
+            },
+            {
+              "kod": "TUPRS",
+              "ne_dedi": "Motorin marjlarının yatay-hafif yukarı, jet yakıtının ise hafif aşağı yönlü olmasına rağmen marjların geçmişe göre yüksek seyrettiği ve kârlılığın güçlü devam ettiği söylenmiştir."
+            },
+            {
+              "kod": "TBORG",
+              "ne_dedi": "Bira sektöründe ilk 9 ayda yaşanan yüzde 10'luk genel daralmaya rağmen Anadolu Efes'e kıyasla pazar payı kazanmaya devam ettiği vurgulanmıştır."
+            },
+            {
+              "kod": "AEFES",
+              "ne_dedi": "Üçüncü çeyrekte yurt içi bira pazarındaki daralma ve hacim kaybının şirketin satışlarını sert şekilde baskıladığı ifade edilmiştir."
+            },
+            {
+              "kod": "ORZAX",
+              "ne_dedi": "Tarım Bakanlığı'ndan onaylanan ve fiyat tespit raporunda bulunmayan yeni ürünlerin ciroya yüzde 10 katkı yapması beklendiğinden şirketin beklentilerin üzerinde performans gösterebileceği belirtilmiştir."
+            },
+            {
+              "kod": "PNLSN",
+              "ne_dedi": "Ekim ayı panel PMI endeksinin 22,84 ile tarihi dip seviyeye gerilemesi nedeniyle sektörün kötü bir dönem geçirdiği ve toparlanma için inşaat sektörünün canlanması gerektiği aktarılmıştır."
+            },
+            {
+              "kod": "KRONT",
+              "ne_dedi": "Yapay zeka ve kuantum gelişmeleriyle birlikte artacak siber güvenlik riskleri karşısında hizmet sağlayıcı şirketlerin olumlu ayrışabileceği değerlendirilmiştir."
+            },
+            {
+              "kod": "TCELL",
+              "ne_dedi": "Cirosunun yaklaşık yüzde 25'ini sürekli altyapı yatırım harcamalarına (CAPEX) aktarmak zorunda olduğu için nakit üretme gücünün sınırlandığı örnek olarak verilmiştir."
+            },
+            {
+              "kod": "TTKOM",
+              "ne_dedi": "Yüksek yatırım harcaması ihtiyacı nedeniyle serbest nakit akışı üretmekte zorlanan iş modellerine örnek olarak gösterilmiştir."
+            }
+          ],
+          "konusmacinin_riskleri": [
+            "Yapay zekanın ilerlemesiyle şifreleme sistemlerinin çözülmesi ve finansal sistemlerde, bankalarda veya kripto varlıklarda kontrol edilemez siber güvenlik krizlerinin yaşanması riski.",
+            "Yapay zekanın hızla gelişmesi sonucu yazılım şirketleri ve avukatlık gibi beyaz yakalı mesleklerin varlığının ve iş modellerinin tehlikeye girmesi riski.",
+            "Kaldıraçlı ve borçlu pozisyon taşımanın beklenmedik piyasa düşüşlerinde sermayeyi sıfırlama riski.",
+            "Şirket patronunun kötü niyetli olması durumunda kazanılan kârın azınlık hissedarlara aktarılmaması riski.",
+            "AVM kiracılarının reel ciro daralması yaşaması nedeniyle AVM işletmecilerinin kira artışı yapmakta zorlanması riski."
+          ],
+          "icerik_turu": "piyasa_yorumu",
+          "transkript_kaynagi": "gemini:gemini-3.8-flash",
+          "islendi_utc": "2026-12-06T18:55:58.188356+00:00"
+        },
         {
           "video_id": "xt7rm5VuDUY",
           "baslik": "Hisse analizinde yapay zeka nasıl kullanılır? | Konuk: @borsadabibasina",
@@ -998,7 +1070,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 1,
       "son7_uzun_video": 3,
-      "son_kontrol_utc": "2026-12-05T18:54:47.871340+00:00"
+      "son_kontrol_utc": "2026-12-06T18:59:29.451716+00:00"
     },
     "@AhmetBeyefendi": {
       "ad": "@AhmetBeyefendi",
@@ -1081,7 +1153,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-05T18:54:47.871345+00:00"
+      "son_kontrol_utc": "2026-12-06T18:59:29.451724+00:00"
     },
     "@birhissebiranalizunverdoktrini": {
       "ad": "@birhissebiranalizunverdoktrini",
@@ -1210,7 +1282,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-05T18:54:47.871350+00:00"
+      "son_kontrol_utc": "2026-12-06T18:59:29.451730+00:00"
     },
     "@cevikfinance": {
       "ad": "@cevikfinance",
@@ -1346,116 +1418,6 @@
           "icerik_turu": "piyasa_yorumu",
           "transkript_kaynagi": "gemini:gemini-3-flash-preview",
           "islendi_utc": "2026-11-25T15:38:06.989215+00:00"
-        },
-        {
-          "video_id": "roWb2Fj2EVM",
-          "baslik": "Son 6 Yılın En Büyük Düşüşü - Piyasa Analizi",
-          "yayin_tarihi": "2026-11-06T17:55:00+00:00",
-          "url": "https://www.youtube.com/watch?v=roWb2Fj2EVM",
-          "kanal_adi": "Cuma Cevik",
-          "sure_dk": 26.1,
-          "canli": false,
-          "ana_mesaj": "ABD borsalarındaki sert düşüşün ardından bir tepki yükselişi beklense de, İran savaşı riski ve yapay zeka yasakları gibi siyasi belirsizlikler nedeniyle piyasaların ayı piyasasına girme ihtimali yüksektir.",
-          "ozet": [
-            "ABD borsalarında teknoloji hisseleri öncülüğünde Nasdaq'ın %7, S&P 500'ün %5'e yakın düştüğü tarihi bir satış dalgası yaşandı.",
-            "Düşüşün temel nedenleri arasında İran'a saldırı ihtimali ve Demokratların yapay zekayı yasaklama söylemleri yer alıyor.",
-            "Nasdaq 100 endeksinin 25.000 seviyesini kaybetmesi durumunda resmen ayı piyasasına girileceği öngörülüyor.",
-            "Trump'ın yapay zekayı desteklemesi ile Demokratların yasakçı tavrı arasındaki siyasi çekişmenin piyasada dalgalanma yaratması bekleniyor.",
-            "Cumhuriyetçilerin hem Meclis hem Senato'yu kazanmasının tarihsel olarak borsa performansı için olumsuz bir senaryo olduğu belirtiliyor.",
-            "VIX endeksindeki %70'lik sıçrama, piyasadaki korkunun ve satışın büyüklüğünü kanıtlıyor.",
-            "Yarı iletken ve nükleer enerji hisselerinde aşırı satış sonrası uzun vade için kademeli alım fırsatları oluştuğu düşünülüyor."
-          ],
-          "bahsedilen_hisseler": [
-            {
-              "kod": "NAS100",
-              "ne_dedi": "%7'den fazla düşerek 26.000 seviyesindeki desteğe geriledi, 25.000 altına inerse ayı piyasası başlar."
-            },
-            {
-              "kod": "SPX500",
-              "ne_dedi": "%4,90 oranında sert bir düşüş yaşadı ve 200 günlük hareketli ortalamada tutunmaya çalışıyor."
-            },
-            {
-              "kod": "APP",
-              "ne_dedi": "Reklam teknolojileri temasında düşüşe rağmen yeşil kalan tek hisse oldu."
-            },
-            {
-              "kod": "BRN1",
-              "ne_dedi": "İran riskiyle %1-2 yükseldi, olası bir saldırıda 150 dolara kadar fırlayabilir."
-            },
-            {
-              "kod": "GOLD",
-              "ne_dedi": "3.900-4.000 dolar aralığındaki destek bölgesinde tutunmaya çalışıyor."
-            },
-            {
-              "kod": "RTY",
-              "ne_dedi": "Seçim öncesi kırdığı düşen trendin altına tekrar sarkarak görünümü bozdu."
-            },
-            {
-              "kod": "US30",
-              "ne_dedi": "Sert düşüşe rağmen hala 200 günlük hareketli ortalamanın üzerinde kalmaya çalışıyor."
-            },
-            {
-              "kod": "VIX",
-              "ne_dedi": "Tek günde %70 sıçrayarak tarihindeki en büyük hareketlerden birini yaptı."
-            },
-            {
-              "kod": "NVDA",
-              "ne_dedi": "305 milyon adetlik devasa bir hacimle sert satıldı, uzun vade için alım fırsatı olarak görülüyor."
-            },
-            {
-              "kod": "TSM",
-              "ne_dedi": "Aşırı satış bölgesinde olduğu ve uzun vadeli yatırımcılar için uygun seviyelerde bulunduğu belirtildi."
-            },
-            {
-              "kod": "ASML",
-              "ne_dedi": "Uzun vadeli bakanlar için güzel alım fırsatları sunduğu ifade edildi."
-            },
-            {
-              "kod": "VST",
-              "ne_dedi": "İyi bilanço sonrası nükleer enerji tarafında pozitif ayrışarak yükselişini sürdürüyor."
-            },
-            {
-              "kod": "VRT",
-              "ne_dedi": "200 dolar altındaki seviyeleriyle aşırı satış bölgesinde ve alım için takip ediliyor."
-            },
-            {
-              "kod": "OKLO",
-              "ne_dedi": "Nükleer enerji sektöründeki hareketlilikle birlikte yükseliş kaydeden hisseler arasında."
-            },
-            {
-              "kod": "GEV",
-              "ne_dedi": "Sert satış yiyen sağlam hisselerden biri olarak alım bölgelerine yakın seyrediyor."
-            },
-            {
-              "kod": "CRDO",
-              "ne_dedi": "Diğer teknoloji hisseleri gibi sert düşüş sonrası uygun seviyelere geriledi."
-            },
-            {
-              "kod": "CLS",
-              "ne_dedi": "Aşırı satış yiyen ve grafik olarak alım bölgelerinde olan hisseler arasında sayıldı."
-            },
-            {
-              "kod": "SNDK",
-              "ne_dedi": "Tüm hareketli ortalamaların altına sarkarak riskli ama alım bölgesi içinde bir görünüm sergiliyor."
-            },
-            {
-              "kod": "RKLB",
-              "ne_dedi": "Analistlerin hedef fiyatlarının altında kalarak uzun vade için takip edilen hisselerden."
-            },
-            {
-              "kod": "MRVL",
-              "ne_dedi": "Hareketli ortalamalardan uzaklaşarak tepki yükselişi potansiyeli taşıyan hisseler arasında."
-            }
-          ],
-          "konusmacinin_riskleri": [
-            "İran'a yönelik olası bir askeri operasyon ve taktik nükleer silah kullanımı riski.",
-            "Demokratların yapay zeka gelişimini ve veri merkezlerini yasaklama/kısıtlama ihtimali.",
-            "Cumhuriyetçilerin hem Meclis hem Senato'yu kontrol etmesinin borsa üzerindeki tarihsel baskısı.",
-            "Nasdaq'ın 25.000 seviyesini kaybederek kalıcı bir ayı piyasasına girmesi."
-          ],
-          "icerik_turu": "piyasa_yorumu",
-          "transkript_kaynagi": "gemini:gemini-3-flash-preview",
-          "islendi_utc": "2026-11-08T09:33:32.445627+00:00"
         }
       ],
       "bekleyenler": [],
@@ -1463,7 +1425,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-05T18:54:47.871357+00:00"
+      "son_kontrol_utc": "2026-12-06T18:59:29.451736+00:00"
     },
     "@DevrimAkyıl": {
       "ad": "@DevrimAkyıl",
@@ -1472,8 +1434,172 @@
       "channel_id": "UCDou5HvsE1AgL8yXzijbfxg",
       "kanal_adi": "Devrim Akyıl",
       "hata": null,
-      "son_basarili_utc": "2026-12-05T18:48:07.548576+00:00",
+      "son_basarili_utc": "2026-12-06T18:59:29.451632+00:00",
       "videolar": [
+        {
+          "video_id": "0c2FDoyfwCs",
+          "baslik": "Kaosta Tek Çare: Altın!",
+          "yayin_tarihi": "2026-12-06T12:00:34+00:00",
+          "url": "https://www.youtube.com/watch?v=0c2FDoyfwCs",
+          "kanal_adi": "Devrim Akyıl",
+          "sure_dk": 24.3,
+          "canli": false,
+          "ana_mesaj": "Küresel likidite genişlemesi, Çin'in fiziki talebi ve zayıflayan ABD istihdam verileri ışığında altın, gümüş ve platin gibi fiziki emtialarda dip seviyeler teyit edilmiş olup güçlü bir yükseliş trendi başlamıştır.",
+          "ozet": [
+            "Batı merkezli sıkılaşma anlatısına karşılık Çin'in faiz indirimleri ve teşviklerle likiditeyi artırması altın fiyatlarıyla yüksek korelasyon göstermektedir.",
+            "Hindistan'ın rekor fiziki gümüş ithalatı ve Comex ile Londra kasalarındaki fiziki stokların erimesi gümüş borçlanma faizlerini yükselterek yeni bir ralliyi tetiklemiştir.",
+            "Tarihsel döngüler ve S&P 500/Altın rasyoları, hisse senetlerine kıyasla kıymetli metallerin daha yüksek getiri potansiyeline işaret etmektedir.",
+            "ABD tarım dışı istihdam verisinin eksiye dönmesi ve geçmiş verilerin aşağı revize edilmesi, Fed'in faiz artırma alanını kapatmış ve stagflasyonist süreci hızlandırmıştır.",
+            "Ons altında 3.665 dolar, ons gümüşte ise 44,68 dolar seviyeleri üzerinde kalındığı sürece yukarı yönlü hareketin devamı beklenmektedir.",
+            "Emtia cephesinde platin ve doğal gazda güçlü dip oluşumları gözlenirken, brent petrolde yükselişlerin satış fırsatı olduğu öngörülmektedir."
+          ],
+          "bahsedilen_hisseler": [
+            {
+              "kod": "XAUUSD",
+              "ne_dedi": "3.665 dolar trend takip seviyesi üzerinde kaldığı sürece geri çekilmeler alış fırsatıdır ve kısa-orta vadede 4.168 dolar seviyesine doğru hareket beklenmektedir."
+            },
+            {
+              "kod": "XAGUSD",
+              "ne_dedi": "44,68 ve haftalıkta 45,71 dolar üzerinde yön yukarı olup kısa vadede 52-54 ve 60 dolar, uzun vadede ise 143 dolar potansiyel hedef olarak izlenmektedir."
+            },
+            {
+              "kod": "XAUXAG",
+              "ne_dedi": "83,67 seviyesi altında yönün aşağı olduğunu, haftalıkta 81,15 seviyesinin altına inilmesinin kıymetli metallerdeki yükselişi teyit edeceğini belirtti."
+            },
+            {
+              "kod": "XPTUSD",
+              "ne_dedi": "1.334 dolar üzerinde yönün yukarı olduğu, haftalıkta 1.385 ve 1.396 dolar dirençleri aşıldığında güçlü bir ralli başlayabileceği ifade edildi."
+            },
+            {
+              "kod": "PPLT",
+              "ne_dedi": "Fiziki platin hareketini değerlendirmek amacıyla fon üzerinden pozisyon açıldığını belirtti."
+            },
+            {
+              "kod": "WHEAT",
+              "ne_dedi": "600 dolar altında biriktirmeye devam ettiğini, 602 dolar üzerine atması durumunda orta vadeli güçlü eklemeler yapacağını bildirdi."
+            },
+            {
+              "kod": "BRENT",
+              "ne_dedi": "97 dolar altında kaldığı sürece yukarı yönlü tepkilerin satış (short) fırsatı olarak değerlendirileceğini söyledi."
+            },
+            {
+              "kod": "NATGAS",
+              "ne_dedi": "Günlükte 3,50 ve haftalıkta 3,39 dolar üzerinde kalındıkça geri çekilmelerin alış fırsatı sunduğu dip bölgesinde olunduğu belirtildi."
+            },
+            {
+              "kod": "UNG",
+              "ne_dedi": "Doğal gazdaki yükseliş beklentisi doğrultusunda fon ve alım (call) opsiyonları ile pozisyon taşındığını açıkladı."
+            },
+            {
+              "kod": "EURUSD",
+              "ne_dedi": "1,0789 seviyesi stop kabul edilerek yukarı yönlü trade planlandığı ve uzun vadede en az yüzde 10'luk yükseliş beklendiği ifade edildi."
+            },
+            {
+              "kod": "USDJPY",
+              "ne_dedi": "160,18 seviyesi üzerinde yukarı potansiyelin korunduğunu, bu seviyenin altına inilmesi halinde senaryonun aşağıya döneceğini söyledi."
+            },
+            {
+              "kod": "US10Y",
+              "ne_dedi": "4,96 ve 4,93 seviyeleri üzerinde kaldığı sürece faizlerin yukarı eğilimde kalabileceğini, bu seviyelerin altına sarkması durumunda borsalarda düşüş eşliğinde faizlerin de gerileyeceğini belirtti."
+            }
+          ],
+          "konusmacinin_riskleri": [
+            "Teknik seviyelerde aşağı yönlü yeni dip (lower low) sarkmaları veya küçük ihlaller yaşanma ihtimali.",
+            "Fed faiz kararı ve açıklamaları öncesinde direnç bölgelerinde kısa vadeli dalgalanma ve kararsızlık riski.",
+            "Doğal gaz piyasasının aşırı oynak yapısı nedeniyle kısa vadeli işlemlerde kaldıraç kaynaklı yüksek risk taşıması."
+          ],
+          "icerik_turu": "piyasa_yorumu",
+          "transkript_kaynagi": "gemini:gemini-3.8-flash",
+          "islendi_utc": "2026-12-06T18:53:52.259152+00:00"
+        },
+        {
+          "video_id": "Yyl4rqjLHZI",
+          "baslik": "Bitcoin? Nvidia? Al Birini Vur Ötekine!",
+          "yayin_tarihi": "2026-12-06T08:00:37+00:00",
+          "url": "https://www.youtube.com/watch?v=Yyl4rqjLHZI",
+          "kanal_adi": "Devrim Akyıl",
+          "sure_dk": 26.9,
+          "canli": false,
+          "ana_mesaj": "ABD borsaları ve kripto paralarda aşırı fiyatlamaların ardından sert düşüşlerin devam edeceği ve yatırımcıların temkinli olması gerektiği savunulmaktadır.",
+          "ozet": [
+            "Bitcoin ve Nvidia gibi aşırı pazarlanan ürünlerdeki risklere ve 'Ponzi' benzeri fiyat hareketlerine dikkat çekilmektedir.",
+            "Nasdaq endeksinde önümüzdeki 1-1,5 yıl içinde daha dramatik düşüş senaryolarının yaşanabileceği öngörülmektedir.",
+            "Fed'in faiz artırımları konusunda eskisi kadar sert olamayacağı, borç yükü nedeniyle parasal genişlemeye mecbur kalacağı iddia edilmektedir.",
+            "Nvidia'nın muhasebe skandalları ve yasaklara rağmen Çin'e çip satışı gibi etik ve yasal sorunları olduğu öne sürülmektedir.",
+            "Çin endeksli varlıkların (KWEB, Alibaba) uzun vadede toparlanma potansiyeli taşıdığı ve risklerin daha düşük olduğu belirtilmektedir.",
+            "Bazı sağlık ve tüketim hisselerinin (Novo Nordisk, Nike) teknoloji hisselerine göre daha ucuz kaldığı ifade edilmektedir.",
+            "Bitcoin'in 5 dalgalık yükseliş döngüsünü tamamladığı ve 39.000 dolar seviyelerinin kritik destek olduğu vurgulanmaktadır."
+          ],
+          "bahsedilen_hisseler": [
+            {
+              "kod": "BTC",
+              "ne_dedi": "48.500 doların üzerine çıkmadığı sürece al sinyali üretmediği, 39.000 ve 27.000 dolar seviyelerinin destek olabileceği belirtiliyor."
+            },
+            {
+              "kod": "NASDAQ",
+              "ne_dedi": "26.873 seviyesi trend takip seviyesi olarak veriliyor ve aşağı yönlü potansiyelin devam ettiği söyleniyor."
+            },
+            {
+              "kod": "NVDA",
+              "ne_dedi": "148 dolar altında kaldığı sürece yönün aşağı olduğu ve şirketin muhasebe skandalları ile anıldığı iddia ediliyor."
+            },
+            {
+              "kod": "SPACEX",
+              "ne_dedi": "138 dolar altında aşağı yönlü trade edilebileceği ve varlığın aşırı değerli olduğu belirtiliyor."
+            },
+            {
+              "kod": "ANTHROPIC",
+              "ne_dedi": "117 dolar üzerinde kaldığı sürece bir miktar daha yukarı itilmeye çalışılabileceği söyleniyor."
+            },
+            {
+              "kod": "COREWEAVE",
+              "ne_dedi": "45 dolar altında dramatik senaryoların fiyatlanabileceği ve riskli bir şirket olduğu ifade ediliyor."
+            },
+            {
+              "kod": "PSQ",
+              "ne_dedi": "27,91 dolar seviyesi takip edilerek Nasdaq düşüşüne karşı korunma amaçlı kullanılabileceği belirtiliyor."
+            },
+            {
+              "kod": "MOSAIC",
+              "ne_dedi": "20,50 dolar üzerinde kaldığı sürece kısa vadede yukarı yönlü takip edileceği söyleniyor."
+            },
+            {
+              "kod": "ORACLE",
+              "ne_dedi": "106 dolar altında yönün aşağı olduğu ve CDS'lerinin rekor seviyeye çıktığı vurgulanıyor."
+            },
+            {
+              "kod": "KWEB",
+              "ne_dedi": "22 dolar üzerine atabilirse al sinyali üreteceği, Çin'in toparlanacağı beklentisiyle takip edildiği belirtiliyor."
+            },
+            {
+              "kod": "ALIBABA",
+              "ne_dedi": "89,50 dolar üzerine çıkabilirse yönün yukarı döneceği, uzun vadede kazandırabileceği ifade ediliyor."
+            },
+            {
+              "kod": "NOVO NORDISK",
+              "ne_dedi": "39,88 dolar trend takip seviyesi olarak veriliyor ve diğer hisselere göre ucuz kaldığı düşünülüyor."
+            },
+            {
+              "kod": "NIKE",
+              "ne_dedi": "35,90 dolar üzerinde kapanışların al sinyali üreteceği, şu an için ucuz olduğu belirtiliyor."
+            },
+            {
+              "kod": "PFIZER",
+              "ne_dedi": "28,90 dolar seviyesi takip ediliyor; bu seviye üzerinde pozitif, altında negatif olunduğu söyleniyor."
+            },
+            {
+              "kod": "MSTR",
+              "ne_dedi": "Şirketin Bitcoin stratejisi eleştiriliyor ve zirvesinden %88'lik düşüş yaşadığına dikkat çekiliyor."
+            }
+          ],
+          "konusmacinin_riskleri": [
+            "Kripto paralardaki kriptografi güvenliğiyle ilgili yayımlanan bildirinin yarattığı panik ve sistemik riskler.",
+            "ABD ekonomisindeki borç yükünün sürdürülemezliği ve enflasyonla mücadeledeki samimiyetsizlik."
+          ],
+          "icerik_turu": "piyasa_yorumu",
+          "transkript_kaynagi": "gemini:gemini-3-flash-preview",
+          "islendi_utc": "2026-12-06T18:59:29.451610+00:00"
+        },
         {
           "video_id": "PjA2tZnISRY",
           "baslik": "Serbest Düşüş!",
@@ -2358,9 +2484,9 @@
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 1,
+      "aday_sayisi": 2,
       "son7_uzun_video": 3,
-      "son_kontrol_utc": "2026-12-05T18:54:47.871381+00:00"
+      "son_kontrol_utc": "2026-12-06T18:59:29.451790+00:00"
     },
     "@DrSerkanUnal": {
       "ad": "@DrSerkanUnal",
@@ -2376,7 +2502,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-05T18:54:47.871383+00:00"
+      "son_kontrol_utc": "2026-12-06T18:59:29.451793+00:00"
     },
     "@dragonomiYT": {
       "ad": "@dragonomiYT",
@@ -2392,7 +2518,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-05T18:54:47.871385+00:00"
+      "son_kontrol_utc": "2026-12-06T18:59:29.451797+00:00"
     },
     "@efeutkaner": {
       "ad": "@efeutkaner",
@@ -2817,7 +2943,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-05T18:54:47.871402+00:00"
+      "son_kontrol_utc": "2026-12-06T18:59:29.451820+00:00"
     },
     "@erdemkaynar": {
       "ad": "@erdemkaynar",
@@ -2983,7 +3109,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-05T18:54:47.871409+00:00"
+      "son_kontrol_utc": "2026-12-06T18:59:29.451837+00:00"
     },
     "@ErkanÖz-i5m": {
       "ad": "@ErkanÖz-i5m",
@@ -3181,79 +3307,14 @@
           "icerik_turu": "piyasa_yorumu",
           "transkript_kaynagi": "gemini:gemini-3-flash-preview",
           "islendi_utc": "2026-11-15T17:22:26.345929+00:00"
-        },
-        {
-          "video_id": "MS1E66GcqOo",
-          "baslik": "Seçimin Maliyeti 4.5 Trilyon Dolar!",
-          "yayin_tarihi": "2026-11-06T17:00:07+00:00",
-          "url": "https://www.youtube.com/watch?v=MS1E66GcqOo",
-          "kanal_adi": "Erkan Öz",
-          "sure_dk": 18.0,
-          "canli": false,
-          "ana_mesaj": "ABD ara seçimleri ve İran ile olası savaş riskinin piyasalarda yarattığı belirsizlik ve sert düşüşlerin ardından gelebilecek senaryoların değerlendirilmesi.",
-          "ozet": [
-            "ABD ara seçimleri sonrası küresel piyasalarda yaklaşık 4,3 ile 4,5 trilyon dolarlık bir değer kaybı yaşandı.",
-            "Demokratların yapay zeka ve veri merkezi yatırımlarına karşı çıkabileceği endişesi teknoloji hisselerinde sert satışlara neden oldu.",
-            "InvestingPro platformu üzerinden ucuz kalmış hisselerin tespit edilme yöntemleri ve güncel kampanya bilgileri paylaşıldı.",
-            "İran'ın nükleer tesislerine yönelik olası bir ABD/İsrail operasyonu ve bunun petrol fiyatları üzerindeki etkileri tartışıldı.",
-            "1942'den beri her ara seçim sonrası S&P 500 endeksinin bir yıl içinde %10 ile %15 yükseldiği istatistiği hatırlatıldı.",
-            "Altın, gümüş ve Bitcoin'de kritik ortalamaların altına sarkılmasıyla yatırımcıların daha defansif kalması gerektiği vurgulandı.",
-            "Nvidia hissesinin 200 günlük ortalamasının altına inerek trendini kaybettiği teknik olarak analiz edildi."
-          ],
-          "bahsedilen_hisseler": [
-            {
-              "kod": "NASDAQ 100",
-              "ne_dedi": "Mart 2020'den bu yana en büyük düşüşünü yaşayarak bir ara %6,4 kayıp verdi."
-            },
-            {
-              "kod": "CHRD",
-              "ne_dedi": "InvestingPro modellerine göre %57,3, analistlere göre %38,4 artış potansiyeliyle ucuz olarak değerlendiriliyor."
-            },
-            {
-              "kod": "IMSR",
-              "ne_dedi": "InvestingPro modellerine göre %55,2 artış potansiyeliyle ucuz kategorisinde yer alıyor."
-            },
-            {
-              "kod": "XAUUSD",
-              "ne_dedi": "200 günlük ortalamasının çok altında ve teyit indikatörü negatif durumda."
-            },
-            {
-              "kod": "XAGUSD",
-              "ne_dedi": "Kritik ortalamaların altında seyrediyor, bu seviyelerin yukarı kırılması beklenmeli."
-            },
-            {
-              "kod": "BTCUSD",
-              "ne_dedi": "365 günlük ortalamasını kaybetti, 73.000 dolar seviyesindeki 200 günlük ortalama da kaybedilirse daha defansif olunmalı."
-            },
-            {
-              "kod": "NVDA",
-              "ne_dedi": "Perşembe günü sert satış yedi ve 200 günlük ortalamasının altına inerek trendini kaybetti."
-            },
-            {
-              "kod": "SPX",
-              "ne_dedi": "200 günlük ortalamaya yakın seyrediyor, bu seviyenin korunması piyasa sağlığı için kritik."
-            },
-            {
-              "kod": "Petrol",
-              "ne_dedi": "İran ile olası bir savaş durumunda fiyatların 200 dolara kadar çıkabileceği öngörülüyor."
-            }
-          ],
-          "konusmacinin_riskleri": [
-            "İran ile nükleer bir savaşa evrilebilecek askeri operasyon riski.",
-            "Demokratların teknoloji ve kripto paralara yönelik olası kısıtlayıcı politikaları.",
-            "Kritik teknik destek seviyelerinin (200 ve 365 günlük ortalamalar) kaybedilmesi."
-          ],
-          "icerik_turu": "reklam_sponsorlu",
-          "transkript_kaynagi": "gemini:gemini-3-flash-preview",
-          "islendi_utc": "2026-11-08T09:34:11.065622+00:00"
         }
       ],
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 1,
+      "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-05T18:54:47.871418+00:00"
+      "son_kontrol_utc": "2026-12-06T18:59:29.451849+00:00"
     },
     "@FinansLabGulsah": {
       "ad": "@FinansLabGulsah",
@@ -3506,9 +3567,9 @@
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 1,
+      "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-05T18:54:47.871437+00:00"
+      "son_kontrol_utc": "2026-12-06T18:59:29.451877+00:00"
     },
     "@FxMatik": {
       "ad": "@FxMatik",
@@ -3698,9 +3759,9 @@
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 2,
+      "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-05T18:54:47.871451+00:00"
+      "son_kontrol_utc": "2026-12-06T18:59:29.451897+00:00"
     },
     "@KARAOĞLUEKONOMİ": {
       "ad": "@KARAOĞLUEKONOMİ",
@@ -3935,7 +3996,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-05T18:54:47.871480+00:00"
+      "son_kontrol_utc": "2026-12-06T18:59:29.451909+00:00"
     },
     "@KendineYATIRIMCI": {
       "ad": "@KendineYATIRIMCI",
@@ -4358,168 +4419,14 @@
           "icerik_turu": "piyasa_yorumu",
           "transkript_kaynagi": "gemini:gemini-3-flash-preview",
           "islendi_utc": "2026-11-11T15:27:29.749084+00:00"
-        },
-        {
-          "video_id": "tfjX8OA9cX8",
-          "baslik": "SATA SATA BİTİREMEDİNİZ | BİR GÜN MOLA BUGÜN YİNE DEVAM",
-          "yayin_tarihi": "2026-11-06T07:44:10+00:00",
-          "url": "https://www.youtube.com/watch?v=tfjX8OA9cX8",
-          "kanal_adi": "Kendine Yatırımcı",
-          "sure_dk": 98.5,
-          "canli": false,
-          "ana_mesaj": "Borsa İstanbul'da sert düşüş sonrası tepki hareketleri beklenirken, bilançoların hisse fiyatlarına göre oldukça ucuz kaldığı ve seçici alımların yapılabileceği bir dönemdeyiz.",
-          "ozet": [
-            "Borsa İstanbul'da 9 günlük hareketli ortalamanın üzerine çıkılması kısa vadeli bir pozitiflik sinyali olarak değerlendiriliyor.",
-            "Endekste 11.200 seviyesi kritik destek; bu seviyenin altında kapanışlar düşüş trendinin devamı anlamına gelebilir.",
-            "Brent petrolün 97 doların altına sarkması ve enflasyonun düşme beklentisi piyasa için olumlu faktörler olarak görülüyor.",
-            "Birçok hissenin PD/DD oranının 1'in altına düşmesi, piyasanın son 3-4 yılın en ucuz seviyelerinde olduğunu gösteriyor.",
-            "Şirket bilançoları incelendiğinde, nakit akışı güçlü ve borçluluğu azalan şirketlerin ön plana çıktığı vurgulanıyor.",
-            "Yatırımcıların yedek akçelerini tamamen tüketmeden, kademeli hisse artırımı yapmaları öneriliyor.",
-            "Piyasanın ucuz olmasına rağmen para bolluğu dönemi olmadığı için yukarı yönlü hareketlerin kısıtlı kalabileceği belirtiliyor."
-          ],
-          "bahsedilen_hisseler": [
-            {
-              "kod": "BIST100",
-              "ne_dedi": "11.200 seviyesi kritik destek, 12.000 ve 13.000 seviyeleri ise tepki bölgeleri olarak takip ediliyor."
-            },
-            {
-              "kod": "BRENT",
-              "ne_dedi": "120 dolar güçlü direnç, 97 doların altına sarkması piyasa için pozitif bir gelişme."
-            },
-            {
-              "kod": "ALTIN",
-              "ne_dedi": "4.000 dolar seviyesi stop bölgesi, 4.000-4.300 dolar arası yatay seyir bekleniyor."
-            },
-            {
-              "kod": "FROTO",
-              "ne_dedi": "Bilançosu fiyatına göre iyi, 85-90 TL ederinde olduğu ve 100 TL hedefinin mümkün olduğu belirtiliyor."
-            },
-            {
-              "kod": "KLKIM",
-              "ne_dedi": "17-23 TL arası toplama bölgesi, 23 TL üzeri kalıcılık yükseliş için şart."
-            },
-            {
-              "kod": "SOKM",
-              "ne_dedi": "Nakit akışı çok güçlü, kasasındaki 20 milyar TL nakit ile oldukça ucuz kaldığı vurgulanıyor."
-            },
-            {
-              "kod": "MTRKS",
-              "ne_dedi": "Borçsuz ve karlı yapısıyla 1.12 PD/DD oranında ucuz, 20-25 TL hedef fiyat öngörülüyor."
-            },
-            {
-              "kod": "VAKKO",
-              "ne_dedi": "Zayıf döneme rağmen 0.71 PD/DD ile ucuz, 60-65 TL makul seviyeler olarak görülüyor."
-            },
-            {
-              "kod": "AYDEM",
-              "ne_dedi": "Borçluluğu yüksek olduğu için yatırım açısından mesafeli yaklaşılan bir enerji şirketi."
-            },
-            {
-              "kod": "TNZTP",
-              "ne_dedi": "Karlılığı düşük, 0.93 PD/DD ile şu anki fiyatının ederinde olduğu düşünülüyor."
-            },
-            {
-              "kod": "TURSG",
-              "ne_dedi": "Yatırım faaliyetlerinden zarar yazması nedeniyle piyasa tarafından cezalandırılmış durumda."
-            },
-            {
-              "kod": "DOHOL",
-              "ne_dedi": "Klasik holding fiyatlamasıyla 0.45 PD/DD oranında ucuz kalmaya devam ediyor."
-            },
-            {
-              "kod": "SISE",
-              "ne_dedi": "32-35 TL arası yatay bölgede, 32 TL altı kapanışlar riskli görülüyor."
-            },
-            {
-              "kod": "KOTON",
-              "ne_dedi": "Zarar açıkladığı için bilanço bazında olumsuz değerlendiriliyor."
-            },
-            {
-              "kod": "FONET",
-              "ne_dedi": "Karlı ve borçsuz yapısıyla 1.5 PD/DD oranında makul, 6 TL üzeri pahalı sayılabilir."
-            },
-            {
-              "kod": "ISCTR",
-              "ne_dedi": "Diğer bankalara göre karlılığı düşük, 0.62 PD/DD ile ucuz ama büyümesi yetersiz."
-            },
-            {
-              "kod": "AEFES",
-              "ne_dedi": "Borç azalması pozitif, 13-15 TL arası alım için uygun, 24 TL hedef fiyat öngörülüyor."
-            },
-            {
-              "kod": "TTKOM",
-              "ne_dedi": "Karlılık büyümesi yetersiz, yatırımcıyı beklettiği için mesafeli durulan bir hisse."
-            },
-            {
-              "kod": "KAREL",
-              "ne_dedi": "Borçluluğu çok yüksek, özkaynak erimesi nedeniyle finansal açıdan riskli bulunuyor."
-            },
-            {
-              "kod": "SAHOL",
-              "ne_dedi": "85 TL seviyelerinde ucuz, 105-109 TL arası hedef bölge olarak takip ediliyor."
-            },
-            {
-              "kod": "OYAKC",
-              "ne_dedi": "Kasasındaki nakit gücüyle beğenilen bir şirket, 17 TL seviyeleri alım fırsatı olabilir."
-            },
-            {
-              "kod": "AKSA",
-              "ne_dedi": "Karlılığı düşük olsa da 9.40-10.14 TL arası toplama bölgesi olarak değerlendiriliyor."
-            },
-            {
-              "kod": "THYAO",
-              "ne_dedi": "Borçlu yapısına rağmen 0.50-0.60 PD/DD ile ucuz, uzun vadede 1000 TL potansiyeli var."
-            },
-            {
-              "kod": "MPARK",
-              "ne_dedi": "Düzenli karlılığı ve nakit akışıyla 450 TL ederinde olduğu belirtiliyor."
-            },
-            {
-              "kod": "KCAER",
-              "ne_dedi": "Nakit girişi pozitif, 7.30 TL seviyeleri alım için daha uygun bir bölge."
-            },
-            {
-              "kod": "RGYAS",
-              "ne_dedi": "Kira gelirleri çok güçlü, borç azalmasıyla beraber 210 TL hedefi takip ediliyor."
-            },
-            {
-              "kod": "TCELL",
-              "ne_dedi": "140-150 TL hedef fiyatla beğenilen ancak telekom sektöründeki yavaşlıktan etkilenen bir hisse."
-            },
-            {
-              "kod": "DOAS",
-              "ne_dedi": "130 TL desteği kritik, bu seviyenin altında 108 TL'ye kadar geri çekilme riski mevcut."
-            },
-            {
-              "kod": "KBORU",
-              "ne_dedi": "Karlılığı iyi ancak borç riski nedeniyle 6-7 TL seviyeleri daha güvenli alım bölgesi."
-            },
-            {
-              "kod": "ENJSA",
-              "ne_dedi": "Temettü verimi yüksek, 120 TL seviyelerinde fiyatlanmış, gelecek yıl 160-180 TL beklenebilir."
-            },
-            {
-              "kod": "GESAN",
-              "ne_dedi": "27-38 TL arası takip bölgesi, 38 TL geçilmeden kalıcı bir yükseliş trendi başlamaz."
-            }
-          ],
-          "konusmacinin_riskleri": [
-            "Endeksin 11.200 seviyesinin altına sarkması durumunda düşüşün derinleşebileceği endişesi.",
-            "Borçluluğu yüksek şirketlerin yüksek faiz ortamında finansal giderler nedeniyle zorlanması.",
-            "Bazı şirketlerin yatırımcı güvenini sarsan nakit aktarımları veya fon kayıpları.",
-            "Piyasanın ucuz olmasına rağmen likidite eksikliği nedeniyle yükselişlerin sınırlı kalması."
-          ],
-          "icerik_turu": "piyasa_yorumu",
-          "transkript_kaynagi": "gemini:gemini-3-flash-preview",
-          "islendi_utc": "2026-11-08T09:44:05.976891+00:00"
         }
       ],
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 1,
+      "aday_sayisi": 0,
       "son7_uzun_video": 2,
-      "son_kontrol_utc": "2026-12-05T18:54:47.871495+00:00"
+      "son_kontrol_utc": "2026-12-06T18:59:29.451921+00:00"
     },
     "@KendineMilyoner": {
       "ad": "@KendineMilyoner",
@@ -4735,55 +4642,14 @@
           "icerik_turu": "piyasa_yorumu",
           "transkript_kaynagi": "gemini:gemini-3-flash-preview",
           "islendi_utc": "2026-11-13T15:30:37.942691+00:00"
-        },
-        {
-          "video_id": "s5BUbXFAcNA",
-          "baslik": "Finansman Şirketleri mi Banka Kredisi mi Kazançlı? İşte Güncel Oranlar",
-          "yayin_tarihi": "2026-11-06T14:30:16+00:00",
-          "url": "https://www.youtube.com/watch?v=s5BUbXFAcNA",
-          "kanal_adi": "Kendine Milyoner",
-          "sure_dk": 19.5,
-          "canli": false,
-          "ana_mesaj": "Tasarruf finansman şirketleri (Evim sistemleri) ile banka kredilerinin maliyet, risk ve güvence açısından karşılaştırılarak, yüksek enflasyon ortamında hangi yöntemin daha mantıklı olduğunun analiz edilmesi.",
-          "ozet": [
-            "Tasarruf finansman şirketlerinin müşteri sayısı 1,5 milyonu aşarak sektör büyüklüğü 500 milyar TL'nin üzerine çıkmıştır.",
-            "Bankaların kredi musluklarını kısması ve yüksek faiz oranları, tüketicileri tasarruf finansman yöntemine yönlendirmektedir.",
-            "BDDK'nın yeni kuralları ile peşinat oranı %45'e, minimum teslimat süresi ise 6 aya çıkarılmıştır.",
-            "Konut alımında banka kredisi toplamda daha pahalı görünse de, Evim sistemindeki bekleme süresinde oluşabilecek enflasyonist fiyat artışları büyük bir risk teşkil etmektedir.",
-            "Araç alımında banka kredi limitlerinin çok düşük kalması, tasarruf finansman şirketlerini daha cazip hale getirmektedir.",
-            "Evim sistemlerinde çekilişli ve çekilişsiz (müşteri bazlı) olmak üzere iki temel yöntem bulunmaktadır.",
-            "Bankadaki mevduat 1,2 milyon TL'ye kadar TMSF güvencesindeyken, Evim şirketlerindeki paralar devlet garantisi altında değildir."
-          ],
-          "bahsedilen_hisseler": [
-            {
-              "kod": "Konut",
-              "ne_dedi": "İlk ev alımında banka kredisinin daha avantajlı olabileceği, ikinci evde ise kredi limitleri nedeniyle Evim sisteminin düşünülebileceği belirtilmiştir."
-            },
-            {
-              "kod": "Araç",
-              "ne_dedi": "Banka kredi limitlerinin yetersizliği nedeniyle Evim sisteminin tercih edildiği, ancak teslimat süresindeki fiyat artış riskine dikkat edilmesi gerektiği vurgulanmıştır."
-            },
-            {
-              "kod": "Kira Sertifikası",
-              "ne_dedi": "Tasarrufların bekleme süresinde değerlendirilmesi için faiz hassasiyeti olanlara yönelik bir yatırım aracı olarak bahsedilmiştir."
-            }
-          ],
-          "konusmacinin_riskleri": [
-            "Bekleme süresi boyunca konut ve araç fiyatlarının enflasyon nedeniyle aşırı artması.",
-            "Tasarruf finansman şirketlerindeki birikimlerin TMSF (devlet garantisi) kapsamında olmaması.",
-            "Organizasyon ücretlerinin iade edilmemesi ve cayma durumundaki kısıtlamalar."
-          ],
-          "icerik_turu": "kisisel_finans",
-          "transkript_kaynagi": "gemini:gemini-3-flash-preview",
-          "islendi_utc": "2026-11-08T09:34:51.044701+00:00"
         }
       ],
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 1,
+      "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-05T18:54:47.871510+00:00"
+      "son_kontrol_utc": "2026-12-06T18:59:29.451934+00:00"
     },
     "@koraynomi": {
       "ad": "@koraynomi",
@@ -5267,16 +5133,6 @@
           "icerik_turu": "piyasa_yorumu",
           "transkript_kaynagi": "gemini:gemini-3-flash-preview",
           "islendi_utc": "2026-11-08T09:29:26.099605+00:00"
-        },
-        {
-          "video_id": "tGb72c2Na-Q",
-          "baslik": "Para Pul Oldu: Gerçekten Oldu #parapuloldu #shorts",
-          "yayin_tarihi": "2026-11-06T14:30:00+00:00",
-          "url": "https://www.youtube.com/watch?v=tGb72c2Na-Q",
-          "kanal_adi": "koraynomi",
-          "sure_dk": 2.5,
-          "canli": false,
-          "atlandi": "sure 2 dk"
         }
       ],
       "bekleyenler": [],
@@ -5284,7 +5140,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-05T18:54:47.871530+00:00"
+      "son_kontrol_utc": "2026-12-06T18:59:29.451959+00:00"
     },
     "@MentalYatirim": {
       "ad": "@MentalYatirim",
@@ -5293,8 +5149,69 @@
       "channel_id": "UCuvtfHnaginER11Rcv3BOlg",
       "kanal_adi": "Mental Yatırım",
       "hata": null,
-      "son_basarili_utc": "2026-11-22T18:02:46.217055+00:00",
+      "son_basarili_utc": "2026-12-06T18:51:36.028299+00:00",
       "videolar": [
+        {
+          "video_id": "f94lZ8UmElE",
+          "baslik": "Fakir Warren Buffett Nasıl Yatırım Yapıyordu ?",
+          "yayin_tarihi": "2026-12-06T14:08:56+00:00",
+          "url": "https://www.youtube.com/watch?v=f94lZ8UmElE",
+          "kanal_adi": "Mental Yatırım",
+          "sure_dk": 31.7,
+          "canli": false,
+          "ana_mesaj": "Warren Buffett'ın yatırım başarısının arkasında sadece sabır değil, aynı zamanda erken yaşlardan itibaren sergilediği agresif, fırsatçı ve rasyonel iş stratejileri yatmaktadır.",
+          "ozet": [
+            "Warren Buffett'ın çocukluk yıllarındaki küçük girişimlerinden başlayarak yatırım kariyerindeki dönüm noktaları inceleniyor.",
+            "İlk hisse senedi olan Cities Service üzerinden kayıptan kaçınma ve erken satış hataları anlatılıyor.",
+            "Berberlere kurduğu langırt makineleri işiyle varlık kârlılığı ve rekabet avantajı kavramları örneklendiriliyor.",
+            "Benjamin Graham'ın etkisiyle Geico'ya yapılan yatırım ve sigortacılık sektöründeki 'float' (bedava para) avantajı vurgulanıyor.",
+            "Berkshire Hathaway'in bir tekstil firmasından dev bir yatırım holdingine dönüşüm süreci ve rasyonel kararların önemi aktarılıyor.",
+            "See's Candy ve American Express gibi kriz anlarında yapılan yatırımların uzun vadeli getirileri paylaşılıyor.",
+            "Buffett'ın sadece 'tonton bir dede' değil, iş dünyasında oldukça agresif ve kararlı bir figür olduğu belirtiliyor."
+          ],
+          "bahsedilen_hisseler": [
+            {
+              "kod": "Cities Service",
+              "ne_dedi": "38 dolardan alıp 40 dolardan sattığı, ancak sonradan 200 dolara çıkan ilk hissesi."
+            },
+            {
+              "kod": "Geico",
+              "ne_dedi": "21 yaşında 10.000 dolar yatırdığı, sigortacılık modeliyle Berkshire'ın büyümesinde kritik rol oynayan şirket."
+            },
+            {
+              "kod": "Sanborn Map",
+              "ne_dedi": "Varlık değeri piyasa değerinden yüksek olduğu için 'bedavaya' alınan harita şirketi."
+            },
+            {
+              "kod": "BRK.A",
+              "ne_dedi": "Başlangıçta bir tekstil firmasıyken, patronla yaşanan fiyat anlaşmazlığı sonucu Buffett tarafından agresif bir şekilde ele geçirilen şirket."
+            },
+            {
+              "kod": "See's Candy",
+              "ne_dedi": "25 milyon dolara alınan ve 2007'ye kadar 1,5 milyar dolar temettü dağıtan şekerleme şirketi."
+            },
+            {
+              "kod": "AXP",
+              "ne_dedi": "'Yağ skandalı' sırasında ana işinin sağlamlığına güvenilerek yatırım yapılan finans şirketi."
+            },
+            {
+              "kod": "AAPL",
+              "ne_dedi": "2023 itibarıyla Berkshire portföyünün %50'sini oluşturan devasa pozisyon."
+            },
+            {
+              "kod": "KO",
+              "ne_dedi": "Berkshire'ın taşıyıcı kolonlarından biri olarak bahsedilen içecek şirketi."
+            }
+          ],
+          "konusmacinin_riskleri": [
+            "Sermaye yoğun işlerin (tekstil gibi) sürekli yatırım gerektirmesi ve kârı yutması.",
+            "Sigorta şirketlerinin 'teknik zarar' (toplanan primden fazla hasar ödemesi) riski.",
+            "Yatırımları çok erken satmanın getirdiği fırsat maliyeti."
+          ],
+          "icerik_turu": "egitim",
+          "transkript_kaynagi": "gemini:gemini-3-flash-preview",
+          "islendi_utc": "2026-12-06T18:51:36.028277+00:00"
+        },
         {
           "video_id": "vSC5a1NxdPQ",
           "baslik": "MSCI, Borsada Genel Durum",
@@ -5430,9 +5347,9 @@
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 0,
-      "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-05T18:54:47.871537+00:00"
+      "aday_sayisi": 1,
+      "son7_uzun_video": 1,
+      "son_kontrol_utc": "2026-12-06T18:59:29.451972+00:00"
     },
     "@mr_rakun35": {
       "ad": "@mr_rakun35",
@@ -5493,7 +5410,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-05T18:54:47.871541+00:00"
+      "son_kontrol_utc": "2026-12-06T18:59:29.451977+00:00"
     },
     "@OkanYORGANCI": {
       "ad": "@OkanYORGANCI",
@@ -5592,7 +5509,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-05T18:54:47.871546+00:00"
+      "son_kontrol_utc": "2026-12-06T18:59:29.451984+00:00"
     },
     "@Selcoin": {
       "ad": "@Selcoin",
@@ -5601,8 +5518,73 @@
       "channel_id": "UCDmr51JwXxErCrTALTGokpQ",
       "kanal_adi": "Selçuk Ergin ",
       "hata": null,
-      "son_basarili_utc": "2026-12-03T15:22:43.015491+00:00",
+      "son_basarili_utc": "2026-12-06T18:50:21.918515+00:00",
       "videolar": [
+        {
+          "video_id": "W-LAPETDrHE",
+          "baslik": "Büyük Servetler Bu Dönemlerde Oluşur! Karar Senin!",
+          "yayin_tarihi": "2026-12-06T14:39:59+00:00",
+          "url": "https://www.youtube.com/watch?v=W-LAPETDrHE",
+          "kanal_adi": "Selçuk Ergin ",
+          "sure_dk": 19.6,
+          "canli": false,
+          "ana_mesaj": "Büyük servetler piyasaların en parlak olduğu dönemlerde değil, kriz ve korkunun hâkim olduğu dönemlerde finansal disiplinle ve doğru varlıklarda konumlanarak inşa edilir.",
+          "ozet": [
+            "Piyasa tarihindeki en büyük servetlerin temelleri, ekonomilerin en kötü ve karanlık göründüğü kriz dönemlerinde atılmıştır.",
+            "Warren Buffett'ın 2008 Lehman Brothers krizinde Goldman Sachs'a yüksek temettü ve prim koşuluyla yaptığı 5 milyar dolarlık yatırım, krizde nakdin pazarlık gücünü gösteren önemli bir örnektir.",
+            "Yüzde 70 değer kaybeden bir varlığın eski zirvesine dönmesi için yüzde 233 yükselmesi gerektiğinden, düşüş dönemlerinde ucuz maliyetle alım yapmak uzun vadede katlanarak büyüyen getiriler sağlar.",
+            "Bitcoin geçmişte yüzde 63 ile yüzde 87 arasında birçok sert düşüş yaşamış, her krizin ardından yeni zirvelere ulaşarak sabırlı yatırımcıya yüksek kazançlar sunmuştur.",
+            "Kriz dönemlerinde ayakta kalmak için zorunlu yaşam parasıyla yatırım yapılmamalı, tüm sermaye tek fiyata bağlanmamalı, borç ve kaldıraçtan uzak durulmalı ve varlığın uzun vadeli potansiyeli iyi araştırılmalıdır.",
+            "Merkez bankalarının rezerv çeşitlendirme motivasyonuyla altın alımlarını artırması beklenirken, ons altında 4.500 dolar ve gram altında 7.000 TL üzeri hedefler öne çıkmaktadır.",
+            "ABD borsalarında genele yayılan derin bir çöküş olmasa da siber güvenlik hisseleri primlenmiş olup olası düzeltmelerde kademeli alım fırsatı olarak değerlendirilmelidir."
+          ],
+          "bahsedilen_hisseler": [
+            {
+              "kod": "Bitcoin",
+              "ne_dedi": "40.000 dolar seviyesine inerek oldukça ucuz bir skalaya geldiği, kısa vadede 30.000 dolara gerileme ihtimali olsa da uzun vadede 200.000 dolara gidebilecek bir potansiyel taşıdığı belirtildi."
+            },
+            {
+              "kod": "Ons Altın",
+              "ne_dedi": "3.500 dolardan tepki alıp 3.800 dolara doğru hareketlendiği, bu seviyenin kalıcı aşılmasıyla kısa-orta vadeli hedefin 4.500 dolar olacağı ifade edildi."
+            },
+            {
+              "kod": "Gram Altın",
+              "ne_dedi": "6.200 TL seviyesinde olduğu ve kısa-orta vadeli döngüde yeniden 7.000 TL üzerine çıkabileceği öngörüldü."
+            },
+            {
+              "kod": "Gümüş",
+              "ne_dedi": "Ciddi bir ucuzlama periyodundan geçtiği ve temel hikayesi bozulmadığı için uzun vadeli servet inşasında portföy dengeleyici bir fırsat sunduğu kaydedildi."
+            },
+            {
+              "kod": "BIST",
+              "ne_dedi": "Borsa İstanbul tarafında yeni yatırım yapmak adına bekleme stratejisinin korunduğu ifade edildi."
+            },
+            {
+              "kod": "CRWD",
+              "ne_dedi": "Ciddi kazanç imkanı sunduğu, piyasa değeri bazında ucuz kaldığı ve olası düzeltmelerde kademeli alım için izlenebileceği belirtildi."
+            },
+            {
+              "kod": "OKTA",
+              "ne_dedi": "İyi kazanımlar sağlayan ve geleceğin önemli şirketleri arasında ucuz fiyat skalasında kalmaya devam eden bir hisse olarak değerlendirildi."
+            },
+            {
+              "kod": "SNOW",
+              "ne_dedi": "Teknoloji alanında güçlü kazanımlar veren ve gelecekte de potansiyelini koruyacağı düşünülen şirketler arasında gösterildi."
+            },
+            {
+              "kod": "PANW",
+              "ne_dedi": "Siber güvenlik sektöründe iyi kazanç sağlayan ve fiyat düzeltmelerinde kademeli değerlendirilebilecek hisselerden biri olduğu aktarıldı."
+            }
+          ],
+          "konusmacinin_riskleri": [
+            "Piyasada mutlak dip noktasının bilinemeyeceği ve Bitcoin'in 40.000 dolardan 30.000 dolara kadar gerileyerek kısa vadede yüzde 25 zarar ettirme riski.",
+            "Kriz ortamlarında bazı varlıkların kalıcı olarak değerini yitirmesi riski.",
+            "Borç veya kaldıraç kullanılması halinde, doğru hedefler belirlense dahi varlıkları zararına satmak zorunda kalma riski."
+          ],
+          "icerik_turu": "piyasa_yorumu",
+          "transkript_kaynagi": "gemini:gemini-3.8-flash",
+          "islendi_utc": "2026-12-06T18:50:21.918491+00:00"
+        },
         {
           "video_id": "7SjlYeI6LFs",
           "baslik": "TEHLİKENİN BOYUTU DEĞİŞTİ! VAZİYET ALIN!  #siber #altın #banka",
@@ -6102,9 +6084,9 @@
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 0,
-      "son7_uzun_video": 2,
-      "son_kontrol_utc": "2026-12-05T18:54:47.871558+00:00"
+      "aday_sayisi": 1,
+      "son7_uzun_video": 3,
+      "son_kontrol_utc": "2026-12-06T18:59:29.452008+00:00"
     },
     "@borsaciselim": {
       "ad": "@borsaciselim",
@@ -6113,8 +6095,55 @@
       "channel_id": "UCCSACnW1QVfSVfL-KSP0bhw",
       "kanal_adi": "Selim Aldemir | Finans Akademisi",
       "hata": null,
-      "son_basarili_utc": "2026-12-01T15:30:32.051012+00:00",
+      "son_basarili_utc": "2026-12-06T18:58:25.834992+00:00",
       "videolar": [
+        {
+          "video_id": "HHKzf0EnRBI",
+          "baslik": "7 ARALIK PAZARTESİ BORSA NE OLUR? ENDEKS DÜŞECEK Mİ?",
+          "yayin_tarihi": "2026-12-06T18:21:06+00:00",
+          "url": "https://www.youtube.com/watch?v=HHKzf0EnRBI",
+          "kanal_adi": "Selim Aldemir | Finans Akademisi",
+          "sure_dk": 0.0,
+          "canli": true,
+          "atlandi": "canli yayin"
+        },
+        {
+          "video_id": "M6ySbsopuH0",
+          "baslik": "4 aralık 2026 borsa ve endekste son dakika ?",
+          "yayin_tarihi": "2026-12-03T17:03:25+00:00",
+          "url": "https://www.youtube.com/watch?v=M6ySbsopuH0",
+          "kanal_adi": "Selim Aldemir | Finans Akademisi",
+          "sure_dk": 8.8,
+          "canli": false,
+          "ana_mesaj": "BIST 100 endeksinde ve altında satış baskısı devam ettiği için gün içi tepki yükselişlerine aldanılmamalı, nakit pozisyonu korunarak 10.000 seviyesi ve altındaki desteklerden kademeli alım fırsatları kollanmalıdır.",
+          "ozet": [
+            "Endekste satış baskısının devam ettiği ve 10.000 seviyesi riskinin henüz masada olduğu vurgulanmıştır.",
+            "Gün içinde gerçekleşebilecek yukarı yönlü hareketlerin sağlıksız ve güvensiz tepki yükselişleri olduğu belirtilmiştir.",
+            "BIST 100 için en yakın destek seviyeleri 10.700 ve 10.400/10.500 olarak sıralanırken, ana hedefin 10.000 ve 9.800-9.700 aralığı olduğu ifade edilmiştir.",
+            "Olası yukarı yönlü tepkilerde 11.000 ve 11.400-11.500 seviyelerinin satıcıların beklediği direnç noktaları olduğu aktarılmıştır.",
+            "Konuşmacı nakitte beklediğini ve acele etmeden 10.700, 10.400 ve özellikle 10.000 altına sarkmalarda hisseleri kademeli toplayacağını belirtmiştir.",
+            "Gram altında kısa vadeli tepkilerle 6.350-6.500 [?] seviyelerindeki dirençlerin görülebileceği, ardından 5.500 ve 5.000 [?] seviyelerine doğru düzeltme yaşanabileceği uyarısı yapılmıştır.",
+            "Endeks 10.000 ve altını görmeden hisse pazarlayan, 'uçacak kaçacak' diyen kişilerden uzak durulması gerektiği hatırlatılmıştır."
+          ],
+          "bahsedilen_hisseler": [
+            {
+              "kod": "XU100",
+              "ne_dedi": "Satış baskısının sürdüğü, 10.700 ve 10.400 destekleri olsa da 10.000 ve 9.800-9.700 riskinin satın alınmaya çalışıldığı, tepkilerde 11.000 ve 11.500 aralığının direnç olduğu belirtildi."
+            },
+            {
+              "kod": "GRAM ALTIN",
+              "ne_dedi": "Kısa vadede 6.350-6.500 [?] direncine kadar tepki verebileceği, sonrasında ise 5.500 ve 5.000 [?] seviyelerine doğru düzeltme yapma riski bulunduğu ifade edildi."
+            }
+          ],
+          "konusmacinin_riskleri": [
+            "Endekste 10.000 puanın ve enflasyon kaynaklı olarak 9.800-9.700 seviyelerinin altına kayma riski.",
+            "Gün içi zayıf ve güvensiz tepki yükselişlerine aldanarak erkenden malda yakalanma ve zarar etme riski.",
+            "Gram altının 6.000 üzerindeki seviyelerden 5.500 ve 5.000 seviyelerine kadar geri çekilme riski."
+          ],
+          "icerik_turu": "piyasa_yorumu",
+          "transkript_kaynagi": "gemini:gemini-3.8-flash",
+          "islendi_utc": "2026-12-06T18:58:25.834970+00:00"
+        },
         {
           "video_id": "tb_RwbjOZig",
           "baslik": "5 dakika yarın borsa ne olur ? 30 kasım 2026 analizi saat 22:00",
@@ -6408,215 +6437,14 @@
           "sure_dk": 1.1,
           "canli": false,
           "atlandi": "sure 1 dk"
-        },
-        {
-          "video_id": "diN9PVznI0U",
-          "baslik": "BU YÜKSELİŞ NEZAMAN ? BU HAREKETE DİKKAT !",
-          "yayin_tarihi": "2026-11-09T08:19:55+00:00",
-          "url": "https://www.youtube.com/watch?v=diN9PVznI0U",
-          "kanal_adi": "Selim Aldemir | Finans Akademisi",
-          "sure_dk": 61.2,
-          "canli": false,
-          "ana_mesaj": "Borsa İstanbul endeksinde ve hisselerde kısa vadeli (Pazartesi günü için) bir tepki yükselişi beklense de, piyasanın genelinde güvensiz bir hava hakimdir ve orta vadede 10.000 seviyesinin altı dahil sert düzeltme riskleri devam etmektedir.",
-          "ozet": [
-            "Endekste yukarı yönlü ancak 'güvensiz' olarak nitelendirilen bir yükseliş hareketi gözlemleniyor.",
-            "Pazartesi günü endeksin yukarıdan açması ve direnç seviyelerini zorlaması bekleniyor.",
-            "Endeks için 10.000 destek seviyesi kritik önem taşıyor; bu seviyenin altına sarkma ihtimali masada duruyor.",
-            "Birçok hissede Pazartesi günü için alıcılı bir performans ve dirençlere doğru tepki yükselişi öngörülüyor.",
-            "Yükselişlerin kalıcı olmayabileceği, tepki sonrası hisselerin eski seviyelerinin altına düşebileceği uyarısı yapılıyor.",
-            "Yatırımcıların nakit ayırması ve piyasadaki sert dalgalanmalara karşı soğukkanlı olması tavsiye ediliyor.",
-            "Endeksin 8.000 seviyelerine kadar gerileme ihtimali teminat bölgesi olarak belirtiliyor."
-          ],
-          "bahsedilen_hisseler": [
-            {
-              "kod": "MEGAP",
-              "ne_dedi": "Performansı baskı altında, 1.30 direnci ve 0.60-0.65 teminat bölgesi ile sınırlı bir tepki ihtimali var."
-            },
-            {
-              "kod": "CONSE",
-              "ne_dedi": "Alıcılı bir performansı var, 1.50 ve 1.60 dirençleri beklenebilir; 1.00 TL seviyesi ise kritik alt sınır."
-            },
-            {
-              "kod": "KONTR",
-              "ne_dedi": "Tepki yükselişinde 3.00 TL direncine çok yakın, tavan yapabilir ancak sonrasında düzeltme beklenebilir."
-            },
-            {
-              "kod": "PKENT",
-              "ne_dedi": "110 ve 120 dirençlerine tepki yapabilir ancak 75-80 kuruş seviyelerine kadar düşüş riski sürüyor."
-            },
-            {
-              "kod": "TSPOR",
-              "ne_dedi": "Performansı nötr, endeksle beraber 0.80-0.85 dirençlerini zorlayabilir; 0.60 kuruş seviyeleri toplama bölgesi."
-            },
-            {
-              "kod": "USAK",
-              "ne_dedi": "Performansı güzel, 0.45 direnci ile tavan yapma potansiyeli var; 0.25-0.30 kuruşlara düşme riski mevcut."
-            },
-            {
-              "kod": "ESEN",
-              "ne_dedi": "2.30 direnci beklenebilir ancak yükseliş sonrası 1.00-1.50 seviyelerine kadar sert düzeltme yapabilir."
-            },
-            {
-              "kod": "BARMA",
-              "ne_dedi": "Yükseliş yeni başladı, 5.00 TL direnci hedeflenebilir ancak tepki sonrası geri çekilme riski var."
-            },
-            {
-              "kod": "YYLGD",
-              "ne_dedi": "7.00 TL direncini tekrar zorlayabilir ancak orta vadede düşüş trendi ve alt seviye riskleri devam ediyor."
-            },
-            {
-              "kod": "AGROT",
-              "ne_dedi": "Pazartesi 1.30-1.35 dirençlerine tepki verebilir ancak genel görünüm orta vadede düşüş yönünde."
-            },
-            {
-              "kod": "VESTL",
-              "ne_dedi": "12.00-12.50 desteğinden 15.00 TL direncine tepki verebilir; endeksle beraber hareket etmesi bekleniyor."
-            },
-            {
-              "kod": "ERBOS",
-              "ne_dedi": "110 TL direncine kadar tepki potansiyeli var, sonrasında 50-60 TL seviyelerine düşüş riski bulunuyor."
-            },
-            {
-              "kod": "YEŞİL",
-              "ne_dedi": "0.90-1.00 dirençlerine tepki verebilir ancak 0.40-0.50 kuruş seviyelerine düşme ihtimali masada."
-            },
-            {
-              "kod": "YYAPI",
-              "ne_dedi": "Performansı iyi, 0.60-0.70 dirençlerini görebilir ancak sonrasında 0.30-0.35 kuruşlara düşebilir."
-            },
-            {
-              "kod": "TABGD",
-              "ne_dedi": "220 direnci hedeflenebilir ancak direnç bölgesi tehlikeli, sonrasında sert düşüş yaşanabilir."
-            },
-            {
-              "kod": "HEKTS",
-              "ne_dedi": "Performansı baskılı, endeksle 2.00 TL'yi görebilir; 1.35 destek ve 1.00 TL teminat seviyeleri kritik."
-            }
-          ],
-          "konusmacinin_riskleri": [
-            "Endeksin 10.000 seviyesinin altına sarkma ve 8.000-9.000 bandına gerileme riski.",
-            "Yükselişlerin sadece kısa vadeli tepki olarak kalıp sonrasında daha derin düşüşlerin gelmesi.",
-            "Hisselerin tepki yükselişi sonrası eski dip seviyelerinin bile altına inme ihtimali.",
-            "Piyasadaki ani dalgalanmalara ve sert düzeltmelere hazırlıksız yakalanma riski."
-          ],
-          "icerik_turu": "piyasa_yorumu",
-          "transkript_kaynagi": "gemini:gemini-3-flash-preview",
-          "islendi_utc": "2026-11-09T15:24:35.608509+00:00"
-        },
-        {
-          "video_id": "qoUVF5516Do",
-          "baslik": "BU YÜKSELİŞ TEPKİMİ? BORSANIN BUNDAN SONRA AKİBETİ",
-          "yayin_tarihi": "2026-11-08T08:29:12+00:00",
-          "url": "https://www.youtube.com/watch?v=qoUVF5516Do",
-          "kanal_adi": "Selim Aldemir | Finans Akademisi",
-          "sure_dk": 74.5,
-          "canli": false,
-          "ana_mesaj": "Borsa ve emtialarda görülen mevcut yükselişlerin kalıcı bir trend değil, güvensiz tepki yükselişleri olduğu ve aşağı yönlü risklerin hala ciddiyetini koruduğu vurgulanmaktadır.",
-          "ozet": [
-            "BIST 100 endeksinde 12.000 seviyesine kadar bir tepki yükselişi beklense de 10.000 altındaki seviyeler hala riskli görülmektedir.",
-            "Petrol fiyatlarındaki düşüşün enflasyon beklentilerini aşağı çektiği, bunun da borsa üzerinde baskı oluşturduğu belirtilmektedir.",
-            "Altın ve gümüşte yatay-dalgalı bir seyir izlenirken, direnç seviyelerinin aşılmasının mevcut konjonktürde güç olduğu ifade edilmektedir.",
-            "Dolar/TL kurunda ani bir sıçrama yerine kademeli bir yükselişle önce 50 TL, ardından 55-60 TL seviyelerinin görüleceği öngörülmektedir.",
-            "Birçok hisse senedinin endeks değerinin üzerinde pahalı olduğu ve tepki yükselişleri sonrası %30 ile %70 arasında düzeltme yapabileceği uyarısı yapılmaktadır.",
-            "Yatırımcıların nakit dengesini koruyarak tepki yükselişlerinde risk azaltmaları ve dip seviyelerden alım için fırsat kollamaları tavsiye edilmektedir.",
-            "NASDAQ endeksinin BIST 100'e kıyasla daha ucuz kaldığı ve düşüşlerde daha dirençli bir performans sergileyebileceği analiz edilmektedir."
-          ],
-          "bahsedilen_hisseler": [
-            {
-              "kod": "BIST 100",
-              "ne_dedi": "12.000 seviyesine kadar tepki yükselişi yapabilir ancak 10.000 ve altındaki riskler devam etmektedir."
-            },
-            {
-              "kod": "BIST 30",
-              "ne_dedi": "12.500-13.000 seviyeleri destek, 10.000 seviyesi ise teminat bölgesi olarak görülmektedir."
-            },
-            {
-              "kod": "Gram Altın",
-              "ne_dedi": "7.000 TL kritik direnç seviyesidir; 6.000 TL ve 5.500 TL seviyeleri güvenli destekler olarak izlenmelidir."
-            },
-            {
-              "kod": "Gümüş",
-              "ne_dedi": "90-100 dolar dirençleri arasında tepki yükselişi yapabilir ancak 65-70 dolar seviyelerine kadar düzeltme riski taşımaktadır."
-            },
-            {
-              "kod": "USD/TRY",
-              "ne_dedi": "Yükseliş trendini koruyarak kademeli şekilde 50 TL ve üzerine doğru hareket etmesi beklenmektedir."
-            },
-            {
-              "kod": "RALYH",
-              "ne_dedi": "Düşüş trendinde olup 5 TL'den tepki verebilir ancak 2.5-4 TL bandına kadar gerileme potansiyeli vardır."
-            },
-            {
-              "kod": "GARAN",
-              "ne_dedi": "150 TL direnç seviyesidir; 100-120 TL destekleri bulunmakla birlikte 75-80 TL teminat bölgesidir."
-            },
-            {
-              "kod": "NETCD",
-              "ne_dedi": "100 TL direnci altında riskli bir grafik sergilemekte olup dip seviyeleri belirsiz ve tehlikelidir."
-            },
-            {
-              "kod": "MTRKS",
-              "ne_dedi": "18-20 TL bandına tepki verebilir ancak 10 TL desteği ve 5-7.5 TL teminat seviyeleri gündemdedir."
-            },
-            {
-              "kod": "TEHOL",
-              "ne_dedi": "Düşüşü devam edebilir; 1.5-2 TL dirençleri sonrası 0.50-0.75 TL seviyelerine kadar sarkma riski mevcuttur."
-            },
-            {
-              "kod": "YEOTK",
-              "ne_dedi": "30 TL direncine doğru tepki yapabilir ancak 10-15 TL destekleri ve 7.5 TL teminat seviyesi risk altındadır."
-            },
-            {
-              "kod": "ALTN",
-              "ne_dedi": "Altın fonunda 75-80 TL direnç, 55-60 TL ise ana destek ve teminat bölgesi olarak takip edilmelidir."
-            },
-            {
-              "kod": "ORGE",
-              "ne_dedi": "Bölünme sonrası 20 TL direncine takılabilir; 15 TL desteği ve 10 TL teminat seviyesi kritik öneme sahiptir."
-            },
-            {
-              "kod": "SASA",
-              "ne_dedi": "2 TL seviyesine tepki yükselişi yapabilir ancak kademeli olarak 1 TL ve altına düşme riski sürmektedir."
-            },
-            {
-              "kod": "KATMR",
-              "ne_dedi": "1.30-1.50 TL direnç seviyeleridir; 1 TL desteği altında 0.75 TL teminat bölgesi olarak görülmektedir."
-            },
-            {
-              "kod": "MEPET",
-              "ne_dedi": "15-20 TL bandında tepki verebilir ancak orta vadede 5-7.5 TL seviyelerine kadar gerileme ihtimali vardır."
-            },
-            {
-              "kod": "MERCN",
-              "ne_dedi": "3.5-4 TL dirençlerine tepki yapabilir fakat 1-1.5 TL seviyelerine kadar düşüş riski barındıran spekülatif bir hissedir."
-            },
-            {
-              "kod": "NASDAQ",
-              "ne_dedi": "BIST'e göre ucuz kalmıştır; 30.000 direnci ile 20.000-25.000 destek bandında hareket etmektedir."
-            },
-            {
-              "kod": "CONSE",
-              "ne_dedi": "1.5-2 TL dirençlerine tepki verebilir ancak 0.80-1 TL bandına kadar düzeltme yapma potansiyeli taşımaktadır."
-            }
-          ],
-          "konusmacinin_riskleri": [
-            "Piyasaların genel olarak 'ak pak' olmaması ve güvensiz yükselişler sergilemesi.",
-            "Hisselerin tepki yükselişleri sonrası çok daha sert düşüşler (çakılma) yaşama ihtimali.",
-            "Enflasyon ve petrol fiyatlarındaki dalgalanmaların borsa üzerindeki negatif baskısı.",
-            "Spekülatif hisselerdeki 'gel-gel' hareketleri ve yatırımcıların tepeden yakalanma riski."
-          ],
-          "icerik_turu": "piyasa_yorumu",
-          "transkript_kaynagi": "gemini:gemini-3-flash-preview",
-          "islendi_utc": "2026-11-08T09:25:50.479293+00:00"
         }
       ],
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 3,
-      "son7_uzun_video": 6,
-      "liste_disi": "her gun video yukluyor (son 7 gunde 6 uzun video)",
-      "son_kontrol_utc": "2026-12-05T18:54:47.871577+00:00"
+      "aday_sayisi": 2,
+      "son7_uzun_video": 4,
+      "son_kontrol_utc": "2026-12-06T18:59:29.452042+00:00"
     },
     "@tanselciftci": {
       "ad": "@tanselciftci",
@@ -7026,9 +6854,10 @@
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 2,
-      "son7_uzun_video": 4,
-      "son_kontrol_utc": "2026-12-05T18:54:47.871596+00:00"
+      "aday_sayisi": 4,
+      "son7_uzun_video": 5,
+      "liste_disi": "her gun video yukluyor (son 7 gunde 5 uzun video)",
+      "son_kontrol_utc": "2026-12-06T18:59:29.452068+00:00"
     },
     "@tuncay-tursucu": {
       "ad": "@tuncay-tursucu",
@@ -7044,7 +6873,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-05T18:54:47.871598+00:00"
+      "son_kontrol_utc": "2026-12-06T18:59:29.452071+00:00"
     },
     "@WallStDiaries": {
       "ad": "@WallStDiaries",
@@ -7060,7 +6889,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-05T18:54:47.871600+00:00"
+      "son_kontrol_utc": "2026-12-06T18:59:29.452074+00:00"
     }
   },
   "hata": null,
@@ -7078,27 +6907,16 @@
   ],
   "butce": {
     "toplam_sinir": 20,
-    "islenen": 7,
+    "islenen": 6,
     "bekleyen": 0,
     "kota_bitti": false,
     "kullanilan_modeller": {
-      "gemini-3.8-flash": 6,
-      "gemini-3-flash-preview": 1
+      "gemini-3.8-flash": 4,
+      "gemini-3-flash-preview": 2
     },
     "kotasi_dolan_modeller": []
   },
   "kota_gunlugu": [
-    {
-      "toplam_sinir": 20,
-      "islenen": 2,
-      "bekleyen": 0,
-      "kota_bitti": false,
-      "kullanilan_modeller": {
-        "gemini-3-flash-preview": 2
-      },
-      "kotasi_dolan_modeller": [],
-      "zaman_utc": "2026-11-10T15:23:09.927045+00:00"
-    },
     {
       "toplam_sinir": 20,
       "islenen": 2,
@@ -7445,18 +7263,30 @@
       },
       "kotasi_dolan_modeller": [],
       "zaman_utc": "2026-12-05T18:54:47.871617+00:00"
+    },
+    {
+      "toplam_sinir": 20,
+      "islenen": 6,
+      "bekleyen": 0,
+      "kota_bitti": false,
+      "kullanilan_modeller": {
+        "gemini-3.8-flash": 4,
+        "gemini-3-flash-preview": 2
+      },
+      "kotasi_dolan_modeller": [],
+      "zaman_utc": "2026-12-06T18:59:29.452095+00:00"
     }
   ],
   "surum": "1.2",
-  "uretim_zamani_utc": "2026-12-05T18:54:47.871621+00:00",
+  "uretim_zamani_utc": "2026-12-06T18:59:29.452101+00:00",
   "denemeler": [
-    "Gemini gemini-3.8-flash: 0 karakter, bitis=STOP",
-    "Gemini gemini-3.8-flash: 0 karakter, bitis=STOP",
-    "Gemini gemini-3.8-flash: 0 karakter, bitis=STOP",
     "Gemini gemini-3.8-flash: 0 karakter, bitis=STOP",
     "Gemini gemini-3.8-flash hata: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
     "Gemini gemini-3-flash-preview: 0 karakter, bitis=STOP",
     "Gemini gemini-3.8-flash: 0 karakter, bitis=STOP",
-    "Gemini gemini-3.8-flash: 0 karakter, bitis=STOP"
+    "Gemini gemini-3.8-flash: 0 karakter, bitis=STOP",
+    "Gemini gemini-3.8-flash: 0 karakter, bitis=STOP",
+    "Gemini gemini-3.8-flash hata: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "Gemini gemini-3-flash-preview: 0 karakter, bitis=STOP"
   ]
 }
