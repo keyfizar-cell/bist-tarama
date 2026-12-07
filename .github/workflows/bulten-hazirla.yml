@@ -30,8 +30,8 @@ jobs:
           python-version: "3.12"
       - name: Test bagimliliklari
         run: pip install "openpyxl==3.1.5"
-      - name: Testler
-        run: python -m unittest discover -s testler -v
+      - name: Testler (yalniz bulten; tum testler testler.yml'de - ilgisiz bir test bulteni durdurmasin)
+        run: python -m unittest testler.test_bulten_hazirla -v
       - name: Bulten girdisini hazirla
         run: python bulten_hazirla.py
       - name: JSON'u commit et

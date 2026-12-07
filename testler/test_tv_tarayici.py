@@ -18,7 +18,7 @@ def yanit(d):
     return mock.MagicMock(__enter__=lambda s: io.BytesIO(json.dumps(d).encode()), __exit__=lambda *a: False)
 
 
-@unittest.skipIf(pandas is None, "pandas yok")
+@unittest.skipIf(not hasattr(pandas, "DataFrame"), "pandas yok (ya da baska testin sahte modulu)")
 class Sorgu(unittest.TestCase):
     def test_govde_ve_ayristirma(self):
         with mock.patch("urllib.request.urlopen", return_value=yanit(
