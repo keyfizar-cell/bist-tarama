@@ -59,11 +59,10 @@ Aşağıdaki "═══ EK ÜCRETSİZ KAYNAK ENTEGRASYONU" bloğu talimatın PAR
 - EK bloğu görevde: hayır
 
 ```text
-═══ İNCE BAŞLATICI — BIST Tarama Sağlık Nöbeti (07.11.2026) ═══
-Bu görevin TAM talimatı repoda sürüm kontrollü tutulur: gorevler/saglik_nobeti.md. İLK İŞ olarak Bash ile iki dosyayı çek:
+═══ İNCE BAŞLATICI — BIST Tarama Sağlık Nöbeti (07.12.2026) ═══
+Bu görevin TAM talimatı repoda sürüm kontrollü tutulur: gorevler/saglik_nobeti.md. İLK İŞ olarak Bash ile dosyayı çek:
 for i in 1 2 3; do curl -sSf --max-time 30 "https://raw.githubusercontent.com/keyfizar-cell/bist-tarama/main/gorevler/saglik_nobeti.md?cb=$(date +%s%N)" -o /tmp/gorev.md && [ -s /tmp/gorev.md ] && break; sleep 20; done
-curl -sS --max-time 30 "https://raw.githubusercontent.com/keyfizar-cell/bist-tarama/main/SISTEM_DURUMU.md?cb=$(date +%s%N)" -o /tmp/sistem.md
-Sonra /tmp/gorev.md dosyasını Read ile BAŞTAN SONA oku (uzunsa parça parça; hiçbir bölümü atlama) ve oradaki talimatı AYNEN uygula — o dosya bu görevin talimatının kendisidir. /tmp/sistem.md'yi de oku: güncel sürümler, kararlar ve KALDIRILANLAR oradadır; çelişkide SISTEM_DURUMU.md geçerlidir.
+Sonra /tmp/gorev.md dosyasını Read ile BAŞTAN SONA oku ve oradaki talimatı AYNEN uygula — o dosya bu görevin talimatının kendisidir. (Tasarruf: bu görev SISTEM_DURUMU.md okumaz; talimat kendi içinde yeterlidir.)
 Talimat dosyası 3 denemede çekilemezse (HTTP hatası veya boş dosya): hiçbir şey uydurma, işi yapma; PushNotification (status:"proactive", <routine_summary> içinde) ile "BIST Tarama Sağlık Nöbeti: talimat dosyası gorevler/saglik_nobeti.md çekilemedi — görev bu çalışmada yapılmadı" uyarısı gönder ve bitir.
 ```
 
@@ -73,10 +72,10 @@ Talimat dosyası 3 denemede çekilemezse (HTTP hatası veya boş dosya): hiçbir
 - EK bloğu görevde: hayır
 
 ```text
-═══ İNCE BAŞLATICI — BIST Veri Kaynağı Alternatif Araştırması (07.11.2026) ═══
+═══ İNCE BAŞLATICI — BIST Veri Kaynağı Alternatif Araştırması (07.12.2026) ═══
 Bu görevin TAM talimatı repoda sürüm kontrollü tutulur: gorevler/veri_kaynagi_arastirma.md. İLK İŞ olarak Bash ile iki dosyayı çek:
 for i in 1 2 3; do curl -sSf --max-time 30 "https://raw.githubusercontent.com/keyfizar-cell/bist-tarama/main/gorevler/veri_kaynagi_arastirma.md?cb=$(date +%s%N)" -o /tmp/gorev.md && [ -s /tmp/gorev.md ] && break; sleep 20; done
-curl -sS --max-time 30 "https://raw.githubusercontent.com/keyfizar-cell/bist-tarama/main/SISTEM_DURUMU.md?cb=$(date +%s%N)" -o /tmp/sistem.md
-Sonra /tmp/gorev.md dosyasını Read ile BAŞTAN SONA oku (uzunsa parça parça; hiçbir bölümü atlama) ve oradaki talimatı AYNEN uygula — o dosya bu görevin talimatının kendisidir. /tmp/sistem.md'yi de oku: güncel sürümler, kararlar ve KALDIRILANLAR oradadır; çelişkide SISTEM_DURUMU.md geçerlidir.
+curl -sS --max-time 30 "https://raw.githubusercontent.com/keyfizar-cell/bist-tarama/main/SISTEM_DURUMU.md?cb=$(date +%s%N)" | sed -n '1,/^## 8\./p' > /tmp/sistem.md
+Sonra /tmp/gorev.md dosyasını Read ile BAŞTAN SONA oku (uzunsa parça parça; hiçbir bölümü atlama) ve oradaki talimatı AYNEN uygula — o dosya bu görevin talimatının kendisidir. /tmp/sistem.md'yi de oku (yalnız Bölüm 1–7; değişiklik günlüğü tasarruf için kesildi): güncel sürümler, kararlar ve KALDIRILANLAR oradadır; çelişkide SISTEM_DURUMU.md geçerlidir.
 Talimat dosyası 3 denemede çekilemezse (HTTP hatası veya boş dosya): hiçbir şey uydurma, işi yapma; PushNotification (status:"proactive", <routine_summary> içinde) ile "BIST Veri Kaynağı Alternatif Araştırması: talimat dosyası gorevler/veri_kaynagi_arastirma.md çekilemedi — görev bu çalışmada yapılmadı" uyarısı gönder ve bitir.
 ```
