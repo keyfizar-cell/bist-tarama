@@ -5,7 +5,7 @@ MOD SEÇİMİ (1. adımdan hemen sonra): Bash `date -u +%H`. Saat 12'den küçü
 | Gmail sorgusu | in:sent subject:"Sabah Portföy Brifingi" newer_than:1d (konuda bugünün GG.AA.YYYY tarihi) | in:sent subject:"Portföy Bülteni" newer_than:1d (konuda bugünün tarihi; sabah brifingi SAYILMAZ) |
 | Hedef görev (trigger_id) | trig_01DaVTFUontesJ7gXp78zAqV (Sabah Portföy Brifingi) | trig_01UjjJQe3p9x4D5SZc484Ryt (Günlük Portföy Bülteni) |
 | 1. yedek text'i | "YEDEK ÇALIŞMA (Sağlık Nöbeti tarafından <saat UTC>'de başlatıldı): Bugünün sabah brifingi gönderilmemiş görünüyor. Elindeki en iyi veriyle brifingi HEMEN kur ve gönder. Başına '⚠️ Yedek çalışma: asıl brifing zamanında gönderilemediği için Sağlık Nöbeti tarafından yeniden başlatıldı' notu koy. Konu satırı değişmez." | 7. adımdaki metin |
-| HIZLI MOD'da atlanacaklar | Bölüm 8 (0) "model portföylere yeni girenler" tablosu ve çıkarılanlar araması, uzun web araştırmaları (pozisyon başına en çok 1 arama) | K2.6 okuma programı, K6 öneriler, 7c sinyal geçmişi |
+| HIZLI MOD'da atlanacaklar | Bölüm 8 (A) içindeki Foreks okuması ve çıkarılanlar araması ile (D) yeni liste tablosu, uzun web araştırmaları (pozisyon başına en çok 1 arama) | K2.6 okuma programı, K6 öneriler, 7c sinyal geçmişi |
 | 2. deneme saat sınırı | 08:30 UTC (11:30 TR) — sonrasında brifing değerini yitirir | 23:30 UTC (02:30 TR) |
 | Bildirim başlığı | "BRİFİNG GECİKTİ / BRİFİNG GİTMEDİ" | "BÜLTEN GECİKTİ / BÜLTEN GİTMEDİ" |
 SABAH MODUNDA tatil/hafta sonu kontrolü (2–3. adım) aynen geçerlidir. İki mod birbirinden bağımsızdır; sabah modu akşam bültenine, akşam modu sabah brifingine BAKMAZ.
