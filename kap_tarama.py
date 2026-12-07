@@ -1,8 +1,17 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-KAP bildirim toplayıcı — keyfizar-cell/bist-tarama  (v3.5)
+KAP bildirim toplayıcı — keyfizar-cell/bist-tarama  (v3.6)
 
+v3.6 (2026-12-07): geri alım OKUNABİLİRLİĞİ (07.12 ölçümü: 180 şirketin 58'i ok, 41 satir_yok,
+  81 indirilemedi). (1) satır deseni: 5. sayı (önceden elde tutulan) ARTIK İSTEĞE BAĞLI ve fiyat
+  tamsayı olabilir (GARAN/Ak tarzı "GARAN, TRAGARAN91N1 02.12.2026 187.500 0,00446 139,96 -"
+  satırları satir_yok veriyordu); (2) şirket beyanı: "geri alınan payların toplam nominal değeri N ...
+  sermayesine oranı %x" ve "toplam adedi N paya ... %x seviyesine ulaşmıştır" kalıpları eklendi,
+  oran cümlesi lot cümlesinden hemen sonraki ilk orandır (günlük orana kapılmaz); (3) indirilemedi
+  için bir kez yeniden deneme + 'detay_hata' (http durum/istisna) tanısı; (4) önceki çalışmada
+  sirket_beyani olan ama bu çalışmada okunamayan şirketin değeri 'sirket_beyani_eski' etiketiyle
+  KORUNUR (BLUME örneği; bültene YAZILMAZ — yalnız sirket_beyani yazılır).
 v3.5 (2026-11-20): gizlilik — portföy listesi koddan çıktı (Secret da yok; öncelik yalnız BIST30);
 kap.json piyasa geneli (bildirimi olan tüm kodlar), geri_alim.json'da portfoyde/portfoy_ozet yok,
 belge detayı tüm geri alım şirketleri için (MAX_DETAY 400).
@@ -284,7 +293,8 @@ def _program_mi(konu: str, ozet: str) -> bool:
 #   Kümülatif lot = son satırın "daha önce" + son satırın nominali (kısmi tabloda
 #   bile doğru). Sermaye = nominal ÷ (oran/100); kümülatif oran = 100×küm_lot/sermaye.
 _SATIR_DESEN = re.compile(
-    r"(\d{2}\.\d{2}\.\d{4})\s+([\d.]+(?:,\d+)?)\s+(\d+,\d+)\s+([\d.]+,\d+)\s+([\d.]+(?:,\d+)?)"
+    r"(\d{2}\.\d{2}\.\d{4})\s+([\d.]+(?:,\d+)?)\s+(\d+,\d+)\s+([\d.]+(?:,\d+)?)"
+    r"(?:[ \t]+(?!\d{2}\.\d{2}\.\d{4})([\d.]+(?:,\d+)?)(?![\d.,]*\d))?"
 )
 
 
@@ -298,7 +308,7 @@ def _buyback_detay_parse(metin: str) -> dict:
     satirlar = []  # (nominal, oran, fiyat, daha_once)
     for m in _SATIR_DESEN.finditer(metin):
         nom = _tr_sayi(m.group(2)); oran = _tr_sayi(m.group(3))
-        fiyat = _tr_sayi(m.group(4)); daha = _tr_sayi(m.group(5))
+        fiyat = _tr_sayi(m.group(4)); daha = _tr_sayi(m.group(5)) if m.group(5) else None
         if nom is None:
             continue
         satirlar.append((nom, oran, fiyat, daha))
@@ -353,6 +363,10 @@ def _buyback_detay_parse(metin: str) -> dict:
 _BEYAN_LOT = [
     re.compile(r"toplam(?:ı| pay adedi)?\s+([0-9]{1,3}(?:\.[0-9]{3})+(?:,[0-9]+)?|[0-9]+)\s+(?:adet|adede|TL nominal)[^.]{0,40}?(?:olmuş|ulaş)", re.I),
 ]
+_BEYAN_LOT2 = re.compile(
+    r"geri alınan\s+(?:payların\s+)?toplam\s+(?:nominal\s+değeri|pay\s+adedi|adedi|nominal\s+tutarı)"
+    r"\s+([0-9]{1,3}(?:\.[0-9]{3})+(?:,[0-9]+)?|[0-9]+)", re.I)
+_ORAN2 = re.compile(r"sermaye(?:sine|ye)?\s+oranı\s*%\s*([0-9]+(?:[.,][0-9]+)?)", re.I)
 _BEYAN_ORAN = re.compile(
     r"(?:toplam[^.%]{0,80}?|bu payların[^.%]{0,40}?)sermaye(?:sine|ye)?\s+oranı\s*%\s*([0-9]+(?:[.,][0-9]+)?)\s*(?:olmuş|'?[dt][ıi]r)",
     re.I)
@@ -377,16 +391,35 @@ def _beyan_kumulatif(metin: str) -> dict:
             v = _tr_sayi(bul[-1])
             if v and v > 0:
                 out["beyan_lot"] = v
+    # v3.6: ikinci kalıp (yalnız birincil bulamadıysa); oran = lot cümlesinden SONRAKI ilk oran
+    konum = None
+    if out["beyan_lot"] is None:
+        bul2 = list(_BEYAN_LOT2.finditer(duz))
+        if bul2:
+            v = _tr_sayi(bul2[-1].group(1))
+            if v and v > 0:
+                out["beyan_lot"] = v
+                konum = bul2[-1].end()
     m = _BEYAN_ORAN.findall(duz)
     if m:
         try:
             out["beyan_oran"] = round(_oran_sayi(m[-1]), 5)
         except ValueError:
             pass
+    elif konum is not None:
+        o = _ORAN2.search(duz, konum, konum + 260)
+        if o:
+            try:
+                out["beyan_oran"] = round(_oran_sayi(o.group(1)), 5)
+            except ValueError:
+                pass
     return out
 
 
 # ── belge indirme + çıkarma (ağ; try/except'le sarılı) ──
+_SON_HATA = [""]  # v3.6: son belge indirme hatası (tanı)
+
+
 def _belge_indir(url: str, http=None) -> bytes | None:
     """Önce kap-client'ın CANLI httpx oturumunu (çerez/başlık hazır) dener —
     Actions'ta KAP'a erişme şansı en yüksek olan budur; olmazsa urllib'e düşer."""
@@ -397,16 +430,19 @@ def _belge_indir(url: str, http=None) -> bytes | None:
             resp = cli.get(url, headers=BELGE_BASLIK, timeout=BELGE_TIMEOUT)
             if getattr(resp, "status_code", None) == 200:
                 return resp.content
-        except Exception:
-            pass
+            _SON_HATA[0] = f"httpx {getattr(resp, 'status_code', '?')}"
+        except Exception as e:
+            _SON_HATA[0] = f"httpx {type(e).__name__}"
     # 2) urllib yedeği
     try:
         req = urllib.request.Request(url, headers=BELGE_BASLIK)
         with urllib.request.urlopen(req, timeout=BELGE_TIMEOUT) as r:
             if getattr(r, "status", 200) not in (200, None):
+                _SON_HATA[0] = f"urllib {getattr(r, 'status', '?')}"
                 return None
             return r.read()
-    except Exception:
+    except Exception as e:
+        _SON_HATA[0] = f"urllib {getattr(e, 'code', type(e).__name__)}"
         return None
 
 
@@ -463,6 +499,9 @@ def _detay_getir(index, http=None) -> tuple:
         url = (PDF_URL if fmt == "pdf" else WORD_URL).format(index)
         try:
             data = _belge_indir(url, http)
+            if not data or len(data) < 200:   # v3.6: geçici hata/429 için tek yeniden deneme
+                time.sleep(2.0)
+                data = _belge_indir(url, http)
         except Exception:
             data = None
         if not data or len(data) < 200:
@@ -643,6 +682,7 @@ def _ga_fazi() -> None:
                         if cekilen >= MAX_DETAY:
                             break
                         cekilen += 1
+                        _SON_HATA[0] = ""
                         try:
                             metin, kaynak = _detay_getir(b["no"], hdoc)
                         except Exception:
@@ -673,6 +713,8 @@ def _ga_fazi() -> None:
                             parse = p
                             break
                     s["detay_durum"] = ("ok" if parse else ("satir_yok" if indi else "indirilemedi"))
+                    if not parse and not indi and _SON_HATA[0]:
+                        s["detay_hata"] = _SON_HATA[0]   # v3.6 tanı
                     if parse:
                         basari += 1
                         s["program_kumulatif_lot"] = parse["lot"]
@@ -695,6 +737,20 @@ def _ga_fazi() -> None:
                             s["sermaye_orani_yuzde"] = parse["sermaye_orani"]
         except Exception as e:
             cikti["notlar"].append(f"Tier-2 belge fazı hatası: {e!r}")
+        # v3.6: önceki çalışmadaki şirket beyanını koru (okunamayan şirket için, 'eski' etiketiyle)
+        try:
+            with open(GERI_ALIM_CIKTI, encoding="utf-8") as f:
+                onceki = json.load(f).get("sirketler", {})
+        except Exception:
+            onceki = {}
+        for kod, s in sirketler.items():
+            o = onceki.get(kod) or {}
+            if (s.get("detay_durum") != "ok" and o.get("kumulatif_kaynak") == "sirket_beyani"
+                    and o.get("kumulatif_lot") not in (None, "veri yok")):
+                s["kumulatif_lot"] = o.get("kumulatif_lot")
+                s["sermaye_orani_yuzde"] = o.get("sermaye_orani_yuzde")
+                s["detay_bildirim_tarih"] = o.get("detay_bildirim_tarih")
+                s["kumulatif_kaynak"] = "sirket_beyani_eski"
         cikti["detay_basari_sayisi"] = basari
         cikti["detay_kaynak_sayisi"] = kaynak_say
         if basari == 0:
