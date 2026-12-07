@@ -1,10 +1,944 @@
 {
-  "uretim_zamani_utc": "2026-12-07T14:38:45.244844+00:00",
+  "uretim_zamani_utc": "2026-12-07T15:21:50.009363+00:00",
   "tarih": "2026-12-07",
   "gun_penceresi_gun": 4,
   "baslangic": "2026-12-03",
   "kaynak": "KAP (kap-client, piyasa-geneli sorgu; bildirimi olan TÜM kodlar)",
   "kodlar": {
+    "GEDIK": [
+      {
+        "no": 1708028,
+        "zaman": "2026-12-07T18:20:43",
+        "tur": "CA",
+        "konu": "Payların Geri Alınmasına İlişkin Bildirim",
+        "ozet": "07.12.2026 tarihli pay geri alım işlemleri",
+        "sirket": "GEDİK YATIRIM MENKUL DEĞERLER A.Ş.",
+        "kodlar": "GEDIK",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1708028"
+      },
+      {
+        "no": 1706951,
+        "zaman": "2026-12-04T18:18:40",
+        "tur": "CA",
+        "konu": "Payların Geri Alınmasına İlişkin Bildirim",
+        "ozet": "04.12.2026 tarihli pay geri alım işlemleri",
+        "sirket": "GEDİK YATIRIM MENKUL DEĞERLER A.Ş.",
+        "kodlar": "GEDIK",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1706951"
+      },
+      {
+        "no": 1706285,
+        "zaman": "2026-12-03T18:29:55",
+        "tur": "CA",
+        "konu": "Payların Geri Alınmasına İlişkin Bildirim",
+        "ozet": "03.12.2026 tarihli pay geri alım işlemleri",
+        "sirket": "GEDİK YATIRIM MENKUL DEĞERLER A.Ş.",
+        "kodlar": "GEDIK",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1706285"
+      },
+      {
+        "no": 1706283,
+        "zaman": "2026-12-03T18:29:10",
+        "tur": "DG",
+        "konu": "Şirket Genel Bilgi Formu",
+        "ozet": null,
+        "sirket": "GEDİK YATIRIM MENKUL DEĞERLER A.Ş.",
+        "kodlar": "GEDIK",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1706283"
+      }
+    ],
+    "ISATR": [
+      {
+        "no": 1708027,
+        "zaman": "2026-12-07T18:19:42",
+        "tur": "CA",
+        "konu": "İhraç Tavanına İlişkin Bildirim",
+        "ozet": "Yurtiçi Sermaye Benzeri Borçlanma Aracı İhracı SPK Onayı",
+        "sirket": "TÜRKİYE İŞ BANKASI A.Ş.",
+        "kodlar": "ISATR, ISBTR, ISCTR, ISKUR, TIB",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": true,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1708027"
+      },
+      {
+        "no": 1707890,
+        "zaman": "2026-12-07T17:33:10",
+        "tur": "CA",
+        "konu": "Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)",
+        "ozet": "Yurtiçi TL cinsi katkı sermaye hesaplamasına dahil edilecek borçlanma aracı kupon oranı açıklaması",
+        "sirket": "TÜRKİYE İŞ BANKASI A.Ş.",
+        "kodlar": "ISATR, ISBTR, ISCTR, ISKUR, TIB",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1707890"
+      },
+      {
+        "no": 1706937,
+        "zaman": "2026-12-04T18:05:59",
+        "tur": "CA",
+        "konu": "İhraç Tavanına İlişkin Bildirim",
+        "ozet": "Yurtiçinde Sermaye Benzeri Tahvil İhracına İlişkin SPK Onayı",
+        "sirket": "TÜRKİYE İŞ BANKASI A.Ş.",
+        "kodlar": "ISATR, ISBTR, ISCTR, ISKUR, TIB",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1706937"
+      }
+    ],
+    "ISBTR": [
+      {
+        "no": 1708027,
+        "zaman": "2026-12-07T18:19:42",
+        "tur": "CA",
+        "konu": "İhraç Tavanına İlişkin Bildirim",
+        "ozet": "Yurtiçi Sermaye Benzeri Borçlanma Aracı İhracı SPK Onayı",
+        "sirket": "TÜRKİYE İŞ BANKASI A.Ş.",
+        "kodlar": "ISATR, ISBTR, ISCTR, ISKUR, TIB",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": true,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1708027"
+      },
+      {
+        "no": 1707890,
+        "zaman": "2026-12-07T17:33:10",
+        "tur": "CA",
+        "konu": "Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)",
+        "ozet": "Yurtiçi TL cinsi katkı sermaye hesaplamasına dahil edilecek borçlanma aracı kupon oranı açıklaması",
+        "sirket": "TÜRKİYE İŞ BANKASI A.Ş.",
+        "kodlar": "ISATR, ISBTR, ISCTR, ISKUR, TIB",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1707890"
+      },
+      {
+        "no": 1706937,
+        "zaman": "2026-12-04T18:05:59",
+        "tur": "CA",
+        "konu": "İhraç Tavanına İlişkin Bildirim",
+        "ozet": "Yurtiçinde Sermaye Benzeri Tahvil İhracına İlişkin SPK Onayı",
+        "sirket": "TÜRKİYE İŞ BANKASI A.Ş.",
+        "kodlar": "ISATR, ISBTR, ISCTR, ISKUR, TIB",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1706937"
+      }
+    ],
+    "ISCTR": [
+      {
+        "no": 1708027,
+        "zaman": "2026-12-07T18:19:42",
+        "tur": "CA",
+        "konu": "İhraç Tavanına İlişkin Bildirim",
+        "ozet": "Yurtiçi Sermaye Benzeri Borçlanma Aracı İhracı SPK Onayı",
+        "sirket": "TÜRKİYE İŞ BANKASI A.Ş.",
+        "kodlar": "ISATR, ISBTR, ISCTR, ISKUR, TIB",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": true,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1708027"
+      },
+      {
+        "no": 1707890,
+        "zaman": "2026-12-07T17:33:10",
+        "tur": "CA",
+        "konu": "Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)",
+        "ozet": "Yurtiçi TL cinsi katkı sermaye hesaplamasına dahil edilecek borçlanma aracı kupon oranı açıklaması",
+        "sirket": "TÜRKİYE İŞ BANKASI A.Ş.",
+        "kodlar": "ISATR, ISBTR, ISCTR, ISKUR, TIB",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1707890"
+      },
+      {
+        "no": 1706937,
+        "zaman": "2026-12-04T18:05:59",
+        "tur": "CA",
+        "konu": "İhraç Tavanına İlişkin Bildirim",
+        "ozet": "Yurtiçinde Sermaye Benzeri Tahvil İhracına İlişkin SPK Onayı",
+        "sirket": "TÜRKİYE İŞ BANKASI A.Ş.",
+        "kodlar": "ISATR, ISBTR, ISCTR, ISKUR, TIB",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1706937"
+      }
+    ],
+    "ISKUR": [
+      {
+        "no": 1708027,
+        "zaman": "2026-12-07T18:19:42",
+        "tur": "CA",
+        "konu": "İhraç Tavanına İlişkin Bildirim",
+        "ozet": "Yurtiçi Sermaye Benzeri Borçlanma Aracı İhracı SPK Onayı",
+        "sirket": "TÜRKİYE İŞ BANKASI A.Ş.",
+        "kodlar": "ISATR, ISBTR, ISCTR, ISKUR, TIB",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": true,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1708027"
+      },
+      {
+        "no": 1707890,
+        "zaman": "2026-12-07T17:33:10",
+        "tur": "CA",
+        "konu": "Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)",
+        "ozet": "Yurtiçi TL cinsi katkı sermaye hesaplamasına dahil edilecek borçlanma aracı kupon oranı açıklaması",
+        "sirket": "TÜRKİYE İŞ BANKASI A.Ş.",
+        "kodlar": "ISATR, ISBTR, ISCTR, ISKUR, TIB",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1707890"
+      },
+      {
+        "no": 1706937,
+        "zaman": "2026-12-04T18:05:59",
+        "tur": "CA",
+        "konu": "İhraç Tavanına İlişkin Bildirim",
+        "ozet": "Yurtiçinde Sermaye Benzeri Tahvil İhracına İlişkin SPK Onayı",
+        "sirket": "TÜRKİYE İŞ BANKASI A.Ş.",
+        "kodlar": "ISATR, ISBTR, ISCTR, ISKUR, TIB",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1706937"
+      }
+    ],
+    "TIB": [
+      {
+        "no": 1708027,
+        "zaman": "2026-12-07T18:19:42",
+        "tur": "CA",
+        "konu": "İhraç Tavanına İlişkin Bildirim",
+        "ozet": "Yurtiçi Sermaye Benzeri Borçlanma Aracı İhracı SPK Onayı",
+        "sirket": "TÜRKİYE İŞ BANKASI A.Ş.",
+        "kodlar": "ISATR, ISBTR, ISCTR, ISKUR, TIB",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": true,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1708027"
+      },
+      {
+        "no": 1707890,
+        "zaman": "2026-12-07T17:33:10",
+        "tur": "CA",
+        "konu": "Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)",
+        "ozet": "Yurtiçi TL cinsi katkı sermaye hesaplamasına dahil edilecek borçlanma aracı kupon oranı açıklaması",
+        "sirket": "TÜRKİYE İŞ BANKASI A.Ş.",
+        "kodlar": "ISATR, ISBTR, ISCTR, ISKUR, TIB",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1707890"
+      },
+      {
+        "no": 1706937,
+        "zaman": "2026-12-04T18:05:59",
+        "tur": "CA",
+        "konu": "İhraç Tavanına İlişkin Bildirim",
+        "ozet": "Yurtiçinde Sermaye Benzeri Tahvil İhracına İlişkin SPK Onayı",
+        "sirket": "TÜRKİYE İŞ BANKASI A.Ş.",
+        "kodlar": "ISATR, ISBTR, ISCTR, ISKUR, TIB",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1706937"
+      }
+    ],
+    "LMKDC": [
+      {
+        "no": 1708026,
+        "zaman": "2026-12-07T18:18:17",
+        "tur": "CA",
+        "konu": "Payların Geri Alınmasına İlişkin Bildirim",
+        "ozet": "07.12.2026 Tarihli Pay Geri Alım İşlemleri",
+        "sirket": "LİMAK DOĞU ANADOLU ÇİMENTO SANAYİ VE TİCARET A.Ş.",
+        "kodlar": "LMKDC",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1708026"
+      },
+      {
+        "no": 1706950,
+        "zaman": "2026-12-04T18:18:39",
+        "tur": "CA",
+        "konu": "Payların Geri Alınmasına İlişkin Bildirim",
+        "ozet": "04.12.2026 Tarihli Pay Geri Alım İşlemleri",
+        "sirket": "LİMAK DOĞU ANADOLU ÇİMENTO SANAYİ VE TİCARET A.Ş.",
+        "kodlar": "LMKDC",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1706950"
+      }
+    ],
+    "AGESA": [
+      {
+        "no": 1708025,
+        "zaman": "2026-12-07T18:13:34",
+        "tur": "ODA",
+        "konu": "Özel Durum Açıklaması (Genel)",
+        "ozet": "01.01.2026 - 30.11.2026 Dönemine Ait Prim Üretimi Hakkında",
+        "sirket": "AGESA HAYAT VE EMEKLİLİK A.Ş.",
+        "kodlar": "AGESA",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1708025"
+      }
+    ],
+    "ALQ": [
+      {
+        "no": 1708024,
+        "zaman": "2026-12-07T18:12:51",
+        "tur": "DG",
+        "konu": "Likidite Sağlayıcılık Kapsamındaki İşlemler",
+        "ozet": "QUAGR Paylarında Likidite Sağlayıcılığı Kapsamında Gerçekleştirilen İşlemler 23.11.2026-04.12.2026",
+        "sirket": "ALLBATROSS YATIRIM MENKUL DEĞERLER A.Ş.",
+        "kodlar": "ALQ, ALROS",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": true,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1708024"
+      },
+      {
+        "no": 1708023,
+        "zaman": "2026-12-07T18:12:24",
+        "tur": "DG",
+        "konu": "Likidite Sağlayıcılık Kapsamındaki İşlemler",
+        "ozet": "GZNMI Paylarında Likidite Sağlayıcılığı Kapsamında Gerçekleştirilen İşlemler   23.11.2026-04.12.2026",
+        "sirket": "ALLBATROSS YATIRIM MENKUL DEĞERLER A.Ş.",
+        "kodlar": "ALQ, ALROS",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": true,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1708023"
+      },
+      {
+        "no": 1708020,
+        "zaman": "2026-12-07T18:11:54",
+        "tur": "DG",
+        "konu": "Likidite Sağlayıcılık Kapsamındaki İşlemler",
+        "ozet": "BIENY Paylarında Likidite Sağlayıcılığı Kapsamında Gerçekleştirilen İşlemler\n 23.11.2026-04.12.2026",
+        "sirket": "ALLBATROSS YATIRIM MENKUL DEĞERLER A.Ş.",
+        "kodlar": "ALQ, ALROS",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1708020"
+      }
+    ],
+    "ALROS": [
+      {
+        "no": 1708024,
+        "zaman": "2026-12-07T18:12:51",
+        "tur": "DG",
+        "konu": "Likidite Sağlayıcılık Kapsamındaki İşlemler",
+        "ozet": "QUAGR Paylarında Likidite Sağlayıcılığı Kapsamında Gerçekleştirilen İşlemler 23.11.2026-04.12.2026",
+        "sirket": "ALLBATROSS YATIRIM MENKUL DEĞERLER A.Ş.",
+        "kodlar": "ALQ, ALROS",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": true,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1708024"
+      },
+      {
+        "no": 1708023,
+        "zaman": "2026-12-07T18:12:24",
+        "tur": "DG",
+        "konu": "Likidite Sağlayıcılık Kapsamındaki İşlemler",
+        "ozet": "GZNMI Paylarında Likidite Sağlayıcılığı Kapsamında Gerçekleştirilen İşlemler   23.11.2026-04.12.2026",
+        "sirket": "ALLBATROSS YATIRIM MENKUL DEĞERLER A.Ş.",
+        "kodlar": "ALQ, ALROS",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": true,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1708023"
+      },
+      {
+        "no": 1708020,
+        "zaman": "2026-12-07T18:11:54",
+        "tur": "DG",
+        "konu": "Likidite Sağlayıcılık Kapsamındaki İşlemler",
+        "ozet": "BIENY Paylarında Likidite Sağlayıcılığı Kapsamında Gerçekleştirilen İşlemler\n 23.11.2026-04.12.2026",
+        "sirket": "ALLBATROSS YATIRIM MENKUL DEĞERLER A.Ş.",
+        "kodlar": "ALQ, ALROS",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1708020"
+      }
+    ],
+    "UNLU": [
+      {
+        "no": 1708022,
+        "zaman": "2026-12-07T18:12:19",
+        "tur": "CA",
+        "konu": "Payların Geri Alınmasına İlişkin Bildirim",
+        "ozet": "07.12.2026 Tarihli Pay Geri Alım İşlemleri",
+        "sirket": "ÜNLÜ YATIRIM HOLDİNG A.Ş.",
+        "kodlar": "UNLU",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1708022"
+      },
+      {
+        "no": 1706945,
+        "zaman": "2026-12-04T18:12:35",
+        "tur": "CA",
+        "konu": "Payların Geri Alınmasına İlişkin Bildirim",
+        "ozet": "04.12.2026 Tarihli Pay Geri Alım İşlemleri",
+        "sirket": "ÜNLÜ YATIRIM HOLDİNG A.Ş.",
+        "kodlar": "UNLU",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1706945"
+      }
+    ],
+    "ANHYT": [
+      {
+        "no": 1708021,
+        "zaman": "2026-12-07T18:12:17",
+        "tur": "ODA",
+        "konu": "Özel Durum Açıklaması (Genel)",
+        "ozet": "01.01.2026-30.11.2026 dönemine ait prim üretimi",
+        "sirket": "ANADOLU HAYAT EMEKLİLİK A.Ş.",
+        "kodlar": "ANHYT",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1708021"
+      }
+    ],
+    "BESTE": [
+      {
+        "no": 1708018,
+        "zaman": "2026-12-07T18:11:20",
+        "tur": "CA",
+        "konu": "Payların Geri Alınmasına İlişkin Bildirim",
+        "ozet": "Payların Geri Alınmasına İlişkin Bildirim",
+        "sirket": "BEST BRANDS GRUP ENERJİ YATIRIM A.Ş.",
+        "kodlar": "BESTE",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1708018"
+      },
+      {
+        "no": 1706648,
+        "zaman": "2026-12-04T13:15:50",
+        "tur": "DG",
+        "konu": "Şirket Genel Bilgi Formu",
+        "ozet": null,
+        "sirket": "BEST BRANDS GRUP ENERJİ YATIRIM A.Ş.",
+        "kodlar": "BESTE",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1706648"
+      },
+      {
+        "no": 1706278,
+        "zaman": "2026-12-03T18:25:47",
+        "tur": "ODA",
+        "konu": "Finansal Duran Varlık Edinimi",
+        "ozet": "Bağlı Ortaklık Satın Alımı: Slov Energy Georgia LTD",
+        "sirket": "BEST BRANDS GRUP ENERJİ YATIRIM A.Ş.",
+        "kodlar": "BESTE",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1706278"
+      }
+    ],
+    "KRDMA": [
+      {
+        "no": 1708017,
+        "zaman": "2026-12-07T18:11:01",
+        "tur": "ODA",
+        "konu": "Özel Durum Açıklaması (Genel)",
+        "ozet": "Cezayir'e ray tedariki için imzalanan iki sözleşme",
+        "sirket": "KARDEMİR KARABÜK DEMİR ÇELİK SANAYİ VE TİCARET A.Ş.",
+        "kodlar": "KRDMA, KRDMB, KRDMD",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1708017"
+      }
+    ],
+    "KRDMB": [
+      {
+        "no": 1708017,
+        "zaman": "2026-12-07T18:11:01",
+        "tur": "ODA",
+        "konu": "Özel Durum Açıklaması (Genel)",
+        "ozet": "Cezayir'e ray tedariki için imzalanan iki sözleşme",
+        "sirket": "KARDEMİR KARABÜK DEMİR ÇELİK SANAYİ VE TİCARET A.Ş.",
+        "kodlar": "KRDMA, KRDMB, KRDMD",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1708017"
+      }
+    ],
+    "KRDMD": [
+      {
+        "no": 1708017,
+        "zaman": "2026-12-07T18:11:01",
+        "tur": "ODA",
+        "konu": "Özel Durum Açıklaması (Genel)",
+        "ozet": "Cezayir'e ray tedariki için imzalanan iki sözleşme",
+        "sirket": "KARDEMİR KARABÜK DEMİR ÇELİK SANAYİ VE TİCARET A.Ş.",
+        "kodlar": "KRDMA, KRDMB, KRDMD",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1708017"
+      }
+    ],
+    "KARCL": [
+      {
+        "no": 1708016,
+        "zaman": "2026-12-07T18:10:51",
+        "tur": "DG",
+        "konu": "Şirket Genel Bilgi Formu",
+        "ozet": null,
+        "sirket": "KARDEMİR ÇELİK SANAYİ A.Ş.",
+        "kodlar": "KARCL",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1708016"
+      },
+      {
+        "no": 1708014,
+        "zaman": "2026-12-07T18:10:05",
+        "tur": "ODA",
+        "konu": "Özel Durum Açıklaması (Genel)",
+        "ozet": "Yönetim Kurulu Üyeliğindeki Değişiklik Hakkında",
+        "sirket": "KARDEMİR ÇELİK SANAYİ A.Ş.",
+        "kodlar": "KARCL",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1708014"
+      }
+    ],
+    "QUICK": [
+      {
+        "no": 1708015,
+        "zaman": "2026-12-07T18:10:48",
+        "tur": "CA",
+        "konu": "Genel Kurul İşlemlerine İlişkin Bildirim",
+        "ozet": "Olağanüstü Genel Kurul Kararlarının Tescili",
+        "sirket": "QUİCK SİGORTA A.Ş.",
+        "kodlar": "QUICK",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": true,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1708015"
+      },
+      {
+        "no": 1706977,
+        "zaman": "2026-12-04T18:30:35",
+        "tur": "DG",
+        "konu": "Şirket Genel Bilgi Formu",
+        "ozet": null,
+        "sirket": "QUİCK SİGORTA A.Ş.",
+        "kodlar": "QUICK",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1706977"
+      },
+      {
+        "no": 1706976,
+        "zaman": "2026-12-04T18:30:23",
+        "tur": "ODA",
+        "konu": "Pay Alım Satım Bildirimi",
+        "ozet": "Pay Alım Bildirimi",
+        "sirket": "QUİCK SİGORTA A.Ş.",
+        "kodlar": "QUICK",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1706976"
+      },
+      {
+        "no": 1706975,
+        "zaman": "2026-12-04T18:30:13",
+        "tur": "CA",
+        "konu": "Payların Geri Alınmasına İlişkin Bildirim",
+        "ozet": "Pay Geri Alım Bildirimi",
+        "sirket": "QUİCK SİGORTA A.Ş.",
+        "kodlar": "QUICK",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1706975"
+      },
+      {
+        "no": 1706201,
+        "zaman": "2026-12-03T17:39:26",
+        "tur": "ODA",
+        "konu": "Yönetim Kurulu Komiteleri",
+        "ozet": "Yönetim Kurulu Komiteleri",
+        "sirket": "QUİCK SİGORTA A.Ş.",
+        "kodlar": "QUICK",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": true,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1706201"
+      }
+    ],
+    "AAGYO": [
+      {
+        "no": 1708013,
+        "zaman": "2026-12-07T18:06:08",
+        "tur": "DG",
+        "konu": "Şirket Genel Bilgi Formu",
+        "ozet": null,
+        "sirket": "AĞAOĞLU AVRASYA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
+        "kodlar": "AAGYO",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1708013"
+      },
+      {
+        "no": 1707021,
+        "zaman": "2026-12-04T19:08:12",
+        "tur": "CA",
+        "konu": "Payların Geri Alınmasına İlişkin Bildirim",
+        "ozet": "Payların Geri Alınmasına İlişkin Bildirim",
+        "sirket": "AĞAOĞLU AVRASYA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
+        "kodlar": "AAGYO",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1707021"
+      },
+      {
+        "no": 1706807,
+        "zaman": "2026-12-04T16:28:30",
+        "tur": "ODA",
+        "konu": "Özel Durum Açıklaması (Genel)",
+        "ozet": "Bağımsız Yönetim Kurulu Üyesi Ataması ve Komite Görevlendirmeleri Hakkında",
+        "sirket": "AĞAOĞLU AVRASYA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
+        "kodlar": "AAGYO",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1706807"
+      },
+      {
+        "no": 1706402,
+        "zaman": "2026-12-03T19:36:00",
+        "tur": "CA",
+        "konu": "Payların Geri Alınmasına İlişkin Bildirim",
+        "ozet": "Payların Geri Alınmasına İlişkin Bildirim",
+        "sirket": "AĞAOĞLU AVRASYA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
+        "kodlar": "AAGYO",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1706402"
+      }
+    ],
+    "HFP": [
+      {
+        "no": 1708005,
+        "zaman": "2026-12-07T18:05:30",
+        "tur": "ODA",
+        "konu": "Pay Alım Satım Bildirimi",
+        "ozet": "Özel Durum Açıklaması",
+        "sirket": "HEDEF PORTFÖY YÖNETİMİ A.Ş.",
+        "kodlar": "HFP",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1708005"
+      }
+    ],
+    "ZRGYO": [
+      {
+        "no": 1707998,
+        "zaman": "2026-12-07T18:02:01",
+        "tur": "DG",
+        "konu": "Değerleme Raporu ",
+        "ozet": "Kuzey Marmara ÖEB Sanayi Sitesi Projesi Yıl Sonu Değerleme Raporu",
+        "sirket": "ZİRAAT GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
+        "kodlar": "ZRGYO",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": true,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1707998"
+      },
+      {
+        "no": 1707997,
+        "zaman": "2026-12-07T18:01:51",
+        "tur": "DG",
+        "konu": "Değerleme Raporu ",
+        "ozet": "Kadıköy Osmanağa Binası Yıl Sonu Değerleme Raporu",
+        "sirket": "ZİRAAT GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
+        "kodlar": "ZRGYO",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": true,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1707997"
+      },
+      {
+        "no": 1706793,
+        "zaman": "2026-12-04T16:10:58",
+        "tur": "DG",
+        "konu": "Değerleme Raporu ",
+        "ozet": "İstanbul Göktürk Projesi Yıl Sonu Değerleme Raporu",
+        "sirket": "ZİRAAT GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
+        "kodlar": "ZRGYO",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": true,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1706793"
+      },
+      {
+        "no": 1706242,
+        "zaman": "2026-12-03T18:00:30",
+        "tur": "DG",
+        "konu": "Değerleme Raporu ",
+        "ozet": "İstanbul Göktürk Projesi Yıl Sonu Değerleme Raporu",
+        "sirket": "ZİRAAT GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
+        "kodlar": "ZRGYO",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": true,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1706242"
+      }
+    ],
+    "YKR": [
+      {
+        "no": 1707983,
+        "zaman": "2026-12-07T17:54:01",
+        "tur": "ODA",
+        "konu": "Genel Kurul Bildirimi",
+        "ozet": "Olağanüstü Genel Kurul Daveti",
+        "sirket": "YAPI KREDİ YATIRIM MENKUL DEĞERLER A.Ş.",
+        "kodlar": "YKR, YKYAT",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1707983"
+      },
+      {
+        "no": 1706903,
+        "zaman": "2026-12-04T17:44:34",
+        "tur": "CA",
+        "konu": "İhraç Tavanına İlişkin Bildirim",
+        "ozet": "Borçlanma Aracı İhracına Yönelik Yönetim Kurulu Kararı Hakkında",
+        "sirket": "YAPI KREDİ YATIRIM MENKUL DEĞERLER A.Ş.",
+        "kodlar": "YKR, YKYAT",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1706903"
+      },
+      {
+        "no": 1706864,
+        "zaman": "2026-12-04T17:14:29",
+        "tur": "CA",
+        "konu": "Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)",
+        "ozet": "Borçlanma Aracının İtfası",
+        "sirket": "YAPI KREDİ YATIRIM MENKUL DEĞERLER A.Ş.",
+        "kodlar": "YKR, YKYAT",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1706864"
+      },
+      {
+        "no": 1706194,
+        "zaman": "2026-12-03T17:37:33",
+        "tur": "DG",
+        "konu": "Şirket Genel Bilgi Formu",
+        "ozet": null,
+        "sirket": "YAPI KREDİ YATIRIM MENKUL DEĞERLER A.Ş.",
+        "kodlar": "YKR, YKYAT",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1706194"
+      }
+    ],
+    "YKYAT": [
+      {
+        "no": 1707983,
+        "zaman": "2026-12-07T17:54:01",
+        "tur": "ODA",
+        "konu": "Genel Kurul Bildirimi",
+        "ozet": "Olağanüstü Genel Kurul Daveti",
+        "sirket": "YAPI KREDİ YATIRIM MENKUL DEĞERLER A.Ş.",
+        "kodlar": "YKR, YKYAT",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1707983"
+      },
+      {
+        "no": 1706903,
+        "zaman": "2026-12-04T17:44:34",
+        "tur": "CA",
+        "konu": "İhraç Tavanına İlişkin Bildirim",
+        "ozet": "Borçlanma Aracı İhracına Yönelik Yönetim Kurulu Kararı Hakkında",
+        "sirket": "YAPI KREDİ YATIRIM MENKUL DEĞERLER A.Ş.",
+        "kodlar": "YKR, YKYAT",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1706903"
+      },
+      {
+        "no": 1706864,
+        "zaman": "2026-12-04T17:14:29",
+        "tur": "CA",
+        "konu": "Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)",
+        "ozet": "Borçlanma Aracının İtfası",
+        "sirket": "YAPI KREDİ YATIRIM MENKUL DEĞERLER A.Ş.",
+        "kodlar": "YKR, YKYAT",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1706864"
+      },
+      {
+        "no": 1706194,
+        "zaman": "2026-12-03T17:37:33",
+        "tur": "DG",
+        "konu": "Şirket Genel Bilgi Formu",
+        "ozet": null,
+        "sirket": "YAPI KREDİ YATIRIM MENKUL DEĞERLER A.Ş.",
+        "kodlar": "YKR, YKYAT",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1706194"
+      }
+    ],
+    "VKFYO": [
+      {
+        "no": 1707981,
+        "zaman": "2026-12-07T17:52:33",
+        "tur": "DG",
+        "konu": "Haftalık Rapor",
+        "ozet": "04.12.2026 Tarihli Haftalık Rapor",
+        "sirket": "VAKIF MENKUL KIYMET YATIRIM ORTAKLIĞI A.Ş.",
+        "kodlar": "VKFYO",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1707981"
+      },
+      {
+        "no": 1707463,
+        "zaman": "2026-12-07T14:59:48",
+        "tur": "ODA",
+        "konu": "Özel Durum Açıklaması (Genel)",
+        "ozet": "Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.",
+        "sirket": "VAKIF MENKUL KIYMET YATIRIM ORTAKLIĞI A.Ş.",
+        "kodlar": "VKFYO",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": true,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1707463"
+      },
+      {
+        "no": 1706568,
+        "zaman": "2026-12-04T11:36:36",
+        "tur": "ODA",
+        "konu": "Özel Durum Açıklaması (Genel)",
+        "ozet": "Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.",
+        "sirket": "VAKIF MENKUL KIYMET YATIRIM ORTAKLIĞI A.Ş.",
+        "kodlar": "VKFYO",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": true,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1706568"
+      },
+      {
+        "no": 1705962,
+        "zaman": "2026-12-03T12:46:24",
+        "tur": "ODA",
+        "konu": "Özel Durum Açıklaması (Genel)",
+        "ozet": "Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.",
+        "sirket": "VAKIF MENKUL KIYMET YATIRIM ORTAKLIĞI A.Ş.",
+        "kodlar": "VKFYO",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": true,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1705962"
+      }
+    ],
+    "HDFFL": [
+      {
+        "no": 1707966,
+        "zaman": "2026-12-07T17:45:09",
+        "tur": "CA",
+        "konu": "Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)",
+        "ozet": "TRFHDAK32718 ISIN Kodlu Tahvilin 3. Kupon Oranının Belirlenmesi",
+        "sirket": "HEDEF ARAÇ KİRALAMA VE SERVİS A.Ş.",
+        "kodlar": "HDFFL",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1707966"
+      },
+      {
+        "no": 1706758,
+        "zaman": "2026-12-04T15:06:41",
+        "tur": "CA",
+        "konu": "Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)",
+        "ozet": "TRSHDAK32810 ISIN kodlu Tahvilin 3. Kupon Ödemesi",
+        "sirket": "HEDEF ARAÇ KİRALAMA VE SERVİS A.Ş.",
+        "kodlar": "HDFFL",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1706758"
+      },
+      {
+        "no": 1706177,
+        "zaman": "2026-12-03T17:17:47",
+        "tur": "CA",
+        "konu": "Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)",
+        "ozet": "TRSHDAK32810 ISIN Kodlu Tahvil İhracının 3. Kupon Oranının Belirlenmesi",
+        "sirket": "HEDEF ARAÇ KİRALAMA VE SERVİS A.Ş.",
+        "kodlar": "HDFFL",
+        "gecikmeli": false,
+        "duzeltme": false,
+        "ek_var": false,
+        "url": "https://www.kap.org.tr/tr/Bildirim/1706177"
+      }
+    ],
     "GEP": [
       {
         "no": 1707915,
@@ -184,146 +1118,6 @@
         "duzeltme": false,
         "ek_var": false,
         "url": "https://www.kap.org.tr/tr/Bildirim/1707901"
-      }
-    ],
-    "ISATR": [
-      {
-        "no": 1707890,
-        "zaman": "2026-12-07T17:33:10",
-        "tur": "CA",
-        "konu": "Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)",
-        "ozet": "Yurtiçi TL cinsi katkı sermaye hesaplamasına dahil edilecek borçlanma aracı kupon oranı açıklaması",
-        "sirket": "TÜRKİYE İŞ BANKASI A.Ş.",
-        "kodlar": "ISATR, ISBTR, ISCTR, ISKUR, TIB",
-        "gecikmeli": false,
-        "duzeltme": false,
-        "ek_var": false,
-        "url": "https://www.kap.org.tr/tr/Bildirim/1707890"
-      },
-      {
-        "no": 1706937,
-        "zaman": "2026-12-04T18:05:59",
-        "tur": "CA",
-        "konu": "İhraç Tavanına İlişkin Bildirim",
-        "ozet": "Yurtiçinde Sermaye Benzeri Tahvil İhracına İlişkin SPK Onayı",
-        "sirket": "TÜRKİYE İŞ BANKASI A.Ş.",
-        "kodlar": "ISATR, ISBTR, ISCTR, ISKUR, TIB",
-        "gecikmeli": false,
-        "duzeltme": false,
-        "ek_var": false,
-        "url": "https://www.kap.org.tr/tr/Bildirim/1706937"
-      }
-    ],
-    "ISBTR": [
-      {
-        "no": 1707890,
-        "zaman": "2026-12-07T17:33:10",
-        "tur": "CA",
-        "konu": "Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)",
-        "ozet": "Yurtiçi TL cinsi katkı sermaye hesaplamasına dahil edilecek borçlanma aracı kupon oranı açıklaması",
-        "sirket": "TÜRKİYE İŞ BANKASI A.Ş.",
-        "kodlar": "ISATR, ISBTR, ISCTR, ISKUR, TIB",
-        "gecikmeli": false,
-        "duzeltme": false,
-        "ek_var": false,
-        "url": "https://www.kap.org.tr/tr/Bildirim/1707890"
-      },
-      {
-        "no": 1706937,
-        "zaman": "2026-12-04T18:05:59",
-        "tur": "CA",
-        "konu": "İhraç Tavanına İlişkin Bildirim",
-        "ozet": "Yurtiçinde Sermaye Benzeri Tahvil İhracına İlişkin SPK Onayı",
-        "sirket": "TÜRKİYE İŞ BANKASI A.Ş.",
-        "kodlar": "ISATR, ISBTR, ISCTR, ISKUR, TIB",
-        "gecikmeli": false,
-        "duzeltme": false,
-        "ek_var": false,
-        "url": "https://www.kap.org.tr/tr/Bildirim/1706937"
-      }
-    ],
-    "ISCTR": [
-      {
-        "no": 1707890,
-        "zaman": "2026-12-07T17:33:10",
-        "tur": "CA",
-        "konu": "Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)",
-        "ozet": "Yurtiçi TL cinsi katkı sermaye hesaplamasına dahil edilecek borçlanma aracı kupon oranı açıklaması",
-        "sirket": "TÜRKİYE İŞ BANKASI A.Ş.",
-        "kodlar": "ISATR, ISBTR, ISCTR, ISKUR, TIB",
-        "gecikmeli": false,
-        "duzeltme": false,
-        "ek_var": false,
-        "url": "https://www.kap.org.tr/tr/Bildirim/1707890"
-      },
-      {
-        "no": 1706937,
-        "zaman": "2026-12-04T18:05:59",
-        "tur": "CA",
-        "konu": "İhraç Tavanına İlişkin Bildirim",
-        "ozet": "Yurtiçinde Sermaye Benzeri Tahvil İhracına İlişkin SPK Onayı",
-        "sirket": "TÜRKİYE İŞ BANKASI A.Ş.",
-        "kodlar": "ISATR, ISBTR, ISCTR, ISKUR, TIB",
-        "gecikmeli": false,
-        "duzeltme": false,
-        "ek_var": false,
-        "url": "https://www.kap.org.tr/tr/Bildirim/1706937"
-      }
-    ],
-    "ISKUR": [
-      {
-        "no": 1707890,
-        "zaman": "2026-12-07T17:33:10",
-        "tur": "CA",
-        "konu": "Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)",
-        "ozet": "Yurtiçi TL cinsi katkı sermaye hesaplamasına dahil edilecek borçlanma aracı kupon oranı açıklaması",
-        "sirket": "TÜRKİYE İŞ BANKASI A.Ş.",
-        "kodlar": "ISATR, ISBTR, ISCTR, ISKUR, TIB",
-        "gecikmeli": false,
-        "duzeltme": false,
-        "ek_var": false,
-        "url": "https://www.kap.org.tr/tr/Bildirim/1707890"
-      },
-      {
-        "no": 1706937,
-        "zaman": "2026-12-04T18:05:59",
-        "tur": "CA",
-        "konu": "İhraç Tavanına İlişkin Bildirim",
-        "ozet": "Yurtiçinde Sermaye Benzeri Tahvil İhracına İlişkin SPK Onayı",
-        "sirket": "TÜRKİYE İŞ BANKASI A.Ş.",
-        "kodlar": "ISATR, ISBTR, ISCTR, ISKUR, TIB",
-        "gecikmeli": false,
-        "duzeltme": false,
-        "ek_var": false,
-        "url": "https://www.kap.org.tr/tr/Bildirim/1706937"
-      }
-    ],
-    "TIB": [
-      {
-        "no": 1707890,
-        "zaman": "2026-12-07T17:33:10",
-        "tur": "CA",
-        "konu": "Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)",
-        "ozet": "Yurtiçi TL cinsi katkı sermaye hesaplamasına dahil edilecek borçlanma aracı kupon oranı açıklaması",
-        "sirket": "TÜRKİYE İŞ BANKASI A.Ş.",
-        "kodlar": "ISATR, ISBTR, ISCTR, ISKUR, TIB",
-        "gecikmeli": false,
-        "duzeltme": false,
-        "ek_var": false,
-        "url": "https://www.kap.org.tr/tr/Bildirim/1707890"
-      },
-      {
-        "no": 1706937,
-        "zaman": "2026-12-04T18:05:59",
-        "tur": "CA",
-        "konu": "İhraç Tavanına İlişkin Bildirim",
-        "ozet": "Yurtiçinde Sermaye Benzeri Tahvil İhracına İlişkin SPK Onayı",
-        "sirket": "TÜRKİYE İŞ BANKASI A.Ş.",
-        "kodlar": "ISATR, ISBTR, ISCTR, ISKUR, TIB",
-        "gecikmeli": false,
-        "duzeltme": false,
-        "ek_var": false,
-        "url": "https://www.kap.org.tr/tr/Bildirim/1706937"
       }
     ],
     "ANSGR": [
@@ -2172,47 +2966,6 @@
         "duzeltme": false,
         "ek_var": false,
         "url": "https://www.kap.org.tr/tr/Bildirim/1707498"
-      }
-    ],
-    "VKFYO": [
-      {
-        "no": 1707463,
-        "zaman": "2026-12-07T14:59:48",
-        "tur": "ODA",
-        "konu": "Özel Durum Açıklaması (Genel)",
-        "ozet": "Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.",
-        "sirket": "VAKIF MENKUL KIYMET YATIRIM ORTAKLIĞI A.Ş.",
-        "kodlar": "VKFYO",
-        "gecikmeli": false,
-        "duzeltme": false,
-        "ek_var": true,
-        "url": "https://www.kap.org.tr/tr/Bildirim/1707463"
-      },
-      {
-        "no": 1706568,
-        "zaman": "2026-12-04T11:36:36",
-        "tur": "ODA",
-        "konu": "Özel Durum Açıklaması (Genel)",
-        "ozet": "Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.",
-        "sirket": "VAKIF MENKUL KIYMET YATIRIM ORTAKLIĞI A.Ş.",
-        "kodlar": "VKFYO",
-        "gecikmeli": false,
-        "duzeltme": false,
-        "ek_var": true,
-        "url": "https://www.kap.org.tr/tr/Bildirim/1706568"
-      },
-      {
-        "no": 1705962,
-        "zaman": "2026-12-03T12:46:24",
-        "tur": "ODA",
-        "konu": "Özel Durum Açıklaması (Genel)",
-        "ozet": "Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.",
-        "sirket": "VAKIF MENKUL KIYMET YATIRIM ORTAKLIĞI A.Ş.",
-        "kodlar": "VKFYO",
-        "gecikmeli": false,
-        "duzeltme": false,
-        "ek_var": true,
-        "url": "https://www.kap.org.tr/tr/Bildirim/1705962"
       }
     ],
     "HALKI": [
@@ -4370,47 +5123,6 @@
         "url": "https://www.kap.org.tr/tr/Bildirim/1706295"
       }
     ],
-    "AAGYO": [
-      {
-        "no": 1707021,
-        "zaman": "2026-12-04T19:08:12",
-        "tur": "CA",
-        "konu": "Payların Geri Alınmasına İlişkin Bildirim",
-        "ozet": "Payların Geri Alınmasına İlişkin Bildirim",
-        "sirket": "AĞAOĞLU AVRASYA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
-        "kodlar": "AAGYO",
-        "gecikmeli": false,
-        "duzeltme": false,
-        "ek_var": false,
-        "url": "https://www.kap.org.tr/tr/Bildirim/1707021"
-      },
-      {
-        "no": 1706807,
-        "zaman": "2026-12-04T16:28:30",
-        "tur": "ODA",
-        "konu": "Özel Durum Açıklaması (Genel)",
-        "ozet": "Bağımsız Yönetim Kurulu Üyesi Ataması ve Komite Görevlendirmeleri Hakkında",
-        "sirket": "AĞAOĞLU AVRASYA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
-        "kodlar": "AAGYO",
-        "gecikmeli": false,
-        "duzeltme": false,
-        "ek_var": false,
-        "url": "https://www.kap.org.tr/tr/Bildirim/1706807"
-      },
-      {
-        "no": 1706402,
-        "zaman": "2026-12-03T19:36:00",
-        "tur": "CA",
-        "konu": "Payların Geri Alınmasına İlişkin Bildirim",
-        "ozet": "Payların Geri Alınmasına İlişkin Bildirim",
-        "sirket": "AĞAOĞLU AVRASYA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
-        "kodlar": "AAGYO",
-        "gecikmeli": false,
-        "duzeltme": false,
-        "ek_var": false,
-        "url": "https://www.kap.org.tr/tr/Bildirim/1706402"
-      }
-    ],
     "BETAE": [
       {
         "no": 1707020,
@@ -4833,60 +5545,6 @@
         "url": "https://www.kap.org.tr/tr/Bildirim/1705768"
       }
     ],
-    "QUICK": [
-      {
-        "no": 1706977,
-        "zaman": "2026-12-04T18:30:35",
-        "tur": "DG",
-        "konu": "Şirket Genel Bilgi Formu",
-        "ozet": null,
-        "sirket": "QUİCK SİGORTA A.Ş.",
-        "kodlar": "QUICK",
-        "gecikmeli": false,
-        "duzeltme": false,
-        "ek_var": false,
-        "url": "https://www.kap.org.tr/tr/Bildirim/1706977"
-      },
-      {
-        "no": 1706976,
-        "zaman": "2026-12-04T18:30:23",
-        "tur": "ODA",
-        "konu": "Pay Alım Satım Bildirimi",
-        "ozet": "Pay Alım Bildirimi",
-        "sirket": "QUİCK SİGORTA A.Ş.",
-        "kodlar": "QUICK",
-        "gecikmeli": false,
-        "duzeltme": false,
-        "ek_var": false,
-        "url": "https://www.kap.org.tr/tr/Bildirim/1706976"
-      },
-      {
-        "no": 1706975,
-        "zaman": "2026-12-04T18:30:13",
-        "tur": "CA",
-        "konu": "Payların Geri Alınmasına İlişkin Bildirim",
-        "ozet": "Pay Geri Alım Bildirimi",
-        "sirket": "QUİCK SİGORTA A.Ş.",
-        "kodlar": "QUICK",
-        "gecikmeli": false,
-        "duzeltme": false,
-        "ek_var": false,
-        "url": "https://www.kap.org.tr/tr/Bildirim/1706975"
-      },
-      {
-        "no": 1706201,
-        "zaman": "2026-12-03T17:39:26",
-        "tur": "ODA",
-        "konu": "Yönetim Kurulu Komiteleri",
-        "ozet": "Yönetim Kurulu Komiteleri",
-        "sirket": "QUİCK SİGORTA A.Ş.",
-        "kodlar": "QUICK",
-        "gecikmeli": false,
-        "duzeltme": false,
-        "ek_var": true,
-        "url": "https://www.kap.org.tr/tr/Bildirim/1706201"
-      }
-    ],
     "AVGYO": [
       {
         "no": 1706973,
@@ -5264,62 +5922,6 @@
         "url": "https://www.kap.org.tr/tr/Bildirim/1706826"
       }
     ],
-    "GEDIK": [
-      {
-        "no": 1706951,
-        "zaman": "2026-12-04T18:18:40",
-        "tur": "CA",
-        "konu": "Payların Geri Alınmasına İlişkin Bildirim",
-        "ozet": "04.12.2026 tarihli pay geri alım işlemleri",
-        "sirket": "GEDİK YATIRIM MENKUL DEĞERLER A.Ş.",
-        "kodlar": "GEDIK",
-        "gecikmeli": false,
-        "duzeltme": false,
-        "ek_var": false,
-        "url": "https://www.kap.org.tr/tr/Bildirim/1706951"
-      },
-      {
-        "no": 1706285,
-        "zaman": "2026-12-03T18:29:55",
-        "tur": "CA",
-        "konu": "Payların Geri Alınmasına İlişkin Bildirim",
-        "ozet": "03.12.2026 tarihli pay geri alım işlemleri",
-        "sirket": "GEDİK YATIRIM MENKUL DEĞERLER A.Ş.",
-        "kodlar": "GEDIK",
-        "gecikmeli": false,
-        "duzeltme": false,
-        "ek_var": false,
-        "url": "https://www.kap.org.tr/tr/Bildirim/1706285"
-      },
-      {
-        "no": 1706283,
-        "zaman": "2026-12-03T18:29:10",
-        "tur": "DG",
-        "konu": "Şirket Genel Bilgi Formu",
-        "ozet": null,
-        "sirket": "GEDİK YATIRIM MENKUL DEĞERLER A.Ş.",
-        "kodlar": "GEDIK",
-        "gecikmeli": false,
-        "duzeltme": false,
-        "ek_var": false,
-        "url": "https://www.kap.org.tr/tr/Bildirim/1706283"
-      }
-    ],
-    "LMKDC": [
-      {
-        "no": 1706950,
-        "zaman": "2026-12-04T18:18:39",
-        "tur": "CA",
-        "konu": "Payların Geri Alınmasına İlişkin Bildirim",
-        "ozet": "04.12.2026 Tarihli Pay Geri Alım İşlemleri",
-        "sirket": "LİMAK DOĞU ANADOLU ÇİMENTO SANAYİ VE TİCARET A.Ş.",
-        "kodlar": "LMKDC",
-        "gecikmeli": false,
-        "duzeltme": false,
-        "ek_var": false,
-        "url": "https://www.kap.org.tr/tr/Bildirim/1706950"
-      }
-    ],
     "FNY": [
       {
         "no": 1706949,
@@ -5460,21 +6062,6 @@
         "url": "https://www.kap.org.tr/tr/Bildirim/1706290"
       }
     ],
-    "UNLU": [
-      {
-        "no": 1706945,
-        "zaman": "2026-12-04T18:12:35",
-        "tur": "CA",
-        "konu": "Payların Geri Alınmasına İlişkin Bildirim",
-        "ozet": "04.12.2026 Tarihli Pay Geri Alım İşlemleri",
-        "sirket": "ÜNLÜ YATIRIM HOLDİNG A.Ş.",
-        "kodlar": "UNLU",
-        "gecikmeli": false,
-        "duzeltme": false,
-        "ek_var": false,
-        "url": "https://www.kap.org.tr/tr/Bildirim/1706945"
-      }
-    ],
     "PIT": [
       {
         "no": 1706944,
@@ -5602,88 +6189,6 @@
         "duzeltme": false,
         "ek_var": false,
         "url": "https://www.kap.org.tr/tr/Bildirim/1706933"
-      }
-    ],
-    "YKR": [
-      {
-        "no": 1706903,
-        "zaman": "2026-12-04T17:44:34",
-        "tur": "CA",
-        "konu": "İhraç Tavanına İlişkin Bildirim",
-        "ozet": "Borçlanma Aracı İhracına Yönelik Yönetim Kurulu Kararı Hakkında",
-        "sirket": "YAPI KREDİ YATIRIM MENKUL DEĞERLER A.Ş.",
-        "kodlar": "YKR, YKYAT",
-        "gecikmeli": false,
-        "duzeltme": false,
-        "ek_var": false,
-        "url": "https://www.kap.org.tr/tr/Bildirim/1706903"
-      },
-      {
-        "no": 1706864,
-        "zaman": "2026-12-04T17:14:29",
-        "tur": "CA",
-        "konu": "Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)",
-        "ozet": "Borçlanma Aracının İtfası",
-        "sirket": "YAPI KREDİ YATIRIM MENKUL DEĞERLER A.Ş.",
-        "kodlar": "YKR, YKYAT",
-        "gecikmeli": false,
-        "duzeltme": false,
-        "ek_var": false,
-        "url": "https://www.kap.org.tr/tr/Bildirim/1706864"
-      },
-      {
-        "no": 1706194,
-        "zaman": "2026-12-03T17:37:33",
-        "tur": "DG",
-        "konu": "Şirket Genel Bilgi Formu",
-        "ozet": null,
-        "sirket": "YAPI KREDİ YATIRIM MENKUL DEĞERLER A.Ş.",
-        "kodlar": "YKR, YKYAT",
-        "gecikmeli": false,
-        "duzeltme": false,
-        "ek_var": false,
-        "url": "https://www.kap.org.tr/tr/Bildirim/1706194"
-      }
-    ],
-    "YKYAT": [
-      {
-        "no": 1706903,
-        "zaman": "2026-12-04T17:44:34",
-        "tur": "CA",
-        "konu": "İhraç Tavanına İlişkin Bildirim",
-        "ozet": "Borçlanma Aracı İhracına Yönelik Yönetim Kurulu Kararı Hakkında",
-        "sirket": "YAPI KREDİ YATIRIM MENKUL DEĞERLER A.Ş.",
-        "kodlar": "YKR, YKYAT",
-        "gecikmeli": false,
-        "duzeltme": false,
-        "ek_var": false,
-        "url": "https://www.kap.org.tr/tr/Bildirim/1706903"
-      },
-      {
-        "no": 1706864,
-        "zaman": "2026-12-04T17:14:29",
-        "tur": "CA",
-        "konu": "Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)",
-        "ozet": "Borçlanma Aracının İtfası",
-        "sirket": "YAPI KREDİ YATIRIM MENKUL DEĞERLER A.Ş.",
-        "kodlar": "YKR, YKYAT",
-        "gecikmeli": false,
-        "duzeltme": false,
-        "ek_var": false,
-        "url": "https://www.kap.org.tr/tr/Bildirim/1706864"
-      },
-      {
-        "no": 1706194,
-        "zaman": "2026-12-03T17:37:33",
-        "tur": "DG",
-        "konu": "Şirket Genel Bilgi Formu",
-        "ozet": null,
-        "sirket": "YAPI KREDİ YATIRIM MENKUL DEĞERLER A.Ş.",
-        "kodlar": "YKR, YKYAT",
-        "gecikmeli": false,
-        "duzeltme": false,
-        "ek_var": false,
-        "url": "https://www.kap.org.tr/tr/Bildirim/1706194"
       }
     ],
     "FONET": [
@@ -5996,34 +6501,6 @@
         "url": "https://www.kap.org.tr/tr/Bildirim/1706805"
       }
     ],
-    "ZRGYO": [
-      {
-        "no": 1706793,
-        "zaman": "2026-12-04T16:10:58",
-        "tur": "DG",
-        "konu": "Değerleme Raporu ",
-        "ozet": "İstanbul Göktürk Projesi Yıl Sonu Değerleme Raporu",
-        "sirket": "ZİRAAT GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
-        "kodlar": "ZRGYO",
-        "gecikmeli": false,
-        "duzeltme": false,
-        "ek_var": true,
-        "url": "https://www.kap.org.tr/tr/Bildirim/1706793"
-      },
-      {
-        "no": 1706242,
-        "zaman": "2026-12-03T18:00:30",
-        "tur": "DG",
-        "konu": "Değerleme Raporu ",
-        "ozet": "İstanbul Göktürk Projesi Yıl Sonu Değerleme Raporu",
-        "sirket": "ZİRAAT GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.",
-        "kodlar": "ZRGYO",
-        "gecikmeli": false,
-        "duzeltme": false,
-        "ek_var": true,
-        "url": "https://www.kap.org.tr/tr/Bildirim/1706242"
-      }
-    ],
     "SDTTR": [
       {
         "no": 1706791,
@@ -6281,34 +6758,6 @@
         "url": "https://www.kap.org.tr/tr/Bildirim/1706761"
       }
     ],
-    "HDFFL": [
-      {
-        "no": 1706758,
-        "zaman": "2026-12-04T15:06:41",
-        "tur": "CA",
-        "konu": "Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)",
-        "ozet": "TRSHDAK32810 ISIN kodlu Tahvilin 3. Kupon Ödemesi",
-        "sirket": "HEDEF ARAÇ KİRALAMA VE SERVİS A.Ş.",
-        "kodlar": "HDFFL",
-        "gecikmeli": false,
-        "duzeltme": false,
-        "ek_var": false,
-        "url": "https://www.kap.org.tr/tr/Bildirim/1706758"
-      },
-      {
-        "no": 1706177,
-        "zaman": "2026-12-03T17:17:47",
-        "tur": "CA",
-        "konu": "Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)",
-        "ozet": "TRSHDAK32810 ISIN Kodlu Tahvil İhracının 3. Kupon Oranının Belirlenmesi",
-        "sirket": "HEDEF ARAÇ KİRALAMA VE SERVİS A.Ş.",
-        "kodlar": "HDFFL",
-        "gecikmeli": false,
-        "duzeltme": false,
-        "ek_var": false,
-        "url": "https://www.kap.org.tr/tr/Bildirim/1706177"
-      }
-    ],
     "BESLR": [
       {
         "no": 1706751,
@@ -6477,34 +6926,6 @@
         "duzeltme": false,
         "ek_var": false,
         "url": "https://www.kap.org.tr/tr/Bildirim/1706160"
-      }
-    ],
-    "BESTE": [
-      {
-        "no": 1706648,
-        "zaman": "2026-12-04T13:15:50",
-        "tur": "DG",
-        "konu": "Şirket Genel Bilgi Formu",
-        "ozet": null,
-        "sirket": "BEST BRANDS GRUP ENERJİ YATIRIM A.Ş.",
-        "kodlar": "BESTE",
-        "gecikmeli": false,
-        "duzeltme": false,
-        "ek_var": false,
-        "url": "https://www.kap.org.tr/tr/Bildirim/1706648"
-      },
-      {
-        "no": 1706278,
-        "zaman": "2026-12-03T18:25:47",
-        "tur": "ODA",
-        "konu": "Finansal Duran Varlık Edinimi",
-        "ozet": "Bağlı Ortaklık Satın Alımı: Slov Energy Georgia LTD",
-        "sirket": "BEST BRANDS GRUP ENERJİ YATIRIM A.Ş.",
-        "kodlar": "BESTE",
-        "gecikmeli": false,
-        "duzeltme": false,
-        "ek_var": false,
-        "url": "https://www.kap.org.tr/tr/Bildirim/1706278"
       }
     ],
     "KATVK": [
@@ -8008,7 +8429,7 @@
     ]
   },
   "notlar": [],
-  "toplam_piyasa_satiri": 1298,
-  "hisse_sayisi": 263,
-  "bildirimli_kod_sayisi": 263
+  "toplam_piyasa_satiri": 1343,
+  "hisse_sayisi": 272,
+  "bildirimli_kod_sayisi": 272
 }
