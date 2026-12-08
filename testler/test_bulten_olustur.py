@@ -1,0 +1,81 @@
+# -*- coding: utf-8 -*-
+"""araclar/bulten_olustur.py testleri — KURGUSAL veriyle (gerçek portföy verisi repoya girmez)."""
+import json
+import os
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "araclar"))
+import bulten_olustur as b  # noqa: E402
+
+PF = {"pozisyonlar": [
+    {"kod": "AAAAA", "tur": "Hisse", "ortalama": 10.0, "pay_yuzde": 5.0, "tarama_kodu": "AAAAA"},
+    {"kod": "BBBBB.S1", "tur": "Hisse", "ortalama": 20.0, "pay_yuzde": 1.0, "tarama_kodu": "BBBBB"},
+    {"kod": "NVO", "tur": "Hisse", "ortalama": 2000.0, "pay_yuzde": 20.0, "tarama_kodu": "NVO"},
+    {"kod": "KRP", "tur": "Kripto", "ortalama": 1.0}],
+    "toplam": {"aktif_portfoy": {"maliyet_tl": {"Toplam": 100.0}, "aktif_tl": {"Toplam": 110.0}, "kz_tl": 10.0, "kz_yuzde": 10.0}},
+    "kar_7c": {"SSSSS": {"kapali": {"realize_tl": 50.0, "kar_yuzde": 5.0}, "etiket": "kapalı"}}}
+LATEST = {"hisse_sayisi": 3, "tum_hisseler": [
+    {"kod": "AAAAA", "kapanis": 9.0, "gunluk_yuzde": -6.0, "hacim_orani": 2.0},
+    {"kod": "BBBBB", "kapanis": 21.0, "gunluk_yuzde": 0.5}]}
+BG = {"teknik_plan": {"AAAAA": {"giris": 9.0, "stop": 8.37, "tp1": 9.72, "tp2": 10.35, "h52_konum_yuzde": 1.0, "rsi": 25.0,
+                                "macd_durum": "satis baskisi (0 alti, sinyal alti)", "tv_sinyal": "GÜÇLÜ SAT"}},
+      "emir_bozkurt": {"toplam_sinyal": 0, "7a_watchlist": [], "7b_diger": [],
+                       "yakin_adaylar": [{"kod": "CCCCC", "rsi": 28.0, "gunluk_yuzde": -3.0, "eksik": ["donus_teyidi"]}]},
+      "sinyal_gecmisi": {"satirlar": [{"kod": "SSSSS", "ilk_sinyal": "2026-01-02", "grup": "watchlist dışı", "sinyal_gunu_kapanis": 1.0,
+                                       "bugun_kapanis": 1.1, "sinyalden_bu_yana_yuzde": 10.0, "hacim_ort10_mn_tl": 5.0,
+                                       "hacim_ort10_mn_lot": 1.0, "sinyal_sayisi": 1, "bugun_sinyal": False}],
+                         "ozet": {"toplam": 1, "pozitif": 1, "negatif": 0, "ortalama_getiri_yuzde": 10.0,
+                                  "en_iyi": {"kod": "SSSSS", "ilk_sinyal": "2026-01-02", "getiri_yuzde": 10.0}}}}
+ABD = {"veriler": {"NVO": {"son": 40.0, "onceki_kapanis": 41.0, "h52_zirve": 60.0, "h52_dip": 35.0, "rsi14": 50.0,
+                           "macd": {"yon": "pozitif", "histogram": 0.1}}}}
+KAP = {"tarih": "2026-01-05", "kodlar": {"AAAAA": [{"zaman": "2026-01-05T18:00:00", "tur": "ODA", "konu": "Özel Durum", "ozet": "Yeni sözleşme"}],
+                                         "BBBBB": [{"zaman": "2026-01-05T11:00:00", "tur": "CA", "konu": "Kupon Ödemesi", "ozet": "kupon"}]}}
+
+
+class Testler(unittest.TestCase):
+    def test_bolum3_eslesme_ve_sicaklik(self):
+        h = b.bolum3(PF, {x["kod"]: x for x in LATEST["tum_hisseler"]}, BG["teknik_plan"], KAP, ABD, 40.0, 41.0, 50.0)
+        self.assertIn("BIST%3ABBBBB", h)                 # .S1 kodu tarama koduyla linklenir
+        self.assertIn("Yeni sözleşme", h)               # bugünkü KAP katalizöre girer
+        self.assertNotIn("kupon", h.split("BBBBB")[-1].split("</tr>")[0])   # rutin KAP girmez
+        self.assertIn("🔥", h)
+        self.assertIn("+%10,0", h)                       # Aktif Portföy toplamı
+        self.assertNotIn("KRP", h)                       # kripto özet tabloya girmez
+
+    def test_bolum4_nvo_kurali(self):
+        h = b.bolum4(PF, BG["teknik_plan"], ABD, 40.0)
+        self.assertIn("37,20", h)                        # stop = 40 × 0,93
+        self.assertIn("43,20", h)                        # tp1 = 40 × 1,08
+        self.assertIn("mekanik uygulamasıdır", h)
+        self.assertIn("veri yok", h)                     # BBBBB teknik planda yok
+
+    def test_7abc_bos_sinyal_ve_portfoy_kari(self):
+        h = b.bolum7abc(BG, PF, 3)
+        self.assertIn("Bugün 0 alım sinyali", h)
+        self.assertIn("dönüş teyidi", h)                 # kriter adı Türkçeleşir
+        self.assertIn("kapalı", h)
+        self.assertIn("🔵", h)
+
+    def test_main_gizlilik_ve_cikti(self):
+        with self.assertRaises(SystemExit):
+            b.main(["--portfoy", "x.json", "--cikti", "data/tablolar.html"])
+        with tempfile.TemporaryDirectory() as d:
+            yollar = {}
+            for ad, v in (("pf", PF), ("lt", LATEST), ("bg", BG), ("abd", ABD), ("kap", KAP)):
+                yollar[ad] = os.path.join(d, ad + ".json")
+                with open(yollar[ad], "w", encoding="utf-8") as f:
+                    json.dump(v, f)
+            cikti = os.path.join(d, "t.html")
+            b.main(["--portfoy", yollar["pf"], "--latest", yollar["lt"], "--bulten-girdi", yollar["bg"], "--abd", yollar["abd"],
+                    "--kap", yollar["kap"], "--usdtry", "50", "--cikti", cikti])
+            with open(cikti, encoding="utf-8") as f:
+                metin = f.read()
+            for bol in ("3", "4", "7abc", "7g"):
+                self.assertIn("<!--BOLUM:%s-->" % bol, metin)
+            self.assertIn("Adil değer: bugün üretilmedi", metin)
+
+
+if __name__ == "__main__":
+    unittest.main()

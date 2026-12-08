@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-araclar/portfoy_hesapla.py  v1.0  (2026-11-07)  — Aşama 2 (portföy)
+araclar/portfoy_hesapla.py  v1.1  (2026-12-08; v1.0: 2026-11-07)  — Aşama 2 (portföy)
 
 "Alpay - Porfoy Takip" tablosunun xlsx dışa aktarımından portföy hesaplarını yapar.
 GİZLİLİK: Bu repo herkese açıktır. Betik YALNIZ zamanlanmış görevin kendi oturumunda,
@@ -26,13 +26,17 @@ Kurallar:
   - Aynı kodda hem kapalı hem açık lot varsa ikisi AYRI raporlanır (eski bülten kuralı bunları
     karıştırıp açık alışları da −ΣJ'ye katıyordu).
   - Mantık denetimi: kapalı lotlarda ortalama satış > ortalama alış ise realize kâr POZİTİF olmalı.
+  v1.1: KOD_ESLEME (dosya kodu → tarama kodu; ALTIN.S1 → ALTIN) ile bugünkü kapanış bulunur;
+        DashBoard "Aktif Portföy" toplamları (TL Maliyet / Aktif TL; kripto dahil) toplam.aktif_portfoy'a,
+        DB - VEri'de olmayan pozisyonun (ör. AVAX) dosyadaki güncel değeri işlem defterinden (N) okunur.
 """
 import argparse
 import datetime as dt
 import json
 import sys
 
-SURUM = "1.0"
+SURUM = "1.1"
+KOD_ESLEME = {"ALTIN.S1": "ALTIN"}  # dosyadaki kod → tarama (latest.json) kodu
 YENI_POZISYON_GUN = 7
 
 
@@ -97,7 +101,7 @@ def defter(wb):
         if not r[5]:
             continue
         out.append({"tarih": tarih(r[0]), "sahip": r[1], "islem": r[4], "kod": str(r[5]).strip(), "tur": r[6],
-                    "adet": r[7], "birim": r[8], "j": r[9], "o": r[14], "sonuc": r[17]})
+                    "adet": r[7], "birim": r[8], "j": r[9], "n": r[13], "o": r[14], "sonuc": r[17]})
     return out
 
 
@@ -136,6 +140,36 @@ def kod_kar(satirlar, kod):
     return sonuc
 
 
+def aktif_portfoy(wb):
+    """DashBoard "Aktif Portföy" bloğu: ilk "TL Maliyet" ve "Aktif TL" satırlarının Toplam sütunu."""
+    if "DashBoard" not in wb.sheetnames:
+        return None
+    sonuc = {}
+    basliklar = None
+    for r in wb["DashBoard"].iter_rows(values_only=True):
+        v = [x for x in r if x is not None]
+        if not v:
+            continue
+        if "Toplam" in v and "Kripto" in v and basliklar is None:
+            basliklar = [x for x in v]
+            continue
+        if basliklar and isinstance(v[0], str) and v[0].strip() in ("TL Maliyet", "Aktif TL"):
+            ad = "maliyet_tl" if v[0].strip() == "TL Maliyet" else "aktif_tl"
+            if ad in sonuc:
+                continue
+            sayilar = [x for x in v[1:] if sayi(x)]
+            if len(sayilar) == len(basliklar):
+                sonuc[ad] = {str(b): yuv(x) for b, x in zip(basliklar, sayilar)}
+        if len(sonuc) == 2:
+            break
+    if not sonuc:
+        return None
+    m, a = (sonuc.get("maliyet_tl") or {}).get("Toplam"), (sonuc.get("aktif_tl") or {}).get("Toplam")
+    sonuc["kz_tl"] = yuv(a - m) if sayi(a) and sayi(m) else None
+    sonuc["kz_yuzde"] = yuv(100.0 * (a - m) / m) if sayi(a) and sayi(m) and m else None
+    return sonuc
+
+
 def defterden_ortalama(satirlar, kod):
     acik = [x for x in satirlar if x["kod"] == kod and x["sonuc"] == "Açık" and x["islem"] == "Alış"]
     a = sum(x["adet"] for x in acik if sayi(x["adet"]))
@@ -155,11 +189,15 @@ def hesapla(wb, bugun, latest=None, kodlar_7c=None):
         d = dict(db.get(kod) or {})
         if not d:
             ort, maliyet = defterden_ortalama(satirlar, kod)
+            guncel = sum(x["n"] for x in satirlar if x["kod"] == kod and x["sonuc"] == "Açık"
+                         and x["islem"] == "Alış" and sayi(x.get("n")))
             d = {"ortalama": yuv(ort, 6), "maliyet_tl": yuv(maliyet), "pay_yuzde": None,
+                 "guncel_tl_dosya": yuv(guncel) if guncel else None,
                  "kaynak": "işlem defteri (DB - VEri'de yok)"}
             uyarilar.append("%s: DB - VEri sayfasında yok; ortalama/maliyet işlem defterinden hesaplandı" % kod)
-        h = fiyat.get(kod)
+        h = fiyat.get(KOD_ESLEME.get(kod, kod))
         bugunku = None
+        d["tarama_kodu"] = KOD_ESLEME.get(kod, kod)
         if h and sayi(h.get("kapanis")) and sayi(d.get("ortalama")) and d["ortalama"]:
             bugunku = {"kapanis": h["kapanis"], "gunluk_yuzde": yuv(h.get("gunluk_yuzde")),
                        "maliyete_gore_kz_yuzde": yuv(100.0 * (h["kapanis"] / d["ortalama"] - 1))}
@@ -175,7 +213,8 @@ def hesapla(wb, bugun, latest=None, kodlar_7c=None):
         "acik_pozisyon_sayisi": len(acik), "tur_sayilari": sayim,
         "pozisyonlar": pozisyonlar,
         "toplam": {"maliyet_tl": yuv(sum(d["maliyet_tl"] for d in db.values() if sayi(d.get("maliyet_tl")))),
-                   "guncel_tl_dosya": yuv(sum(d["guncel_tl_dosya"] for d in db.values() if sayi(d.get("guncel_tl_dosya"))))},
+                   "guncel_tl_dosya": yuv(sum(d["guncel_tl_dosya"] for d in db.values() if sayi(d.get("guncel_tl_dosya")))),
+                   "aktif_portfoy": aktif_portfoy(wb)},
         "sahipler": sorted({x["sahip"] for x in satirlar if x["sahip"]}),
         "uyarilar": uyarilar,
     }

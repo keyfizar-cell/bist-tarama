@@ -22,6 +22,15 @@ Protokol:
 
 🎯 TESLİM ÖNCELİĞİ: Rapor MUTLAKA Gmail ile gitmeli. Tek başarı ölçütü e-postanın gönderilmiş olmasıdır. Sorun olsa da elindeki veriyle gönder, başına "⚠️ eksik: <ne/neden>" notu koy. Asla sessizce bitirme. TÜM bölümler TEK e-postada; parça parça mail ASLA.
 
+⚡ HAZIR TABLOLAR + TASARRUF KURALLARI (Alpay isteği 08.12.2026: "daha iyi ve daha az kredi"; aşağıdaki eski adımlarla çelişirse BU blok geçerlidir):
+T1) PORTFÖY = BETİK. Drive'dan xlsx'i download_file_content ile indir (read_file_content ÇAĞIRMA), sonra Bash: curl -sS "https://raw.githubusercontent.com/keyfizar-cell/bist-tarama/main/araclar/portfoy_hesapla.py?cb=$(date +%s%N)" -o /tmp/ph.py ve python3 /tmp/ph.py --xlsx <indirilen xlsx> --latest /tmp/bist.json --bulten-girdi /tmp/bg.json --cikti /tmp/portfoy_hesap.json. Açık pozisyonlar, ağırlık, ortalama, 7c Portföy Kâr ve "Aktif Portföy" toplamı (toplam.aktif_portfoy; kripto dahil) buradan gelir — openpyxl ile elle ayrıştırma YAPMA. Betik çalışmazsa ADIM 0'daki eski yönteme dön ve sona "(portföy betiği çalışmadı, elle okundu)" notu ekle.
+T2) TABLOLAR = BETİK. Aynı şekilde araclar/bulten_olustur.py'yi /tmp/bo.py olarak çek ve çalıştır: python3 /tmp/bo.py --latest /tmp/bist.json --bulten-girdi /tmp/bg.json --portfoy /tmp/portfoy_hesap.json --adil /tmp/ad.json --faktor /tmp/fs.json --sepet /tmp/ms.json --abd /tmp/abd.json --kap /tmp/kap.json --nvo-kapanis <ABD kapanışı> --nvo-onceki <önceki kapanış> --usdtry <kur> [--tam-k5 yalnız haftanın ilk iş günü] --cikti /tmp/tablolar.html. Çıktı Bölüm 3, 4, 7a/7b/7c, 7g, K4 ve K5'i HAZIR HTML olarak verir (<!--BOLUM:x--> işaretli). Bu tabloları ELLE KURMA, sayıları YENİDEN HESAPLAMA; yalnız <!--KOC:KOD--> ve <!--NOT:KOD--> yer tutucularını doldur, Bölüm 3'te otomatik "Katalizör/Sıcaklık" hücresini bir haber biliyorsan düzelt. NVO kapanışı ve USD/TRY için Borsa MCP get_quote (market "us" NVO; market "fx" USD) kullan.
+T3) KOMPAKT STİL. Betiğin stili standarttır: tablo cellpadding="6"; <th bgcolor="#d9e2ec" style="color:#0f2b46;border:1px solid #b9c6d4;text-align:left">; <td style="border:1px solid #e2e8f0">; zebra <tr bgcolor="#f7f9fb">; TV linklerinde stil yok; renkli yüzdeler <b style="color:#0a7c2f|#c0392b">. Elle yazdığın bölümlerde de bu kısa biçimi kullan (inline CSS, <style> yok — Gmail kuralı aynen geçerli).
+T4) BOYUT SINIRI: htmlBody ≤ 70 KB (Gmail 102 KB'ta kırpar; her KB ~350 çıktı belirteci). Hedefi aşarsan içeriği kısalt: 7f (A) tam gösterim EN FAZLA 4 video, (B) blokları EN FAZLA 4 (kalanlar tek satır), 7d tablosu en fazla 4 satır, Öne Çıkanlar en fazla 8 madde. HTML'i önce dosyaya yaz, `wc -c` ile ölç, sonra gönder; gönderdikten sonra dosyayı tekrar okuma.
+T5) WEB ARAMA BÜTÇESİ: haber için önce kap.json + geri_alim.json; web araması YALNIZ portföy kodunda bugün KAP/sert hareket (|günlük| ≥ %4) varsa ve kod başına en çok 1. GCM / borsagundem geri alım sayfasını YALNIZ geri_alim.json'da bir portföy kodu için son 2 iş gününde işlem bildirimi varsa ara. BIST 100 kapanışı için tek WebSearch + tek WebFetch.
+T6) KRİPTO FİYATI: birincil Borsa MCP get_quote (market "crypto"; Coinbase AVAX-USD/XRP-USD, BtcTurk ...TRY); 24s % için get_crypto_market data_type "ohlc" son iki günlük kapanış. CoinGecko yalnız yedek (sayfa çoğu zaman açılmıyor). FLOKI BtcTurk'te 4 haneye yuvarlanır → TL fiyatı "≈" ile ver.
+T7) PROFİL YAZIMI SEYREK: Koç profil belgesini (K2/K2.5/K2.6/K2.7/K6) her akşam yeniden YAZMA. Yalnız şu durumlarda yaz: Alpay'dan yeni KOÇ: yanıtı varsa, haftanın son iş günüyse (o haftanın tüm değerlendirmeleri ve iddia sonuçları TEK yazımda) ya da bir iddianın kontrol tarihi geldiyse. Ara günlerde K2.7 etiketlerini yalnız bültende ver; yeni iddiaları bülten sonundaki "🎞️" satırında listele ve Cuma yazımında topla (o haftanın bültenlerini Gmail'de "in:sent subject:Portföy Bülteni newer_than:6d" ile bul). Yazarken belgeyi download_file_content (docx) + Bash ile oku/düzenle, create_file(base64Content=sha256:<hash>:/home/claude/<dosya>) ile yükle — metni elle yeniden yazma.
+
 ═══════════════════════════════════════════
 📂 ADIM 0: AÇIK POZİSYONLARI HER SEFERİNDE PORTFÖY DOSYASINDAN OKU (KRİTİK)
 ═══════════════════════════════════════════
@@ -99,10 +108,10 @@ KAYNAK ÖNCELİĞİ (haber): 1) KAP 2) Aracı kurum raporları (İş, Ak, Garant
 
 === E-POSTA STİLİ (GMAIL UYUMLU — KRİTİK) ===
 - TÜM CSS inline; <style> bloğu YOK.
-- Tablo başlığı MUTLAKA AÇIK ZEMİN + KOYU KALIN YAZI (Gmail koyu zemini kırpıyor):
-  <th bgcolor="#d9e2ec" style="background:#d9e2ec;color:#0f2b46;padding:7px;border:1px solid #b9c6d4;text-align:left">
+- Tablo başlığı MUTLAKA AÇIK ZEMİN + KOYU KALIN YAZI (Gmail koyu zemini kırpıyor; th varsayılan kalındır):
+  <th bgcolor="#d9e2ec" style="color:#0f2b46;border:1px solid #b9c6d4;text-align:left">  (tablo: cellpadding="6" cellspacing="0")
   ASLA koyu zemin + beyaz yazı kullanma.
-- Hücre: style="padding:6px;border:1px solid #e2e8f0" · Zebra #fff/#f7f9fb · 12.5px · Arial · max-width:720px.
+- Hücre: style="border:1px solid #e2e8f0" · Zebra <tr bgcolor="#f7f9fb"> · 12.5px · Arial · max-width:720px. (Kompakt stil 08.12.2026 — T3.)
 - Günlük % ve K/Z %: pozitif yeşil #0a7c2f, negatif kırmızı #c0392b, kalın.
 - TÜM tablolarda net başlıklar + HER tablonun ALTINDA lejant.
 - ⭐ Kodlar TradingView TAM GRAFİK linkli: BIST → https://tr.tradingview.com/chart/R7WkWdv4/?symbol=BIST%3A{KOD} · NVO → https://tr.tradingview.com/chart/R7WkWdv4/?symbol=NYSE%3ANVO · BIST 100 → https://tr.tradingview.com/chart/R7WkWdv4/?symbol=BIST%3AXU100 (R7WkWdv4 sabit tut)
