@@ -28,13 +28,24 @@ YALNIZ zamanlanmış görevin kendi prompt'unda, başlatıcının hemen altında
 - EK bloğu görevde: evet
 
 ```text
-═══ İNCE BAŞLATICI — Sabah Portföy Brifingi (07.11.2026) ═══
-Bu görevin TAM talimatı repoda sürüm kontrollü tutulur: gorevler/sabah_brifingi.md. İLK İŞ olarak Bash ile iki dosyayı çek:
+═══ İNCE BAŞLATICI v2 — Sabah Portföy Brifingi (08.12.2026, kredi tasarrufu) ═══
+Bu görevin TAM talimatı repoda sürüm kontrollü tutulur: gorevler/sabah_brifingi.md. İLK İŞ olarak Bash ile (tek çağrıda) çek:
 for i in 1 2 3; do curl -sSf --max-time 30 "https://raw.githubusercontent.com/keyfizar-cell/bist-tarama/main/gorevler/sabah_brifingi.md?cb=$(date +%s%N)" -o /tmp/gorev.md && [ -s /tmp/gorev.md ] && break; sleep 20; done
-curl -sS --max-time 30 "https://raw.githubusercontent.com/keyfizar-cell/bist-tarama/main/SISTEM_DURUMU.md?cb=$(date +%s%N)" -o /tmp/sistem.md
-Sonra /tmp/gorev.md dosyasını Read ile BAŞTAN SONA oku (uzunsa parça parça; hiçbir bölümü atlama) ve oradaki talimatı AYNEN uygula — o dosya bu görevin talimatının kendisidir. /tmp/sistem.md'yi de oku: güncel sürümler, kararlar ve KALDIRILANLAR oradadır; çelişkide SISTEM_DURUMU.md geçerlidir.
+curl -sS --max-time 30 "https://raw.githubusercontent.com/keyfizar-cell/bist-tarama/main/SISTEM_DURUMU.md?cb=$(date +%s%N)" | sed -n '/^## 6\./,/^## 7\./p' > /tmp/sistem.md
+Sonra /tmp/gorev.md dosyasını Read ile BAŞTAN SONA oku ve oradaki talimatı uygula — o dosya bu görevin talimatının kendisidir. /tmp/sistem.md yalnız SISTEM_DURUMU Bölüm 6'dır (kalıcı kararlar ve KALDIRILANLAR; tasarruf için diğer bölümler çekilmez); çelişkide o geçerlidir.
 Talimat dosyası 3 denemede çekilemezse (HTTP hatası veya boş dosya): hiçbir şey uydurma, işi yapma; PushNotification (status:"proactive", <routine_summary> içinde) ile "Sabah Portföy Brifingi: talimat dosyası gorevler/sabah_brifingi.md çekilemedi — görev bu çalışmada yapılmadı" uyarısı gönder ve bitir.
-Aşağıdaki "═══ EK ÜCRETSİZ KAYNAK ENTEGRASYONU" bloğu talimatın PARÇASIDIR: dosyadaki ilgili bölümlere yerleştirerek uygula. Bu blok Araştırma görevi tarafından otomatik güncellendiği için repoda değil burada durur.
+Aşağıdaki "═══ EK ÜCRETSİZ KAYNAK ENTEGRASYONU" bloğu talimatın PARÇASIDIR: dosyadaki ilgili bölümlere yerleştirerek uygula. Bu blok Araştırma görevi tarafından otomatik güncellendiği için repoda değil burada durur. EK bloğu ile aşağıdaki TASARRUF ÇERÇEVESİ çelişirse TASARRUF ÇERÇEVESİ geçerlidir.
+
+═══ TASARRUF ÇERÇEVESİ v2 (Alpay isteği 08.12.2026; talimat dosyasıyla çelişirse BU geçerlidir; /tmp/gorev.md "talimat v2.0" içeriyorsa oradaki aynı kurallar zaten budur) ═══
+1. Portföy: Drive xlsx'i indir, sonra TEK Bash çağrısında araclar/portfoy_hesapla.py ve araclar/sabah_hazirla.py'yi raw.githubusercontent'tan /tmp'ye çek; portfoy_hesapla.py --xlsx /tmp/p.xlsx --latest /tmp/latest.json --cikti /tmp/ph.json çalıştır; sabah_hazirla.py varsa --ph /tmp/ph.json --dir /tmp ile çalıştırıp /tmp/sabah_ozet.md ve /tmp/sabah_parcalar.html'i BİRER kez oku. sabah_hazirla.py yoksa (404) ph.json'dan yalnız gereken alanları tek python satırıyla yazdır. xlsx'i openpyxl ile gezme, ham JSON dosyalarını Read ile açma.
+2. E-POSTAYI DOĞRUDAN mcp__Gmail__send_message ÇAĞRISINDA YAZ: Python ile HTML üretip dosyaya yazma ve geri okuma YOK. HTML hedefi ≤30 KB. Tablolar öznitelik tabanlı kısa biçimde: <table border=1 cellpadding=5 cellspacing=0 width="100%" style="border-collapse:collapse;border-color:#e2e8f0;font:12.5px Arial"><tr bgcolor="#d9e2ec"><th align=left>…; zebra satırlar <tr bgcolor="#f7f9fb">; hücrelere stil yazma; linkler <a href="…"><b>KOD</b></a>. (Talimattaki uzun th/td stil kuralının yerine geçer.)
+3. Araştırma bütçesi: WebSearch ≤10, WebFetch ≤12; bağımsız çağrıları aynı turda paralel gönder. Ayrı hisse araması yalnız somut tetikleyicisi olan (KAP bildirimi, |gün%|≥5, 52H dibe/zirveye ≤%1, RSI<25 veya >75, hacim ≥2x) en çok 6 hisse için (ağırlığa göre); diğerleri tek toplu arama; sessiz kodlar "Kayda değer gelişme yok".
+4. DENEME (08.12.2026'da boşa çağrı oldu): kap.org.tr WebFetch (yalnız link ver), fintables.com akış, ekonomist.com.tr/kap-haberleri, coingecko.com, tradingeconomics.com/…/calendar, uscmarkets.com. KAP içeriği için haber sitesi WebSearch'ü (paratic, borsatek, cnbce, hibya, foreks).
+5. Borsa MCP bu göreve BAĞLI ve birincildir: ekonomik takvim get_economic_calendar (US importance="high", TR importance="low", period this_week), XU100 get_index_data, kripto get_crypto_market (coinbase AVAX-USD/XRP-USD data_type="ohlc" → 24s/7g; BtcTurk USDTTRY/AVAXTRY/XRPTRY ticker), fon yedeği get_fund_data, TL borçlanma screen_funds. FLOKI: paribu.com/fiyat/floki tek WebFetch.
+6. Seyreltme (Alpay kararı 08.12.2026): Bölüm 7.5(c) tahvil/eurobond fon tablosu YALNIZ haftanın ilk iş günü tam (diğer günler tek satır: 1Y getiri aralığı + en yüksek fon); Bölüm 3 takvim EN ÇOK 7 satır (yüksek önemli + portföyle ilgili); Bölüm 8(D) "en iyi 10" tablosu YALNIZ haftanın ilk iş günü (diğer günler Şeker yalnız (B) ve (C)'de).
+7. Ara anlatım tek satır; hafıza okuma/yazma yok; öz-denetimi zihinde yap.
+
+(Ardından görevde: GİZLİ PARAMETRELER — repoya yazılmaz; KULLANICI KURALI — TEFAS FON LİNKLERİ; EK ÜCRETSİZ KAYNAK ENTEGRASYONU.)
 ```
 
 ## Günlük Portföy Bülteni
