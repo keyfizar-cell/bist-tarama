@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# youtube_tarama.py  v2.6  (2026-11-13)
+# youtube_tarama.py  v2.7  (2026-12-08)
+# v2.7: GEMINI TOKEN KAYDI — her generateContent yanitinin usageMetadata'si model basina toplanir (KULLANIM);
+#       youtube_emir.json'a "gemini_kullanim" yazilir, bu modulu kullanan her betik cikista tek satir
+#       "GEMINI_KULLANIM ..." basar (Actions gunlugu). Davranis degismez.
 # v2.6: SUREYE GORE ESIK — youtube_deney.py teshisi: 10-13.11.2026'daki "~435 karakter" sorunu model hatasi
 #       DEGILDI; video (XBSj569TEyQ) Data API'ye gore 26 saniyelik bir tanitim videosuydu ve transkript tamdi.
 #       Video suresi YouTube Data API'den (YOUTUBE_API_KEY) alinir; KISA_VIDEO_SN'den kisa videolarda esik
@@ -45,11 +48,12 @@ import json
 import time
 import datetime
 import traceback
+import atexit
 import urllib.error
 import urllib.parse
 import urllib.request
 
-SURUM = "2.6"
+SURUM = "2.7"
 CHANNEL_ID = "UChiWzAwOe7J67dd5PmmUnnA"
 UPLOADS_PLAYLIST = "UU" + CHANNEL_ID[2:]
 CHANNEL_ADI = "Emir Bozkurt | Stratejik Yatirim"
@@ -75,6 +79,7 @@ GEMINI_TERCIH = ["gemini-3.8-flash", "gemini-3-flash-preview", "gemini-flash-lat
 GUNLUK = []  # kisa deneme gunlugu -> JSON "denemeler"
 TUKENEN = set()  # bu calismada GUNLUK kotasi biten modeller (v2.3): atlanir, siradaki modelle devam edilir
 _MODEL_ONBELLEK = []
+KULLANIM = {}  # v2.7: model -> {istek, giris, cikti, dusunce} (Gemini usageMetadata toplami)
 
 
 def log(msg):
@@ -107,7 +112,36 @@ def http_post_json(url, govde, timeout=GEMINI_ZAMAN_ASIMI):
     req = urllib.request.Request(url, data=data, method="POST",
                                  headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.status, r.read().decode("utf-8", "replace")
+        durum, txt = r.status, r.read().decode("utf-8", "replace")
+    kullanim_kaydet(url, txt)
+    return durum, txt
+
+
+def kullanim_kaydet(url, txt):
+    """v2.7: generateContent yanitindaki usageMetadata'yi model basina topla; hata olsa da akisi bozmaz."""
+    m = re.search(r"/models/([^:/?]+):generateContent", url or "")
+    if not m:
+        return
+    try:
+        u = json.loads(txt).get("usageMetadata") or {}
+    except Exception:
+        return
+    k = KULLANIM.setdefault(m.group(1), {"istek": 0, "giris": 0, "cikti": 0, "dusunce": 0})
+    k["istek"] += 1
+    k["giris"] += u.get("promptTokenCount") or 0
+    k["cikti"] += u.get("candidatesTokenCount") or 0
+    k["dusunce"] += u.get("thoughtsTokenCount") or 0
+
+
+def kullanim_ozeti():
+    if not KULLANIM:
+        return "GEMINI_KULLANIM yok"
+    return "GEMINI_KULLANIM " + "; ".join(
+        "%s: %d istek, giris %d, cikti %d, dusunce %d" % (m, k["istek"], k["giris"], k["cikti"], k["dusunce"])
+        for m, k in sorted(KULLANIM.items()))
+
+
+atexit.register(lambda: KULLANIM and print(kullanim_ozeti()))
 
 
 def _hata_metni(e):
@@ -429,6 +463,7 @@ def onceki_veri():
 def yaz(cikti):
     cikti["surum"] = SURUM
     cikti["denemeler"] = GUNLUK[-40:]
+    cikti["gemini_kullanim"] = KULLANIM
     os.makedirs("data", exist_ok=True)
     with open(OUT_PATH, "w", encoding="utf-8") as f:
         json.dump(cikti, f, ensure_ascii=False, indent=2)

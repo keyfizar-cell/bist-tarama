@@ -54,11 +54,11 @@ Aşağıdaki "═══ EK ÜCRETSİZ KAYNAK ENTEGRASYONU" bloğu talimatın PAR
 - EK bloğu görevde: evet
 
 ```text
-═══ İNCE BAŞLATICI — Günlük Portföy Bülteni (07.11.2026) ═══
+═══ İNCE BAŞLATICI — Günlük Portföy Bülteni (08.12.2026) ═══
 Bu görevin TAM talimatı repoda sürüm kontrollü tutulur: gorevler/aksam_bulteni.md. İLK İŞ olarak Bash ile iki dosyayı çek:
 for i in 1 2 3; do curl -sSf --max-time 30 "https://raw.githubusercontent.com/keyfizar-cell/bist-tarama/main/gorevler/aksam_bulteni.md?cb=$(date +%s%N)" -o /tmp/gorev.md && [ -s /tmp/gorev.md ] && break; sleep 20; done
-curl -sS --max-time 30 "https://raw.githubusercontent.com/keyfizar-cell/bist-tarama/main/SISTEM_DURUMU.md?cb=$(date +%s%N)" -o /tmp/sistem.md
-Sonra /tmp/gorev.md dosyasını Read ile BAŞTAN SONA oku (uzunsa parça parça; hiçbir bölümü atlama) ve oradaki talimatı AYNEN uygula — o dosya bu görevin talimatının kendisidir. /tmp/sistem.md'yi de oku: güncel sürümler, kararlar ve KALDIRILANLAR oradadır; çelişkide SISTEM_DURUMU.md geçerlidir.
+curl -sS --max-time 30 "https://raw.githubusercontent.com/keyfizar-cell/bist-tarama/main/SISTEM_DURUMU.md?cb=$(date +%s%N)" | sed -n '/^## 6\./,/^## 7\./p' > /tmp/sistem.md
+Sonra /tmp/gorev.md dosyasını Read ile BAŞTAN SONA oku (uzunsa parça parça; hiçbir bölümü atlama) ve oradaki talimatı AYNEN uygula — o dosya bu görevin talimatının kendisidir. /tmp/sistem.md yalnız SISTEM_DURUMU Bölüm 6'dır (kalıcı kararlar ve KALDIRILANLAR; tasarruf için diğer bölümler çekilmez); çelişkide o geçerlidir.
 Talimat dosyası 3 denemede çekilemezse (HTTP hatası veya boş dosya): hiçbir şey uydurma, işi yapma; PushNotification (status:"proactive", <routine_summary> içinde) ile "Günlük Portföy Bülteni: talimat dosyası gorevler/aksam_bulteni.md çekilemedi — görev bu çalışmada yapılmadı" uyarısı gönder ve bitir.
 Bu oturuma send_later ile gelen "DEVAM:" mesajında talimat bu oturumda zaten okunmuşsa yeniden çekmen gerekmez; okunmamışsa (ör. bağlam özetlendiyse) yukarıdaki gibi yeniden çek.
 Aşağıdaki "═══ EK ÜCRETSİZ KAYNAK ENTEGRASYONU" bloğu talimatın PARÇASIDIR: dosyadaki ilgili bölümlere yerleştirerek uygula. Bu blok Araştırma görevi tarafından otomatik güncellendiği için repoda değil burada durur.

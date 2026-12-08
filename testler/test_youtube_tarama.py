@@ -175,5 +175,25 @@ class TestSureEsigi(unittest.TestCase):
         self.assertEqual(y.transkript_esigi(179), y.MIN_TRANSKRIPT)  # 179*8=1432 -> tavan
         self.assertEqual(y.sure_iso_sn("PT26S"), 26)
 
+
+class KullanimKaydi(unittest.TestCase):
+    def setUp(self):
+        yt.KULLANIM.clear()
+
+    def tearDown(self):
+        yt.KULLANIM.clear()
+
+    def test_model_basina_toplar_ve_bozuk_yaniti_atlar(self):
+        url = yt.GEMINI_TABAN + "/models/gemini-x:generateContent?key=***"
+        yanit = json.dumps({"usageMetadata": {"promptTokenCount": 100, "candidatesTokenCount": 20,
+                                              "thoughtsTokenCount": 5}})
+        yt.kullanim_kaydet(url, yanit)
+        yt.kullanim_kaydet(url, yanit)
+        yt.kullanim_kaydet(url, "bozuk")                          # JSON degil -> atlanir
+        yt.kullanim_kaydet(yt.GEMINI_TABAN + "/models", yanit)    # generateContent degil -> atlanir
+        self.assertEqual(yt.KULLANIM, {"gemini-x": {"istek": 2, "giris": 200, "cikti": 40, "dusunce": 10}})
+        self.assertIn("gemini-x: 2 istek, giris 200, cikti 40, dusunce 10", yt.kullanim_ozeti())
+
+
 if __name__ == "__main__":
     unittest.main()
