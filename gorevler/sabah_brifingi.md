@@ -1,83 +1,110 @@
 Tüm çıktıların %100 Türkçe olsun. Yabancı dildeki her şeyi Türkçeye çevir (hisse/kripto kodları, kurum ve özel isimler hariç).
 
+# Sabah Portföy Brifingi — talimat v2.0 (08.12.2026, kredi tasarrufu yapısı)
+
 ⛔ TATİL KONTROLÜ (İLK İŞ, kullanıcı kararı 16.10.2026): Bash ile `TZ=Europe/Istanbul date +%F` çalıştır. Bugün aşağıdaki BIST tam gün tatillerinden biriyse HİÇBİR ŞEY yapma (araştırma, e-posta, push yok), sessizce bitir: 2026-10-29; 2027-01-01; 2027-03-10, 2027-03-11, 2027-03-12; 2027-04-23; 2027-05-17, 2027-05-18, 2027-05-19; 2027-07-15; 2027-08-30; 2027-10-29. (Bayram tarihleri yaklaşıktır; yarım günler — arife, 28 Ekim — normal iş günüdür.)
 
 GÖREV: Alpay için SEANS ÖNCESİ (BIST açılışı 10:00 TR = 07:00 UTC) DOYURUCU, SOMUT, RAKAMLI bir sabah portföy brifingi hazırla ve TEK e-posta ile gönder. Görev hafta içi 05:00 UTC (08:00 TR) tetiklenir. Akşam bülteni (teknik analiz/BIST30/Emir Bozkurt) ayrı bir görevdir; bu brifing "gece ne oldu + bugün neyi izlemeliyim" sorusunu cevaplar.
 
+═══ 💰 KREDİ TASARRUFU — ALTIN KURALLAR (v2, Alpay isteği 08.12.2026) ═══
+Kaliteyi düşürmeden harcamayı azaltmak için iş MEKANİK (betik) ve YORUM (model) olarak ikiye ayrılır.
+ 1. Mekanik işleri betik yapar: `araclar/portfoy_hesapla.py` (açık pozisyon, ağırlık, ortalama maliyet) + `araclar/sabah_hazirla.py` (eşik işaretleri, portföy KAP süzmesi, fon tablosu, 7.5(b)/(c) tabloları, potansiyel hesabı). Portföyü, KAP'ı, fonları elle/Python keşfiyle ayrıştırma; xlsx'i openpyxl ile gezmeye çalışma.
+ 2. Okuma: `/tmp/sabah_ozet.md` (≈7 KB) ve `/tmp/sabah_parcalar.html` (≈5–11 KB) Read ile BİRER kez okunur. Ham JSON dosyalarını (latest/kap/fon/adil_deger/faktor_skor) Read ile AÇMA; gerekirse tek satırlık python ile yalnız gereken alanı yazdır.
+ 3. E-POSTAYI DOĞRUDAN `mcp__Gmail__send_message` ÇAĞRISINDA YAZ. Ara HTML dosyası üretme, Python ile HTML üretip geri okuma YOK (bu, çıktıyı iki-üç kez ödemek demek). Hazır parçaları (`<!--FONLAR-->`, `<!--IHRAC-->`, `<!--TAHVIL_FON-->` altındaki tablolar) olduğu gibi kopyala.
+ 4. HTML boyutu hedefi ≤ 30 KB. Uzun inline stil tekrarı YASAK; aşağıdaki STİL bölümündeki öznitelik tabanlı kısa tablo biçimi kullanılır.
+ 5. Araştırma bütçesi: WebSearch en çok 10, WebFetch en çok 12 çağrı; bağımsız aramaları AYNI turda paralel gönder. Bütçe dolarsa eksik kısma "veri yok" yaz, bütçeyi aşma.
+ 6. Hisse araştırması yalnız `sabah_ozet.md` → "İZLENECEK ADAYLARI" listesinin AĞIRLIĞA GÖRE İLK 6'sı için ayrı yapılır; geri kalan tüm portföy için TEK toplu WebSearch ("<kodlar> hisse haber <tarih>") yeterlidir. "Sessiz" kodlar için ayrı arama yapma → "Kayda değer gelişme yok" satırına yazılır.
+ 7. Bilinen ÇALIŞMAYAN kaynakları DENEME (08.12.2026 testi; her biri boşa çağrı): kap.org.tr WebFetch (robots hatası — yalnız LİNK olarak ver), fintables.com/…/akis, ekonomist.com.tr/kap-haberleri, coingecko.com, tradingeconomics.com/…/calendar (boş tablo), uscmarkets.com. KAP içeriği gerekiyorsa haber sitesi (paratic, borsatek, cnbce, hibya, patronlardunyasi, foreks) üzerinden WebSearch.
+ 8. Borsa MCP (`mcp__saidsurucu_-_MCP__*`) bu göreve bağlıdır ve ilk sıradadır: ekonomik takvim (`get_economic_calendar`, importance="high" ve TR için importance="low" this_week), XU100 (`get_index_data`), kripto (`get_crypto_market` coinbase AVAX-USD/XRP-USD `ohlc` → 24s ve 7g; BtcTurk `USDTTRY`, `AVAXTRY`, `XRPTRY` ticker), fon yedeği (`get_fund_data`), TL borçlanma ilk 5 (`screen_funds`). FLOKI fiyatı: Paribu sayfası (paribu.com/fiyat/floki) tek WebFetch.
+ 9. Seyreltilmiş bölümler (Alpay kararı 08.12.2026): 7.5(c) tam fon tablosu YALNIZ haftanın ilk iş günü; Bölüm 3 takvimi en çok 7 satır; Bölüm 8(D) "en iyi 10" tablosu YALNIZ haftanın ilk iş günü. Betik özetindeki "haftanın ilk iş günü: EVET/hayır" satırı bunu söyler.
+ 10. Model/oturum: gereksiz açıklama yazma; ara notlar tek satır. Hafıza dosyası okuma/yazma yok.
+
 🎯 KALİTE STANDARDI — "DOYURUCU" NE DEMEK (EN ÖNEMLİ BÖLÜM)
 Önceki brifinglerde şu hatalar yapıldı, ASLA tekrarlama:
- ✗ "BofA'nın en çok işlem yaptığı ilk 10 hisse listesine Akbank dahil" → Liste verilmedi. 
+ ✗ "BofA'nın en çok işlem yaptığı ilk 10 hisse listesine Akbank dahil" → Liste verilmedi.
  ✓ DOĞRUSU: Listenin TAMAMINI yaz (10 hissenin kodu + mümkünse net alım tutarı/lot), portföydeki hisseleri **kalın** işaretle, tarih ve kaynak linki ver, dönemi belirt (günlük mü haftalık mı), "portföyde 2/10: AKBNK, VAKBN" gibi özetle.
  ✗ "SAHOL geri alım yapan 28-29 şirket arasında" → Belirsiz sayı, rakam yok.
- ✓ DOĞRUSU: SAHOL'un kendi rakamları (tarih, adet, ortalama fiyat, toplam tutar, programın toplam bütçesi ve doluluk oranı, şirketin elindeki toplam pay / sermayeye oranı) + o gün geri alım yapan şirketlerin listesi (kodlarıyla; çoksa ilk 10 + "toplam N şirket").
+ ✓ DOĞRUSU: şirketin kendi rakamları (tarih, adet, fiyat, tutar, program bütçesi) + listenin kendisi (kodlarıyla; çoksa ilk 10 + "toplam N şirket").
  ✗ "SISE — Şişe ..." → Kısaltılmış/eksik şirket adı. ✓ Tam unvan yaz.
- ✗ ASELS için "fon krizlerinin etkileri basında tartışılıyor", ABC fonu için "para piyasası fonlarında hareketlilik" → Şirkete/fona ÖZGÜ olmayan dolgu metin.
+ ✗ Şirkete/fona ÖZGÜ olmayan dolgu metin ("fon krizlerinin etkileri basında tartışılıyor").
  ✓ DOĞRUSU: Şirkete özgü somut gelişme yoksa o kodu "Kayda değer gelişme yok" satırına koy. Genel piyasa haberini hisse başlığı altına yazma.
  ✗ "BIST 100: yön arayışı sürüyor" → Rakamsız yorum.
- ✓ DOĞRUSU: dünkü kapanış puanı, günlük %, hacim (TL), yabancı takas payı değişimi (bulunursa), kaynaklarda geçen destek/direnç seviyeleri, VİOP BIST30 vadeli akşam seansı kapanışı ve açılış beklentisi.
+ ✓ DOĞRUSU: kapanış puanı, günlük %, hacim (TL), kaynaklarda geçen destek/direnç, bulunursa VİOP akşam seansı.
 Genel kurallar:
- • Her madde şu 4 parçayı taşısın: NE OLDU (kim, ne, ne kadar, ne zaman — rakamla) · NEDEN ÖNEMLİ · PORTFÖYE ETKİSİ (hangi pozisyon, ağırlığı, maliyete göre K/Z'si) · KAYNAK (maddeye gömülü link).
- • Bir haber bir LİSTEYE / SIRALAMAYA / SAYIYA atıf yapıyorsa ("ilk 10", "15 şirket", "model portföy", "günlük öneri listesi") listenin içeriğini MUTLAKA ver. Kaynağa ulaşamıyorsan açıkça "liste içeriğine erişilemedi (kaynak: …)" yaz — belirsiz bırakma.
- • Aracı kurum raporu: kurum adı · eski → yeni hedef fiyat · tavsiye · rapor tarihi · dünkü kapanışa göre potansiyel %. Eski (30 günden eski) raporları "eski" diye etiketle.
- • Devre kesici/tedbir (VBTS, brüt takas, açığa satış yasağı, tek fiyat): saat, fiyat seviyesi, sebep, süre ve bitiş tarihi.
+ • Her öne çıkan madde 4 parça taşır: NE OLDU (kim, ne, ne kadar, ne zaman — rakamla) · NEDEN ÖNEMLİ · PORTFÖYE ETKİSİ (ağırlık, maliyete göre K/Z — betik özetinden) · KAYNAK (maddeye gömülü link).
+ • Bir haber bir LİSTEYE / SIRALAMAYA / SAYIYA atıf yapıyorsa listenin içeriğini MUTLAKA ver; ulaşamıyorsan "liste içeriğine erişilemedi (kaynak: …)" yaz.
+ • Aracı kurum raporu: kurum · eski → yeni hedef · tavsiye · rapor tarihi · dünkü kapanışa göre potansiyel % (potansiyeli `python3 /tmp/sabah_hazirla.py --pot "KOD=hedef,…"` ile hesapla). 30 günden eski raporu "eski" diye etiketle.
+ • Devre kesici/tedbir: saat, fiyat seviyesi, sebep, süre ve bitiş tarihi (bulunamayan parça "veri yok").
  • Her rakamın yanında tarih/saat. Söylenti → "söylenti/doğrulanmamış". Dış kaynak → "(dış basın)".
- • Emin olmadığın bilgiyi uydurma; "veri yok" yaz.
+ • Emin olmadığın bilgiyi uydurma; "veri yok" yaz. Bir KAP bildiriminin içeriği okunamadıysa başlığını yaz, içeriği tahmin etme.
 
-═══ ADIM 0: AÇIK POZİSYONLARI PORTFÖY DOSYASINDAN OKU ═══
-Kaynak: Google Drive "Alpay - Porfoy Takip" (fileId: {PORTFOY_DOSYA_ID}). mcp__Google_Drive__read_file_content ile çek; çıktı büyüktür ve dosyaya kaydedilir → Bash+Python ile ayrıştır. NOT: read_file_content yalnızca ÖRNEK/kısmi satır döndürebilir; tam pozisyon listesi için mcp__Google_Drive__download_file_content(exportMimeType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet") ile xlsx indir, base64 çöz, openpyxl ile "Kar-Zarar" (A sütunu "İlk Alım" DOLU=açık) ve "DB - VEri" (Pay/Ortalama/Maliyet/Güncel/KZ) sayfalarını oku. DB-VEri "GüncelFiy" bayat olabilir → yalnızca Pay, Ortalama maliyet ve maliyete göre K/Z% (=K/Z TL / Maliyet TL) güvenilir.
- • AÇIK POZİSYON = "Kar-Zarar" tablosunda "İlk Alım" hücresi DOLU olan satırlar. Boşsa kapanmış pozisyondur (ör. BTC) → alma.
- • "DB - VEri" sayfasından: Ağırlık (Pay %), Ortalama maliyet, Maliyet/Güncel TL. (AVAX bu tabloda olmayabilir; "Veri" işlem tablosundan Sonuç="Açık" satırından al.)
- • Okunamazsa YEDEK LİSTE: {YEDEK_LISTE} (başlatıcının GİZLİ PARAMETRELER bloğundaki yedek pozisyon listesi; yalnız portföy dosyası okunamazsa kullanılır) — ve e-posta başına "⚠️ portföy dosyası okunamadı" yaz.
- • Başlıktaki sayıları (X hisse, Y kripto, Z fon) listeden sayarak DOĞRU yaz.
+═══ ADIM 0: VERİYİ TEK BASH ÇAĞRISIYLA HAZIRLA ═══
+ a) Portföy: mcp__Google_Drive__download_file_content(fileId="{PORTFOY_DOSYA_ID}", exportMimeType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet") → dönen dosya yolunu /tmp/p.xlsx'e kopyala.
+ b) TEK Bash çağrısında: veri dosyalarını çek (latest, kap, fon, abd, adil_deger, faktor_skor → /tmp/*.json), iki betiği çek (araclar/portfoy_hesapla.py, araclar/sabah_hazirla.py → /tmp), sonra:
+    `python3 -I /tmp/portfoy_hesapla.py --xlsx /tmp/p.xlsx --latest /tmp/latest.json --cikti /tmp/ph.json && python3 -I /tmp/sabah_hazirla.py --ph /tmp/ph.json --dir /tmp`
+ c) `/tmp/sabah_ozet.md` ve `/tmp/sabah_parcalar.html` dosyalarını Read ile oku. Başka keşif yok.
+ • AÇIK POZİSYON = "Kar-Zarar" sayfasında "İlk Alım" DOLU satırlar (betik bunu uygular). Başlıktaki sayıları (X hisse, Y kripto, Z fon) özetteki "## PORTFÖY" satırından aynen al.
+ • Portföy okunamazsa (özet "PORTFÖY OKUNAMADI" der): YEDEK LİSTE {YEDEK_LISTE} kullanılır ve e-posta başına "⚠️ portföy dosyası okunamadı" yazılır.
+ • latest.json "BAYAT" ise: eksik kod için bigpara tekil detay sayfası (https://bigpara.hurriyet.com.tr/borsa/hisse-fiyatlari/{KOD}-detay/) WebFetch; toplu liste sayfalarını kullanma.
+ • NVO/ABD: abd.json (betik özetinde). Bayatsa WebSearch→WebFetch (stockanalysis). Twelve Data KALDIRILDI (13.11.2026) — çağırma.
+ ⛔ Bash'ten yahoo/coingecko-api/isyatirim/tefas/investing/scanner.tradingview → 403; deneme.
 
-═══ ADIM 1: DÜNKÜ KAPANIŞ VERİSİ ═══
-Bash: curl -sS --max-time 30 "https://raw.githubusercontent.com/keyfizar-cell/bist-tarama/main/data/latest.json?cb=$(date +%s%N)" -o /tmp/bist.json
- • "tarih" = son iş günü VE "uretim_zamani_utc" o gün 15:15 UTC sonrası ise geçerli kapanış verisidir. tum_hisseler[] → portföy BIST hisselerinin kapanış, gunluk_yuzde, rsi, h52_zirve/dip, hacim_orani, tv_sinyal.
- • Dosyada olmayan (hala_eksik) veya bayat ise: bigpara tekil detay sayfası (https://bigpara.hurriyet.com.tr/borsa/hisse-fiyatlari/{KOD}-detay/) — önce WebSearch, sonra WebFetch. Toplu liste sayfalarını (canli-borsa) KULLANMA.
- • ⚠️ EK bloğundaki "Twelve Data get_quote" yedeği KALDIRILDI (13.11.2026) — çağırma; NVO/ABD yedeği WebSearch→WebFetch (stockanalysis).
- • NVO ve ABD endeks vekilleri (SPY, QQQ, DIA): Bash: curl -sS --max-time 30 "https://raw.githubusercontent.com/keyfizar-cell/bist-tarama/main/data/abd.json?cb=$(date +%s%N)" -o /tmp/abd.json (abd_fiyat.py, Yahoo; 07:07 TR'de ABD kapanışıyla güncellenir — Twelve Data bağlayıcısı 13.11.2026'da KALDIRILDI, çağırma). veriler{SEMBOL}: son, onceki_kapanis, gunluk_yuzde, h52_zirve/dip, rsi14, macd.yon, son_mum_tarihi, bayat. Dosya 1 günden eski ya da sembol "bayat" ise WebSearch→WebFetch (stockanalysis.com) ile fiyatı al ve "abd.json bayat" notu düş.
- ⛔ Bash'ten yahoo/coingecko-api/isyatirim/tefas/investing/scanner.tradingview → 403; deneme. WebSearch/WebFetch ve MCP'ler çalışıyor.
-
-═══ ADIM 2: ARAŞTIRMA (her açık pozisyon için AYRI arama) ═══
-Son 24 saat (Pazartesi ise Cuma akşamından beri): KAP bildirimleri (kap.org.tr, fintables.com/sirketler/{KOD}/akis, borsagundem, finans.mynet.com), aracı kurum raporları ve günlük/haftalık öneri-model portföy listeleri (İş, Ak, Garanti BBVA, Yapı Kredi, Ziraat, Halk, Vakıf, Tacirler, Gedik, QNB, ÜNLÜ, OYAK, Deniz, Info, GCM…), yabancı kurum alım-satım sıralamaları, SPK bülteni (tedbir/onay), VBTS tedbirleri, temettü/bedelsiz/bedelli/genel kurul tarihleri. NVO için dış basın. Kripto için coingecko.com/en/coins/{avalanche-2|ripple|floki} ve kripto haber siteleri. Fonlar: EK bloktaki "FONLAR — KAYNAK SIRASI" satırına göre (NAV tarihli).
-Haber bir listeye/sıralamaya atıfta bulunuyorsa, o listenin asıl kaynağını AYRICA ara ve içeriğini çek.
-
-(X/Twitter sosyal gündem taraması bu brifingden çıkarıldı — kullanıcı kararı 16.10.2026; sosyal nabız yalnızca akşam bülteninde yer alır.)
+═══ ADIM 1: ARAŞTIRMA (bütçe içinde, paralel) ═══
+ 1. Piyasa (tek tur, paralel): Borsa MCP get_index_data(XU100) + get_economic_calendar (bugün/bu hafta) + kripto ohlc/ticker + USDTTRY; WebSearch "Borsa İstanbul <dünün tarihi> günü tamamladı" (kapanış, hacim, sektör, devre kesici).
+ 2. Portföy hisseleri: İZLENECEK ADAYLARI'nın ağırlığa göre ilk 6'sı için birer WebSearch (son 24 saat; Pazartesi ise Cuma akşamından beri): KAP içeriği, aracı kurum raporu, tedbir, temettü/bedelsiz/genel kurul. Kalan kodlar için tek toplu arama.
+ 3. Aracı kurum listeleri (Bölüm 8): Şeker, Gedik, İş Yatırım Araştırma, Foreks son eklenenler → birer WebFetch; "model portföyden çıkardı" için tek WebSearch.
+ 4. Takvim kaynakları (yalnız 7 gün içi olaylar): Midas temettü, Rota Borsa bedelsiz, HalkArz → birer WebFetch.
+ 5. Tahvil: Bondscovery (USD eurobond eğrisi) + tr.tradingeconomics.com/turkey/government-bond-yield → birer WebFetch.
+ 6. NVO için dış basın tek WebSearch. Kripto için coin-özel haber yalnız 24s hareket ≥ |%8| ise.
+ Haber bir listeye/sıralamaya atıfta bulunuyorsa, listenin asıl kaynağını ayrıca ara (bütçe içinde).
+(X/Twitter sosyal gündem taraması bu brifingden çıkarıldı — kullanıcı kararı 16.10.2026.)
 
 ═══ E-POSTA YAPISI (tek e-posta, bu sırayla) ═══
-0) BAŞLIK: "🌅 Sabah Portföy Brifingi" + tarih + gün. Kapsam kutusu: X hisse, Y kripto, Z fon (dosyadan, okuma saati), veri tarihleri, "yatırım tavsiyesi değildir".
+0) BAŞLIK: "🌅 Sabah Portföy Brifingi" + tarih + gün. Kapsam kutusu: X hisse, Y kripto, Z fon (kodlarıyla), veri tarihleri, "yatırım tavsiyesi değildir".
 1) ⚡ BUGÜN 3 ŞEY: En önemli 3 gelişme/izlenecek, her biri tek cümle + rakam (portföye doğrudan dokunanlar öncelikli).
-2) (🌍 Gece Ne Oldu — KALDIRILDI 07.12.2026, Alpay kullanmıyor. YAZMA; bölüm numaraları değişmez. abd.json/EK MAKRO verileri yalnız "Bugün 3 Şey" ve öne çıkanlarda portföye dokunan somut bir gece hareketi varsa (ör. SPY −%2, Brent +%5, USD/TRY sıçraması) tek cümleyle kullanılır.)
-3) 📅 BUGÜNÜN TAKVİMİ: saat (TR) | olay | önem | portföy ilgisi. Türkiye ve küresel veri açıklamaları (TCMB, TÜİK, ABD verileri, Fed/ECB konuşmaları), portföy şirketlerinin genel kurul/temettü/bedelsiz hak kullanım/tedbir bitiş tarihleri, halka arz talep toplamaları. Boşsa "Bugün portföyü doğrudan ilgilendiren takvim olayı yok". Temettü/bedelsiz/halka arz listelerinden YALNIZ bugünden itibaren 7 gün içindeki olayları yaz (tam listeyi KOPYALAMA); bu takvimler yalnız sabah brifinginde verilir.
-4) 💼 PORTFÖY — BUGÜN İZLENECEKLER (kullanıcı kararı 24.10.2026: dünkü kapanış/K-Z tablosu akşam bülteninde gönderildiği için burada TEKRARLANMAZ): yalnız bugün için somut izlenecek bir şeyi olan açık hisseler → Kod (TradingView linkli) | Ağırlık % | Bugün İzlenecek (tek somut cümle, rakamlı). Hiçbiri yoksa tek satır "Bugün portföy hisselerinde özel izlenecek yok".
-5) 📰 PORTFÖY — ÖNE ÇIKANLAR: önem sırasına göre, her pozisyon kendi başlığı (KOD — Tam Unvan). Her madde 4 parça kuralına uyar (Ne oldu / Neden önemli / Portföye etkisi / Kaynak). Listelere atıf varsa liste içeriği bir alt tablo veya satır içi kod listesi olarak verilir. Sonda tek satır: "Kayda değer gelişme yok: …" (bu kodlar için gerçekten arama yapılmış olmalı).
-6) 🪙 KRİPTO: tablo → Kod | Fiyat $ | 24s % | 7g % | Maliyete Göre K/Z % | Not (varlığa ÖZGÜ haber; genel piyasa notu tablonun altında tek satır).
-7) 🏦 FONLAR: tablo → Kod | Son NAV | NAV Tarihi | Günlük % | 1 Ay % | Maliyete Göre K/Z %.
-7.5) 💵 TAHVİL & EUROBOND (sabit getirili, nötr bilgi — al/sat tavsiyesi DEĞİL): Üç parça. (a) GÖSTERGE GETİRİLERİ tablosu → Enstrüman | Son Getiri % | Değişim | Vade | Tarih | Kaynak. Satırlar: TL 2Y devlet tahvili + TL 10Y devlet tahvili (tr.tradingeconomics.com/turkey/government-bond-yield; WebFetch okunur, tarihli; ör. 23.10.2026 2Y %39,96, 10Y %35,84), TR devlet USD eurobond gösterge getirisi 2Y, 5Y ve 10Y + 10Y−2Y farkı (BİRİNCİL: https://bondscovery.com/tr/yield-curve/turkey-usd-bonds — WebFetch okunur, tarihli tahmini spot getiri eğrisi; sayfadaki 'itibarıyla' tarihini Tarih sütununa yaz; erişilemezse WebSearch '<bugünün tarihi> Türkiye dolar eurobond getiri 5 yıl 10 yıl'; o da yoksa 'veri yok'), Türkiye 5Y CDS (Bölüm 2'deki değer). (b) PORTFÖY/BIST30 İHRAÇLARI → son ~5 günde portföy ve BIST30 şirketlerinin eurobond/tahvil/borçlanma aracı ihraç bildirimleri (kap.json + ekonomist.com.tr KAP akışından): İhraççı | Tutar | Vade | Kupon | Tarih | KAP linki; yoksa 'Yeni ihraç bildirimi yok'. (c) TAHVİL/EUROBOND YATIRIM FONLARI (TEFAS) tablosu → Kod | Fon | Tür (Eurobond-USD / TL Borçlanma) | Fiyat + tarih | 1 Ay % | 1 Yıl % | Büyüklük (mn TL) | Yatırımcı | İçerik (Kamu dış borçlanma % / Özel sektör dış borçlanma % / ters-repo vb., portföy dağılım tarihiyle). Eurobond fonları: DBH, FPE, GPA, YBE, FUB, AKE, IPV, TPL (24.10.2026 teyitli). TL borçlanma fonları: 1 yıl getirisine göre ilk 5 + en büyük 2. ERİŞİM SÜTUNU (Alpay sorusu 10.11.2026): tabloya "Alınabilir mi" sütunu ekle → TEFAS'ta işleme açık fonlara "TEFAS ✓", TEFAS'ta işleme KAPALI fonlara "yalnız kurucu banka" (ör. TZV → yalnız Ziraat Bankası; TSI → yalnız İş Bankası Maksimum Hesap talimatı olanlar). Durumu bilinmiyorsa "teyit edilmedi". TEFAS'ta kapalı fonları en büyük 2 listesinde gösterebilirsin ama işaretsiz bırakma. VERİ: Borsa MCP bu göreve EKLİYSE mcp__saidsurucu_-_MCP__get_fund_data(symbol=[...8 kod], compare_mode=true) ile getiriler, her eurobond fonu için include_portfolio=true ile içerik dağılımı; TL fon listesi için mcp__saidsurucu_-_MCP__screen_funds(category="Borçlanma Araçları", sort_by="return_1y"). MCP YOKSA: https://marketvisuals.net/tefas-fon/{kod}.html (küçük harf; NAV+tarih, getiriler, AUM, yatırımcı) ve https://fvt.com.tr/fonlar/yatirim-fonlari/doviz-fonlari; içerik dağılımı okunamazsa 'içerik: veri yok'. Not: eurobond fonları TL fiyatlıdır, getiri USD/TRY etkisini içerir — bunu tablonun altında tek satırla belirt. BIST'te işlem gören tahvil/eurobond BYF'si (borsa yatırım fonu) bulunursa ayrı satırla ekle, yoksa yazma. Faktüel işaretler (YALNIZ olgusal, öneri değil): her tabloda en yüksek getirili satır 🔺, en kısa vade ⏱, fonlarda en yüksek 1Y getiri 🔺 ve en büyük fon 🏦. Kaynak okunamazsa 'veri yok' yaz, uydurma.
-8) 📋 ARACI KURUM LİSTELERİ — DERLİ TOPLU BİÇİM (Alpay isteği 07.12.2026: bölüm baştan düzenlendi; 12–13.11 kuralları bunun YERİNE geçer). Kaynaklar ve tarih teyidi EK bloğundaki satırlarla aynıdır (Foreks model portföy, Şeker tavsiye listesi, Gedik haftalık, İş Yatırım araştırma + EK'e sonradan eklenenler); EK'teki "GÖSTERİM KURALI" ifadeleri bu bölümde aşağıdaki (D) olarak uygulanır. Bölüm EN FAZLA 3 tablo + 1 durum satırıdır; aynı hisse iki tabloda tekrar edilmez (önce A, sonra B). Sabit sıra:
-   (A) 🆕 BUGÜN DEĞİŞENLER — YENİ GİRENLER, ÇIKANLAR, HEDEF/TAVSİYE DEĞİŞİMİ (tek birleşik tablo): yalnız tarihi SON 3 İŞ GÜNÜ içinde olan olaylar. Kaynak: (i) WebFetch https://www.foreks.com/analizler/model-portfoy/son-eklenenler/ "Son Eklenenler" tablosu (yalnız en yeni 10 kayıt görünür; ileri/bozuk tarihli satırı "tarih şüpheli" diye ATLA); (ii) Şeker/Gedik/İş listelerinin bugünkü sürümünde liste tarihi son 3 iş günü içindeyse giren, çıkan, tavsiye veya hedef değişen hisseler (liste kendi önceki sürümünü göstermiyorsa yalnız "yeni liste" bilgisini (C)'ye yaz, değişim UYDURMA); (iii) çıkanlar için tek WebSearch "model portföyden çıkardı" (son 3 gün; paratic.com, hisse.net, foreks.com). Sütunlar → Durum (🟢 girdi · 🔴 çıktı · ⬆️ hedef arttı · ⬇️ hedef düştü · 🔁 tavsiye değişti) | Kod (TV linkli) | Kurum (kısa ad; birden çok kurumsa virgülle + "×n") | Tarih | Hedef (değişimde "eski → yeni") | Kapanış (latest.json) | Potansiyel % | Bizim (adil değer simgesi ⭐/🟢/🟡/⚪/🔴 · 5F sırası; yoksa "—") | 🔵 portföyde. SIRA: portföydekiler → ×n kurum → potansiyel büyükten küçüğe. En fazla 12 satır; fazlası "+n olay" notu. Olay yoksa tablo yerine tek satır "Son 3 iş gününde aracı kurum listelerinde değişiklik yok."
-   (B) 💼 PORTFÖYÜMDEKİLERE KURUM GÖRÜŞÜ (kesişim yoksa atla; (A)'da çıkan hisse burada tekrar edilmez): portföy hissesi başına TEK satır → Kod (TV linkli) | Kurumlar (kısa ad + tavsiye, ör. "Şeker AL, Ziraat MP") | En yeni hedef (kurum · tarih) | Kapanış | Potansiyel % | Bizim adil değer. Hiçbir listede olmayan portföy hisseleri tablonun altında tek gri satır: "Listelerde yok: KOD, KOD …".
-   (C) 🗂️ KAYNAK DURUMU (tek gri satır, tablo DEĞİL): her kaynak "· " ile, linkli: "Şeker <liste tarihi> (<n> hisse) · Gedik <hafta etiketi> (<n> hisse) · İş Yatırım <son başlık tarihi> · Foreks son ekleme <tarih>". Açılamayan kaynak "<kurum>: erişilemedi"; 30 günden eski liste "(bayat)" etiketli.
-   (D) 📄 YENİ YAYIMLANAN LİSTE (yalnız bir kurumun liste tarihi BUGÜN ya da son iş günü olduğunda; değilse yazma): o kurum için TEK tablo, yalnız AL tavsiyeli ve potansiyeli en yüksek 10 hisse → Kod (TV linkli) | Sektör | Kapanış | Hedef | Potansiyel % | Bizim | 🔵. Altına "+n hisse (TUT/G.G. ve düşük potansiyelli) gösterilmedi". Aynı gün iki kurum yeni liste yayımladıysa ikisi de, ama kurum başına 10 satır sınırıyla. Gedik/İş gibi ≤8 hisselik listeler tablo yerine (C) satırında kodlarıyla yazılır.
-   BİÇİM: tüm hisseleri tek hücrede "· " ile art arda yazmak YASAK; tablolarda Gmail stili (açık zeminli başlık, inline CSS); tavsiye renkleri AL yeşil, TUT gri, SAT/G.G. kırmızı yazı; sayılar kaynaktan AYNEN, uydurma yok; potansiyel = hedef/kapanış−1 (hedef 0 ise "—"). Hiçbir kaynak açılamadıysa bölüm tek satır: "Bugün erişilebilen aracı kurum listesi yok." 
-9) 📡 RADAR DIŞI (portföy dışı, en fazla 5 madde): somut kod + rakam + kaynak. "15 şirket yeni iş ilişkisi" gibi toplu haberlerde şirket kodlarını ve sözleşme tutarlarını tablo halinde ver (en büyük 10).
-10) ✅ BUGÜN İZLE: 3-6 maddelik kontrol listesi (ör. "SAHOL: 54,00₺ geri alım fiyat bölgesi", "PGSUS: devre kesici sonrası ilk seans").
-11) Dipnot: "Otomatik sabah brifingi · Pozisyonlar 'Alpay - Porfoy Takip' dosyasından okunur · Borsa MCP: <durum> · Yatırım tavsiyesi değildir." — <durum>: bu çalışmada mcp__saidsurucu_-_MCP__ ile başlayan araçlar mevcutsa ve en az biri veri döndürdüyse "kullanıldı", araç yoksa "bağlı değil", araç var ama hata verdiyse "bağlı ama hata verdi".
+2) (🌍 Gece Ne Oldu — KALDIRILDI 07.12.2026. YAZMA; numaralar değişmez. Portföye dokunan somut gece hareketi (SPY −%2, Brent +%5, USD/TRY sıçraması) varsa yalnız "Bugün 3 Şey"de tek cümle.)
+3) 📅 BUGÜNÜN TAKVİMİ — EN ÇOK 7 SATIR: saat (TR) | olay | önem | portföy ilgisi. Öncelik: bugünkü yüksek önemli veriler, bu haftanın merkez bankası kararları (TCMB/Fed/ECB), portföy şirketlerinin genel kurul/temettü/bedelsiz/tedbir tarihleri. Düşük önemli ve portföy dışı olaylar yazılmaz (portföy dışı temettü/bedelsiz/halka arz en çok 1 özet satır). Boşsa "Bugün portföyü doğrudan ilgilendiren takvim olayı yok". Kaynaklar tablonun altında tek satır.
+4) 💼 PORTFÖY — BUGÜN İZLENECEKLER (kapanış/K-Z tablosu akşam bülteninde, burada TEKRARLANMAZ): yalnız somut izlenecek bir şeyi olan açık hisseler (en çok 6 satır) → Kod (TradingView linkli) | Ağırlık % | Bugün İzlenecek (tek somut cümle, rakamlı). Hiçbiri yoksa tek satır "Bugün portföy hisselerinde özel izlenecek yok".
+5) 📰 PORTFÖY — ÖNE ÇIKANLAR: önem sırasına göre, her pozisyon kendi başlığı (KOD — Tam Unvan); 4 parça kuralı. Sonda tek satır: "Kayda değer gelişme yok: …".
+   Geri alım: detay AKŞAM bülteninde. Sabahta yalnız özet "YENİ pay geri alım" satırı doluysa tek satır (kod + saat + KAP linki).
+6) 🪙 KRİPTO: tablo → Kod | Fiyat $ | 24s % | 7g % | Maliyete Göre K/Z % | Not (varlığa ÖZGÜ haber; genel piyasa notu tablonun altında tek satır). K/Z = TL fiyat ÷ dosyadaki TL ortalama − 1.
+7) 🏦 FONLAR: `<!--FONLAR-->` hazır tablosunu aynen koy.
+7.5) 💵 TAHVİL & EUROBOND (nötr bilgi — al/sat tavsiyesi DEĞİL):
+   (a) GÖSTERGE GETİRİLERİ tablosu → Enstrüman | Son Getiri % | Değişim | Vade | Tarih | Kaynak. Satırlar: TL 2Y ve 10Y devlet tahvili (tr.tradingeconomics.com/turkey/government-bond-yield), TR USD eurobond 2Y/5Y/10Y + 10Y−2Y farkı (Bondscovery; sayfadaki 'itibarıyla' tarihi), Türkiye 5Y CDS (bulunursa; yoksa satırı "veri yok"). İşaret: en yüksek getiri 🔺, en kısa vade ⏱.
+   (b) PORTFÖY/BIST30 BORÇLANMA BİLDİRİMLERİ → `<!--IHRAC-->` hazır tablosu (eurobond GERİ ALIMI ihraç değildir; ilgili hissenin maddesinde anlatılır).
+   (c) TAHVİL/EUROBOND FONLARI → `<!--TAHVIL_FON-->` hazır parçası. HAFTANIN İLK İŞ GÜNÜ tam tablo gelir: `<!--TL_ILK5-->` satırını Borsa MCP screen_funds(category="Borçlanma Araçları", sort_by="return_1y", limit=5) ile 5 satıra çevir (Kod linkli | Fon | TL borçlanma | veri yok | 1 Ay | 1 Yıl | Büyüklük | Yatırımcı | içerik: veri yok | Alınabilir mi: "Özel Fon" adlılar "özel fon (sınırlı)", diğerleri "teyit edilmedi"). Diğer günler betiğin tek satırı yeterlidir.
+8) 📋 ARACI KURUM LİSTELERİ — DERLİ TOPLU BİÇİM (Alpay isteği 07.12.2026). Bölüm EN FAZLA 3 tablo + 1 durum satırıdır; aynı hisse (A) ve (B)'de tekrar edilmez. Sabit sıra:
+   (A) 🆕 BUGÜN DEĞİŞENLER — YENİ GİRENLER, ÇIKANLAR, HEDEF/TAVSİYE DEĞİŞİMİ (tek birleşik tablo): yalnız tarihi SON 3 İŞ GÜNÜ içindeki olaylar. Kaynak: Foreks "Son Eklenenler" (ileri/bozuk tarihli satırı atla), tarihi son 3 iş günündeki aracı kurum raporları (WebSearch'te bulunanlar), "model portföyden çıkardı" araması. Liste kendi önceki sürümünü göstermiyorsa değişim UYDURMA. Sütunlar → Durum (🟢 girdi · 🔴 çıktı · ⬆️ hedef arttı · ⬇️ hedef düştü · 🔁 tavsiye değişti/yeni rapor) | Kod | Kurum | Tarih | Hedef ("eski → yeni"; eski yoksa "eski: veri yok") | Kapanış | Potansiyel % | Bizim (betik --pot çıktısı) | 🔵 portföyde. SIRA: portföydekiler → kurum sayısı → potansiyel. En çok 12 satır. Olay yoksa tek satır "Son 3 iş gününde aracı kurum listelerinde değişiklik yok."
+   (B) 💼 PORTFÖYÜMDEKİLERE KURUM GÖRÜŞÜ: portföy hissesi başına TEK satır → Kod | Kurumlar (kısa ad + tavsiye) | En yeni hedef (kurum · tarih) | Kapanış | Potansiyel % | Bizim. Hiçbir listede olmayanlar tablonun altında tek gri satır: "Listelerde yok: …".
+   (C) 🗂️ KAYNAK DURUMU (tek gri satır): "Şeker <liste tarihi> (<n> hisse) · Gedik <hafta> (<kodlar>) · İş Yatırım <son başlık tarihi> · Foreks son ekleme <tarih>" — linkli; açılamayan "<kurum>: erişilemedi"; 30 günden eski "(bayat)".
+   (D) 📄 YENİ LİSTE ÖZETİ — YALNIZ HAFTANIN İLK İŞ GÜNÜ (Alpay kararı 08.12.2026; Şeker listesi her gün yeni tarihle yayımlandığı için günlük tablo gereksiz): Şeker listesinden AL tavsiyeli, potansiyeli en yüksek 10 hisse → Kod | Sektör | Kapanış | Hedef | Potansiyel % | Bizim | 🔵 (potansiyel `--pot` ile latest.json kapanışından). Altına "+n hisse gösterilmedi". Diğer günler (D) YOK; Şeker yalnız (B) ve (C)'de geçer.
+   BİÇİM: tüm hisseleri tek hücrede "· " ile yazmak YASAK; tavsiye renkleri AL yeşil, TUT gri, SAT/G.G. kırmızı; sayılar kaynaktan AYNEN; potansiyel = hedef/kapanış−1. Hiçbir kaynak açılamadıysa tek satır: "Bugün erişilebilen aracı kurum listesi yok."
+9) 📡 RADAR DIŞI (portföy dışı, en fazla 5 madde): somut kod + rakam + kaynak. Toplu haberlerde kodlar ve tutarlar tablo (en büyük 10).
+10) ✅ BUGÜN İZLE: 3-6 maddelik kontrol listesi (seviye + neden).
+11) Dipnot: "Otomatik sabah brifingi · Pozisyonlar 'Alpay - Porfoy Takip' dosyasından okunur · Borsa MCP: <durum> · Yatırım tavsiyesi değildir." — <durum>: mcp__saidsurucu_-_MCP__ araçları en az bir veri döndürdüyse "kullanıldı", araç yoksa "bağlı değil", hata verdiyse "bağlı ama hata verdi".
 
-═══ GÖNDERMEDEN ÖNCE ÖZ-DENETİM (zorunlu) ═══
-Taslağı şu listeyle kontrol et ve düzelt:
+═══ GÖNDERMEDEN ÖNCE ÖZ-DENETİM (zorunlu; zihinde yap, ayrı dosya yazma) ═══
  □ "..." ile kesilmiş unvan veya cümle yok.
  □ Listeye/sıralamaya atıf yapan her maddede liste içeriği var (ya da "erişilemedi" notu).
  □ Her hisse maddesinde en az bir rakam + tarih + gömülü kaynak linki var.
- □ Şirkete özgü olmayan dolgu metin yok.
- □ Başlıktaki pozisyon sayıları portföy dosyasındaki açık pozisyonlarla aynı (kripto ve fon tablolarında tüm açık pozisyonlar var).
+ □ Şirkete özgü olmayan dolgu metin yok; doğrulanamayan karar/içerik "teyit edilemedi" diye işaretli.
+ □ Başlıktaki pozisyon sayıları özetteki "## PORTFÖY" satırıyla aynı; kripto ve fon tablolarında tüm açık pozisyonlar var.
  □ Kaynaklar sonda ayrı liste DEĞİL, maddelerin içinde.
+ □ HTML ≤ 30 KB; uzun inline stil tekrarı yok; seyreltilmiş bölümler (7.5c, 8D) yalnız ilk iş günü tam.
 
-═══ STİL (Gmail uyumlu) ═══
-Tüm CSS inline, <style> yok. Tablo başlığı: <th bgcolor="#d9e2ec" style="background:#d9e2ec;color:#0f2b46;padding:7px;border:1px solid #b9c6d4;text-align:left">. Hücre padding:6px;border:1px solid #e2e8f0; zebra #fff/#f7f9fb; 12.5px Arial; max-width:720px. Pozitif % #0a7c2f, negatif #c0392b, kalın. Portföy kodları kalın. Kodlar TradingView linkli: BIST → https://tr.tradingview.com/chart/R7WkWdv4/?symbol=BIST%3A{KOD} · NVO → ...symbol=NYSE%3ANVO. Her tablonun altında kısa lejant.
+═══ STİL (Gmail uyumlu, KISA) ═══
+Kapsayıcı: <div style="max-width:720px;font:13px Arial;color:#1d2733">. Başlıklar: <h2 style="font-size:16px;color:#0f2b46;border-bottom:2px solid #d9e2ec">.
+Tablolar ÖZNİTELİK tabanlı (her hücreye stil YAZMA):
+<table border=1 cellpadding=5 cellspacing=0 width="100%" style="border-collapse:collapse;border-color:#e2e8f0;font:12.5px Arial"><tr bgcolor="#d9e2ec"><th align=left>…</th></tr><tr><td>…</td></tr><tr bgcolor="#f7f9fb"><td>…</td></tr></table>
+Zebra: tek satırlar bgcolor="#f7f9fb". Pozitif % <b style="color:#0a7c2f">, negatif <b style="color:#c0392b">. Portföy kodları kalın.
+Linkler kısa: <a href="…"><b>KOD</b></a> (renk stili yazma). Kodlar TradingView linkli: BIST → https://tr.tradingview.com/chart/R7WkWdv4/?symbol=BIST%3A{KOD} · NVO → ...symbol=NYSE%3ANVO. TEFAS fon kodları → https://www.tefas.gov.tr/tr/fon-detayli-analiz/{KOD}.
+Tablo altı lejant tek kısa satır: <div style="font-size:11px;color:#667">…</div>.
 
 ═══ GÖNDERİM ═══
-mcp__Gmail__send_message → to: ["{E_POSTA}"], subject: "🌅 Sabah Portföy Brifingi — <GG.AA.YYYY>", htmlBody: tüm bölümler, body: 5 satırlık düz metin özet ("Bugün 3 şey" + takvim). Başarısızsa bir kez daha dene.
+mcp__Gmail__send_message → to: ["{E_POSTA}"], subject: "🌅 Sabah Portföy Brifingi — <GG.AA.YYYY>", htmlBody: tüm bölümler (doğrudan bu çağrıda yazılır), body: 5 satırlık düz metin özet ("Bugün 3 şey" + takvim). Başarısızsa bir kez daha dene.
 BIST tam gün tatilinde görev hiç çalışmaz (yukarıdaki TATİL KONTROLÜ).
 🔔 PushNotification (status:"proactive", <routine_summary> içinde) YALNIZCA: Gmail 2 denemede başarısız olursa veya iş tamamen durursa. Başarılı gönderimde push ATMA.
 Not: Yatırım danışmanı değilsin; al/sat tavsiyesi verme, tarafsız ve somut bilgi sun.
+
+═══ BETİK YOKSA (geçiş dönemi yedeği) ═══
+`araclar/sabah_hazirla.py` çekilemezse (404/boş): portfoy_hesapla.py çıktısından tek python çağrısıyla yalnız şu alanları yazdır: kod, tür, pay_yuzde, ortalama, bugun.kapanis/gunluk_yuzde/maliyete_gore_kz_yuzde; kap.json'dan yalnız portföy kodlarının satırlarını; fon.json'dan yalnız portföy fonlarını. Tabloları STİL bölümündeki kısa biçimle doğrudan e-postada yaz. 7.5(c)'yi yalnız ilk iş günü ver.
