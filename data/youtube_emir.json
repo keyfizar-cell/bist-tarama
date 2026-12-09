@@ -1,5 +1,5 @@
 {
-  "uretim_zamani_utc": "2026-12-08T15:21:46.769230+00:00",
+  "uretim_zamani_utc": "2026-12-09T15:21:45.726279+00:00",
   "kanal": "Emir Bozkurt | Stratejik Yatirim",
   "channel_id": "UChiWzAwOe7J67dd5PmmUnnA",
   "video_liste_kaynagi": "rss_kanal",
@@ -76,7 +76,7 @@
     ]
   },
   "transkript_var": true,
-  "son_basarili_utc": "2026-12-08T15:21:46.769252+00:00",
+  "son_basarili_utc": "2026-12-09T15:21:45.726303+00:00",
   "son_videolar": [
     {
       "baslik": "Bu 10 ABD Hissesi Neden Düşüyor ? Rakamlar Tam Tersini Söylüyor!",
@@ -120,8 +120,9 @@
     }
   ],
   "hata": null,
-  "surum": "2.6",
+  "surum": "2.7",
   "denemeler": [
     "Ayni video icin transkript zaten var; yeniden cekilmedi."
-  ]
+  ],
+  "gemini_kullanim": {}
 }
