@@ -210,7 +210,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-09T15:36:38.675686+00:00"
+      "son_kontrol_utc": "2026-12-10T15:26:16.292812+00:00"
     },
     "@cybist": {
       "ad": "@cybist",
@@ -886,7 +886,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 2,
-      "son_kontrol_utc": "2026-12-09T15:36:38.675716+00:00"
+      "son_kontrol_utc": "2026-12-10T15:26:16.292843+00:00"
     },
     "@AhmetBeyefendi": {
       "ad": "@AhmetBeyefendi",
@@ -969,7 +969,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-09T15:36:38.675722+00:00"
+      "son_kontrol_utc": "2026-12-10T15:26:16.292849+00:00"
     },
     "@birhissebiranalizunverdoktrini": {
       "ad": "@birhissebiranalizunverdoktrini",
@@ -1098,7 +1098,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-09T15:36:38.675727+00:00"
+      "son_kontrol_utc": "2026-12-10T15:26:16.292854+00:00"
     },
     "@cevikfinance": {
       "ad": "@cevikfinance",
@@ -1362,7 +1362,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-09T15:36:38.675733+00:00"
+      "son_kontrol_utc": "2026-12-10T15:26:16.292861+00:00"
     },
     "@DevrimAkyıl": {
       "ad": "@DevrimAkyıl",
@@ -2185,7 +2185,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 3,
-      "son_kontrol_utc": "2026-12-09T15:36:38.675757+00:00"
+      "son_kontrol_utc": "2026-12-10T15:26:16.292886+00:00"
     },
     "@DrSerkanUnal": {
       "ad": "@DrSerkanUnal",
@@ -2201,7 +2201,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-09T15:36:38.675759+00:00"
+      "son_kontrol_utc": "2026-12-10T15:26:16.292888+00:00"
     },
     "@dragonomiYT": {
       "ad": "@dragonomiYT",
@@ -2217,7 +2217,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-09T15:36:38.675761+00:00"
+      "son_kontrol_utc": "2026-12-10T15:26:16.292890+00:00"
     },
     "@efeutkaner": {
       "ad": "@efeutkaner",
@@ -2690,7 +2690,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-09T15:36:38.675779+00:00"
+      "son_kontrol_utc": "2026-12-10T15:26:16.292907+00:00"
     },
     "@erdemkaynar": {
       "ad": "@erdemkaynar",
@@ -2896,7 +2896,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-09T15:36:38.675788+00:00"
+      "son_kontrol_utc": "2026-12-10T15:26:16.292916+00:00"
     },
     "@ErkanÖz-i5m": {
       "ad": "@ErkanÖz-i5m",
@@ -3101,7 +3101,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-09T15:36:38.675797+00:00"
+      "son_kontrol_utc": "2026-12-10T15:26:16.292925+00:00"
     },
     "@FinansLabGulsah": {
       "ad": "@FinansLabGulsah",
@@ -3112,6 +3112,16 @@
       "hata": null,
       "son_basarili_utc": "2026-12-05T18:52:41.308641+00:00",
       "videolar": [
+        {
+          "video_id": "5vXuFukslXk",
+          "baslik": "Vade Ne Kadar",
+          "yayin_tarihi": "2026-12-10T09:00:28+00:00",
+          "url": "https://www.youtube.com/watch?v=5vXuFukslXk",
+          "kanal_adi": "FinansLab | Gülşah Bıçkı",
+          "sure_dk": 0.7,
+          "canli": false,
+          "atlandi": "sure 1 dk"
+        },
         {
           "video_id": "-xRboIUyAhs",
           "baslik": "Hisseyi Satayım mı",
@@ -3339,16 +3349,6 @@
           "icerik_turu": "piyasa_yorumu",
           "transkript_kaynagi": "gemini:gemini-3-flash-preview",
           "islendi_utc": "2026-11-21T17:38:38.592095+00:00"
-        },
-        {
-          "video_id": "sFrKmQSfjcc",
-          "baslik": "TÜPRAŞ ANALİZ KASA DOLU AMA BORÇLARA EŞİT",
-          "yayin_tarihi": "2026-11-19T21:00:29+00:00",
-          "url": "https://www.youtube.com/watch?v=sFrKmQSfjcc",
-          "kanal_adi": "FinansLab | Gülşah Bıçkı",
-          "sure_dk": 0.5,
-          "canli": false,
-          "atlandi": "sure 0 dk"
         }
       ],
       "bekleyenler": [],
@@ -3356,7 +3356,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 1,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-09T15:36:38.675817+00:00"
+      "son_kontrol_utc": "2026-12-10T15:26:16.292947+00:00"
     },
     "@FxMatik": {
       "ad": "@FxMatik",
@@ -3558,7 +3558,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-09T15:36:38.675831+00:00"
+      "son_kontrol_utc": "2026-12-10T15:26:16.292961+00:00"
     },
     "@KARAOĞLUEKONOMİ": {
       "ad": "@KARAOĞLUEKONOMİ",
@@ -3787,7 +3787,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-09T15:36:38.675839+00:00"
+      "son_kontrol_utc": "2026-12-10T15:26:16.292970+00:00"
     },
     "@KendineYATIRIMCI": {
       "ad": "@KendineYATIRIMCI",
@@ -4362,9 +4362,9 @@
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 2,
+      "aday_sayisi": 0,
       "son7_uzun_video": 2,
-      "son_kontrol_utc": "2026-12-09T15:36:38.675851+00:00"
+      "son_kontrol_utc": "2026-12-10T15:26:16.292980+00:00"
     },
     "@KendineMilyoner": {
       "ad": "@KendineMilyoner",
@@ -4587,7 +4587,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-09T15:36:38.675860+00:00"
+      "son_kontrol_utc": "2026-12-10T15:26:16.293002+00:00"
     },
     "@koraynomi": {
       "ad": "@koraynomi",
@@ -5024,7 +5024,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-09T15:36:38.675877+00:00"
+      "son_kontrol_utc": "2026-12-10T15:26:16.293017+00:00"
     },
     "@MentalYatirim": {
       "ad": "@MentalYatirim",
@@ -5233,7 +5233,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-09T15:36:38.675886+00:00"
+      "son_kontrol_utc": "2026-12-10T15:26:16.293025+00:00"
     },
     "@mr_rakun35": {
       "ad": "@mr_rakun35",
@@ -5294,7 +5294,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-09T15:36:38.675890+00:00"
+      "son_kontrol_utc": "2026-12-10T15:26:16.293029+00:00"
     },
     "@OkanYORGANCI": {
       "ad": "@OkanYORGANCI",
@@ -5403,7 +5403,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-09T15:36:38.675895+00:00"
+      "son_kontrol_utc": "2026-12-10T15:26:16.293033+00:00"
     },
     "@Selcoin": {
       "ad": "@Selcoin",
@@ -5412,8 +5412,52 @@
       "channel_id": "UCDmr51JwXxErCrTALTGokpQ",
       "kanal_adi": "Selçuk Ergin ",
       "hata": null,
-      "son_basarili_utc": "2026-12-06T18:50:21.918515+00:00",
+      "son_basarili_utc": "2026-12-10T15:26:16.292783+00:00",
       "videolar": [
+        {
+          "video_id": "4IWS3QcjKKE",
+          "baslik": "25 YIL SONRA AYNI HATA! / Kriz Kâr Altın",
+          "yayin_tarihi": "2026-12-10T14:20:35+00:00",
+          "url": "https://www.youtube.com/watch?v=4IWS3QcjKKE",
+          "kanal_adi": "Selçuk Ergin ",
+          "sure_dk": 18.6,
+          "canli": false,
+          "ana_mesaj": "Fed'in faiz politikaları ve 2027 yılındaki olası gevşeme dönemi, altın, gümüş, ABD hisseleri ve Bitcoin piyasalarında önemli hareketlilikler yaratacaktır.",
+          "ozet": [
+            "25 yıl sonra ilk kez 3 aylık bir döngü ve faiz artırım senaryoları konuşuluyor.",
+            "ABD ekonomisinde büyüme hızı yavaşlarken şirket karlarında düşüş yaşanıyor.",
+            "FactSet raporuna göre ABD'deki S&P 500 şirketlerinin 11 ana sektörünün 7'sinde kar beklentileri aşağı çekildi.",
+            "Kar resesyonu kavramı, şirketlerin toplam karlarının art arda iki çeyrek boyunca düşmesi durumunu ifade ediyor.",
+            "Altın ve gümüş piyasalarında geçmişteki döngüler ile bugünkü piyasa koşulları benzerlikler gösteriyor.",
+            "Bitcoin ölçeğinde, 100.000 dolar seviyeleri ve 73.000-74.000 dolar hedefleri konuşuluyor."
+          ],
+          "bahsedilen_hisseler": [
+            {
+              "kod": "S&P 500",
+              "ne_dedi": "11 ana sektörünün 7'sinde kar beklentileri aşağı çekildi ve 2027 3. çeyreğinde %4 seviyelerine inebileceği düşünülüyor."
+            },
+            {
+              "kod": "Altın",
+              "ne_dedi": "Gram altın ve ons altın için 2027 ilk aylarında potansiyel ayrışmalar ve 8000 TL seviyelerine gitme potansiyeli bulunuyor."
+            },
+            {
+              "kod": "Gümüş",
+              "ne_dedi": "Krizin getirdiği etkilerle sert satış baskıları ve ardından toparlanma potansiyeli barındırıyor."
+            },
+            {
+              "kod": "Bitcoin",
+              "ne_dedi": "100.000 dolar seviyelerindeyken alım önerilmezken, mevcut fiyat koşullarında 70.000 dolar ve sonrasında 58.000-52.000 dolar seviyelerine iniş gösterebilir."
+            }
+          ],
+          "konusmacinin_riskleri": [
+            "Ekonomik koşulların bozulması halinde parasal gevşeme ihtimalinin erken fiyatlanması.",
+            "Şirketlerin karlılık problemlerinin artması ve maliyet baskıları.",
+            "ABD hisse senetlerinde finansman baskısının artması."
+          ],
+          "icerik_turu": "piyasa_yorumu",
+          "transkript_kaynagi": "gemini:gemini-flash-lite-latest",
+          "islendi_utc": "2026-12-10T15:26:16.292759+00:00"
+        },
         {
           "video_id": "W-LAPETDrHE",
           "baslik": "Büyük Servetler Bu Dönemlerde Oluşur! Karar Senin!",
@@ -5919,9 +5963,9 @@
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 0,
+      "aday_sayisi": 1,
       "son7_uzun_video": 2,
-      "son_kontrol_utc": "2026-12-09T15:36:38.675909+00:00"
+      "son_kontrol_utc": "2026-12-10T15:26:16.293051+00:00"
     },
     "@borsaciselim": {
       "ad": "@borsaciselim",
@@ -6217,10 +6261,10 @@
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 6,
-      "son7_uzun_video": 7,
-      "liste_disi": "her gun video yukluyor (son 7 gunde 7 uzun video)",
-      "son_kontrol_utc": "2026-12-09T15:36:38.675923+00:00"
+      "aday_sayisi": 12,
+      "son7_uzun_video": 11,
+      "liste_disi": "her gun video yukluyor (son 7 gunde 11 uzun video)",
+      "son_kontrol_utc": "2026-12-10T15:26:16.293068+00:00"
     },
     "@tanselciftci": {
       "ad": "@tanselciftci",
@@ -6631,9 +6675,9 @@
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
       "aday_sayisi": 7,
-      "son7_uzun_video": 5,
-      "liste_disi": "her gun video yukluyor (son 7 gunde 5 uzun video)",
-      "son_kontrol_utc": "2026-12-09T15:36:38.675940+00:00"
+      "son7_uzun_video": 6,
+      "liste_disi": "her gun video yukluyor (son 7 gunde 6 uzun video)",
+      "son_kontrol_utc": "2026-12-10T15:26:16.293102+00:00"
     },
     "@tuncay-tursucu": {
       "ad": "@tuncay-tursucu",
@@ -6649,7 +6693,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-09T15:36:38.675943+00:00"
+      "son_kontrol_utc": "2026-12-10T15:26:16.293105+00:00"
     },
     "@WallStDiaries": {
       "ad": "@WallStDiaries",
@@ -6665,7 +6709,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-09T15:36:38.675945+00:00"
+      "son_kontrol_utc": "2026-12-10T15:26:16.293108+00:00"
     }
   },
   "hata": null,
@@ -6687,20 +6731,14 @@
     "bekleyen": 0,
     "kota_bitti": false,
     "kullanilan_modeller": {
-      "gemini-3-flash-preview": 1
+      "gemini-flash-lite-latest": 1
     },
-    "kotasi_dolan_modeller": []
+    "kotasi_dolan_modeller": [
+      "gemini-omni-1.2-flash",
+      "gemini-omni-flash-preview"
+    ]
   },
   "kota_gunlugu": [
-    {
-      "toplam_sinir": 20,
-      "islenen": 0,
-      "bekleyen": 0,
-      "kota_bitti": false,
-      "kullanilan_modeller": {},
-      "kotasi_dolan_modeller": [],
-      "zaman_utc": "2026-11-13T07:28:36.613598+00:00"
-    },
     {
       "toplam_sinir": 20,
       "islenen": 0,
@@ -7056,12 +7094,30 @@
       },
       "kotasi_dolan_modeller": [],
       "zaman_utc": "2026-12-09T15:36:38.675959+00:00"
+    },
+    {
+      "toplam_sinir": 20,
+      "islenen": 1,
+      "bekleyen": 0,
+      "kota_bitti": false,
+      "kullanilan_modeller": {
+        "gemini-flash-lite-latest": 1
+      },
+      "kotasi_dolan_modeller": [
+        "gemini-omni-1.2-flash",
+        "gemini-omni-flash-preview"
+      ],
+      "zaman_utc": "2026-12-10T15:26:16.293125+00:00"
     }
   ],
   "surum": "1.2",
-  "uretim_zamani_utc": "2026-12-09T15:36:38.675963+00:00",
+  "uretim_zamani_utc": "2026-12-10T15:26:16.293131+00:00",
   "denemeler": [
-    "Gemini gemini-3.8-flash hata: TimeoutError: The read operation timed out",
-    "Gemini gemini-3-flash-preview: 0 karakter, bitis=STOP"
+    "Gemini gemini-3.8-flash hata: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "Gemini gemini-3-flash-preview hata: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "Gemini gemini-flash-latest hata: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "Gemini gemini-omni-flash-preview gunluk kota doldu; siradaki model denenecek",
+    "Gemini gemini-omni-1.2-flash gunluk kota doldu; siradaki model denenecek",
+    "Gemini gemini-flash-lite-latest: 0 karakter, bitis=STOP"
   ]
 }
