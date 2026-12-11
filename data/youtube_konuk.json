@@ -92,15 +92,12 @@
           "islendi_utc": "2026-12-10T15:24:56.382654+00:00"
         }
       ],
-      "son_arama_utc": "2026-12-10T15:24:56.382690+00:00",
+      "son_arama_utc": "2026-12-11T15:21:34.442169+00:00",
       "aday_sayisi": 1
     }
   },
   "hata": null,
   "surum": "1.0",
-  "uretim_zamani_utc": "2026-12-10T15:24:56.382695+00:00",
-  "denemeler": [
-    "Gemini gemini-3.8-flash hata: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "Gemini gemini-3-flash-preview: 34145 karakter, bitis=STOP"
-  ]
+  "uretim_zamani_utc": "2026-12-11T15:21:34.442174+00:00",
+  "denemeler": []
 }
