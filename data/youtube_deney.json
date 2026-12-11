@@ -1,6 +1,6 @@
 {
  "surum": "1.2",
- "uretim_zamani_utc": "2026-12-09T22:22:29.612286+00:00",
+ "uretim_zamani_utc": "2026-12-11T00:02:22.831886+00:00",
  "video": {
   "video_id": "mIaGAvB3kD0",
   "baslik": "Bu 10 ABD Hissesi Neden Düşüyor ? Rakamlar Tam Tersini Söylüyor!",
@@ -11,40 +11,40 @@
   {
    "ad": "gemini_teshis",
    "durum": "basarili",
-   "karakter": 20028,
+   "karakter": 19925,
    "turkce": true,
-   "sure_sn": 131.1,
-   "not": "model=gemini-3.8-flash bitis=STOP",
-   "onizleme": "Herkese iyi pazarlar dilerim. Geçen hafta Borsa İstanbul tarafında hisse fiyatları düşerken bilançosunda iyileştirme gösteren 10 şirketi analiz etmiştik. Siz de o serilere ilgi göstermiştiniz. Çok teşekkür ediyorum tekrardan. Şimdi bunu biraz daha ilginç hale getirip bir de ABD tarafında benzer bir çalışma yapmak istedim. Yani son dönemde fiyatları gerileyecek ama bilanço olarak iyileşecek ve iyil"
+   "sure_sn": 56.4,
+   "not": "model=gemini-3-flash-preview bitis=STOP",
+   "onizleme": "Herkese iyi pazarlar dilerim. Geçen hafta Borsa İstanbul tarafında hisse fiyatları düşerken bilançosunda iyileştirme gösteren 10 şirketi analiz etmiştik. Siz de o serilere ilgi göstermiştiniz, çok teşekkür ediyorum tekrardan. Şimdi bunu biraz daha ilginç hale getirip bir de ABD tarafında benzer bir çalışma yapmak istedim. Yani son dönemde fiyatları gerileyecek ama bilançoları iyileşecek ve iyileşm"
   },
   {
    "ad": "gemini_parca",
    "durum": "basarili",
-   "karakter": 20080,
+   "karakter": 20002,
    "turkce": true,
-   "sure_sn": 119.9,
-   "not": "",
-   "onizleme": "Herkese iyi pazarlar dilerim. Geçen hafta Borsa İstanbul tarafında hisse fiyatları düşerken bilançosunda iyileştirme gösteren 10 şirketi analiz etmiştik. Siz de o serilere ilgi göstermiştiniz. Çok teşekkür ediyorum tekrardan. Şimdi bunu biraz daha ilginç hale getirip bir de ABD tarafında benzer bir çalışma yapmak istedim. Yani son dönemde fiyatları gerileyecek ama bilanço olarak iyileşecek ve iyil",
+   "sure_sn": 170.8,
+   "not": "gemini-3.8-flash: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in dem",
+   "onizleme": "Herkese iyi pazarlar dilerim. Geçen hafta Borsa İstanbul tarafında hisse fiyatları düşerken bilançosunda iyileştirme gösteren 10 şirketi analiz etmiştik. Siz de o serilere ilgi göstermiştiniz, çok teşekkür ediyorum tekrardan. Şimdi bunu biraz daha ilginç hale getirip bir de ABD tarafında benzer bir çalışma yapmak istedim. Yani son dönemde fiyatları gerileyecek ama bilançoları iyileşecek ve iyileşm",
    "parcalar": [
     {
      "bas": 0,
      "bit": 600,
-     "model": "gemini-3.8-flash",
-     "karakter": 8799,
+     "model": "gemini-3-flash-preview",
+     "karakter": 8754,
      "bitis": "STOP"
     },
     {
      "bas": 600,
      "bit": 1200,
      "model": "gemini-3.8-flash",
-     "karakter": 9300,
+     "karakter": 9269,
      "bitis": "STOP"
     },
     {
      "bas": 1200,
      "bit": 1319,
      "model": "gemini-3.8-flash",
-     "karakter": 1979,
+     "karakter": 1977,
      "bitis": "STOP"
     }
    ]
@@ -54,7 +54,7 @@
    "durum": "hata",
    "karakter": 0,
    "turkce": false,
-   "sure_sn": 1.0,
+   "sure_sn": 1.2,
    "not": "] mIaGAvB3kD0: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n",
    "onizleme": ""
   },
@@ -63,7 +63,7 @@
    "durum": "hata",
    "karakter": 0,
    "turkce": false,
-   "sure_sn": 0.9,
+   "sure_sn": 1.1,
    "not": "] mIaGAvB3kD0: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n",
    "onizleme": ""
   },
@@ -90,8 +90,8 @@
    "durum": "hata",
    "karakter": 0,
    "turkce": false,
-   "sure_sn": 0.6,
-   "not": "model=glm-4.6v-flash HTTP 429 {\"error\":{\"code\":\"1305\",\"message\":\"The service may be temporarily overloaded, please try again later\"}}",
+   "sure_sn": 1.1,
+   "not": "model=glm-4.6v-flash HTTP 400 {\"error\":{\"code\":\"1210\",\"message\":\"图片输入格式/解析错误\"}}",
    "onizleme": ""
   },
   {
@@ -271,6 +271,11 @@
     "tarih": "2026-12-09T22:22:29.612286+00:00",
     "durum": "basarili",
     "karakter": 20028
+   },
+   {
+    "tarih": "2026-12-11T00:02:22.831886+00:00",
+    "durum": "basarili",
+    "karakter": 19925
    }
   ],
   "gemini_parca": [
@@ -408,6 +413,11 @@
     "tarih": "2026-12-09T22:22:29.612286+00:00",
     "durum": "basarili",
     "karakter": 20080
+   },
+   {
+    "tarih": "2026-12-11T00:02:22.831886+00:00",
+    "durum": "basarili",
+    "karakter": 20002
    }
   ],
   "ytdlp_altyazi": [
@@ -543,6 +553,11 @@
    },
    {
     "tarih": "2026-12-09T22:22:29.612286+00:00",
+    "durum": "hata",
+    "karakter": 0
+   },
+   {
+    "tarih": "2026-12-11T00:02:22.831886+00:00",
     "durum": "hata",
     "karakter": 0
    }
@@ -682,6 +697,11 @@
     "tarih": "2026-12-09T22:22:29.612286+00:00",
     "durum": "hata",
     "karakter": 0
+   },
+   {
+    "tarih": "2026-12-11T00:02:22.831886+00:00",
+    "durum": "hata",
+    "karakter": 0
    }
   ],
   "qwen_url": [
@@ -817,6 +837,11 @@
    },
    {
     "tarih": "2026-12-09T22:22:29.612286+00:00",
+    "durum": "anahtar_yok",
+    "karakter": 0
+   },
+   {
+    "tarih": "2026-12-11T00:02:22.831886+00:00",
     "durum": "anahtar_yok",
     "karakter": 0
    }
@@ -956,6 +981,11 @@
     "tarih": "2026-12-09T22:22:29.612286+00:00",
     "durum": "anahtar_yok",
     "karakter": 0
+   },
+   {
+    "tarih": "2026-12-11T00:02:22.831886+00:00",
+    "durum": "anahtar_yok",
+    "karakter": 0
    }
   ],
   "glm_url": [
@@ -1091,6 +1121,11 @@
    },
    {
     "tarih": "2026-12-09T22:22:29.612286+00:00",
+    "durum": "hata",
+    "karakter": 0
+   },
+   {
+    "tarih": "2026-12-11T00:02:22.831886+00:00",
     "durum": "hata",
     "karakter": 0
    }
@@ -1230,6 +1265,11 @@
     "tarih": "2026-12-09T22:22:29.612286+00:00",
     "durum": "ses_yok",
     "karakter": 0
+   },
+   {
+    "tarih": "2026-12-11T00:02:22.831886+00:00",
+    "durum": "ses_yok",
+    "karakter": 0
    }
   ],
   "siliconflow_ses": [
@@ -1365,6 +1405,11 @@
    },
    {
     "tarih": "2026-12-09T22:22:29.612286+00:00",
+    "durum": "anahtar_yok",
+    "karakter": 0
+   },
+   {
+    "tarih": "2026-12-11T00:02:22.831886+00:00",
     "durum": "anahtar_yok",
     "karakter": 0
    }
@@ -1504,6 +1549,11 @@
     "tarih": "2026-12-09T22:22:29.612286+00:00",
     "durum": "anahtar_yok",
     "karakter": 0
+   },
+   {
+    "tarih": "2026-12-11T00:02:22.831886+00:00",
+    "durum": "anahtar_yok",
+    "karakter": 0
    }
   ],
   "deepseek": [
@@ -1639,6 +1689,11 @@
    },
    {
     "tarih": "2026-12-09T22:22:29.612286+00:00",
+    "durum": "uygulanamaz",
+    "karakter": 0
+   },
+   {
+    "tarih": "2026-12-11T00:02:22.831886+00:00",
     "durum": "uygulanamaz",
     "karakter": 0
    }
