@@ -2,11 +2,11 @@
  "surum": "1.0",
  "hata": null,
  "not": "Kısmi TMS 29 arındırma: yalnız ertelenmiş vergi çıkarılır; net parasal pozisyon İş Yatırım şablonunda ayrı satır olmadığı için çıkarılamaz. Marj değişimi: yılbaşından bugüne, yıllık.",
- "islenen": 513,
+ "islenen": 11,
  "hata_sayisi": 0,
  "kapsam": 502,
  "evren": 513,
- "uretim_zamani_utc": "2026-12-06T16:06:27+00:00",
+ "uretim_zamani_utc": "2026-12-13T23:06:02+00:00",
  "hisseler": {
   "TUPRS": {
    "donem": "2026/09",

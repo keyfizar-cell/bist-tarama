@@ -1,6 +1,6 @@
 {
  "surum": "1.1",
- "uretim_zamani_utc": "2026-12-06T15:42:12+00:00",
+ "uretim_zamani_utc": "2026-12-13T21:43:12+00:00",
  "hata": null,
  "hisseler": {
   "AHGAZ": {
@@ -23,7 +23,7 @@
      "pddd": 0.98
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 5.95,
     "ortanca": 11.76,
@@ -61,7 +61,7 @@
      "pddd": 1.17
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 1.69,
     "ortanca": 3.09,
@@ -91,7 +91,7 @@
      "pddd": 0.28
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 2.22,
     "ortanca": 8.1,
@@ -129,7 +129,7 @@
      "pddd": 0.48
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 2.14,
     "ortanca": 4.18,
@@ -167,7 +167,7 @@
      "pddd": 0.78
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 1.49,
     "ortanca": 3.73,
@@ -205,7 +205,7 @@
      "pddd": 3.39
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 6.68,
     "ortanca": 19.49,
@@ -235,7 +235,7 @@
      "pddd": 2.82
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 12.24,
     "ortanca": 14.18,
@@ -273,7 +273,7 @@
      "pddd": 0.32
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 1.82,
     "ortanca": 7.12,
@@ -311,7 +311,7 @@
      "pddd": 1.56
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 5.01,
     "ortanca": 12.69,
@@ -341,7 +341,7 @@
      "pddd": 0.68
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": null,
    "pddd_bant": {
     "min": 0.68,
@@ -374,7 +374,7 @@
      "pddd": 1.75
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 3.75,
     "ortanca": 8.65,
@@ -412,7 +412,7 @@
      "pddd": 1.06
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 3.33,
     "ortanca": 7.71,
@@ -450,7 +450,7 @@
      "pddd": 0.74
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 4.06,
     "ortanca": 7.62,
@@ -488,7 +488,7 @@
      "pddd": 0.87
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 4.21,
     "ortanca": 10.43,
@@ -518,7 +518,7 @@
      "pddd": 1.33
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 5.09,
     "ortanca": 10.07,
@@ -556,7 +556,7 @@
      "pddd": 0.9
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 2.06,
     "ortanca": 7.46,
@@ -594,7 +594,7 @@
      "pddd": 1.02
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 9.02,
     "ortanca": 12.02,
@@ -620,7 +620,7 @@
      "pddd": 0.43
     }
    },
-   "guncelleme": "2026-12-06",
+   "guncelleme": "2026-12-13",
    "fk_bant": null,
    "pddd_bant": null
   },
@@ -648,7 +648,7 @@
      "pddd": 1.36
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 2.16,
     "ortanca": 3.48,
@@ -670,7 +670,7 @@
      "pddd": 2.56
     }
    },
-   "guncelleme": "2026-12-06",
+   "guncelleme": "2026-12-13",
    "fk_bant": null,
    "pddd_bant": null
   },
@@ -698,7 +698,7 @@
      "pddd": 1.32
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 2.32,
     "ortanca": 3.16,
@@ -736,7 +736,7 @@
      "pddd": 3.14
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 17.72,
     "ortanca": 49.07,
@@ -774,7 +774,7 @@
      "pddd": 0.56
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 6.3,
     "ortanca": 13.46,
@@ -812,7 +812,7 @@
      "pddd": 0.92
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 13.8,
     "ortanca": 34.25,
@@ -850,7 +850,7 @@
      "pddd": 0.56
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": null,
    "pddd_bant": {
     "min": 0.33,
@@ -883,7 +883,7 @@
      "pddd": 0.44
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 7.97,
     "ortanca": 14.59,
@@ -909,7 +909,7 @@
      "pddd": 1.55
     }
    },
-   "guncelleme": "2026-12-06",
+   "guncelleme": "2026-12-13",
    "fk_bant": null,
    "pddd_bant": null
   },
@@ -933,19 +933,19 @@
      "pddd": 2.6
     },
     "2025": {
-     "fk": 13.19,
-     "pddd": 2.18
+     "fk": 12.39,
+     "pddd": 2.05
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 6.89,
     "ortanca": 9.13,
-    "max": 13.19,
+    "max": 12.39,
     "n": 5
    },
    "pddd_bant": {
-    "min": 2.18,
+    "min": 2.05,
     "ortanca": 2.58,
     "max": 3.11,
     "n": 5
@@ -975,7 +975,7 @@
      "pddd": 0.96
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 2.9,
     "ortanca": 11.76,
@@ -1013,7 +1013,7 @@
      "pddd": 1.68
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 3.96,
     "ortanca": 10.56,
@@ -1039,7 +1039,7 @@
      "pddd": 1.68
     }
    },
-   "guncelleme": "2026-12-06",
+   "guncelleme": "2026-12-13",
    "fk_bant": null,
    "pddd_bant": null
   },
@@ -1067,7 +1067,7 @@
      "pddd": 0.37
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 2.1,
     "ortanca": 11.73,
@@ -1105,7 +1105,7 @@
      "pddd": 5.49
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 8.18,
     "ortanca": 12.34,
@@ -1127,7 +1127,7 @@
      "pddd": 0.63
     }
    },
-   "guncelleme": "2026-12-06",
+   "guncelleme": "2026-12-13",
    "fk_bant": null,
    "pddd_bant": null
   },
@@ -1155,7 +1155,7 @@
      "pddd": 0.52
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": null,
    "pddd_bant": {
     "min": 0.52,
@@ -1188,7 +1188,7 @@
      "pddd": 0.66
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 3.18,
     "ortanca": 5.87,
@@ -1214,7 +1214,7 @@
      "pddd": 0.28
     }
    },
-   "guncelleme": "2026-12-06",
+   "guncelleme": "2026-12-13",
    "fk_bant": null,
    "pddd_bant": null
   },
@@ -1242,7 +1242,7 @@
      "pddd": 0.97
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 8.11,
     "ortanca": 18.82,
@@ -1280,7 +1280,7 @@
      "pddd": 0.39
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 2.24,
     "ortanca": 3.94,
@@ -1318,7 +1318,7 @@
      "pddd": 0.63
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 7.38,
     "ortanca": 9.2,
@@ -1356,7 +1356,7 @@
      "pddd": 0.39
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 4.53,
     "ortanca": 5.78,
@@ -1386,7 +1386,7 @@
      "pddd": 1.97
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 8.63,
     "ortanca": 15.64,
@@ -1424,7 +1424,7 @@
      "pddd": 1.1
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 5.19,
     "ortanca": 17.89,
@@ -1450,7 +1450,7 @@
      "pddd": 1.55
     }
    },
-   "guncelleme": "2026-12-06",
+   "guncelleme": "2026-12-13",
    "fk_bant": null,
    "pddd_bant": null
   },
@@ -1478,7 +1478,7 @@
      "pddd": 0.33
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 1.94,
     "ortanca": 2.61,
@@ -1516,7 +1516,7 @@
      "pddd": 1.65
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 4.82,
     "ortanca": 11.54,
@@ -1554,7 +1554,7 @@
      "pddd": 2.47
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 5.87,
     "ortanca": 58.59,
@@ -1592,7 +1592,7 @@
      "pddd": 1.57
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 5.36,
     "ortanca": 27.55,
@@ -1630,7 +1630,7 @@
      "pddd": 0.76
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 2.6,
     "ortanca": 3.04,
@@ -1668,7 +1668,7 @@
      "pddd": 0.76
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 3.6,
     "ortanca": 7.04,
@@ -1706,7 +1706,7 @@
      "pddd": 2.5
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 5.28,
     "ortanca": 9.04,
@@ -1744,7 +1744,7 @@
      "pddd": 0.78
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 2.38,
     "ortanca": 9.68,
@@ -1782,7 +1782,7 @@
      "pddd": 2.29
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 5.53,
     "ortanca": 7.21,
@@ -1820,7 +1820,7 @@
      "pddd": 0.74
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 4.49,
     "ortanca": 6.39,
@@ -1858,7 +1858,7 @@
      "pddd": 0.29
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": null,
    "pddd_bant": {
     "min": 0.29,
@@ -1891,7 +1891,7 @@
      "pddd": 1.2
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 1.89,
     "ortanca": 2.72,
@@ -1929,7 +1929,7 @@
      "pddd": 0.21
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": null,
    "pddd_bant": {
     "min": 0.21,
@@ -1962,7 +1962,7 @@
      "pddd": 0.69
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 2.55,
     "ortanca": 6.61,
@@ -2000,7 +2000,7 @@
      "pddd": 0.49
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 1.72,
     "ortanca": 7.42,
@@ -2038,7 +2038,7 @@
      "pddd": 1.02
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 6.12,
     "ortanca": 11.34,
@@ -2076,7 +2076,7 @@
      "pddd": 0.94
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 6.52,
     "ortanca": 9.51,
@@ -2114,7 +2114,7 @@
      "pddd": 1.2
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 4.6,
     "ortanca": 10.33,
@@ -2140,7 +2140,7 @@
      "pddd": 2.55
     }
    },
-   "guncelleme": "2026-12-06",
+   "guncelleme": "2026-12-13",
    "fk_bant": null,
    "pddd_bant": null
   },
@@ -2168,7 +2168,7 @@
      "pddd": 3.28
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 5.9,
     "ortanca": 7.53,
@@ -2206,7 +2206,7 @@
      "pddd": 1.12
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 3.64,
     "ortanca": 5.09,
@@ -2244,7 +2244,7 @@
      "pddd": 0.78
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 4.45,
     "ortanca": 11.37,
@@ -2282,7 +2282,7 @@
      "pddd": 0.51
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 3.07,
     "ortanca": 7.04,
@@ -2320,7 +2320,7 @@
      "pddd": 1.68
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 8.83,
     "ortanca": 30.5,
@@ -2358,7 +2358,7 @@
      "pddd": 1.42
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 10.73,
     "ortanca": 26.58,
@@ -2393,13 +2393,13 @@
     },
     "2025": {
      "fk": null,
-     "pddd": 0.83
+     "pddd": 0.78
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": null,
    "pddd_bant": {
-    "min": 0.83,
+    "min": 0.78,
     "ortanca": 1.15,
     "max": 2.51,
     "n": 5
@@ -2429,7 +2429,7 @@
      "pddd": 0.4
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": null,
    "pddd_bant": {
     "min": 0.4,
@@ -2454,7 +2454,7 @@
      "pddd": 3.35
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": null,
    "pddd_bant": {
     "min": 1.41,
@@ -2479,7 +2479,7 @@
      "pddd": 1.74
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 10.98,
     "ortanca": 44.01,
@@ -2517,7 +2517,7 @@
      "pddd": 0.5
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 2.0,
     "ortanca": 4.13,
@@ -2555,7 +2555,7 @@
      "pddd": 0.43
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 2.54,
     "ortanca": 13.31,
@@ -2593,7 +2593,7 @@
      "pddd": 0.87
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 9.15,
     "ortanca": 18.64,
@@ -2631,7 +2631,7 @@
      "pddd": 2.63
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 9.18,
     "ortanca": 29.41,
@@ -2669,7 +2669,7 @@
      "pddd": 0.47
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 6.35,
     "ortanca": 8.85,
@@ -2703,7 +2703,7 @@
      "pddd": 1.05
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 7.34,
     "ortanca": 12.52,
@@ -2741,7 +2741,7 @@
      "pddd": 1.62
     }
    },
-   "guncelleme": "2026-12-06",
+   "guncelleme": "2026-12-13",
    "fk_bant": null,
    "pddd_bant": null
   },
@@ -2769,7 +2769,7 @@
      "pddd": 1.68
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 3.66,
     "ortanca": 6.64,
@@ -2803,7 +2803,7 @@
      "pddd": 2.5
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 4.44,
     "ortanca": 7.67,
@@ -2841,7 +2841,7 @@
      "pddd": 0.69
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 8.31,
     "ortanca": 13.04,
@@ -2879,7 +2879,7 @@
      "pddd": 1.21
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 4.33,
     "ortanca": 7.4,
@@ -2917,7 +2917,7 @@
      "pddd": 1.49
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": null,
    "pddd_bant": {
     "min": 1.49,
@@ -2950,7 +2950,7 @@
      "pddd": 1.48
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 5.06,
     "ortanca": 6.42,
@@ -2984,7 +2984,7 @@
      "pddd": 1.32
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 11.48,
     "ortanca": 14.32,
@@ -3022,7 +3022,7 @@
      "pddd": 0.51
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 2.92,
     "ortanca": 4.03,
@@ -3060,7 +3060,7 @@
      "pddd": 1.43
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 2.76,
     "ortanca": 10.28,
@@ -3098,7 +3098,7 @@
      "pddd": 0.31
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 0.59,
     "ortanca": 1.49,
@@ -3136,7 +3136,7 @@
      "pddd": 0.69
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 2.39,
     "ortanca": 5.22,
@@ -3174,7 +3174,7 @@
      "pddd": 0.64
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 6.63,
     "ortanca": 8.07,
@@ -3212,7 +3212,7 @@
      "pddd": 0.65
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 8.92,
     "ortanca": 13.12,
@@ -3250,7 +3250,7 @@
      "pddd": 0.45
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 0.68,
     "ortanca": 1.65,
@@ -3288,7 +3288,7 @@
      "pddd": 1.33
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 5.55,
     "ortanca": 16.7,
@@ -3326,7 +3326,7 @@
      "pddd": 0.51
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 5.94,
     "ortanca": 10.11,
@@ -3364,7 +3364,7 @@
      "pddd": 0.94
     }
    },
-   "guncelleme": "2026-11-11",
+   "guncelleme": "2026-12-13",
    "fk_bant": {
     "min": 3.44,
     "ortanca": 4.34,
