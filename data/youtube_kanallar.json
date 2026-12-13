@@ -7,8 +7,61 @@
       "channel_id": "UCyZ6rBoyPpQ3MQI8iNJWr1Q",
       "kanal_adi": "Mert - Finansal Özgürlük",
       "hata": null,
-      "son_basarili_utc": "2026-11-28T18:24:23.904817+00:00",
+      "son_basarili_utc": "2026-12-13T02:02:30.184062+00:00",
       "videolar": [
+        {
+          "video_id": "cfRVr7y51ew",
+          "baslik": "ALTIN yatırımıyla %12 Temettü. Temettü ödeyen altın ETF'i",
+          "yayin_tarihi": "2026-12-12T06:28:03+00:00",
+          "url": "https://www.youtube.com/watch?v=cfRVr7y51ew",
+          "kanal_adi": "Mert - Finansal Özgürlük",
+          "sure_dk": 20.7,
+          "canli": false,
+          "ana_mesaj": "NEOS tarafından çıkarılan yeni IAUI ETF'i, sentetik opsiyon stratejileriyle altın yatırımı üzerinden yaklaşık %12,5 temettü verimi sunmakta ancak hızlı fiyat artışlarında getiriyi sınırlamaktadır.",
+          "ozet": [
+            "NEOS Funds tarafından çıkarılan IAUI ETF'i, altına dayalı opsiyon satışı yaparak yatırımcılarına aylık düzenli temettü dağıtmayı hedeflemektedir.",
+            "Fonun yıllık masraf oranı %0,78 olup mevcut yıllık temettü dağıtım verimi yaklaşık %12,56 seviyesindedir.",
+            "Portföyün yaklaşık %25'i doğrudan altın ETF'inde (AAAU), geriye kalan %75'i ise ABD devlet tahvillerinde teminat olarak tutulup sentetik alım opsiyonu (synthetic call) stratejisi yürütülmektedir.",
+            "Portföy büyüklüğünün %50 ile %100'ü arasında alım opsiyonu satılarak hem temettü geliri üretilmekte hem de opsiyon dışı kalan kısımla altının yükselişinden kısmi pay alınması amaçlanmaktadır.",
+            "Opsiyon satışı yapılan grev fiyatlarının aşılması durumunda, altının hızlı yükseliş dönemlerinde fonun getirisi fiziki altının belirgin şekilde gerisinde kalmaktadır.",
+            "Konuşmacı, altın yatırımlarını hem hedge etmek hem de nakit akışı sağlamak amacıyla bu ETF'e yatırım yapmayı planladığını ancak fon henüz 3 aylık olduğu için birkaç ay daha izleyeceğini belirtmektedir."
+          ],
+          "bahsedilen_hisseler": [
+            {
+              "kod": "IAUI",
+              "ne_dedi": "NEOS'un yeni çıkardığı altına dayalı aylık temettü ödeyen opsiyon ETF'i olup konuşmacı acele etmeden performansını birkaç ay daha izledikten sonra alım yapmayı planlamaktadır."
+            },
+            {
+              "kod": "SPYI",
+              "ne_dedi": "NEOS'un S&P 500 odaklı opsiyon ETF'i olup temettü istikrarı iyi olsa da piyasa toparlanmalarında endeksin gerisinde kaldığı örneklendirilmiştir."
+            },
+            {
+              "kod": "QQQI",
+              "ne_dedi": "NEOS'un benzer sistematik opsiyon stratejisi uygulayan diğer temettü ETF'i olarak anılmıştır."
+            },
+            {
+              "kod": "AAAU",
+              "ne_dedi": "IAUI fonunun portföyünün yaklaşık %24-25'ini tuttuğu fiziki altın ETF'idir."
+            },
+            {
+              "kod": "GLD",
+              "ne_dedi": "Yüksek işlem hacmi ve likiditesi nedeniyle IAUI fonunun opsiyon işlemlerinde dayanak varlık olarak kullandığı altın ETF'idir."
+            },
+            {
+              "kod": "IGLD",
+              "ne_dedi": "Altın üzerine opsiyon satan daha eski alternatif ETF'lerden biri olarak kıyaslama amacıyla bahsedilmiştir."
+            }
+          ],
+          "konusmacinin_riskleri": [
+            "Fonun henüz yaklaşık 3 aylık çok yeni bir ürün olması ve geçmiş performans verisinin yetersizliği.",
+            "Altın fiyatları hızla yükseldiğinde satılan opsiyonlar nedeniyle tavan oluşması ve yukarı yönlü kazancın kaçırılması.",
+            "Düşüş yönünde tam koruma bulunmaması sebebiyle altın fiyatı gerilediğinde fonun değer kaybetmesi.",
+            "Opsiyonların periyodik ve kurala bağlı açılması nedeniyle fon yöneticisinin piyasa zamanlaması ve şans faktörüne bağımlılık oluşması."
+          ],
+          "icerik_turu": "kisisel_finans",
+          "transkript_kaynagi": "gemini:gemini-3.8-flash",
+          "islendi_utc": "2026-12-13T02:02:30.184043+00:00"
+        },
         {
           "video_id": "CLE-d6rAk78",
           "baslik": "HALA BATIYORUZ!!! Amerika Borsası BAM BAM GÜNDEM 28/11/2026",
@@ -208,9 +261,9 @@
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 0,
-      "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-11T15:23:44.239324+00:00"
+      "aday_sayisi": 1,
+      "son7_uzun_video": 1,
+      "son_kontrol_utc": "2026-12-13T02:03:29.780098+00:00"
     },
     "@cybist": {
       "ad": "@cybist",
@@ -783,8 +836,8 @@
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
-      "son7_uzun_video": 2,
-      "son_kontrol_utc": "2026-12-11T15:23:44.239348+00:00"
+      "son7_uzun_video": 1,
+      "son_kontrol_utc": "2026-12-13T02:03:29.780125+00:00"
     },
     "@AhmetBeyefendi": {
       "ad": "@AhmetBeyefendi",
@@ -875,9 +928,9 @@
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 1,
-      "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-11T15:23:44.239356+00:00"
+      "aday_sayisi": 0,
+      "son7_uzun_video": 1,
+      "son_kontrol_utc": "2026-12-13T02:03:29.780131+00:00"
     },
     "@birhissebiranalizunverdoktrini": {
       "ad": "@birhissebiranalizunverdoktrini",
@@ -886,8 +939,48 @@
       "channel_id": "UCA-I5hXhFOQixUOhKyPkH0g",
       "kanal_adi": "Bir Hisse Bir Analiz #unverdoktrini",
       "hata": null,
-      "son_basarili_utc": "2026-11-24T15:29:42.708844+00:00",
+      "son_basarili_utc": "2026-12-13T02:00:56.242619+00:00",
       "videolar": [
+        {
+          "video_id": "Ro681ZuUmbo",
+          "baslik": "V50 12 ARALIK HAFTASI mikro XU050",
+          "yayin_tarihi": "2026-12-12T11:16:12+00:00",
+          "url": "https://www.youtube.com/watch?v=Ro681ZuUmbo",
+          "kanal_adi": "Bir Hisse Bir Analiz #unverdoktrini",
+          "sure_dk": 44.5,
+          "canli": false,
+          "ana_mesaj": "Gelecek dönem piyasa koşullarında yatırımcıların, makro gelişmeleri ve kur riskini gözeterek mevcut çarpanları sağlam, teknolojik dönüşüm ve ihracat potansiyeline sahip sektör ve şirketlerde defansif değer yatırımı stratejisi izlemesi gerekmektedir.",
+          "ozet": [
+            "Küresel tarafta Japonya Merkez Bankası faiz adımları, Çin'in parasal genişleme politikaları ve ABD faiz indirim sinyallerinin ilk yarıyılda piyasaları şekillendireceği belirtilmiştir.",
+            "Yatırımlarda mevcut finansal değerin ağırlığının yaklaşık üçte bir (%30-35), gelecekteki potansiyel hikaye ve nakit akışlarının ise üçte iki oranında dikkate alınması tavsiye edilmiştir.",
+            "Önümüzdeki dönemin öncelikli büyüme alanları olarak siber güvenlik, gıda/su güvenliği, sağlık/uzun yaşam (longevity), enerji depolama ve iş modellerine entegre yapay zeka öne çıkarılmıştır.",
+            "Sermaye Piyasası Kurulu'nun fon düzenlemeleri ve sonrasında yaşanan fon kaynaklı satış baskılarının piyasa güvenini sarstığı ancak belirli şirketler için taban oluşturduğu ifade edilmiştir.",
+            "Kuşak-Yol ve Türkistan eksenli Doğu ticaretinin, ihracat odaklı ve döviz bazlı gelir yaratan şirketler için önemli bir rota olacağı aktarılmıştır."
+          ],
+          "bahsedilen_hisseler": [
+            {
+              "kod": "OZYSR",
+              "ne_dedi": "Özyaşar Galvanizli Boru [Özyaşar Tel] olarak bahsedilen şirketin ABD yatırımları ve ihracat odağıyla mikro fırsat sunduğu, kur riskine karşı dengeli ve modern vizyona sahip olduğu ifade edildi."
+            },
+            {
+              "kod": "ENKAI",
+              "ne_dedi": "F/K oranının 14 ve PD/DD oranının yaklaşık 1 seviyesinde olduğu, 70-71 TL bandının defter değeri açısından defansif ve güçlü bir destek seviyesi sunduğu belirtildi."
+            },
+            {
+              "kod": "XU050",
+              "ne_dedi": "Strateji gövdesini oluşturacak ana yapı olarak işaret edilmiş, agresif ve pozitif ayrışma potansiyelinin bu gruptaki dönüşümü başaran şirketlerde olacağı vurgulanmıştır."
+            }
+          ],
+          "konusmacinin_riskleri": [
+            "Emisyon ve kur arasındaki kopuşun tetikleyebileceği kur riski ve devalüasyon ihtimali.",
+            "Orta Doğu ve Hürmüz Boğazı kaynaklı jeopolitik gerilimler ile petrol fiyatı şokları.",
+            "Hızlı teknolojik dönüşüme ve yapay zeka entegrasyonuna ayak uyduramayan geleneksel sektörlerin ve istihdamın tasfiye olma riski.",
+            "Fon düzenlemeleri ve piyasa güven kaybının hisse fiyatlamalarında yarattığı sert dalgalanmalar."
+          ],
+          "icerik_turu": "piyasa_yorumu",
+          "transkript_kaynagi": "gemini:gemini-3.8-flash",
+          "islendi_utc": "2026-12-13T02:00:56.242600+00:00"
+        },
         {
           "video_id": "bZyc-4VWsrw",
           "baslik": "XU050 ANALİZİ 1 BÖLÜM",
@@ -1004,9 +1097,9 @@
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 0,
-      "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-11T15:23:44.239361+00:00"
+      "aday_sayisi": 1,
+      "son7_uzun_video": 1,
+      "son_kontrol_utc": "2026-12-13T02:03:29.780138+00:00"
     },
     "@cevikfinance": {
       "ad": "@cevikfinance",
@@ -1270,7 +1363,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-11T15:23:44.239366+00:00"
+      "son_kontrol_utc": "2026-12-13T02:03:29.780144+00:00"
     },
     "@DevrimAkyıl": {
       "ad": "@DevrimAkyıl",
@@ -2092,8 +2185,8 @@
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
-      "son7_uzun_video": 3,
-      "son_kontrol_utc": "2026-12-11T15:23:44.239387+00:00"
+      "son7_uzun_video": 2,
+      "son_kontrol_utc": "2026-12-13T02:03:29.780165+00:00"
     },
     "@DrSerkanUnal": {
       "ad": "@DrSerkanUnal",
@@ -2109,7 +2202,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-11T15:23:44.239390+00:00"
+      "son_kontrol_utc": "2026-12-13T02:03:29.780168+00:00"
     },
     "@dragonomiYT": {
       "ad": "@dragonomiYT",
@@ -2125,7 +2218,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-11T15:23:44.239392+00:00"
+      "son_kontrol_utc": "2026-12-13T02:03:29.780170+00:00"
     },
     "@efeutkaner": {
       "ad": "@efeutkaner",
@@ -2598,7 +2691,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-11T15:23:44.239408+00:00"
+      "son_kontrol_utc": "2026-12-13T02:03:29.780186+00:00"
     },
     "@erdemkaynar": {
       "ad": "@erdemkaynar",
@@ -2804,7 +2897,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-11T15:23:44.239416+00:00"
+      "son_kontrol_utc": "2026-12-13T02:03:29.780194+00:00"
     },
     "@ErkanÖz-i5m": {
       "ad": "@ErkanÖz-i5m",
@@ -3052,9 +3145,9 @@
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 1,
-      "son7_uzun_video": 2,
-      "son_kontrol_utc": "2026-12-11T15:23:44.239425+00:00"
+      "aday_sayisi": 0,
+      "son7_uzun_video": 1,
+      "son_kontrol_utc": "2026-12-13T02:03:29.780204+00:00"
     },
     "@FinansLabGulsah": {
       "ad": "@FinansLabGulsah",
@@ -3063,8 +3156,51 @@
       "channel_id": "UCGafAOiXbT2XgX-WK5AC4zg",
       "kanal_adi": "FinansLab | Gülşah Bıçkı",
       "hata": null,
-      "son_basarili_utc": "2026-12-05T18:52:41.308641+00:00",
+      "son_basarili_utc": "2026-12-13T02:03:29.780061+00:00",
       "videolar": [
+        {
+          "video_id": "KlKmiiY0eRk",
+          "baslik": "HEKTAŞ’ta Her 100 TL Satışa 57 TL Net Zarar. Neden?",
+          "yayin_tarihi": "2026-12-11T18:00:06+00:00",
+          "url": "https://www.youtube.com/watch?v=KlKmiiY0eRk",
+          "kanal_adi": "FinansLab | Gülşah Bıçkı",
+          "sure_dk": 8.2,
+          "canli": false,
+          "ana_mesaj": "Hektaş'ın dışarıdan gelen sermaye girişlerine rağmen finansal sürdürülebilirlik için kendi operasyonel faaliyetlerinden kâr elde etmeye başlaması gerekmektedir.",
+          "ozet": [
+            "Hektaş 2024 yılının ilk dokuz ayında her 100 TL'lik satışına karşılık 57 TL net zarar yazmıştır.",
+            "Şirket, finansman giderlerine gelmeden önce operasyonel giderler nedeniyle halihazırda zarardadır.",
+            "Dokuz aylık toplam net zarar 3,27 milyar TL olarak gerçekleşmiştir.",
+            "Döviz kurlarındaki %10'luk bir artışın şirket üzerinde yaklaşık 488 milyon TL zarar etkisi yaratacağı hesaplanmaktadır.",
+            "Sermaye artırımı ve OYAK'tan gelen nakit girişlerine rağmen net borç 9,67 milyar TL'den 10,96 milyar TL'ye yükselmiştir.",
+            "Finansal borçların %86'sı kısa vadeli olup, Kasım ayında vadesi gelen 3,8 milyar TL'lik bono yeni bir bono ile çevrilmiştir.",
+            "Tarım Bakanlığı'nın üç etken maddeyi yasaklaması Hektaş'ın ruhsatlı ürünlerini etkilemektedir.",
+            "Hisse defter değerinin altında işlem görse de zarar sürdükçe defter değerinin erimesi riski (değer tuzağı) bulunmaktadır."
+          ],
+          "bahsedilen_hisseler": [
+            {
+              "kod": "HEKTS",
+              "ne_dedi": "Yüksek borçluluk, operasyonel zarar ve döviz riski nedeniyle şirketin dış kaynak yerine kendi işinden para kazanması gerektiği vurgulandı."
+            },
+            {
+              "kod": "GUBRF",
+              "ne_dedi": "Kıyaslama amacıyla paylaşıldı; her 100 TL'lik satıştan 24 TL brüt kâr bıraktığı belirtildi."
+            },
+            {
+              "kod": "BAGFS",
+              "ne_dedi": "Kıyaslama amacıyla paylaşıldı; her 100 TL'lik satıştan 14 TL brüt kâr bıraktığı belirtildi."
+            }
+          ],
+          "konusmacinin_riskleri": [
+            "Değer tuzağı (value trap) riski: Zarar sürdükçe defter değerinin erimesi.",
+            "Döviz kuru riski: Net döviz açığı nedeniyle kurlardaki artışın zararı büyütmesi.",
+            "Kısa vadeli borç yükü: Finansal borçların %86'sının kısa vadeli olması.",
+            "Mevzuat riski: Tarım Bakanlığı'nın bazı ürün içeriklerini yasaklaması."
+          ],
+          "icerik_turu": "piyasa_yorumu",
+          "transkript_kaynagi": "gemini:gemini-3-flash-preview",
+          "islendi_utc": "2026-12-13T02:03:29.780041+00:00"
+        },
         {
           "video_id": "5vXuFukslXk",
           "baslik": "Vade Ne Kadar",
@@ -3263,53 +3399,14 @@
           "sure_dk": 0.4,
           "canli": false,
           "atlandi": "sure 0 dk"
-        },
-        {
-          "video_id": "3634kQ50nrU",
-          "baslik": "Ereğli Defter Değerinin %32 altında I Gerçekten Ucuz Mu ?",
-          "yayin_tarihi": "2026-11-20T18:00:09+00:00",
-          "url": "https://www.youtube.com/watch?v=3634kQ50nrU",
-          "kanal_adi": "FinansLab | Gülşah Bıçkı",
-          "sure_dk": 12.2,
-          "canli": false,
-          "ana_mesaj": "Ereğli'nin piyasa değerini defter değerinden ziyade, ton başına kârlılık ve devam eden yatırımların gelecekteki nakit akışı belirleyecektir.",
-          "ozet": [
-            "Ereğli hissesi 32,70 TL fiyatıyla defter değerinin yaklaşık %32 altında işlem görmektedir.",
-            "Şirketin net borcu 55,5 milyar TL, toplam işletme değeri ise yaklaşık 279 milyar TL olarak hesaplanmaktadır.",
-            "Özkaynak kârlılığı (ROE) son 12 aylık rakamlara göre yaklaşık %3 seviyesinde seyretmektedir.",
-            "2026'nın ilk 9 ayında 6,4 milyon ton çelik satışı yapılmış ve kapasite kullanımı %96 seviyesinde gerçekleşmiştir.",
-            "Ton başına FAVÖK beklentisi 75-85 dolar bandında olup, mevcut borsa fiyatı bu beklentiyi doğrulamaktadır.",
-            "Güneş santrali ve Bingöl Avnik pelet tesisi yatırımlarının ton başına kârlılığı 110 dolara çıkarma potansiyeli bulunmaktadır.",
-            "Güçlü bir çelik döngüsünde ton başına kârlılığın 150 dolara çıkması durumunda hisse değeri 66 TL seviyelerine ulaşabilir.",
-            "Ermaden'in Sivas Alacahan projesindeki altın kaynağı 893 bin onsa yükselmiştir."
-          ],
-          "bahsedilen_hisseler": [
-            {
-              "kod": "EREGL",
-              "ne_dedi": "Mevcut 32,70 TL fiyatıyla ton başına 80 dolarlık kârlılığı fiyatlayan hisse için yatırımlarla 47 TL ve güçlü döngüde 66 TL senaryoları mümkündür."
-            },
-            {
-              "kod": "SASA",
-              "ne_dedi": "Borçluluk ve değerleme konularında kıyaslama yapılırken ismi geçmiştir."
-            }
-          ],
-          "konusmacinin_riskleri": [
-            "Yatırımların kâra dönüşmeden önce borç yükünü artırmaya devam etmesi.",
-            "Çelik fiyatları, Çin'in arzı ve Avrupa talebi gibi şirket kontrolünde olmayan makro faktörler.",
-            "Kârlılık toparlanmadığı sürece hissenin 'değer tuzağı' (value trap) olarak ucuz kalmaya devam etme riski.",
-            "1 yıl içinde ödenmesi gereken yaklaşık 72 milyar TL tutarındaki yüksek finansal borç."
-          ],
-          "icerik_turu": "piyasa_yorumu",
-          "transkript_kaynagi": "gemini:gemini-3-flash-preview",
-          "islendi_utc": "2026-11-21T17:38:38.592095+00:00"
         }
       ],
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 0,
+      "aday_sayisi": 1,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-11T15:23:44.239441+00:00"
+      "son_kontrol_utc": "2026-12-13T02:03:29.780222+00:00"
     },
     "@FxMatik": {
       "ad": "@FxMatik",
@@ -3320,6 +3417,36 @@
       "hata": null,
       "son_basarili_utc": "2026-12-01T15:35:04.815045+00:00",
       "videolar": [
+        {
+          "video_id": "5LF-Q8d5cPw",
+          "baslik": "0.01 Lotlarla 262$ Kâr! | Vahap’ın Trader Gelişimi Part 3",
+          "yayin_tarihi": "2026-12-12T17:54:21+00:00",
+          "url": "https://www.youtube.com/watch?v=5LF-Q8d5cPw",
+          "kanal_adi": "Fx Matik",
+          "sure_dk": 2.6,
+          "canli": false,
+          "atlandi": "sure 3 dk"
+        },
+        {
+          "video_id": "9GTBHFQLNRQ",
+          "baslik": "1.567$ Kâr Çekimiyle Fiziki Altın Aldı! | Vahap Part 2",
+          "yayin_tarihi": "2026-12-12T17:27:01+00:00",
+          "url": "https://www.youtube.com/watch?v=9GTBHFQLNRQ",
+          "kanal_adi": "Fx Matik",
+          "sure_dk": 2.8,
+          "canli": false,
+          "atlandi": "sure 3 dk"
+        },
+        {
+          "video_id": "pIFPRu0QGaI",
+          "baslik": "244$ ile Başladı, 940$ Kâr! Forex Kazancını Fiziki Altına Çevirdi",
+          "yayin_tarihi": "2026-12-12T16:59:05+00:00",
+          "url": "https://www.youtube.com/watch?v=pIFPRu0QGaI",
+          "kanal_adi": "Fx Matik",
+          "sure_dk": 1.7,
+          "canli": false,
+          "atlandi": "sure 2 dk"
+        },
         {
           "video_id": "TuDhtaFO-PU",
           "baslik": "İlk Haftasında 185$ Kâr Çekimi! | Yeni Traderın Gelişimi Part 2",
@@ -3484,24 +3611,14 @@
           "sure_dk": 1.5,
           "canli": false,
           "atlandi": "sure 2 dk"
-        },
-        {
-          "video_id": "T7A8zo81HEE",
-          "baslik": "XAUUSD 3999’dan 3929’a Düştü! Scanner 76 Güç / 87 Kalite Gösterdi",
-          "yayin_tarihi": "2026-11-12T14:11:57+00:00",
-          "url": "https://www.youtube.com/watch?v=T7A8zo81HEE",
-          "kanal_adi": "Fx Matik",
-          "sure_dk": 2.9,
-          "canli": false,
-          "atlandi": "sure 3 dk"
         }
       ],
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 0,
+      "aday_sayisi": 3,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-11T15:23:44.239454+00:00"
+      "son_kontrol_utc": "2026-12-13T02:03:29.780237+00:00"
     },
     "@KARAOĞLUEKONOMİ": {
       "ad": "@KARAOĞLUEKONOMİ",
@@ -3730,7 +3847,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-11T15:23:44.239462+00:00"
+      "son_kontrol_utc": "2026-12-13T02:03:29.780246+00:00"
     },
     "@KendineYATIRIMCI": {
       "ad": "@KendineYATIRIMCI",
@@ -4208,8 +4325,8 @@
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
-      "son7_uzun_video": 2,
-      "son_kontrol_utc": "2026-12-11T15:23:44.239470+00:00"
+      "son7_uzun_video": 1,
+      "son_kontrol_utc": "2026-12-13T02:03:29.780255+00:00"
     },
     "@KendineMilyoner": {
       "ad": "@KendineMilyoner",
@@ -4458,9 +4575,9 @@
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 1,
+      "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-11T15:23:44.239480+00:00"
+      "son_kontrol_utc": "2026-12-13T02:03:29.780263+00:00"
     },
     "@koraynomi": {
       "ad": "@koraynomi",
@@ -4471,6 +4588,16 @@
       "hata": null,
       "son_basarili_utc": "2026-11-22T17:53:44.224491+00:00",
       "videolar": [
+        {
+          "video_id": "Fu1vp1y7Ubk",
+          "baslik": "Ev Kiralamadan Önce Bir Oteli Arayın! Kira mı, Yaşam Maliyeti mi?",
+          "yayin_tarihi": "2026-12-12T15:27:49+00:00",
+          "url": "https://www.youtube.com/watch?v=Fu1vp1y7Ubk",
+          "kanal_adi": "koraynomi",
+          "sure_dk": 1.7,
+          "canli": false,
+          "atlandi": "sure 2 dk"
+        },
         {
           "video_id": "gpSBe9xKxdw",
           "baslik": "Urfa'da Oxford Vardı da Biz mi Okumadık? | Warren Buffett'ın Görünmeyen Avantajı",
@@ -4730,174 +4857,14 @@
           "icerik_turu": "piyasa_yorumu",
           "transkript_kaynagi": "gemini:gemini-3.8-flash",
           "islendi_utc": "2026-11-15T17:14:21.559725+00:00"
-        },
-        {
-          "video_id": "z5CyX2HUjY0",
-          "baslik": "Fon Krizinde Dava Açmadan Önce: Haklar, Sınırlar, Gri Alanlar | Av. Ahmet Oğuz Atalay",
-          "yayin_tarihi": "2026-11-12T15:00:36+00:00",
-          "url": "https://www.youtube.com/watch?v=z5CyX2HUjY0",
-          "kanal_adi": "koraynomi",
-          "sure_dk": 89.9,
-          "canli": false,
-          "ana_mesaj": "Fon krizinde yatırımcıların haklarını korumak için sermaye piyasası ve ceza hukukunun birlikte işletildiği hibrit bir model uygulanmakta olup, ana paraya kavuşma süreci tasfiye ve yasal geri kazanım mekanizmalarıyla yönetilmektedir.",
-          "ozet": [
-            "Süreç, nitelikli dolandırıcılık şüphesi nedeniyle ceza hukuku ile sermaye piyasası hukukunun birleştiği hibrit bir modelle yürütülmektedir.",
-            "Etkin pişmanlık hükümleri sayesinde şüphelilerden tahsil edilecek tutarların mağdurların ana paralarını karşılaması hedeflenmektedir.",
-            "Fonların tasfiye sürecinde 'pay blokajı' (PBLK) konulmuş olması, fonun temerrüde düşmesi durumunda ödemenin hemen yapılacağı anlamına gelmemektedir.",
-            "Ara ödemeler bir avans niteliğindedir ve nihai tasfiye sürecinde pay adetleri üzerinden mahsuplaşma yapılacaktır.",
-            "Para piyasası fonları (PPF) ile hisse senedi fonları arasında ara ödeme limitleri ve öncelik açısından farklılıklar bulunmaktadır.",
-            "Nitelikli yatırımcı statüsünün usulsüz verilmiş olması, idarenin denetim sorumluluğu ve hizmet kusuru tartışmalarını beraberinde getirmektedir.",
-            "TMSF ve YTM aracılığıyla, suçtan elde edilen gelirlerin ve gönüllü iadelerin mağdurlara dağıtılması süreci tasfiyeden sonra da devam edecektir."
-          ],
-          "bahsedilen_hisseler": [
-            {
-              "kod": "TMV",
-              "ne_dedi": "Fonun içeriğinde sorunlu hisseler bulunduğu ve tasfiye sürecine girdiği belirtildi."
-            },
-            {
-              "kod": "DOH",
-              "ne_dedi": "30 milyon TL yatırımı olanın ara ödemede sadece 1 milyon TL alabildiği örnek olarak verildi."
-            },
-            {
-              "kod": "DFI",
-              "ne_dedi": "1 milyon TL yatırımı olanın ara ödemede sadece 30 bin TL alabildiği, %97'lik bir kayıp olduğu belirtildi."
-            },
-            {
-              "kod": "THF",
-              "ne_dedi": "T+2 valörlü fonun pazartesi emir verilmesine rağmen çarşamba günü ödeme yapılamadığı anlatıldı."
-            },
-            {
-              "kod": "TP2",
-              "ne_dedi": "Tera portföy yönetimine ait bir fon olarak adı geçti."
-            },
-            {
-              "kod": "ANEL",
-              "ne_dedi": "TMV fonunun içeriğindeki sorunlu hisselerden biri olarak belirtildi."
-            },
-            {
-              "kod": "TRHOL",
-              "ne_dedi": "TMV fonunun içeriğindeki sorunlu hisselerden biri olarak belirtildi."
-            },
-            {
-              "kod": "OZATD [?]",
-              "ne_dedi": "TMV fonunun içeriğindeki sorunlu hisselerden biri olarak belirtildi."
-            },
-            {
-              "kod": "DSTEK [?]",
-              "ne_dedi": "TMV fonunun içeriğindeki sorunlu hisselerden biri olarak belirtildi."
-            },
-            {
-              "kod": "BIGEN [?]",
-              "ne_dedi": "TMV fonunun içeriğindeki sorunlu hisselerden biri olarak belirtildi."
-            },
-            {
-              "kod": "Albatros",
-              "ne_dedi": "Geçmişte temerrüde düşen ve kamu müdahalesiyle çözülen bir fon örneği olarak verildi."
-            }
-          ],
-          "konusmacinin_riskleri": [
-            "İlliyet bağı kurmanın zorluğu nedeniyle idareye karşı açılacak tam yargı davalarının riskli olabileceği.",
-            "Sosyal medyada paylaşılan ezbere dilekçe örneklerinin usul hatalarına yol açabileceği.",
-            "Danıştay'ın vereceği tek bir içtihadın tüm yerel mahkeme kararlarını geçersiz kılabileceği.",
-            "Nitelikli yatırımcı statüsünün usulsüz alınmış olmasının hukuki süreçte yatırımcı aleyhine kullanılabileceği."
-          ],
-          "icerik_turu": "piyasa_yorumu",
-          "transkript_kaynagi": "gemini:gemini-3-flash-preview",
-          "islendi_utc": "2026-11-12T15:26:06.213348+00:00"
-        },
-        {
-          "video_id": "uXagiy5XVcg",
-          "baslik": "Faizi Sıfırladım, Evi Yine Alamadınız | 2027 Konut Masalı",
-          "yayin_tarihi": "2026-11-11T17:04:43+00:00",
-          "url": "https://www.youtube.com/watch?v=uXagiy5XVcg",
-          "kanal_adi": "koraynomi",
-          "sure_dk": 3.0,
-          "canli": false,
-          "ana_mesaj": "Konut fiyatlarının 2027'de faizlerin düşmesiyle uçacağı beklentisi, azalan alım gücü ve mevduat gibi güçlü alternatif getiriler nedeniyle gerçekçi görülmemektedir.",
-          "ozet": [
-            "2027'de faizler düşse bile konut fiyatlarının uçacağı iddiasına, alım gücü yetersizliği nedeniyle itiraz ediliyor.",
-            "7 milyon TL değerindeki bir ev için %0 faizle bile aylık 46.667 TL taksit ödenmesi gerektiği hesaplanıyor.",
-            "1.400.000 TL peşinat ve yüksek taksitleri ödeyebilecek hane sayısının harcanabilir gelirdeki düşüş nedeniyle azaldığı vurgulanıyor.",
-            "Tapu masrafı, taşınma ve tadilat gibi ek maliyetlerin konuta erişimi daha da zorlaştırdığı belirtiliyor.",
-            "30 milyon TL'lik bir konut yatırımının yıllık net kira getirisinin %4,6 (1.38 milyon TL) seviyesinde kaldığı gösteriliyor.",
-            "Mevduat faizi %25'e (bugünkünden 12 puan aşağı) düşse bile yıllık net getirinin 6.187.500 TL ile konutu geride bıraktığı ifade ediliyor.",
-            "Konut ve mevduat getirisi arasındaki devasa farkın kapanmasının uzun süreceği öngörülüyor."
-          ],
-          "bahsedilen_hisseler": [
-            {
-              "kod": "Konut",
-              "ne_dedi": "7 milyon TL'lik bir evde faiz %0 olsa dahi 46.667 TL'lik taksitlerin ödenemez olduğu ve 30 milyon TL'lik yatırımda %4,6 net kira getirisinin düşük kaldığı belirtiliyor."
-            },
-            {
-              "kod": "Mevduat",
-              "ne_dedi": "Faizler %25'e düşse bile 30 milyon TL için yıllık 6.187.500 TL net getiri ile konuttan çok daha avantajlı olduğu ifade ediliyor."
-            }
-          ],
-          "konusmacinin_riskleri": [
-            "Temel ihtiyaçlardan artakalan harcanabilir paranın azalması",
-            "Konut fiyatı ile insanların alım gücü arasındaki mesafenin açılması",
-            "Yatırımcı için konutun kira getirisinin alternatif finansal araçların çok altında kalması"
-          ],
-          "icerik_turu": "piyasa_yorumu",
-          "transkript_kaynagi": "gemini:gemini-3-flash-preview",
-          "islendi_utc": "2026-11-12T15:28:02.578679+00:00"
-        },
-        {
-          "video_id": "7u-KZ6J2nhY",
-          "baslik": "2027 Konut Masalı: Faiz Sıfır Olsa Bile Çoğu Kişi Evi Alamıyor",
-          "yayin_tarihi": "2026-11-11T15:45:25Z",
-          "url": "https://www.youtube.com/watch?v=7u-KZ6J2nhY",
-          "kanal_adi": "koraynomi",
-          "sure_dk": 24.8,
-          "canli": false,
-          "ana_mesaj": "2027'de faizler düşse bile konut fiyatlarının uçması beklenmemelidir; çünkü asıl sorun faiz değil, konut fiyatları ile alım gücü arasındaki devasa makastır.",
-          "ozet": [
-            "Eylül 2026 verilerine göre konut fiyatları nominal olarak %22,3 artarken, reel olarak %5,7 gerilemiştir.",
-            "Altın fiyatlarındaki düşüş, birikimini altında tutanların peşinat gücünü zayıflatarak konut alımını zorlaştırmıştır.",
-            "Eylül ayındaki fon krizi nedeniyle nakdi kilitlenen yatırımcılar, planladıkları konut alımlarını gerçekleştirememiştir.",
-            "2020-2021 dönemindeki düşük faizli kredi imkanı bir 'piyango'dur ve bugünkü yüksek fiyat seviyeleriyle tekrarı mümkün değildir.",
-            "Faiz %0 olsa dahi, 7-10 milyon TL'lik evlerin aylık taksitleri hane halkı gelirinin çok üzerinde kalmaktadır.",
-            "Yatırımcılar için mevduat getirisi, konut kira getirisinden (net %4,6'ya karşı %20,6) çok daha cazip durumdadır.",
-            "Tapuda gerçek bedel beyanı ve 5 yıl dolmadan satışta gelir vergisi gibi yeni denetimler 'al-sat' kazancını sınırlamaktadır."
-          ],
-          "bahsedilen_hisseler": [
-            {
-              "kod": "Konut",
-              "ne_dedi": "Nominal fiyatlar artsa da reel olarak değer kaybetmekte ve alım gücü engeline takılmaktadır."
-            },
-            {
-              "kod": "Altın",
-              "ne_dedi": "Lira bazlı değer kaybı, konut alıcılarının peşinat gücünü azaltan bir unsur haline gelmiştir."
-            },
-            {
-              "kod": "Mevduat",
-              "ne_dedi": "Yıllık net %20,6 civarındaki getirisiyle konut yatırımına göre çok daha güçlü bir alternatif sunmaktadır."
-            },
-            {
-              "kod": "Yatırım Fonları",
-              "ne_dedi": "Eylül 2026'da yaşanan krizle nakit akışını kilitleyerek konut piyasasını dolaylı etkilemiştir."
-            },
-            {
-              "kod": "Borsa",
-              "ne_dedi": "Merkez Bankası kararlarından, özellikle banka hisseleri üzerinden etkilenmektedir."
-            }
-          ],
-          "konusmacinin_riskleri": [
-            "Likit kalmama riski (servet olsa da nakde erişememe).",
-            "Hane halkı gelirinin kredi taksitlerine yetişememesi.",
-            "Artan vergi ve denetimlerin (değer artış kazancı vergisi vb.) yatırım getirisini düşürmesi."
-          ],
-          "icerik_turu": "kisisel_finans",
-          "transkript_kaynagi": "gemini:gemini-3-flash-preview",
-          "islendi_utc": "2026-11-13T07:20:08.765690+00:00"
         }
       ],
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 0,
+      "aday_sayisi": 1,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-11T15:23:44.239496+00:00"
+      "son_kontrol_utc": "2026-12-13T02:03:29.780277+00:00"
     },
     "@MentalYatirim": {
       "ad": "@MentalYatirim",
@@ -4906,8 +4873,34 @@
       "channel_id": "UCuvtfHnaginER11Rcv3BOlg",
       "kanal_adi": "Mental Yatırım",
       "hata": null,
-      "son_basarili_utc": "2026-12-06T18:51:36.028299+00:00",
+      "son_basarili_utc": "2026-12-13T02:01:41.963103+00:00",
       "videolar": [
+        {
+          "video_id": "e21cv7nYReE",
+          "baslik": "Borsada Kullandığım En Güçlü Metrik \"Düzeltilmiş (Esas) Değer / Temettü\"",
+          "yayin_tarihi": "2026-12-12T07:00:15+00:00",
+          "url": "https://www.youtube.com/watch?v=e21cv7nYReE",
+          "kanal_adi": "Mental Yatırım",
+          "sure_dk": 19.7,
+          "canli": false,
+          "ana_mesaj": "Borsada doğru bir değerleme yapmak için piyasa değeri yerine nakit, borç ve stok kalemlerine yönetim ve likiditeye göre iskonto veya prim uygulanarak bulunan 'düzeltilmiş değer'in, geleceğe yönelik sürdürülebilir temettü projeksiyonuna oranlanması gerekir.",
+          "ozet": [
+            "Hisse başına kâr hesaplanırken TMS 33 ve IFRS uyarınca net dönem kârı değil ana ortaklık payı, payda kısmında ise sermaye yerine geri alınan paylar düşülmüş dolaşımdaki ağırlıklı pay sayısı dikkate alınmalıdır.",
+            "Firma değerinden düzeltilmiş değere geçerken kasadaki nakdin kontrolü yatırımcıda olmadığından, şirketin yönetim kalitesi ve temettü politikasına göre nakde iskonto veya yatırılan para sermaye maliyetinden yüksek getiri sağlayacaksa prim uygulanır.",
+            "Şirketin kârına kıyasla çok yüksek olan borçlar, gelecekte refinansman maliyeti ve likidite riski doğurabileceği için düzeltilmiş değer hesaplanırken ekstra bir risk primi veya borç yükü olarak yansıtılmalıdır.",
+            "Stoklar ve uzun vadeli finansal yatırımlar nakde dönüş hızlarına ve kalitelerine göre ayrıştırılmalı; kuyumcu altını ve Hazine eurobondu düşük iskontoyla, nakde zor dönen ürünler ve batık tahviller ağır iskontoyla değerlendirilmelidir.",
+            "Konsolide tablolarda görünen nakit ve borcun ana şirkette mi yoksa alt şirkette mi olduğunun ve nakdin yukarı çekilip çekilemediğinin tespiti düzeltilmiş değer açısından kritiktir.",
+            "Değerlemenin payda kısmında geçmiş veya cari kârlar yerine, muhasebesel manipülasyonlara kapalı olan ve tahsilatı ispatlayan geleceğe dönük (5-10 yıllık) temettü beklentileri kullanılmalıdır."
+          ],
+          "bahsedilen_hisseler": [],
+          "konusmacinin_riskleri": [
+            "Düzeltilmiş değer ve temettü projeksiyonlarında çok büyük kabul ve tahmin hataları yapma riski.",
+            "Yüksek borçlu şirketlerin gelecekte borç çevriminde daha yüksek maliyetlerle karşılaşması ve likidite ya da batış riskine sürüklenmesi tehlikesi."
+          ],
+          "icerik_turu": "egitim",
+          "transkript_kaynagi": "gemini:gemini-3.8-flash",
+          "islendi_utc": "2026-12-13T02:01:41.963083+00:00"
+        },
         {
           "video_id": "f94lZ8UmElE",
           "baslik": "Fakir Warren Buffett Nasıl Yatırım Yapıyordu ?",
@@ -5104,9 +5097,9 @@
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 0,
-      "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-11T15:23:44.239517+00:00"
+      "aday_sayisi": 1,
+      "son7_uzun_video": 2,
+      "son_kontrol_utc": "2026-12-13T02:03:29.780288+00:00"
     },
     "@mr_rakun35": {
       "ad": "@mr_rakun35",
@@ -5167,7 +5160,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-11T15:23:44.239521+00:00"
+      "son_kontrol_utc": "2026-12-13T02:03:29.780292+00:00"
     },
     "@OkanYORGANCI": {
       "ad": "@OkanYORGANCI",
@@ -5276,7 +5269,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-11T15:23:44.239527+00:00"
+      "son_kontrol_utc": "2026-12-13T02:03:29.780297+00:00"
     },
     "@Selcoin": {
       "ad": "@Selcoin",
@@ -5773,64 +5766,6 @@
           "icerik_turu": "piyasa_yorumu",
           "transkript_kaynagi": "gemini:gemini-3-flash-preview",
           "islendi_utc": "2026-11-16T15:22:08.712181+00:00"
-        },
-        {
-          "video_id": "UBnV8lqm0q8",
-          "baslik": "EV ALACAKLAR HAZIR OLUN! / UCUZ EV NASIL BULUNUR?",
-          "yayin_tarihi": "2026-11-12T13:30:04+00:00",
-          "url": "https://www.youtube.com/watch?v=UBnV8lqm0q8",
-          "kanal_adi": "Selçuk Ergin ",
-          "sure_dk": 16.6,
-          "canli": false,
-          "ana_mesaj": "Konut piyasasında reel değer kaybı yaşandığı bu dönemde, 2027-2028 yıllarında beklenen reel değerlenme öncesinde doğru fiyatlı mülkleri bulmanın stratejik bir fırsat olduğu savunulmaktadır.",
-          "ozet": [
-            "Türkiye'de konut fiyatları nominal olarak artsa da enflasyon karşısında reel olarak yaklaşık %5,7 değer kaybetmektedir.",
-            "2027 ve 2028 yıllarında konut piyasasında reel anlamda güçlü bir değerlenme süreci beklenmektedir.",
-            "Faizlerin düşmesini beklemek, artan talep nedeniyle konut fiyatlarının yükselmesine ve fırsatın kaçmasına neden olabilir.",
-            "İnşaat maliyetlerindeki %30'luk artış ve yapı ruhsatlarındaki azalma, gelecekte arz sıkıntısı yaşanabileceğine işaret etmektedir.",
-            "Bir konutun ucuz olup olmadığını anlamak için 200 aylık kira çarpanı yöntemi temel bir kriter olarak önerilmektedir.",
-            "ABD üretici enflasyonu (PPI) verileri, küresel piyasaların ve riskli varlıkların yönü için kritik öneme sahiptir.",
-            "Altın, gümüş ve kripto paralar mevcut seviyelerde ucuzluk bölgesinde değerlendirilmektedir."
-          ],
-          "bahsedilen_hisseler": [
-            {
-              "kod": "Konut",
-              "ne_dedi": "Reel olarak değer kaybetse de 2027-2028 döneminde güçlü bir reel değerlenme potansiyeli taşıdığı belirtiliyor."
-            },
-            {
-              "kod": "Altın",
-              "ne_dedi": "Piyasalardaki son satışlar sonrası ucuzluk vaat eden varlıklar arasında sayılıyor."
-            },
-            {
-              "kod": "Gümüş",
-              "ne_dedi": "Altın ile benzer şekilde satış baskısı sonrası alım için uygun seviyelerde görüldüğü ifade ediliyor."
-            },
-            {
-              "kod": "BTC",
-              "ne_dedi": "Kripto para piyasasındaki genel satışlarla birlikte ucuzluk bölgesine girmeye başladığı düşünülüyor."
-            },
-            {
-              "kod": "ETH",
-              "ne_dedi": "Ucuzluk bağlamında öne çıkan ve takip edilen kripto varlıklardan biri olarak belirtiliyor."
-            },
-            {
-              "kod": "XRP",
-              "ne_dedi": "Piyasadaki ucuzlama eğilimiyle birlikte dikkat çeken varlıklar arasında yer alıyor."
-            },
-            {
-              "kod": "NASDAQ",
-              "ne_dedi": "Kaldıraçlı pozisyonlar ve yapay zeka tarafındaki borçlanma maliyetleri nedeniyle dikkatli olunması gerektiği vurgulanıyor."
-            }
-          ],
-          "konusmacinin_riskleri": [
-            "Faizlerin düşmesiyle birlikte konut fiyatlarının hızla yükselerek faiz avantajını yok etme riski.",
-            "Yüksek faizle çekilen kredilerin gelecekte düşük faizle yapılandırılamama ihtimali.",
-            "ABD enflasyon verilerinin beklenti üstü gelerek piyasalarda satış baskısını artırması.",
-            "Yapay zeka (AI) sektöründeki borçlanma maliyetlerinin teknoloji hisseleri üzerindeki olumsuz etkisi."
-          ],
-          "icerik_turu": "piyasa_yorumu",
-          "transkript_kaynagi": "gemini:gemini-3-flash-preview",
-          "islendi_utc": "2026-11-12T15:27:15.925860+00:00"
         }
       ],
       "bekleyenler": [],
@@ -5838,7 +5773,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 2,
-      "son_kontrol_utc": "2026-12-11T15:23:44.239543+00:00"
+      "son_kontrol_utc": "2026-12-13T02:03:29.780313+00:00"
     },
     "@borsaciselim": {
       "ad": "@borsaciselim",
@@ -6137,7 +6072,7 @@
       "aday_sayisi": 15,
       "son7_uzun_video": 11,
       "liste_disi": "her gun video yukluyor (son 7 gunde 11 uzun video)",
-      "son_kontrol_utc": "2026-12-11T15:23:44.239555+00:00"
+      "son_kontrol_utc": "2026-12-13T02:03:29.780325+00:00"
     },
     "@tanselciftci": {
       "ad": "@tanselciftci",
@@ -6547,10 +6482,10 @@
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 9,
-      "son7_uzun_video": 8,
-      "liste_disi": "her gun video yukluyor (son 7 gunde 8 uzun video)",
-      "son_kontrol_utc": "2026-12-11T15:23:44.239574+00:00"
+      "aday_sayisi": 11,
+      "son7_uzun_video": 7,
+      "liste_disi": "her gun video yukluyor (son 7 gunde 7 uzun video)",
+      "son_kontrol_utc": "2026-12-13T02:03:29.780339+00:00"
     },
     "@tuncay-tursucu": {
       "ad": "@tuncay-tursucu",
@@ -6566,7 +6501,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-11T15:23:44.239577+00:00"
+      "son_kontrol_utc": "2026-12-13T02:03:29.780341+00:00"
     },
     "@WallStDiaries": {
       "ad": "@WallStDiaries",
@@ -6582,7 +6517,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-11T15:23:44.239579+00:00"
+      "son_kontrol_utc": "2026-12-13T02:03:29.780343+00:00"
     }
   },
   "hata": null,
@@ -6600,26 +6535,16 @@
   ],
   "butce": {
     "toplam_sinir": 20,
-    "islenen": 2,
+    "islenen": 4,
     "bekleyen": 0,
     "kota_bitti": false,
     "kullanilan_modeller": {
-      "gemini-3.8-flash": 2
+      "gemini-3.8-flash": 3,
+      "gemini-3-flash-preview": 1
     },
     "kotasi_dolan_modeller": []
   },
   "kota_gunlugu": [
-    {
-      "toplam_sinir": 20,
-      "islenen": 1,
-      "bekleyen": 0,
-      "kota_bitti": false,
-      "kullanilan_modeller": {
-        "gemini-3-flash-preview": 1
-      },
-      "kotasi_dolan_modeller": [],
-      "zaman_utc": "2026-11-13T15:30:37.942949+00:00"
-    },
     {
       "toplam_sinir": 20,
       "islenen": 3,
@@ -6980,12 +6905,27 @@
       },
       "kotasi_dolan_modeller": [],
       "zaman_utc": "2026-12-11T15:23:44.239593+00:00"
+    },
+    {
+      "toplam_sinir": 20,
+      "islenen": 4,
+      "bekleyen": 0,
+      "kota_bitti": false,
+      "kullanilan_modeller": {
+        "gemini-3.8-flash": 3,
+        "gemini-3-flash-preview": 1
+      },
+      "kotasi_dolan_modeller": [],
+      "zaman_utc": "2026-12-13T02:03:29.780360+00:00"
     }
   ],
   "surum": "1.2",
-  "uretim_zamani_utc": "2026-12-11T15:23:44.239598+00:00",
+  "uretim_zamani_utc": "2026-12-13T02:03:29.780364+00:00",
   "denemeler": [
     "Gemini gemini-3.8-flash: 0 karakter, bitis=STOP",
-    "Gemini gemini-3.8-flash: 0 karakter, bitis=STOP"
+    "Gemini gemini-3.8-flash: 0 karakter, bitis=STOP",
+    "Gemini gemini-3.8-flash: 0 karakter, bitis=STOP",
+    "Gemini gemini-3.8-flash hata: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "Gemini gemini-3-flash-preview: 0 karakter, bitis=STOP"
   ]
 }
