@@ -1,6 +1,6 @@
 {
  "surum": "1.0",
- "uretim_zamani_utc": "2026-12-13T02:03:29.838065+00:00",
+ "uretim_zamani_utc": "2026-12-14T01:56:02.081788+00:00",
  "kisiler": {
   "Yaşar Erdinç": {
    "islenenler": [
@@ -844,14 +844,6 @@
      "sure_dk": 6.9
     },
     {
-     "video_id": "yau4HnVsdKI",
-     "baslik": "Yaşar Erdinç - Nasrullah Ayan",
-     "kanal": "Adem Güleryüz",
-     "yayin_tarihi": "2021-05-29T20:30:12Z",
-     "url": "https://www.youtube.com/watch?v=yau4HnVsdKI",
-     "sure_dk": 12.6
-    },
-    {
      "video_id": "qDJzZms-OyI",
      "baslik": "Dr. Yaşar Erdinç - Yatırımcı Psikolojisi Eğitimi",
      "kanal": "Aycan Demirel [Uzun Vadeli Yatırım, Borsa]",
@@ -868,12 +860,12 @@
      "sure_dk": 101.7
     },
     {
-     "video_id": "8OtS78GCfqI",
-     "baslik": "Uluslararası Finansal Sistem ve Kriz Dinamikleri | Dr. Yaşar Erdinç",
-     "kanal": "Turing Kültür Sanat",
-     "yayin_tarihi": "2018-01-10T06:34:41Z",
-     "url": "https://www.youtube.com/watch?v=8OtS78GCfqI",
-     "sure_dk": 74.3
+     "video_id": "yau4HnVsdKI",
+     "baslik": "Yaşar Erdinç - Nasrullah Ayan",
+     "kanal": "Adem Güleryüz",
+     "yayin_tarihi": "2021-05-29T20:30:12Z",
+     "url": "https://www.youtube.com/watch?v=yau4HnVsdKI",
+     "sure_dk": 12.6
     },
     {
      "video_id": "gTxxdnaDUSU",
@@ -882,6 +874,14 @@
      "yayin_tarihi": "2021-06-02T23:00:10Z",
      "url": "https://www.youtube.com/watch?v=gTxxdnaDUSU",
      "sure_dk": 10.4
+    },
+    {
+     "video_id": "8OtS78GCfqI",
+     "baslik": "Uluslararası Finansal Sistem ve Kriz Dinamikleri | Dr. Yaşar Erdinç",
+     "kanal": "Turing Kültür Sanat",
+     "yayin_tarihi": "2018-01-10T06:34:41Z",
+     "url": "https://www.youtube.com/watch?v=8OtS78GCfqI",
+     "sure_dk": 74.3
     },
     {
      "video_id": "8qs4y3sdfX8",
@@ -900,14 +900,6 @@
      "sure_dk": 18.7
     },
     {
-     "video_id": "PHt2ufIeoUQ",
-     "baslik": "RAHMETLİ YAŞAR ERDİNÇ HOCAMIZIN BORSA İLE İLGİLİ BİZLERE NASİHATLERİ..MUTLAKA İZLE PİŞMAN OLMAZSIN.",
-     "kanal": "finans yunus",
-     "yayin_tarihi": "2021-02-24T11:48:02Z",
-     "url": "https://www.youtube.com/watch?v=PHt2ufIeoUQ",
-     "sure_dk": 7.7
-    },
-    {
      "video_id": "LAxpceeuAB8",
      "baslik": "Dr  Yaşar Erdinç, Uzun Vade Hisse Senedi Yatırımı Neden Çok Kazandırır  Anlatıyor.Borsada Başarı",
      "kanal": "İKTİSÂDÎ HAYAT",
@@ -916,20 +908,12 @@
      "sure_dk": 10.0
     },
     {
-     "video_id": "7TE8v2KOC2Y",
-     "baslik": "Piyasa uzun vadede her şeyi doğru fiyatlar (Dr Yaşar Erdinç Hoca'dan inciler",
-     "kanal": "Genç Borsacı",
-     "yayin_tarihi": "2021-04-06T12:46:41Z",
-     "url": "https://www.youtube.com/watch?v=7TE8v2KOC2Y",
-     "sure_dk": 8.2
-    },
-    {
-     "video_id": "h7A1mjFU2ZQ",
-     "baslik": "Piyasadaki Borsa Eğitimleri : Yaşar Erdinç ve Gökhan Ugan",
-     "kanal": "Fx Matik",
-     "yayin_tarihi": "2017-10-21T15:01:17Z",
-     "url": "https://www.youtube.com/watch?v=h7A1mjFU2ZQ",
-     "sure_dk": 10.2
+     "video_id": "PHt2ufIeoUQ",
+     "baslik": "RAHMETLİ YAŞAR ERDİNÇ HOCAMIZIN BORSA İLE İLGİLİ BİZLERE NASİHATLERİ..MUTLAKA İZLE PİŞMAN OLMAZSIN.",
+     "kanal": "finans yunus",
+     "yayin_tarihi": "2021-02-24T11:48:02Z",
+     "url": "https://www.youtube.com/watch?v=PHt2ufIeoUQ",
+     "sure_dk": 7.7
     },
     {
      "video_id": "6Y_Bqb1oaks",
@@ -940,12 +924,36 @@
      "sure_dk": 5.5
     },
     {
+     "video_id": "h7A1mjFU2ZQ",
+     "baslik": "Piyasadaki Borsa Eğitimleri : Yaşar Erdinç ve Gökhan Ugan",
+     "kanal": "Fx Matik",
+     "yayin_tarihi": "2017-10-21T15:01:17Z",
+     "url": "https://www.youtube.com/watch?v=h7A1mjFU2ZQ",
+     "sure_dk": 10.2
+    },
+    {
      "video_id": "vuHakSb6RUg",
      "baslik": "Yaşar Erdinç - Teknik Analiz Başlangıç ve Geliştirme Eğitimi",
      "kanal": "Borfin",
      "yayin_tarihi": "2020-07-10T15:30:06Z",
      "url": "https://www.youtube.com/watch?v=vuHakSb6RUg",
      "sure_dk": 6.3
+    },
+    {
+     "video_id": "7TE8v2KOC2Y",
+     "baslik": "Piyasa uzun vadede her şeyi doğru fiyatlar (Dr Yaşar Erdinç Hoca'dan inciler",
+     "kanal": "Genç Borsacı",
+     "yayin_tarihi": "2021-04-06T12:46:41Z",
+     "url": "https://www.youtube.com/watch?v=7TE8v2KOC2Y",
+     "sure_dk": 8.2
+    },
+    {
+     "video_id": "eLzWF-WJ_lk",
+     "baslik": "07.05.2013-Salı-Paranin Rotasi-Yasar Erdinc-BugunTV-Record-Konuk-Nasrullah Ayan",
+     "kanal": "Paranin Rotasi",
+     "yayin_tarihi": "2013-05-07T11:14:30Z",
+     "url": "https://www.youtube.com/watch?v=eLzWF-WJ_lk",
+     "sure_dk": 34.4
     },
     {
      "video_id": "GY-bf6wUG1o",
@@ -956,23 +964,23 @@
      "sure_dk": 129.9
     },
     {
-     "video_id": "6_PO0FwfIgQ",
-     "baslik": "Yaşar Erdinç - A'dan Z'ye Yatırımcılıık Eğitimi",
-     "kanal": "Borfin",
-     "yayin_tarihi": "2012-10-12T07:59:57Z",
-     "url": "https://www.youtube.com/watch?v=6_PO0FwfIgQ",
-     "sure_dk": 7.3
-    },
-    {
      "video_id": "kn7B4OF-Qn4",
      "baslik": "Bazı coinlerin SONUNU bu olay getirecek !!! Dr. Yaşar Erdinç Uyarıyor",
      "kanal": "Genç Borsacı",
      "yayin_tarihi": "2021-03-31T18:04:25Z",
      "url": "https://www.youtube.com/watch?v=kn7B4OF-Qn4",
      "sure_dk": 8.5
+    },
+    {
+     "video_id": "6_PO0FwfIgQ",
+     "baslik": "Yaşar Erdinç - A'dan Z'ye Yatırımcılıık Eğitimi",
+     "kanal": "Borfin",
+     "yayin_tarihi": "2012-10-12T07:59:57Z",
+     "url": "https://www.youtube.com/watch?v=6_PO0FwfIgQ",
+     "sure_dk": 7.3
     }
    ],
-   "aday_guncelleme_utc": "2026-12-06T18:59:30.499465+00:00",
+   "aday_guncelleme_utc": "2026-12-14T01:56:02.903508+00:00",
    "kalan_aday": 0,
    "not": "Rahmetli; arşiv videoları (ders, seminer, röportaj). Yöntemleri öğrenilir; eski tarihli hisse görüşleri güncel tavsiye sayılmaz.",
    "hata": null

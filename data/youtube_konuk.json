@@ -7,6 +7,16 @@
       "son_basarili_utc": "2026-12-10T15:24:56.382675+00:00",
       "videolar": [
         {
+          "video_id": "NEgfzJeMo14",
+          "baslik": "Işık Ökte'den Altın Yorumu! #shorts",
+          "kanal": "CNBC-e",
+          "yayin_tarihi": "2026-12-13T15:00:22Z",
+          "url": "https://www.youtube.com/watch?v=NEgfzJeMo14",
+          "canli": false,
+          "sure_dk": 0.3,
+          "atlandi": "sure 0 dk"
+        },
+        {
           "video_id": "AlZ9CkBaov0",
           "baslik": "Işık Ökte: Borsa Tarihimizin En Kötü Yıllarından Birini Yaşıyoruz ve Sebebi Sadece Fon Krizi Değil!",
           "kanal": "CNBC-e",
@@ -92,12 +102,12 @@
           "islendi_utc": "2026-12-10T15:24:56.382654+00:00"
         }
       ],
-      "son_arama_utc": "2026-12-13T02:00:05.410411+00:00",
-      "aday_sayisi": 1
+      "son_arama_utc": "2026-12-14T01:54:33.805454+00:00",
+      "aday_sayisi": 2
     }
   },
   "hata": null,
   "surum": "1.0",
-  "uretim_zamani_utc": "2026-12-13T02:00:05.410417+00:00",
+  "uretim_zamani_utc": "2026-12-14T01:54:33.805465+00:00",
   "denemeler": []
 }
