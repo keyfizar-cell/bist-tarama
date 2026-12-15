@@ -54,7 +54,7 @@ Genel kurallar:
  2. Portföy hisseleri: İZLENECEK ADAYLARI'nın ağırlığa göre ilk 6'sı için birer WebSearch (son 24 saat; Pazartesi ise Cuma akşamından beri): KAP içeriği, aracı kurum raporu, tedbir, temettü/bedelsiz/genel kurul. Kalan kodlar için tek toplu arama.
  3. Aracı kurum listeleri (Bölüm 8): Şeker, Gedik, İş Yatırım Araştırma, Foreks son eklenenler → birer WebFetch; "model portföyden çıkardı" için tek WebSearch.
  4. Takvim kaynakları (yalnız 7 gün içi olaylar): Midas temettü, Rota Borsa bedelsiz, HalkArz → birer WebFetch.
- 5. Tahvil: Bondscovery (USD eurobond eğrisi) + tr.tradingeconomics.com/turkey/government-bond-yield → birer WebFetch.
+ 5. Tahvil: Bondscovery (USD eurobond eğrisi) tek WebFetch; TL 2Y/10Y için Borsa MCP bağlıysa get_bond_yields, değilse tr.tradingeconomics.com/turkey/government-bond-yield tek WebFetch (15.12.2026'da 11.12'de kalmıştı → sayfa tarihi 2 iş gününden eskiyse değeri "(bayat, <tarih>)" etiketiyle yaz, ikinci kaynak arama).
  6. NVO için dış basın tek WebSearch. Kripto için coin-özel haber yalnız 24s hareket ≥ |%8| ise.
  Haber bir listeye/sıralamaya atıfta bulunuyorsa, listenin asıl kaynağını ayrıca ara (bütçe içinde).
 (X/Twitter sosyal gündem taraması bu brifingden çıkarıldı — kullanıcı kararı 16.10.2026.)
@@ -70,7 +70,7 @@ Genel kurallar:
 6) 🪙 KRİPTO: tablo → Kod | Fiyat $ | 24s % | 7g % | Maliyete Göre K/Z % | Not (varlığa ÖZGÜ haber; genel piyasa notu tablonun altında tek satır). K/Z = TL fiyat ÷ dosyadaki TL ortalama − 1.
 7) 🏦 FONLAR: `<!--FONLAR-->` hazır tablosunu aynen koy.
 7.5) 💵 TAHVİL & EUROBOND (nötr bilgi — al/sat tavsiyesi DEĞİL):
-   (a) GÖSTERGE GETİRİLERİ tablosu → Enstrüman | Son Getiri % | Değişim | Vade | Tarih | Kaynak. Satırlar: TL 2Y ve 10Y devlet tahvili (tr.tradingeconomics.com/turkey/government-bond-yield), TR USD eurobond 2Y/5Y/10Y + 10Y−2Y farkı (Bondscovery; sayfadaki 'itibarıyla' tarihi), Türkiye 5Y CDS (bulunursa; yoksa satırı "veri yok"). İşaret: en yüksek getiri 🔺, en kısa vade ⏱.
+   (a) GÖSTERGE GETİRİLERİ tablosu → Enstrüman | Son Getiri % | Değişim | Vade | Tarih | Kaynak. Satırlar: TL 2Y ve 10Y devlet tahvili (Borsa MCP get_bond_yields; yoksa Trading Economics, bayatsa etiketli — madde 5), TR USD eurobond 2Y/5Y/10Y + 10Y−2Y farkı (Bondscovery; sayfadaki 'itibarıyla' tarihi), Türkiye 5Y CDS (bulunursa; yoksa satırı "veri yok"). İşaret: en yüksek getiri 🔺, en kısa vade ⏱.
    (b) PORTFÖY/BIST30 BORÇLANMA BİLDİRİMLERİ → `<!--IHRAC-->` hazır tablosu (eurobond GERİ ALIMI ihraç değildir; ilgili hissenin maddesinde anlatılır).
    (c) TAHVİL/EUROBOND FONLARI → `<!--TAHVIL_FON-->` hazır parçası. HAFTANIN İLK İŞ GÜNÜ tam tablo gelir: `<!--TL_ILK5-->` satırını Borsa MCP screen_funds(category="Borçlanma Araçları", sort_by="return_1y", limit=5) ile 5 satıra çevir (Kod linkli | Fon | TL borçlanma | veri yok | 1 Ay | 1 Yıl | Büyüklük | Yatırımcı | içerik: veri yok | Alınabilir mi: "Özel Fon" adlılar "özel fon (sınırlı)", diğerleri "teyit edilmedi"). Diğer günler betiğin tek satırı yeterlidir.
 8) 📋 ARACI KURUM LİSTELERİ — DERLİ TOPLU BİÇİM (Alpay isteği 07.12.2026). Bölüm EN FAZLA 3 tablo + 1 durum satırıdır; aynı hisse (A) ve (B)'de tekrar edilmez. Sabit sıra:
