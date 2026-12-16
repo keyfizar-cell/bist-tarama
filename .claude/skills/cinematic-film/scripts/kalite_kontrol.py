@@ -42,6 +42,7 @@ BASLIK_MAX = 92
 ACIKLAMA_MAX_BAYT = 5000
 ETIKET_MIN, ETIKET_MAX, ETIKET_TOPLAM = 8, 10, 500
 KATEGORILER = {"egitim", "eglence", "insanlar", "komedi"}
+ANKET_LISTESI = "Dergi Anketleri"
 MARKA = "KeyfiZar"
 
 # Sansürsüz küfür kökleri (kelime başında aranır). İstisnalar: aynı harflerle başlayan masum kelimeler.
@@ -232,7 +233,11 @@ def meta_kontrol(meta):
         hatalar.append("açıklama boş ya da 5000 baytı aşıyor")
     if any(c in baslik + aciklama for c in "<>"):
         hatalar.append("başlık/açıklamada < ya da > var")
-    for parca in ("Anlamı:", "KeyfiZar'ı takip et", "yapay zekâ"):
+    # Deyim serisi "Anlamı:" satırı ister; Dergi Anketi serisi (ANKET_LISTESI) istemez.
+    zorunlu = ["KeyfiZar'ı takip et", "yapay zekâ"]
+    if meta.get("oynatma_listesi") != ANKET_LISTESI:
+        zorunlu.insert(0, "Anlamı:")
+    for parca in zorunlu:
         if parca not in aciklama:
             hatalar.append(f"açıklamada '{parca}' yok")
     if not isinstance(etiketler, list) or not (ETIKET_MIN <= len(etiketler) <= ETIKET_MAX):
