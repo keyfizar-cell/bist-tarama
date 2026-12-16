@@ -50,6 +50,18 @@ class TestMeta(unittest.TestCase):
         self.assertEqual(kk.meta_kontrol(ornek_meta()), [])
         self.assertEqual(kk.kufur_kontrol(ornek_meta()), {})
 
+    def test_anket_anlami_istemez(self):
+        anket = ornek_meta(
+            baslik="90'lar Çocukları Bunu Bilir mi? 📼",
+            aciklama="Kanca.\n\nSoru: Hangisi senin favorindi? A) Tazo B) Kaset C) Atari\n\n"
+                     "Cevabını yorumlara yaz (A/B/C) 👇 KeyfiZar'ı takip et.\n\n"
+                     "Seslendirme yapay zekâ ile üretilmiştir.\n#90lar #KeyfiZar",
+            oynatma_listesi=kk.ANKET_LISTESI,
+        )
+        self.assertEqual(kk.meta_kontrol(anket), [])
+        # Deyim serisinde "Anlamı:" hâlâ zorunlu
+        self.assertTrue(any("Anlamı:" in h for h in kk.meta_kontrol(ornek_meta(aciklama=anket["aciklama"]))))
+
     def test_hatalar(self):
         self.assertTrue(any("yayin_zamani" in h for h in kk.meta_kontrol(ornek_meta(yayin_zamani="2026-12-06T18:00:00+03:00"))))
         self.assertTrue(any("ISO" in h for h in kk.meta_kontrol(ornek_meta(yayin_zamani="yarın"))))

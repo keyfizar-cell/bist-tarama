@@ -1,6 +1,6 @@
 ---
 name: keyfizar-haftalik
-description: KeyfiZar YouTube kanalı için haftalık short partisi. Her Pazar bulut görevi 7 deyim/atasözü short'u üretir (senaryo, XTTS sesi, dikey 1080x1920 film, 3 marka katmanı, kalite kontrolü, meta.json), her birini ertesi günden başlayarak günde bir 19:00'a zamanlar, özel icerik-uretim deposuna gönderir ve Türkçe özet yazar. Stili Claude seçer (haftalık parti istisnası). "haftalık short partisi", "bu haftanın shortlarını üret", "7 short hazırla" gibi isteklerde kullanılır.
+description: KeyfiZar YouTube kanalı için haftalık short partisi. Her Pazar bulut görevi 7 short üretir: 4 deyim/atasözü + 3 "Dergi Anketi" (90'lar 2000'ler Türkiyesi nostaljisi ve güncel/genç konular; her biri farklı yaş grubuna) (senaryo, XTTS sesi, dikey 1080x1920 film, 3 marka katmanı, kalite kontrolü, meta.json), her birini ertesi günden başlayarak günde bir 19:00'a zamanlar, özel icerik-uretim deposuna gönderir ve Türkçe özet yazar. Stili Claude seçer (haftalık parti istisnası). "haftalık short partisi", "bu haftanın shortlarını üret", "7 short hazırla", "anket short", "dergi anketi", "90'lar 2000'ler Türkiyesi" gibi isteklerde kullanılır.
 ---
 
 # KeyfiZar haftalık short partisi
@@ -32,13 +32,44 @@ Kurulum (tümü ücretsiz): `pip install "torch==2.8.0" "torchaudio==2.8.0" --in
 (torch ≥ 2.9 coqui-tts için ayrıca torchcodec ister) + `pip install coqui-tts "transformers<5" faster-whisper six skia-python numpy pillow
 soundfile scipy` (coqui-tts transformers 5.x ile sentezde `get_seq_length` hatası verir; 4.57.x çalışıyor); ilk XTTS çağrısı modeli (~1,8 GB) indirir; ffmpeg yoksa `apt-get install -y ffmpeg`. `python3 .claude/skills/cinematic-film/scripts/check_setup.py` çalıştır.
 
-### (b) 7 deyim / atasözü seç
+### (b) 4 deyim / atasözü seç
+Haftalık karışım (Alpay kararı 16.12.2026): **4 deyim/atasözü + 3 Dergi Anketi = 7 short.** Anket bulunamaz ya da
+atlanırsa yerine deyim konmaz; parti eksik kalır, özette yazılır.
 1. Kullanılmışları topla: `icerik-uretim/yuklenenler.json` anahtarları + `videolar/*/meta.json` (`baslik`, `aciklama`,
    `etiketler`) + `stiller.md`'deki video adları. Aynı ya da çok benzer bir söz seçilmez.
-2. Çeşitlilik: en az 3 atasözü + en az 3 deyim; konular farklı (hayvan, yemek, para, aile, iş, yolculuk, doğa...);
+2. Çeşitlilik: en az 1 atasözü + en az 1 deyim (tercihen 2+2); konular farklı (hayvan, yemek, para, aile, iş, yolculuk, doğa...);
    en çok 1 argo/küfürlü söz (küfür kuralına göre işlenir).
 3. Yalnız anlamı ve (varsa) kökeni sağlam kaynakta (TDK Güncel Türkçe Sözlük / Atasözleri ve Deyimler Sözlüğü,
    ansiklopedi) doğrulanabilen sözler. Doğrulanamayanı bırak, başka söz seç.
+
+### (b2) 3 Dergi Anketi seç (dergi/test sayfası tadında etkileşim short'ları)
+Amaç: yorum ve paylaşım almak; izleyici kendini bir yaş grubunda bulsun. **3 anket = 3 farklı yaş grubu.**
+
+| Grup | Yaş | Kanca dünyası |
+|---|---|---|
+| Z | 13–24 | sınav (LGS/YKS), okul, oyun, sosyal medya akımları, yapay zekâ, dizi/müzik, ilk iş, harçlık |
+| Y ("90'lar çocukları") | 25–40 | Tazo, kaset/CD, çevirmeli internet, MSN, Nokia 3310, atari salonu, okul kantini, Y2K |
+| X | 41–56 | 80'ler-90'lar TV kuşağı, ilk cep telefonu, plak/kaset, mahalle oyunları, ilk bilgisayar |
+| 57+ | 57+ | radyo kuşağı, mahalle kültürü, eski bayram ve okul anıları, "bizim zamanımızda" |
+
+- **Haftalık dönüşüm:** her hafta bir grup dışarıda kalır. Geçen haftanın anketlerinde (`videolar/*/meta.json`,
+  `oynatma_listesi: "Dergi Anketleri"`, `yas-<grup>` etiketi) bulunmayan grup bu hafta mutlaka girer. Gruplardan en az biri **"90'lar 2000'ler Türkiyesi"** alt serisinden (nostalji), en az biri
+  **güncel** konudan olur.
+- **Güncel konu bulma:** en çok 3 `WebSearch` (gençlerin gündemi, haftanın popüler dizi/oyun/müzik/teknoloji başlığı).
+  Haberin kendisi değil, ondan çıkan zararsız soru kullanılır ("Ödev için yapay zekâ kullanır mısın?").
+- **Biçimler** (haftada en az 2 farklı biçim):
+  1. *Kaçını hatırlıyorsun?* — 5 madde, sonunda puan: 0–1 "Gençsin", 2–3 "Arada kalmışsın", 4–5 "Tam 90'lar çocuğu".
+  2. *A mı B mi?* — iki seçenek, "Takımını seç".
+  3. *Hangisi sensin?* — 3–4 seçenek (A/B/C/D), her biri tek satırlık tip ("A: Kaset saran", "B: CD'ci"...).
+  4. *Tamamla* — yarım bırakılmış nostaljik cümle/replik değil, durum ("Çevirmeli internete bağlanırken sen...").
+- **Kurallar:**
+  - Anket sonucu, yüzde, "Türkiye'nin %70'i..." gibi istatistik **uydurulmaz**; sonuçlar yorumlarda toplanır.
+  - Nostalji olguları (yıl, fiyat, ilk çıkış tarihi) kaynakta doğrulanır, `fact_notes`'a yazılır; doğrulanamayan
+    yıl/fiyat söylenmez.
+  - Marka, dizi, ünlü yalnız **adıyla** anılabilir: logo, görüntü, müzik, jenerik, replik sesi kullanılmaz; kimse
+    küçümsenmez, kuşaklar birbirine karşı aşağılanmaz (şakalaşma serbest).
+  - Siyaset, din, kumar/bahis, alkol, sağlık iddiası yok; dil 13 yaşa uygun (küfür kuralı burada da geçerli).
+- Kullanılmış anketler (b)-1'deki gibi toplanır; aynı konu 8 hafta içinde tekrarlanmaz.
 
 ### (c) Senaryo (her video için)
 - `script.json` (cinematic-film biçimi): 20–45 sn konuşma ≈ 50–110 kelime, 5–8 satır.
@@ -48,6 +79,10 @@ soundfile scipy` (coqui-tts transformers 5.x ile sentezde `get_seq_length` hatas
 - `spoken` alanı: sayılar yazıyla; kanal adı `spoken`'da da `KeyfiZar` yazılabilir: `xtts_say.py` okumadan önce onu
   kendiliğinden tek kelime "Keyfizar" (ekleriyle, kesme işaretsiz: "Keyfizarı") yapar; "Keyfi Zar" diye AYRI YAZILMAZ
   (araya duraksama girer). Ekranda/altyazıda/meta'da yine `KeyfiZar`. Küfür: `spoken`'da yer tutucu kelime ("tatata"), ekranda yıldız/`SANSÜR`, seste bip.
+- **Anket senaryosu** (deyim akışının yerine): kanca soru ("90'lar çocukları, bunu bilen kaldı mı?") → 3–5 seçenek
+  ya da madde, her biri ekranda harf/numarayla (A/B/C, 1–5) ve kısa beklemeyle → puan/sonuç ya da "takımını seç" →
+  "Cevabını yorumlara yaz: A mı, B mi, C mi? KeyfiZar'ı takip et." Süre ve kelime sınırı aynı (20–45 sn).
+  Seçenek yazıları ekranda en az 1,5 sn kalır (izleyici okuyabilsin).
 
 ### (d) Referans ses
 Google Drive bağlayıcısıyla başlıkta `BelgeselSesi.wav` ara (`İçerik Üretim` klasörü), içeriğini indir,
@@ -56,7 +91,7 @@ görevi bitir (sentetik/ücretli ses kullanma).
 
 ### (e) Üretim — dikey 1080x1920
 Stil seçimi (haftalık parti istisnası, CLAUDE.md):
-- 7 videoda 7 farklı stil; son 2 haftada (`stiller.md` ✅ tarihleri ve `yuklenenler.json` zamanları) kullanılanlar
+- 7 videoda 7 farklı stil (3 anket aynı dergi dilini paylaşabilir ama düzen ve renk paleti farklı olur); son 2 haftada (`stiller.md` ✅ tarihleri ve `yuklenenler.json` zamanları) kullanılanlar
   tercih edilmez; ✦ stiller asla. İçeriğe uyan, bu ortamda üretilebilir stil seç.
 - Hızlı yol: cinematic-film motoru (`look`: wall/slate/charcoal/paper/studio/blueprint/night + özel renk) ya da
   HyperFrames (stil 108; her komutta `HYPERFRAMES_NO_TELEMETRY=1 DO_NOT_TRACK=1`). Opuscar stilleri (9–107)
@@ -101,6 +136,10 @@ Akış (cinematic-film, proje geçici dizinde, ör. `/tmp/kz/<sira>-<ad>/`):
 8. Son kodlama (boyut ve ses seviyesi, ~18 MB / 34 sn):
    `ffmpeg -i out/markali.mp4 -vf hqdn3d=3:3:4:4 -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 160k -ar 48000 -movflags +faststart video.mp4`
 
+**Anket görünümü:** dergi/test sayfası — `paper` look ya da benzer kâğıt dokusu, büyük başlık ("KeyfiZar Dergisi ·
+Test Köşesi" marka öğesi olarak), numaralı/harfli kutular, işaretleme (✓) animasyonu. 90'lar konusunda retro renk
+(pastel, piksel, VHS izi) serbest; telifli görsel/logo çizilmez, nesneler basit çizimle anlatılır.
+
 **Üç marka katmanı (her video):** (1) `marka.py` köşe filigranı (dikey sol üst) + son 2 sn imza; (2) temaya gömülü tek
 bir marka öğesi (ör. tahtada "KeyfiZar Tebeşir Dersi" başlığı, "KeyfiZar Haber" bandı) — `font="marka"` ile;
 (3) kapanış cümlesinde "KeyfiZar'ı takip et". Yazım her yerde tam `KeyfiZar`. Açılışa logo konmaz.
@@ -131,6 +170,13 @@ Klasör: `icerik-uretim/videolar/<sıradaki 3 haneli no>-<kısa-ad>/` → `video
   "Anlamı:" + varsa köken + soru 👇 + "KeyfiZar'ı takip et." + hashtag'ler + "Seslendirme yapay zekâ ile üretilmiştir."),
   `etiketler` (8–10, sonuncusu `KeyfiZar`), `kategori` (`egitim` ya da `eglence`), `gizlilik: "public"`,
   `yapay_icerik: true`, `oynatma_listesi: "Deyimler ve Halk Sözleri"`, `yorum` (izleyiciye soru, emoji).
+- **Anket short'u farkları:** `oynatma_listesi: "Dergi Anketleri"` (yükleyici listeyi yoksa kendisi açar; kalite
+  betiği bu listede "Anlamı:" aramaz), `kategori: "eglence"`, `aciklama` = kanca + "Soru:" satırı + seçenekler
+  (A/B/C…) + "Cevabını yorumlara yaz 👇" + "KeyfiZar'ı takip et." + hashtag'ler (#90lar #2000ler #nostalji #anket…)
+  + "Seslendirme yapay zekâ ile üretilmiştir.", `etiketler` içinde `anket`, `yas-<Z|Y|X|57>` ve sonuncusu `KeyfiZar`,
+  `yorum` = seçenekli soru ("Sen hangisisin? A/B/C 👇"). 90'lar/2000'ler nostaljisinde başlığa "90'lar 2000'ler
+  Türkiyesi" ya da kısa biçimi konabilir.
+- Yayın sırası: anketler haftaya yayılır (ör. Salı, Perşembe, Cumartesi); deyimler kalan günlere.
 - `yayin_zamani`: ertesi günden başlayarak her gün `YYYY-MM-DDT19:00:00+03:00`. Kuyrukta (`videolar/*/meta.json`,
   `video.mp4`'ü depoda duran) zaten o güne zamanlanmış video varsa o gün atlanır, sonraki boş güne geçilir.
 - Doğrula: `cd icerik-uretim && python araclar/yukle.py --kuru` — hata yoksa devam.
@@ -142,16 +188,22 @@ KeyfiZar temalarında "Kullanıldığı video" sütunu). Numaralar ve diğer sat
 ### (i) Gönder
 ```bash
 cd icerik-uretim && git add videolar/<yeni klasörler> stiller.md
-git commit -m "Haftalık parti GG.AA.YYYY: 7 short (…)" && git push origin main
+git commit -m "Haftalık parti GG.AA.YYYY: 4 deyim + 3 anket (…)" && git push origin main
 ```
 Push reddedilirse `git pull --rebase` ve bir kez daha dene. Referans sesi ve `/tmp/kz*` dizinlerini sil.
 
 ### (j) Türkçe özet (görevin son mesajı)
 ```
-| Gün | Yayın | Deyim / atasözü | Stil (no · ad) | Süre |
-|---|---|---|---|---|
-| Pzt 24.11 | 19:00 | Dimyat'a pirince giderken… | 24 · Kara Tahta Tebeşir | 34 sn |
+| Gün | Yayın | Tür · yaş | Konu | Stil (no · ad) | Süre |
+|---|---|---|---|---|---|
+| Pzt 24.11 | 19:00 | Deyim | Dimyat'a pirince giderken… | 24 · Kara Tahta Tebeşir | 34 sn |
+| Sal 25.11 | 19:00 | Anket · Y | Kaçını hatırlıyorsun: 90'lar okul kantini | paper · Dergi Testi | 31 sn |
 …
 Atlananlar: (varsa, nedeniyle)
+
+Gelecek hafta için anket önerileri (6 fikir, her yaş grubundan en az 1; 2'si "90'lar 2000'ler Türkiyesi", 2'si
+güncel; her biri: biçim · yaş grubu · kanca cümlesi · neden ilgi çeker):
+1. …
+Topluluk sekmesi önerisi: bu haftanın en iyi anket sorusu YouTube topluluk anketi olarak (elle) paylaşılabilir.
 Değiştirmek istediğin stil varsa söyle; o videoyu seçtiğin stille yeniden üretirim.
 ```
