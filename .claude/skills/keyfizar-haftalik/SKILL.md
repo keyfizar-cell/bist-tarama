@@ -31,6 +31,7 @@ git -C bist-tarama pull --ff-only; git -C icerik-uretim pull --ff-only
 Kurulum (tümü ücretsiz): `pip install "torch==2.8.0" "torchaudio==2.8.0" --index-url https://download.pytorch.org/whl/cpu`
 (torch ≥ 2.9 coqui-tts için ayrıca torchcodec ister) + `pip install coqui-tts "transformers<5" faster-whisper six skia-python numpy pillow
 soundfile scipy` (coqui-tts transformers 5.x ile sentezde `get_seq_length` hatası verir; 4.57.x çalışıyor); ilk XTTS çağrısı modeli (~1,8 GB) indirir; ffmpeg yoksa `apt-get install -y ffmpeg`. `python3 .claude/skills/cinematic-film/scripts/check_setup.py` çalıştır.
+Anketler için ayrıca `icerik-uretim/sablonlar/revideo-anket/README.md` "Kurulum" (npm + 3 yazı tipi, ~10 sn; Revideo telemetrisi `DISABLE_TELEMETRY=true` ile kapalı).
 
 ### (b) 4 deyim / atasözü seç
 Haftalık karışım (Alpay kararı 16.12.2026): **4 deyim/atasözü + 3 Dergi Anketi = 7 short.** Anket bulunamaz ya da
@@ -48,7 +49,7 @@ Amaç: yorum ve paylaşım almak; izleyici kendini bir yaş grubunda bulsun. **3
 | Grup | Yaş | Kanca dünyası |
 |---|---|---|
 | Z | 13–24 | sınav (LGS/YKS), okul, oyun, sosyal medya akımları, yapay zekâ, dizi/müzik, ilk iş, harçlık |
-| Y ("90'lar çocukları") | 25–40 | Tazo, kaset/CD, çevirmeli internet, MSN, Nokia 3310, atari salonu, okul kantini, Y2K |
+| Y ("90'lar çocukları") | 25–40 | Tazo, kaset, çevirmeli internet ve internet kafe, MSN, ankesörlü telefon kartı, atari salonu, okul kantini, yerli çizgi film/dizi kuşağı |
 | X | 41–56 | 80'ler-90'lar TV kuşağı, ilk cep telefonu, plak/kaset, mahalle oyunları, ilk bilgisayar |
 | 57+ | 57+ | radyo kuşağı, mahalle kültürü, eski bayram ve okul anıları, "bizim zamanımızda" |
 
@@ -70,6 +71,10 @@ Amaç: yorum ve paylaşım almak; izleyici kendini bir yaş grubunda bulsun. **3
     küçümsenmez, kuşaklar birbirine karşı aşağılanmaz (şakalaşma serbest).
   - Siyaset, din, kumar/bahis, alkol, sağlık iddiası yok; dil 13 yaşa uygun (küfür kuralı burada da geçerli).
 - Kullanılmış anketler (b)-1'deki gibi toplanır; aynı konu 8 hafta içinde tekrarlanmaz.
+- **OmniFacts'ten ayrışma (Alpay kararı 17.12.2026):** OmniFacts'in İngilizce "90s Magazine Quiz" ve "Only Real Ones
+  Know" (Gen Z) serileri var. KeyfiZar anketleri **Türkiye'ye özgü** olur: yerli dizi/TV kuşağı, okul ve sınav
+  sistemi, mahalle, bayram, yerli ürün/yer, Türkçe internet kültürü. Küresel teknoloji/internet tarihi, ABD
+  karşılaştırması, İngilizce argo ve kelime kökeni gibi OmniFacts konuları seçilmez.
 
 ### (c) Senaryo (her video için)
 - `script.json` (cinematic-film biçimi): 20–45 sn konuşma ≈ 50–110 kelime, 5–8 satır.
@@ -91,7 +96,8 @@ görevi bitir (sentetik/ücretli ses kullanma).
 
 ### (e) Üretim — dikey 1080x1920
 Stil seçimi (haftalık parti istisnası, CLAUDE.md):
-- 7 videoda 7 farklı stil (3 anket aynı dergi dilini paylaşabilir ama düzen ve renk paleti farklı olur); son 2 haftada (`stiller.md` ✅ tarihleri ve `yuklenenler.json` zamanları) kullanılanlar
+- **Stil havuzu (kanal ayrımı, 17.12.2026):** yalnız KeyfiZar stilleri: 1–8, Lemo **9–43, 60–65, 70–74**, 108–112. Lemo 44–59, 66–69, 75–107 OmniFacts'indir, kullanılmaz.
+- 4 deyimde 4 farklı stil, 3 ankette stil 112 (3 farklı palet); son 2 haftada (`stiller.md` ✅ tarihleri ve `yuklenenler.json` zamanları) kullanılanlar
   tercih edilmez; ✦ stiller asla. İçeriğe uyan, bu ortamda üretilebilir stil seç.
 - Hızlı yol: cinematic-film motoru (`look`: wall/slate/charcoal/paper/studio/blueprint/night + özel renk) ya da
   HyperFrames (stil 108; her komutta `HYPERFRAMES_NO_TELEMETRY=1 DO_NOT_TRACK=1`). Opuscar stilleri (9–107)
@@ -136,9 +142,10 @@ Akış (cinematic-film, proje geçici dizinde, ör. `/tmp/kz/<sira>-<ad>/`):
 8. Son kodlama (boyut ve ses seviyesi, ~18 MB / 34 sn):
    `ffmpeg -i out/markali.mp4 -vf hqdn3d=3:3:4:4 -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 160k -ar 48000 -movflags +faststart video.mp4`
 
-**Anket görünümü:** dergi/test sayfası — `paper` look ya da benzer kâğıt dokusu, büyük başlık ("KeyfiZar Dergisi ·
-Test Köşesi" marka öğesi olarak), numaralı/harfli kutular, işaretleme (✓) animasyonu. 90'lar konusunda retro renk
-(pastel, piksel, VHS izi) serbest; telifli görsel/logo çizilmez, nesneler basit çizimle anlatılır.
+**Anket görünümü:** stil **112 · Optik Form Testi** — `icerik-uretim/sablonlar/revideo-anket/` (Revideo, MIT;
+`README.md` akışı: spec.json → sessiz video → cinematic-film 7–8. adımlar). Üst bant "KeyfiZar · Test Köşesi" 2. marka
+katmanıdır. 3 ankette 3 farklı palet. OmniFacts'in dergi görünümü (pastel sayfa, halftone, VHS izi, Memphis
+süsleri) kullanılmaz. Şablon bozulursa o anket stil havuzundaki (aşağıda) başka bir KeyfiZar stiliyle yapılır.
 
 **Üç marka katmanı (her video):** (1) `marka.py` köşe filigranı (dikey sol üst) + son 2 sn imza; (2) temaya gömülü tek
 bir marka öğesi (ör. tahtada "KeyfiZar Tebeşir Dersi" başlığı, "KeyfiZar Haber" bandı) — `font="marka"` ile;
@@ -197,7 +204,7 @@ Push reddedilirse `git pull --rebase` ve bir kez daha dene. Referans sesi ve `/t
 | Gün | Yayın | Tür · yaş | Konu | Stil (no · ad) | Süre |
 |---|---|---|---|---|---|
 | Pzt 24.11 | 19:00 | Deyim | Dimyat'a pirince giderken… | 24 · Kara Tahta Tebeşir | 34 sn |
-| Sal 25.11 | 19:00 | Anket · Y | Kaçını hatırlıyorsun: 90'lar okul kantini | paper · Dergi Testi | 31 sn |
+| Sal 25.11 | 19:00 | Anket · Y | Kaçını hatırlıyorsun: 90'lar okul kantini | 112 · Optik Form Testi (pembe) | 31 sn |
 …
 Atlananlar: (varsa, nedeniyle)
 
