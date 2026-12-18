@@ -250,3 +250,76 @@ class V15Kurallar(unittest.TestCase):
         self.assertEqual(t0["fk"][("piyasa", "")]["n"], 20)
         self.assertEqual(t2["fk"][("piyasa", "")]["n"], 16)
 
+
+
+class V20(unittest.TestCase):
+    """v2.0: geometrik birleştirme, ileri F/K, zarar edende alt dilim PD/DD, çelişki, güven puanı, analist."""
+
+    def test_geometrik_birlestirme(self):
+        self.assertAlmostEqual(d.harmanla({"pddd": 2.0, "fk": 0.5}, {"pddd": 0.5, "fk": 0.5}, 2.0, geo=True), 1.0)
+        # aritmetik ortalama aynı girdide 1,25 verir → uç değer sonucu daha az çeker
+        self.assertAlmostEqual(d.harmanla({"pddd": 2.0, "fk": 0.5}, {"pddd": 0.5, "fk": 0.5}, 2.0), 1.25)
+        # simetrik sınır: 10 kat → 2, 0,01 kat → 0,5
+        self.assertAlmostEqual(d.harmanla({"pddd": 10.0, "fk": 0.01}, {"pddd": 0.5, "fk": 0.5}, 2.0, geo=True), 1.0)
+        self.assertTrue(d.VARSAYILAN_AYAR["geometrik_birlestirme"])
+
+    def test_ileri_fk_agirligi(self):
+        a = d.agirlik_ayarla({"fk": 0.2, "pddd": 0.8}, {"fk": 1.0, "fk_ileri": 1.2})
+        self.assertAlmostEqual(a["fk"], 0.1)
+        self.assertAlmostEqual(a["fk_ileri"], 0.1)
+        self.assertAlmostEqual(sum(a.values()), 1.0)
+        a = d.agirlik_ayarla({"fk": 0.2, "pddd": 0.8}, {"fk": None, "fk_ileri": 1.2})
+        self.assertEqual(a, {"fk_ileri": 0.2, "pddd": 0.8})
+        self.assertEqual(d.agirlik_ayarla({"fk": 0.2}, {"fk": 1.0}), {"fk": 0.2})
+
+    def test_usd_kur_ve_ileri_fk(self):
+        tum = [sirket("K%02d" % i, close=50.0, price_book_fq=2.0, book_value_per_share_fq=0.5,
+                      earnings_per_share_forecast_next_fy=0.1) for i in range(25)]
+        self.assertAlmostEqual(d.usd_kur(tum), 50.0)
+        self.assertIsNone(d.usd_kur(tum[:5]))
+        r = d.ileri_fk_ekle(tum[:1], 50.0)[0]
+        self.assertAlmostEqual(r["fk_ileri"], 10.0)  # 50 TL / 50 = 1 USD; 1 / 0,1 = 10
+        self.assertNotIn("fk_ileri", tum[0])  # girdi değişmez
+
+    def test_zarar_edende_pddd_alt_dilim(self):
+        t = d.es_grup_tablosu(evren())
+        kar = d.goreli_oran(sirket("A", price_book_fq=2.0), t, "pddd", "p50")
+        zarar = d.goreli_oran(sirket("B", price_book_fq=2.0, return_on_equity=-5.0), t, "pddd", "p50")
+        self.assertAlmostEqual(kar, 1.0)
+        self.assertLess(zarar, kar)
+        kot = d.goreli_oran(sirket("B", price_book_fq=2.0, return_on_equity=-5.0), t, "pddd", "p25")
+        self.assertLess(kot, zarar)
+
+    def test_celiski_uyarisi(self):
+        self.assertAlmostEqual(d.celiski_kat({"fk": 2.0, "pddd": 0.5, "ddm": 0.01}, {"fk": .5, "pddd": .4, "ddm": .1}, 2.0), 4.0)
+        self.assertIsNone(d.celiski_kat({"fk": 2.0}, {"fk": 1.0}, 2.0))
+        t = d.es_grup_tablosu(evren())
+        r = sirket("CLS", price_earnings_ttm=3.0, price_book_fq=6.0)
+        dd = d.hisse_degerle(r, t, AYAR)
+        self.assertGreater(dd["celiski_kat"], d.CELISKI_KAT)
+        self.assertTrue(any("çelişiyor" in u and "⚠" in u for u in d.uyarilar(r, dd, t)))
+
+    def test_guven_puani_ve_analist(self):
+        tum = evren()
+        b = [sirket("SAN2", price_target_average=0.3, recommendation_total=5, book_value_per_share_fq=0.1,
+                    price_book_fq=2.0)]
+        s = d.degerle(b, tum, AYAR)[0]
+        self.assertTrue(0 <= s["guven_puani"] <= 100)
+        # BIST100 sorgusu tek hisse → kur tüm piyasadan (TL, ≈1) değil: 20'den az örnek → tüm piyasaya düşer
+        self.assertIn("analist_hedef", s)
+        self.assertIn("analist_sayisi", s)
+
+    def test_csv_ek_sutunlar_sonda(self):
+        satir = d.degerle([sirket("SAN2")], evren(), AYAR)
+        with tempfile.TemporaryDirectory() as k:
+            yol = os.path.join(k, "a.csv")
+            d.csv_yaz(satir, yol)
+            with open(yol, encoding="utf-8") as f:
+                rows = list(csv.reader(f))
+        eski = d.CSV_METIN[:5] + [c + "_x100" for c in d.CSV_SAYI] + d.CSV_METIN[5:]
+        self.assertEqual(rows[0][:len(eski)], eski)  # eski sütunların sırası korunur
+        self.assertEqual(rows[0][len(eski):], [c + "_x100" for c in d.CSV_EK_SAYI])
+        self.assertEqual(len(rows[1]), len(rows[0]))
+
+    def test_ters_dcf_alt_sinir(self):
+        self.assertEqual(d.TERS_DCF_ALT, -0.50)
