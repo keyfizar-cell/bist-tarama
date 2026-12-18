@@ -185,7 +185,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-17T15:35:31.557335+00:00"
+      "son_kontrol_utc": "2026-12-18T15:28:10.366338+00:00"
     },
     "@cybist": {
       "ad": "@cybist",
@@ -804,63 +804,14 @@
           "icerik_turu": "kisisel_finans",
           "transkript_kaynagi": "gemini:gemini-3-flash-preview",
           "islendi_utc": "2026-11-20T15:35:38.156046+00:00"
-        },
-        {
-          "video_id": "wCLKP8m4v9U",
-          "baslik": "Sigortacılık Sektörünü İncelerken Nelere Dikkat Etmeliyiz? | Konuk: J",
-          "yayin_tarihi": "2026-11-17T16:15:04+00:00",
-          "url": "https://www.youtube.com/watch?v=wCLKP8m4v9U",
-          "kanal_adi": "Çağkan Yapıcı",
-          "sure_dk": 50.0,
-          "canli": false,
-          "ana_mesaj": "Sigorta sirketlerinin finansal yapisi, prim toplama, hasar odeme surecleri, reasurans ve portfoy yonetimi uzerinden detayli olarak incelenmektedir.",
-          "ozet": [
-            "Sigorta sirketleri poliçelerden prim toplar ve bu primleri hasar ödemelerine kadar değerlendirerek kar elde eder.",
-            "Reasürörler, büyük felaket risklerini sigorta şirketlerinden devralarak sigorta sektörünün sermaye yükünü hafifletir.",
-            "Hayat dışı (elementer) sigorta şirketleri ile hayat emeklilik şirketlerinin iş dinamikleri ve portföy yapıları birbirinden farklıdır.",
-            "Faiz oranlarının yüksek olduğu dönemlerde sigorta şirketleri poliçe yazmaktan ve faiz gelirlerinden yüksek kazanç elde edebilir.",
-            "Piyasa değeri defter değeri analizi yapılırken elementer sigorta şirketlerinin portföy yapısı ve teknik dengeleri dikkatle incelenmelidir.",
-            "Bileşik rasyonun (kombine rasyon) %100'ün altında olması şirketin kar ettiğini, üstünde olması ise zarar ettiğini gösterir.",
-            "Sigorta şirketlerinde vade uyumsuzluğu ve teknik denge ile nakit akışı arasındaki uyumsuzluklar finansal analizde kritik rol oynar."
-          ],
-          "bahsedilen_hisseler": [
-            {
-              "kod": "AKGRT",
-              "ne_dedi": "Teknik dengesi uzun yillardir negatif olsa da faaliyet nakit akisi ve diger kalemlerle dengelenebilmektedir."
-            },
-            {
-              "kod": "ANHYT",
-              "ne_dedi": "Hayat emeklilik sirketleri arasinda yer alir ve kredi bagli satislar ile portfoy yapisi farklilik gosterir."
-            },
-            {
-              "kod": "ANSGR",
-              "ne_dedi": "2016-2026 doneminde teknik dengesi negatif seyretmesine ragmen guclu bir nakit akisina ve portfoy degerine sahiptir."
-            },
-            {
-              "kod": "TURSG",
-              "ne_dedi": "Teknik denge, faaliyet nakit akisi ve net kar basarisi ile dikkat ceken sigorta sirketlerinden biridir."
-            },
-            {
-              "kod": "AGESA",
-              "ne_dedi": "Hayat emeklilik sektorunde faaliyet gosteren ve benzer dinamiklere sahip sirketler arasindadir."
-            }
-          ],
-          "konusmacinin_riskleri": [
-            "Sigorta sirketlerinin portfoy yonetiminde ve yatirimlarinda karsilasilabilecek piyasa ve faiz riskleri",
-            "Deprem ve sel gibi buyuk felaketlerin reasurans maliyetlerini ve fiyatlamalarini artirmasi",
-            "Vade uyumsuzlugundan kaynaklanan nakit akisi ve finansal denge sorunlari"
-          ],
-          "icerik_turu": "egitim",
-          "transkript_kaynagi": "gemini:gemini-flash-lite-latest",
-          "islendi_utc": "2026-11-18T15:36:24.079056+00:00"
         }
       ],
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 1,
+      "aday_sayisi": 0,
       "son7_uzun_video": 4,
-      "son_kontrol_utc": "2026-12-17T15:35:31.557368+00:00"
+      "son_kontrol_utc": "2026-12-18T15:28:10.366365+00:00"
     },
     "@AhmetBeyefendi": {
       "ad": "@AhmetBeyefendi",
@@ -953,7 +904,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-17T15:35:31.557375+00:00"
+      "son_kontrol_utc": "2026-12-18T15:28:10.366371+00:00"
     },
     "@birhissebiranalizunverdoktrini": {
       "ad": "@birhissebiranalizunverdoktrini",
@@ -1122,7 +1073,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-17T15:35:31.557382+00:00"
+      "son_kontrol_utc": "2026-12-18T15:28:10.366376+00:00"
     },
     "@cevikfinance": {
       "ad": "@cevikfinance",
@@ -1500,7 +1451,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-17T15:35:31.557391+00:00"
+      "son_kontrol_utc": "2026-12-18T15:28:10.366383+00:00"
     },
     "@DevrimAkyıl": {
       "ad": "@DevrimAkyıl",
@@ -2131,7 +2082,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-17T15:35:31.557410+00:00"
+      "son_kontrol_utc": "2026-12-18T15:28:10.366398+00:00"
     },
     "@DrSerkanUnal": {
       "ad": "@DrSerkanUnal",
@@ -2147,7 +2098,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-17T15:35:31.557413+00:00"
+      "son_kontrol_utc": "2026-12-18T15:28:10.366401+00:00"
     },
     "@dragonomiYT": {
       "ad": "@dragonomiYT",
@@ -2163,7 +2114,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-17T15:35:31.557416+00:00"
+      "son_kontrol_utc": "2026-12-18T15:28:10.366403+00:00"
     },
     "@efeutkaner": {
       "ad": "@efeutkaner",
@@ -2537,7 +2488,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-17T15:35:31.557433+00:00"
+      "son_kontrol_utc": "2026-12-18T15:28:10.366417+00:00"
     },
     "@erdemkaynar": {
       "ad": "@erdemkaynar",
@@ -2689,7 +2640,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-17T15:35:31.557440+00:00"
+      "son_kontrol_utc": "2026-12-18T15:28:10.366422+00:00"
     },
     "@ErkanÖz-i5m": {
       "ad": "@ErkanÖz-i5m",
@@ -2887,8 +2838,8 @@
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
-      "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-17T15:35:31.557466+00:00"
+      "son7_uzun_video": 0,
+      "son_kontrol_utc": "2026-12-18T15:28:10.366429+00:00"
     },
     "@FinansLabGulsah": {
       "ad": "@FinansLabGulsah",
@@ -2899,6 +2850,26 @@
       "hata": null,
       "son_basarili_utc": "2026-12-13T02:03:29.780061+00:00",
       "videolar": [
+        {
+          "video_id": "bLr2Not1EEc",
+          "baslik": "HEKTAŞ’ta Borç Düştü, Net Borç Nasıl Arttı?",
+          "yayin_tarihi": "2026-12-17T16:00:19+00:00",
+          "url": "https://www.youtube.com/watch?v=bLr2Not1EEc",
+          "kanal_adi": "FinansLab | Gülşah Bıçkı",
+          "sure_dk": 1.4,
+          "canli": false,
+          "atlandi": "sure 1 dk"
+        },
+        {
+          "video_id": "fF3yNpXmolE",
+          "baslik": "Sermaye Artışında HEKTAŞ Payınız Seyrelir mi?",
+          "yayin_tarihi": "2026-12-17T16:00:00+00:00",
+          "url": "https://www.youtube.com/watch?v=fF3yNpXmolE",
+          "kanal_adi": "FinansLab | Gülşah Bıçkı",
+          "sure_dk": 0.9,
+          "canli": false,
+          "atlandi": "sure 1 dk"
+        },
         {
           "video_id": "_MIda5kWXw8",
           "baslik": "HEKTAŞ Ucuz mu, Değer Tuzağı mı?",
@@ -3093,61 +3064,14 @@
           "sure_dk": 0.6,
           "canli": false,
           "atlandi": "sure 1 dk"
-        },
-        {
-          "video_id": "e7uiqXbYS6c",
-          "baslik": "EREGL NEDEN UCUZ KALABİLİR",
-          "yayin_tarihi": "2026-11-30T09:00:23+00:00",
-          "url": "https://www.youtube.com/watch?v=e7uiqXbYS6c",
-          "kanal_adi": "FinansLab | Gülşah Bıçkı",
-          "sure_dk": 1.3,
-          "canli": false,
-          "atlandi": "sure 1 dk"
-        },
-        {
-          "video_id": "q0QH1UmD7bA",
-          "baslik": "SASA İçin 1,82 TL Demiştim. Şimdi 1,39: Hesabım Değişti mi?",
-          "yayin_tarihi": "2026-11-27T18:10:00+00:00",
-          "url": "https://www.youtube.com/watch?v=q0QH1UmD7bA",
-          "kanal_adi": "FinansLab | Gülşah Bıçkı",
-          "sure_dk": 9.8,
-          "canli": false,
-          "ana_mesaj": "SASA'nın hisse fiyatındaki düşüşe rağmen yüksek borçluluk ve nakit akışı sorunları nedeniyle değerlemesinin hassas dengelere bağlı olduğu ve yatırımcıların sadece fiyata değil nakit akışına odaklanması gerektiği vurgulanmaktadır.",
-          "ozet": [
-            "SASA'nın 9 aylık bilançosunda satışlar %32 artarken, FAVÖK marjının üçüncü çeyrekte %14,2'ye gerilediği belirtilmiştir.",
-            "Şirketin ödediği faiz giderlerinin (13,33 milyar TL), elde ettiği FAVÖK'ten (12,92 milyar TL) daha yüksek olduğu ifade edilmiştir.",
-            "Adana Yumurtalık projesi gibi büyük yatırımlar için gereken finansman kaynağının belirsizliği ve borç çevirme riskleri tartışılmıştır.",
-            "Baz senaryoda hisse değeri 1,90 TL olarak hesaplanırken, satış hedeflerinin tutmaması durumunda bu değerin 1,45 TL'ye düşebileceği gösterilmiştir.",
-            "Şirketin kısa vadeli yükümlülüklerinin dönen varlıklarından 27 milyar TL fazla olduğu ve likidite riskinin sürdüğü vurgulanmıştır.",
-            "Piyasa değeri/defter değeri oranına göre ucuz görünse de, firma değeri/FAVÖK oranına göre sektör ortalamasının üzerinde ve pahalı olduğu belirtilmiştir."
-          ],
-          "bahsedilen_hisseler": [
-            {
-              "kod": "SASA",
-              "ne_dedi": "Baz senaryoda 1,90 TL değer biçilen hisse için yüksek borçluluk ve nakit akışı riskleri nedeniyle temkinli bir yaklaşım sergilenmektedir."
-            },
-            {
-              "kod": "AKSA",
-              "ne_dedi": "Sektör karşılaştırmasında piyasa değeri/defter değeri 1,11 ve firma değeri/FAVÖK oranı 7,38 olarak örnek gösterilmiştir."
-            }
-          ],
-          "konusmacinin_riskleri": [
-            "Yüksek borçluluk ve faiz giderlerinin FAVÖK'ü aşması",
-            "Satış hedeflerinin ve kar marjlarının beklentilerin altında kalma ihtimali",
-            "Kısa vadeli borçların dönen varlıklardan fazla olması ve kredi sözleşme koşullarının (covenant) ihlali riski",
-            "Yatırımcıların geçmiş yüksek fiyatlara takılıp kalması (çapalama etkisi)"
-          ],
-          "icerik_turu": "piyasa_yorumu",
-          "transkript_kaynagi": "gemini:gemini-3-flash-preview",
-          "islendi_utc": "2026-11-28T18:36:55.732372+00:00"
         }
       ],
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 1,
+      "aday_sayisi": 2,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-17T15:35:31.557487+00:00"
+      "son_kontrol_utc": "2026-12-18T15:28:10.366448+00:00"
     },
     "@FxMatik": {
       "ad": "@FxMatik",
@@ -3412,7 +3336,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 2,
-      "son_kontrol_utc": "2026-12-17T15:35:31.557506+00:00"
+      "son_kontrol_utc": "2026-12-18T15:28:10.366497+00:00"
     },
     "@KARAOĞLUEKONOMİ": {
       "ad": "@KARAOĞLUEKONOMİ",
@@ -3695,9 +3619,9 @@
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 1,
+      "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-17T15:35:31.557517+00:00"
+      "son_kontrol_utc": "2026-12-18T15:28:10.366508+00:00"
     },
     "@KendineYATIRIMCI": {
       "ad": "@KendineYATIRIMCI",
@@ -3706,8 +3630,167 @@
       "channel_id": "UCGVHUcHKphNmbCuBjMihbSw",
       "kanal_adi": "Kendine Yatırımcı",
       "hata": null,
-      "son_basarili_utc": "2026-12-16T15:23:04.551940+00:00",
+      "son_basarili_utc": "2026-12-18T15:28:10.366305+00:00",
       "videolar": [
+        {
+          "video_id": "SocTp50BNMk",
+          "baslik": "PİYASA SIKIŞIK HİSSELER DİPLERDE VOLATİLİTE YÜKSEK",
+          "yayin_tarihi": "2026-12-18T07:31:52+00:00",
+          "url": "https://www.youtube.com/watch?v=SocTp50BNMk",
+          "kanal_adi": "Kendine Yatırımcı",
+          "sure_dk": 108.2,
+          "canli": false,
+          "ana_mesaj": "Borsa dip bölgelerde yüksek volatilite ve yatay sıkışma sürecinde bulunsa da birçok hisse senedi temel analiz açısından tarihi ucuzluk seviyelerine inmiştir ve uzun vadeli değer/temettü yatırımcıları için önemli fırsatlar sunmaktadır.",
+          "ozet": [
+            "BIST 100 endeksinde 10.600 ve 10.300 seviyeleri ana destek, yatay banttan çıkış ve rahatlama için 11.200 seviyesi direnç olarak takip edilmektedir.",
+            "Piyasada günlük sert dalgalanmalar yaşanırken RSI uyumsuzlukları kısa vadeli yukarı yönlü tepki ihtimalini aşağı düşüş ihtimalinden daha kuvvetli kılmaktadır.",
+            "Borsa şirketlerinin önemli bir kısmı döngüsel sektörlerden oluştuğu için 2-3 yıllık sıkıntılı dönemlerin ardından temettü verimi ve hisse fiyatı toparlanması döngüsel olarak güçlü gerçekleşebilir.",
+            "Özellikle kira geliri elde eden GYO'lar, borçsuz ve düzenli temettü ödeyen temel sanayi ve perakende şirketleri cazip çarpanlara gerilemiştir.",
+            "Avrupa'daki 'Made in Europe' ve benzeri korumacı düzenlemeler Ford Otosan gibi ağır ihracatçı sanayi şirketleri üzerinde kısa-orta vadeli belirsizlik yaratmaktadır.",
+            "Yatırımcılara 6 ay-1 yıl içinde gerekecek nakit parayla hisse senedi piyasasına girmemeleri, hisse değişimlerinde ise benzer iskonto oranına sahip kaliteli varlıklara yönelmeleri tavsiye edilmektedir."
+          ],
+          "bahsedilen_hisseler": [
+            {
+              "kod": "XU100",
+              "ne_dedi": "10.600 ve 10.300 destek, 11.200 direnç seviyeleri olup RSI uyumsuzluğunun yukarı yönlü tepki üretmesi beklenmektedir."
+            },
+            {
+              "kod": "ENJSA",
+              "ne_dedi": "Temettü dağıtım potansiyeli yüksek, 97 TL altına inmedikçe toplanabilir ve savunmacı bir hisse olarak görülmektedir."
+            },
+            {
+              "kod": "TUPRS",
+              "ne_dedi": "Uzun vadede 600-650 TL potansiyeli bulunurken kısa vadede petrol fiyatları ve teknik görünüm sebebiyle temkinli olunmalıdır."
+            },
+            {
+              "kod": "ENKAI",
+              "ne_dedi": "Düşen trend devam etse de kasasındaki nakit ve düzenli temettüsüyle 80 TL üzerine geçmesi durumunda pozitifleşebilir."
+            },
+            {
+              "kod": "PAGYO",
+              "ne_dedi": "Kira çarpanı ve borçsuz yapısıyla 95 TL seviyelerinde makul değerdedir, düşen trendin sonlanması beklenmelidir."
+            },
+            {
+              "kod": "AYGAZ",
+              "ne_dedi": "234 TL seviyesi üzerinde kalıcılık aranan, Tüpraş'a kıyasla daha ucuz görünen fakat henüz düşen trendi kırmamış bir hissedir."
+            },
+            {
+              "kod": "GESAN",
+              "ne_dedi": "SPK idari para cezası ve teknik zayıflık sebebiyle 28 TL üzerine çıkmadan temkinli kalınması gereken ucuz bir hissedir."
+            },
+            {
+              "kod": "AKSA",
+              "ne_dedi": "9.60-9.75 TL destek ve stop seviyesi olmak üzere ederi 10-12 TL bandında görülen, dinlenme sürecindeki bir hissedir."
+            },
+            {
+              "kod": "YUNSA",
+              "ne_dedi": "Zirvesinden yüzde 50'den fazla düşmüş, borçsuz yapısıyla 6 TL civarında aşırı cezalandırılmış ve 9-10 TL ederi olan bir şirkettir."
+            },
+            {
+              "kod": "TNZTP",
+              "ne_dedi": "Yatırım teşviki alan ve borçsuz olan şirketin toparlanması için öncelikle 9 günlük ortalamasının üzerine atması beklenmelidir."
+            },
+            {
+              "kod": "TCELL",
+              "ne_dedi": "Temel çarpanları ucuz olmasına rağmen düşen trendi devam ettiği için 80 TL altına stop koyarak izlenmesi gereken bir hissedir."
+            },
+            {
+              "kod": "BIMAS",
+              "ne_dedi": "Citibank yabancı alımlarının yoğun olduğu ve endeksi yukarı taşımak için kullanılabilecek güçlü bir perakende hissesidir."
+            },
+            {
+              "kod": "LILAK",
+              "ne_dedi": "Sektöründeki en karlı şirketlerden biri olup 19-20 TL direnci aşıldığında 22-25 TL bandına doğru tepki potansiyeli taşımaktadır."
+            },
+            {
+              "kod": "CLEBI",
+              "ne_dedi": "Hisse için makul eder aralığının 1.000-1.500 TL bandı olduğu ve mevcut seviyelerden toparlanmanın olgunlaşabileceği belirtilmiştir."
+            },
+            {
+              "kod": "FROTO",
+              "ne_dedi": "İhracat baskısı ve 'Made in Europe' riski nedeniyle 55 TL dip, 70 TL direnç seviyesi olarak takip edilmektedir."
+            },
+            {
+              "kod": "EUREN",
+              "ne_dedi": "Geri alım programı uygulanan, 0.30 piyasa değeri/defter değeri ile aşırı ucuzlamış ve ileride güçlü tepki verebilecek bir hissedir."
+            },
+            {
+              "kod": "AGHOL",
+              "ne_dedi": "23 TL stop seviyesi olarak belirlenip 28 TL hedefiyle izlenebilecek ucuz bir holdingdir ancak Koç Holding daha çok tercih edilmektedir."
+            },
+            {
+              "kod": "FORTE",
+              "ne_dedi": "Satış ve brüt karlarını artıran şirketin teknik olarak 60-65 TL seviyelerine gelmesi durumunda daha cazip bir alım fırsatı vereceği ifade edilmiştir."
+            },
+            {
+              "kod": "NETAS",
+              "ne_dedi": "Yüksek borçluluk ve negatif özsermaye yapısı nedeniyle yeni iş anlaşmalarına rağmen uzak durulması gereken riskli bir hissedir."
+            },
+            {
+              "kod": "ARDYZ",
+              "ne_dedi": "Fibonacci 78.6 düzeltme seviyesi olan 39 TL bölgesine yakınlığıyla Forte'ye kıyasla daha tercih edilebilir görülmektedir."
+            },
+            {
+              "kod": "HLGYO",
+              "ne_dedi": "0.17 gibi çok düşük defter değerinde işlem görse de kamu GYO'larının düşük kira getirisi nedeniyle özel GYO'lar kadar cazip bulunmamaktadır."
+            },
+            {
+              "kod": "GRSEL",
+              "ne_dedi": "Geçmişte çok sert yükseldiği için tepe formasyonu sonrası 230 TL geçilmedikçe 170 TL bandına kadar düzeltme riski taşımaktadır."
+            },
+            {
+              "kod": "GOLTS",
+              "ne_dedi": "0.30 çarpanlarla aşırı ucuzlamış ve 300 TL ederi bulunan ancak düşen trendi henüz kırmamış bir çimento şirketidir."
+            },
+            {
+              "kod": "SASA",
+              "ne_dedi": "Yüksek borç yükü devam ettiği için borç azalması ve satış artışı netleşene kadar zaman tanınması gereken bir hissedir."
+            },
+            {
+              "kod": "NTGAZ",
+              "ne_dedi": "Kış çeyreklerinde karlılığı artan, yüzde 10 civarı temettü verimi potansiyeliyle 10 TL ederi bulunan bir hissedir."
+            },
+            {
+              "kod": "LMKDC",
+              "ne_dedi": "19-20 TL bandında halka arz sonrası en ucuz seviyelerine inmiş, 25-26 TL ederi olan ancak Oyak Çimento'nun gerisinde tercih edilen bir hissedir."
+            },
+            {
+              "kod": "OYAKC",
+              "ne_dedi": "Kasasındaki güçlü nakit pozisyonu ve sağlam bilançosuyla çimento sektöründe Limak'a kıyasla daha çok güvenilen bir hissedir."
+            },
+            {
+              "kod": "BRSAN",
+              "ne_dedi": "760 TL direnç, 671 TL destek seviyesi olup karlı ve makul fiyatlı olmasına rağmen yeni alım için 500'lü seviyelerin daha güvenli olacağı belirtilmiştir."
+            },
+            {
+              "kod": "ORGE",
+              "ne_dedi": "Yabancı satışını yerli kurumların ve Bank of America'nın karşıladığı, 19-20 TL ederi bulunan ve beğenilen bir şirkettir."
+            },
+            {
+              "kod": "THYAO",
+              "ne_dedi": "Yeni pozisyon için 350 TL direncinin üzerine yerleşmesinin ve stoplu şekilde takip edilmesinin beklenmesi önerilmektedir."
+            },
+            {
+              "kod": "ANHYT",
+              "ne_dedi": "Fibonacci 78.6 seviyesi olan 75 TL civarına gerilemesiyle uzun vadeli biriktirmek için cazip bir seviyeye indiği değerlendirilmiştir."
+            },
+            {
+              "kod": "MGROS",
+              "ne_dedi": "Yüzde 50 düşüş sonrası 400 TL altına stop konularak tepki yükselişi için takip edilebilecek ucuz perakende hissesidir."
+            }
+          ],
+          "konusmacinin_riskleri": [
+            "Endeksin 11.200 direncini aşamayarak yatay testere bandında yatırımcıyı yıpratmaya devam etmesi.",
+            "Aylık dolar bazlı grafikte 220 dolar altında kalındığı sürece orta-uzun vadeli negatif baskının sürmesi.",
+            "Petrol fiyatlarının 90 dolar üzerine tırmanarak enflasyon ve faiz indirim süreçlerini geciktirme riski.",
+            "Ons altında 3.500 dolar desteği kırılırsa 3.100 dolara kadar derinleşebilecek teknik düzeltme ihtimali.",
+            "Avrupa'nın 'Made in Europe' benzeri yerelleşme politikalarının Türkiye'nin ihracatçı sanayi ve otomotiv şirketleri üzerindeki olumsuz etkisi.",
+            "Kısa vadede (6-12 ay) lazım olacak nakitle borsada bulunmanın dip seviyelerde zararına satışa zorlama riski."
+          ],
+          "icerik_turu": "piyasa_yorumu",
+          "transkript_kaynagi": "gemini:gemini-3.8-flash",
+          "islendi_utc": "2026-12-18T15:28:10.366286+00:00"
+        },
         {
           "video_id": "UmWygVd91Cs",
           "baslik": "UCUZ PİYASADA RİSKLER AZALDI AMA TEPKİ GELMİYOR",
@@ -4238,9 +4321,9 @@
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 0,
-      "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-17T15:35:31.557527+00:00"
+      "aday_sayisi": 1,
+      "son7_uzun_video": 2,
+      "son_kontrol_utc": "2026-12-18T15:28:10.366521+00:00"
     },
     "@KendineMilyoner": {
       "ad": "@KendineMilyoner",
@@ -4249,8 +4332,71 @@
       "channel_id": "UCjdUCRPvoqvTVBJZfEZrd1A",
       "kanal_adi": "Kendine Milyoner",
       "hata": null,
-      "son_basarili_utc": "2026-12-11T15:22:34.446430+00:00",
+      "son_basarili_utc": "2026-12-18T15:26:40.696999+00:00",
       "videolar": [
+        {
+          "video_id": "WWNRzpzqP_s",
+          "baslik": "Devletlerden Daha Güçlü Şirketler mi Var? Yeni Dünya Düzeni",
+          "yayin_tarihi": "2026-12-18T14:30:03+00:00",
+          "url": "https://www.youtube.com/watch?v=WWNRzpzqP_s",
+          "kanal_adi": "Kendine Milyoner",
+          "sure_dk": 22.9,
+          "canli": false,
+          "ana_mesaj": "Küresel ekonomiyi yönlendiren dev şirketler ve devletler arasındaki güç mücadelesinde bağımlı bir tüketici olarak kalmamak için gelir kapasitesini artırmak, kritik varlıklara ve şirketlere yatırım yaparak ortak olmak ve finansal dayanıklılık kazanmak gerekir.",
+          "ozet": [
+            "Şirketokrasi kavramı, sermaye ve dev şirketlerin devlet kararlarını ve küresel politikaları yönlendirme gücünü ifade etmektedir.",
+            "Tarihte Doğu Hindistan Şirketi, Standard Oil ve United Fruit gibi şirketlerin devletlerin iç ve dış politikalarını doğrudan şekillendirdiği örnekler yaşanmıştır.",
+            "Türkiye'de 2001 krizi sonrası IMF programı ve Tekel özelleştirmesi örneğinde olduğu gibi, borç ve kriz sarmalları ülkelerin ekonomik hareket alanını kısıtlayabilmektedir.",
+            "Günümüzde otomotiv, batarya, çip ve yapay zeka teknolojileri yeni ekonomik silahlar haline gelmiş; Çin, ABD ve Avrupa arasında ciddi korumacı vergi ve ticaret savaşları başlamıştır.",
+            "Northvolt'un milyarlarca dolarlık yatırıma rağmen batması, sadece sermaye koymanın yetmediğini; verimlilik, teknoloji ve üretim kabiliyetinin rekabette belirleyici olduğunu kanıtlamıştır.",
+            "Kızıldeniz ve Hürmüz Boğazı gibi lojistik geçiş noktalarındaki aksamalar, lojistik maliyetlerini ve petrol fiyatlarını tırmandırarak küresel enflasyonu doğrudan tetiklemektedir.",
+            "Bireyler bu küresel düzende sadece tüketici kalmamak adına gelirlerini çeşitlendirmeli, hisse senetleri veya fonlar yoluyla küresel ve yerel güçlü şirketlere ortak olmalı ve finansal dayanıklılıklarını korumalıdır."
+          ],
+          "bahsedilen_hisseler": [
+            {
+              "kod": "AAPL",
+              "ne_dedi": "Piyasa değerinin 5 trilyon dolara ulaşarak Türkiye ekonomisinin yıllık milli gelirinin yaklaşık 3 katına çıktığı bir ölçek örneği olarak verildi."
+            },
+            {
+              "kod": "NVDA",
+              "ne_dedi": "Gelişmiş yapay zeka işlemcilerini tasarlayan ve ABD'nin ihracat kuralları ile jeopolitik dengeleri etkileyen öncü şirket olarak aktarıldı."
+            },
+            {
+              "kod": "TSMC",
+              "ne_dedi": "Dünyadaki gelişmiş işlemcilerin en önemli bölümünü Tayvan'da üreten kritik tedarik zinciri merkezi olarak bahsedildi."
+            },
+            {
+              "kod": "ASML",
+              "ne_dedi": "En gelişmiş çip üretiminde kullanılan makineleri dünyada üretebilen tek tekel Hollandalı şirket olduğu belirtildi."
+            },
+            {
+              "kod": "THYAO",
+              "ne_dedi": "Geniş uçuş ağıyla Türkiye'den küresel pazarda güçlü marka olabilmiş şirketlere olumlu bir örnek olarak gösterildi."
+            },
+            {
+              "kod": "ARCLK",
+              "ne_dedi": "Farklı markalar altında uluslararası beyaz eşya pazarında küresel ölçekte faaliyet gösteren Türk şirketi olarak bahsedildi."
+            },
+            {
+              "kod": "ASELS",
+              "ne_dedi": "Savunma sanayisinde kritik teknolojiler geliştirip ihraç eden önemli bir yerli şirket örneği olarak sunuldu."
+            },
+            {
+              "kod": "BIST 30",
+              "ne_dedi": "BIST 30 içerisinde düzenli temettü ödeyen, bilançosunu büyüten ve şu anda ucuz durumda olan şirketlerin yatırım için incelenmesi gerektiği tavsiye edildi."
+            }
+          ],
+          "konusmacinin_riskleri": [
+            "Enerjide, teknolojide ve kritik üretim parçalarında dışa bağımlı kalmanın kriz anlarında ülkenin ve şirketlerin hareket alanını daraltması.",
+            "Milyarlarca dolarlık finansman ve teşvik sağlansa dahi üretim verimliliği ve teslimat hızı sağlanamazsa şirketlerin (Northvolt örneği gibi) iflas edebilmesi.",
+            "Kızıldeniz ve Hürmüz Boğazı gibi kritik ticaret ve enerji koridorlarında yaşanabilecek krizlerin navlun, sigorta ve hammadde maliyetlerini sıçratması.",
+            "Büyük şirketlerin aşırı korunmasının rekabeti zayıflatarak tüketiciye yüksek fiyat ve az seçenek olarak dönmesi.",
+            "Bireylerin beklenmedik ekonomik krizlerde acil durum fonu olmadan borçla yakalanmalarının getireceği finansal kırılganlık."
+          ],
+          "icerik_turu": "egitim",
+          "transkript_kaynagi": "gemini:gemini-3.8-flash",
+          "islendi_utc": "2026-12-18T15:26:40.696979+00:00"
+        },
         {
           "video_id": "HXQunylHinQ",
           "baslik": "2027'de Nasıl Daha Çok Para Kazanabiliriz? Sıfırdan Başlayanlar İçin 8 İş Modeli",
@@ -4429,9 +4575,9 @@
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 0,
+      "aday_sayisi": 1,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-17T15:35:31.557537+00:00"
+      "son_kontrol_utc": "2026-12-18T15:28:10.366529+00:00"
     },
     "@koraynomi": {
       "ad": "@koraynomi",
@@ -4698,9 +4844,9 @@
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 1,
+      "aday_sayisi": 0,
       "son7_uzun_video": 2,
-      "son_kontrol_utc": "2026-12-17T15:35:31.557551+00:00"
+      "son_kontrol_utc": "2026-12-18T15:28:10.366541+00:00"
     },
     "@MentalYatirim": {
       "ad": "@MentalYatirim",
@@ -4891,7 +5037,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-17T15:35:31.557560+00:00"
+      "son_kontrol_utc": "2026-12-18T15:28:10.366549+00:00"
     },
     "@mr_rakun35": {
       "ad": "@mr_rakun35",
@@ -4952,7 +5098,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-17T15:35:31.557564+00:00"
+      "son_kontrol_utc": "2026-12-18T15:28:10.366553+00:00"
     },
     "@OkanYORGANCI": {
       "ad": "@OkanYORGANCI",
@@ -5061,7 +5207,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-17T15:35:31.557569+00:00"
+      "son_kontrol_utc": "2026-12-18T15:28:10.366558+00:00"
     },
     "@Selcoin": {
       "ad": "@Selcoin",
@@ -5603,9 +5749,9 @@
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 1,
+      "aday_sayisi": 0,
       "son7_uzun_video": 2,
-      "son_kontrol_utc": "2026-12-17T15:35:31.557588+00:00"
+      "son_kontrol_utc": "2026-12-18T15:28:10.366571+00:00"
     },
     "@borsaciselim": {
       "ad": "@borsaciselim",
@@ -5901,10 +6047,10 @@
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 13,
+      "aday_sayisi": 14,
       "son7_uzun_video": 8,
       "liste_disi": "her gun video yukluyor (son 7 gunde 8 uzun video)",
-      "son_kontrol_utc": "2026-12-17T15:35:31.557601+00:00"
+      "son_kontrol_utc": "2026-12-18T15:28:10.366582+00:00"
     },
     "@tanselciftci": {
       "ad": "@tanselciftci",
@@ -6315,9 +6461,9 @@
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
       "aday_sayisi": 15,
-      "son7_uzun_video": 5,
-      "liste_disi": "her gun video yukluyor (son 7 gunde 5 uzun video)",
-      "son_kontrol_utc": "2026-12-17T15:35:31.557620+00:00"
+      "son7_uzun_video": 6,
+      "liste_disi": "her gun video yukluyor (son 7 gunde 6 uzun video)",
+      "son_kontrol_utc": "2026-12-18T15:28:10.366598+00:00"
     },
     "@tuncay-tursucu": {
       "ad": "@tuncay-tursucu",
@@ -6333,7 +6479,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-17T15:35:31.557623+00:00"
+      "son_kontrol_utc": "2026-12-18T15:28:10.366601+00:00"
     },
     "@WallStDiaries": {
       "ad": "@WallStDiaries",
@@ -6349,7 +6495,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-17T15:35:31.557625+00:00"
+      "son_kontrol_utc": "2026-12-18T15:28:10.366603+00:00"
     }
   },
   "hata": null,
@@ -6367,35 +6513,15 @@
   ],
   "butce": {
     "toplam_sinir": 20,
-    "islenen": 4,
+    "islenen": 2,
     "bekleyen": 0,
     "kota_bitti": false,
     "kullanilan_modeller": {
-      "gemini-3.8-flash": 2,
-      "gemini-flash-latest": 1,
-      "gemini-flash-lite-latest": 1
+      "gemini-3.8-flash": 2
     },
-    "kotasi_dolan_modeller": [
-      "gemini-omni-1.2-flash",
-      "gemini-omni-flash-preview"
-    ]
+    "kotasi_dolan_modeller": []
   },
   "kota_gunlugu": [
-    {
-      "toplam_sinir": 20,
-      "islenen": 2,
-      "bekleyen": 0,
-      "kota_bitti": false,
-      "kullanilan_modeller": {
-        "gemini-3-flash-preview": 1,
-        "gemini-flash-lite-latest": 1
-      },
-      "kotasi_dolan_modeller": [
-        "gemini-omni-1.2-flash",
-        "gemini-omni-flash-preview"
-      ],
-      "zaman_utc": "2026-11-18T15:36:24.079367+00:00"
-    },
     {
       "toplam_sinir": 20,
       "islenen": 3,
@@ -6765,21 +6891,23 @@
         "gemini-omni-flash-preview"
       ],
       "zaman_utc": "2026-12-17T15:35:31.557641+00:00"
+    },
+    {
+      "toplam_sinir": 20,
+      "islenen": 2,
+      "bekleyen": 0,
+      "kota_bitti": false,
+      "kullanilan_modeller": {
+        "gemini-3.8-flash": 2
+      },
+      "kotasi_dolan_modeller": [],
+      "zaman_utc": "2026-12-18T15:28:10.366618+00:00"
     }
   ],
   "surum": "1.2",
-  "uretim_zamani_utc": "2026-12-17T15:35:31.557645+00:00",
+  "uretim_zamani_utc": "2026-12-18T15:28:10.366622+00:00",
   "denemeler": [
     "Gemini gemini-3.8-flash: 0 karakter, bitis=STOP",
-    "Gemini gemini-3.8-flash: 0 karakter, bitis=STOP",
-    "Gemini gemini-3.8-flash hata: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "Gemini gemini-3-flash-preview hata: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "Gemini gemini-flash-latest: 0 karakter, bitis=STOP",
-    "Gemini gemini-3.8-flash hata: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "Gemini gemini-3-flash-preview hata: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "Gemini gemini-flash-latest hata: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "Gemini gemini-omni-flash-preview gunluk kota doldu; siradaki model denenecek",
-    "Gemini gemini-omni-1.2-flash gunluk kota doldu; siradaki model denenecek",
-    "Gemini gemini-flash-lite-latest: 0 karakter, bitis=STOP"
+    "Gemini gemini-3.8-flash: 0 karakter, bitis=STOP"
   ]
 }
