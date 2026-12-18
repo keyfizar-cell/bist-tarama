@@ -1,6 +1,6 @@
 /**
  * Adil Değer sayfası — Google Apps Script (Alpay Portföy Takip dosyasına bir kez yapıştırılır)
- * Sürüm 1.7 (2026-11-11) — renk kuralları yerel ayara uygun (TR); karşılaştırma sütunları açık mavi; ⭐ satırları açık gri; Kod'a tıklayınca TradingView grafiği; 5 yıllık bantlar + temettü; ⭐ aday; ayırıcı otomatik · kaynak: github.com/keyfizar-cell/bist-tarama → araclar/adil_deger_apps_script.gs
+ * Sürüm 1.8 (2026-12-18) — satırlar script'te sıralanır (⭐/🟢/🟡/⚪/🔴, sonra kod) ve filtre tüm sütunları kapsar (sıralayınca sütun kayması olmaz); ⚠ uyarılı hisse en fazla 🟡 · 1.7: renk kuralları yerel ayara uygun (TR); karşılaştırma sütunları açık mavi; ⭐ satırları açık gri; Kod'a tıklayınca TradingView grafiği; 5 yıllık bantlar + temettü; ⭐ aday; ayırıcı otomatik · kaynak: github.com/keyfizar-cell/bist-tarama → araclar/adil_deger_apps_script.gs
  *
  * KURULUM (tek sefer): Uzantılar → Apps Script → yeni dosya "AdilDeger" → bu metni yapıştır → Kaydet →
  * üstteki işlev listesinden "adilDegerKur" seç → Çalıştır → Google'ın izin ekranında İzin ver.
@@ -11,7 +11,7 @@
  * Canlı fiyat, potansiyel ve durum sayfada formülle (GOOGLEFINANCE) hesaplanır.
  * Model çıktısıdır, yatırım tavsiyesi değildir.
  */
-var AD_SURUM = '1.7';
+var AD_SURUM = '1.8';
 var AD_URL = 'https://raw.githubusercontent.com/keyfizar-cell/bist-tarama/main/data/adil_deger.csv';
 var AD_SAYFA = 'Adil Değer';
 var AD_SILINECEK = 'Risk Tablosu';
@@ -80,13 +80,32 @@ function adilDegerGuncelle() {
   bas.forEach(function (h, i) { idx[h] = i; });
   var veri = csv.slice(1).filter(function (r) { return r[idx['kod']]; });
 
+  // Eski filtre kaldırılır: yalnız bazı sütunları kapsayan bir filtreyle sıralamak sütunları kaydırıyordu.
+  var eskiFiltre = sh.getFilter();
+  if (eskiFiltre) eskiFiltre.remove();
+  // Satır sırası burada verilir: ⭐ aday adayları ve 🟢 üstte, sonra 🟡, ⚪, 🔴; aynı grupta kod sırası.
+  var sira = function (r) {
+    var d = String(r[idx['durum']] || '');
+    var u = String(r[idx['uyari']] || '');
+    if (d.indexOf('🟢') === 0) return u.indexOf('⚠') < 0 ? 0 : 1;
+    if (d.indexOf('🟡') === 0) return 2;
+    if (d.indexOf('adil değer bandında') >= 0) return 3;
+    if (d.indexOf('🔴') === 0) return 4;
+    return 5;
+  };
+  veri.sort(function (a, b) {
+    var f = sira(a) - sira(b);
+    if (f) return f;
+    return String(a[idx['kod']]) < String(b[idx['kod']]) ? -1 : 1;
+  });
+
   sh.clear();
   sh.clearConditionalFormatRules();
   var n = AD_KOLON.length;
   sh.getRange(1, 1).setValue('📐 ADİL DEĞER — BIST100 (otomatik)').setFontWeight('bold').setFontSize(14);
   sh.getRange(2, 1).setValue('Son güncelleme: ' + Utilities.formatDate(new Date(), 'Europe/Istanbul', 'dd.MM.yyyy HH:mm') +
     ' · script v' + AD_SURUM + ' · ' + veri.length + ' hisse · Yöntem: göreli çarpanlar (eş grup %25/%50/%75 = kötümser/baz/iyimser) + USD DCF + DDM + bankalarda ROE ayarlı PD/DD + ters DCF. Model çıktısıdır, yatırım tavsiyesi değildir.');
-  sh.getRange(3, 1).setValue('⭐ inceleme adayı = 🟢 + uyarı (⚠️) yok + en az 3 yöntem · 🟢 fiyat güven marjlı inceleme seviyesinin altında · 🟡 baz adil değerin altında · ⚪ bant içinde · 🔴 iyimser senaryonun üstünde · 🔵 portföyde');
+  sh.getRange(3, 1).setValue('⭐ inceleme adayı = 🟢 + en az 3 yöntem · 🟢 fiyat güven marjlı inceleme seviyesinin altında ve uyarı (⚠️) yok · 🟡 baz adil değerin altında (⚠️ uyarılı hisseler en fazla 🟡) · ⚪ bant içinde · 🔴 iyimser senaryonun üstünde · 🔵 portföyde · Sıralamak için filtre oklarını kullan (tüm sütunlar birlikte sıralanır)');
   sh.getRange(4, 1, 1, n).setValues([AD_KOLON.map(function (k) { return k[0]; })])
     .setFontWeight('bold').setBackground('#DCE6F1').setWrap(true).setVerticalAlignment('middle');
   sh.setRowHeight(4, 48);
@@ -101,8 +120,8 @@ function adilDegerGuncelle() {
       if (ad === 'Canlı Fiyat') return '=IFERROR(GOOGLEFINANCE("IST:"&A' + row + ',"price"),' + kolHarf(kapCol) + row + ')';
       if (ad === 'Potansiyel (canlı)') return '=IF(OR(G' + row + '="",E' + row + '=""),"",G' + row + '/E' + row + '-1)';
       if (ad === 'Durum (canlı)') return '=IF(G' + row + '="","⚪ veri yok",IF(E' + row + '<=I' + row +
-        ',IF(AND(ISERROR(SEARCH("⚠",AD' + row + ')),LEN(AC' + row + ')-LEN(SUBSTITUTE(AC' + row + ',"%",""))>=3),' +
-        '"⭐ inceleme adayı","🟢 güven marjının altında"),IF(E' + row +
+        ',IF(ISERROR(SEARCH("⚠",AD' + row + ')),IF(LEN(AC' + row + ')-LEN(SUBSTITUTE(AC' + row + ',"%",""))>=3,' +
+        '"⭐ inceleme adayı","🟢 güven marjının altında"),"🟡 adil değerin altında · ⚠ uyarılı"),IF(E' + row +
         '<=G' + row + ',"🟡 adil değerin altında",IF(E' + row + '>H' + row + ',"🔴 iyimser senaryonun üstünde","⚪ adil değer bandında"))))';
       var v = r[idx[k[1]]];
       if (v === undefined || v === '') return '';
@@ -134,6 +153,8 @@ function adilDegerGuncelle() {
   genislik.forEach(function (w, c) { sh.setColumnWidth(c + 1, w); });
   sh.setFrozenRows(4);
   sh.setFrozenColumns(1);
+  // Filtre başlık satırından son sütuna kadar TÜM tabloyu kapsar: sıralama hiçbir sütunu geride bırakmaz.
+  sh.getRange(4, 1, satirlar.length + 1, n).createFilter();
   // Karşılaştırma sütunları (şirket / sektör / 5 yıllık): çift çift iki ton açık mavi, başlık dahil.
   var MAVI = [['F/K', 'Sektör F/K', '#DDEBF7'], ['PD/DD', 'Sektör PD/DD', '#EAF1FB'],
               ['FD/FAVÖK', 'Sektör FD/FAVÖK', '#DDEBF7'], ['ROE', 'Sektör ROE', '#EAF1FB'],
