@@ -323,3 +323,74 @@ class V20(unittest.TestCase):
 
     def test_ters_dcf_alt_sinir(self):
         self.assertEqual(d.TERS_DCF_ALT, -0.50)
+
+
+class V21(unittest.TestCase):
+    """v2.1: Yaşar Erdinç / Graham kalite süzgeci, öne çıkanlarda kalite katkısı, bedelli sermaye artırımı notu."""
+
+    ROE_G = {"p25": 10.0, "p50": 20.0, "p75": 30.0}
+
+    def test_kalite_tam_puan(self):
+        r = sirket("Q", total_equity_fq=500.0, total_revenue_yoy_growth_ttm=40.0, return_on_equity=25.0)
+        p, m = d.kalite_erdinc(r, self.ROE_G, "sanayi", 30.0)
+        self.assertEqual(p, 100)
+        self.assertTrue(m.startswith("6/6"))
+
+    def test_kalite_zayif_ve_finansalda_borc_yok(self):
+        r = sirket("Z", total_equity_fq=-5.0, net_income=-10.0, return_on_equity=-3.0, debt_to_equity=2.5,
+                   dividends_yield_current=0.0, total_revenue_yoy_growth_ttm=5.0)
+        p, m = d.kalite_erdinc(r, self.ROE_G, "sanayi", 30.0)
+        self.assertEqual(p, 0)
+        p, m = d.kalite_erdinc(sirket("B", total_equity_fq=1.0, total_revenue_yoy_growth_ttm=1.0),
+                               self.ROE_G, "banka", 30.0)
+        self.assertNotIn("borç", m)
+        self.assertTrue(m.startswith("4/5"))
+
+    def test_kalite_az_veri_puan_yok(self):
+        r = {"kod": "X", "net_income": 1.0, "debt_to_equity": 0.2}
+        self.assertEqual(d.kalite_erdinc(r, None, "sanayi", None), (None, None))
+
+    def test_ucuz_ve_kalitesiz_uyari(self):
+        tum = [dict(x, total_revenue_yoy_growth_ttm=30.0) for x in evren()] * 5  # büyüme ortancası için ≥ 20 örnek
+        r = sirket("SAN2", price_earnings_ttm=3.0, price_book_fq=0.6, enterprise_value_ebitda_ttm=2.0,
+                   return_on_equity=12.0, total_equity_fq=100.0, dividends_yield_current=0.0,
+                   debt_to_equity=1.0, total_revenue_yoy_growth_ttm=-20.0, free_cash_flow=10.0)
+        s = d.degerle([r], tum, AYAR)[0]
+        self.assertLess(s["kalite_puani"], d.KALITE_ESIK)
+        self.assertTrue(any("Kalite süzgeci" in u and "⚠" in u for u in s["uyarilar"]))
+        self.assertFalse(s["aday"])
+
+    def test_kaliteli_hissede_uyari_yok(self):
+        s = d.degerle([sirket("SAN2", total_equity_fq=100.0, total_revenue_yoy_growth_ttm=10.0)], evren(), AYAR)[0]
+        self.assertGreaterEqual(s["kalite_puani"], d.KALITE_ESIK)
+        self.assertFalse(any("Kalite süzgeci" in u for u in s["uyarilar"]))
+
+    def test_one_cikanlarda_kalite_katkisi(self):
+        ortak = dict(adil_baz=12.0, potansiyel_yuzde=30.0, aday=True, yontemler="fk %50, pddd %50", durum="🟢")
+        a = dict(ortak, kod="A", kalite_puani=100)
+        b = dict(ortak, kod="B", kalite_puani=0)
+        out = d.one_cikanlar([b, a])
+        self.assertEqual([o["kod"] for o in out], ["A", "B"])
+        self.assertAlmostEqual(out[0]["puan"] - out[1]["puan"], 20.0)
+        self.assertEqual(out[0]["kalite_puani"], 100)
+
+    def test_bedelli_bildirimi(self):
+        import json
+        veri = {"kodlar": {"AAA": [{"zaman": "2026-12-17T10:00:00", "konu": "Sermaye Artırımı",
+                                    "ozet": "Bedelli Sermaye Artırımına İlişkin SPK Başvurusu"}],
+                           "BBB": [{"zaman": "2026-12-17T10:00:00", "konu": "Sermaye Artırımı",
+                                    "ozet": "Bedelsiz Sermaye Artırımı"}],
+                           "CCC": [{"zaman": "2026-12-17T10:00:00", "konu": None, "ozet": None}]}}
+        with tempfile.TemporaryDirectory() as k:
+            yol = os.path.join(k, "kap.json")
+            with open(yol, "w", encoding="utf-8") as f:
+                json.dump(veri, f)
+            b = d.bedelli_bildirimleri(yol)
+        self.assertEqual(b, {"AAA": "2026-12-17"})
+        self.assertEqual(d.bedelli_bildirimleri("/yok/kap.json"), {})
+        s = d.degerle([sirket("SAN2")], evren(), AYAR, None, {"SAN2": "2026-12-17"})[0]
+        self.assertTrue(any(u.startswith("KAP: bedelli") and "⚠" not in u for u in s["uyarilar"]))
+
+    def test_csv_kalite_sonda(self):
+        self.assertEqual(d.CSV_EK_SAYI[-1], "kalite_puani")
+        self.assertEqual(d.SURUM, "2.1")

@@ -4,6 +4,7 @@ Ana günlükte son 15 kayıt durur; eskiler buraya taşınır. Yalnız geçmiş 
 
 | Tarih | Ne değişti | Kim |
 |---|---|---|
+| 05.12.2026 | Oturum devri (Alpay isteği: uzun sohbetin bilgisi kalıcı olsun): Bölüm 7'ye açık konular 7–10 (X hesap listesi bekleniyor, YouTube deney hattı durumu, Yaşar Erdinç okuma programı, Sağlık Nöbeti iki mod doğrulaması); sürüm tablosuna `araclar/x_deney.py` | Claude Code |
 | 05.12.2026 | `keyfizar-icerik` skill'ine `icerik-uretim/sablonlar/opuscar-canvas/` şablonu eklendi (044–048'in film kodları, `hazirla.py`, dersler); yeni oturumlar keşif yapmadan şablondan başlar. | Claude |
 | 03.12.2026 | **Tarama arızası giderildi:** `tradingview-screener` paketi PyPI'dan kaldırıldı (404) → 02.12 ana tarama, Adil Değer ve faktör skoru `pip install`'da düştü, Sağlık Denetimi alarm verdi. Paketin kullanılan kısmı `tv_tarayici.py` v1.0 olarak yazıldı (stdlib, aynı arayüz; endeks için `symbolset`, ön ayar gerekmez); `tarama.py`, `degerleme.py` v1.4, `faktor_skor.py` v1.2 ona geçti; iki iş akışından paket çıkarıldı; `testler/test_tv_tarayici.py`. Canlı deneme: 649 hisse, RSI var, hala_eksik boş; XU100 100 üye. | Claude Code |
 | 03.12.2026 | Sabah brifingine aynı yeniden deneme (Alpay isteği): Sağlık Nöbeti günde iki kez çalışır (cron `30 6,21 * * 1-5`); 06:30 UTC SABAH MODU "Sabah Portföy Brifingi"ni kontrol eder, gitmediyse trig_01DaVTFUontesJ7gXp78zAqV'yi aynı kurallarla (erken çıkış, çift e-posta koruması, neden, HIZLI MOD, 2. deneme sınırı 08:30 UTC) yeniden başlatır; gorev_kontrol zorunlu ifadeleri güncellendi | Claude Code |
