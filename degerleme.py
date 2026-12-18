@@ -44,6 +44,14 @@ v2.0 (kaynak araştırması, 18.12.2026): (1) birleştirme ağırlıklı GEOMETR
   analist ortalama hedefi yalnız çapraz kontrol (analist_hedef, analist_sayisi, analist_fark_yuzde; modele
   girmez); (6) olgun piyasa primi Damodaran Temmuz 2026'ya göre ayardan; ters DCF alt sınırı −%50. Yeni CSV
   sütunları EN SONA eklenir (eski sütunların sırası aynı; tablo betiği sütunları başlık adıyla bulur).
+v2.1 (Yaşar Erdinç + Türk akademik literatürü, 18.12.2026): (1) "kalite_puani" (0–100) ve "kalite_olcutleri":
+  Yaşar Erdinç'in videolarındaki ve Graham'ın hisse seçme ölçütlerinden 6'sı — ROE eş grup ortancasının üstünde,
+  son 12 ay kâr, özkaynak pozitif, borç/özkaynak < 1 (finansallar hariç), temettü dağıtıyor, satış büyümesi piyasa
+  ortancasının üstünde; (2) ucuz görünen ama kalite puanı 50'nin altında kalan hissede "⚠️ Kalite süzgeci zayıf"
+  (değer tuzağı; Gülcan & Sakınç 2025 ve Piotroski F-skor çalışmaları: kalite getiriyle pozitif ilişkili);
+  (3) öne çıkanlar puanına kalite katkısı (±10); (4) data/kap.json'da bedelli sermaye artırımı bildirimi
+  varsa bilgi notu (Küdük & Kandır 2025: duyuru sonrası ortalama anormal getiri negatif; Erdinç: sürekli
+  bedelli yapanlardan uzak dur). Değerleme yöntemleri ve ağırlıklar DEĞİŞMEDİ.
 Çıktılar: data/adil_deger.json (bülten) ve data/adil_deger.csv (Google Sheets IMPORTDATA; sayılar ×100
 TAMSAYI → yerel ayar ondalık ayıracından etkilenmez).
 Ayarlar: degerleme_ayar.json (yalnız piyasa varsayımları; kişisel veri yok).
@@ -60,12 +68,14 @@ import sys
 import traceback
 import urllib.request
 
-SURUM = "2.0"
+SURUM = "2.1"
 VERI = "data"
 JSON_YOL = os.path.join(VERI, "adil_deger.json")
 CSV_YOL = os.path.join(VERI, "adil_deger.csv")
 AYAR_YOL = "degerleme_ayar.json"
 GECMIS_YOL = os.path.join(VERI, "degerleme_gecmis.json")
+KAP_YOL = os.path.join(VERI, "kap.json")
+KALITE_ESIK = 50  # v2.1: bu puanın altında + ucuz görünüyor → ⚠ kalite süzgeci
 
 ALANLAR = ["name", "description", "close", "sector", "industry", "market_cap_basic", "price_earnings_ttm",
            "price_book_fq", "enterprise_value_ebitda_ttm", "return_on_equity", "debt_to_equity",
@@ -479,6 +489,57 @@ def hisse_degerle(r, tablo, ayar, gecmis=None):
             "kullanilan": sorted(kullanilan), "guven_marji": gm, "ters_dcf": ters, "duyarlilik": duy, **sonuc}
 
 
+def ucuz_mu(d):
+    """Harman %15+ yukarıda VEYA tek bir yaygın çarpan (F/K, ileri F/K, PD/DD, FD/FAVÖK) fiyatın 1,5 katını gösteriyor."""
+    carpan = [v for k, v in (d.get("yontem_oranlari") or {}).items() if k in ("fk", "fk_ileri", "pddd", "fd_favok")]
+    return bool((d.get("baz") and d["baz"] > 1.15) or any(v >= 1.5 for v in carpan))
+
+
+def kalite_erdinc(r, roe_g, sinif, buyume_ortanca):
+    """v2.1 Yaşar Erdinç / Graham kalite ölçütleri → (puan 0–100, metin) ya da (None, None).
+    Veri olmayan ölçüt sayılmaz; en az 4 ölçüt yoksa puan üretilmez."""
+    olc = []
+    roe = r.get("return_on_equity")
+    if roe is not None and roe_g:
+        olc.append(("ROE", roe >= roe_g["p50"]))
+    ni = r.get("net_income")
+    if ni is not None:
+        olc.append(("kâr", ni > 0))
+    oz = r.get("total_equity_fq")
+    if oz is not None:
+        olc.append(("özkaynak", oz > 0))
+    borc = r.get("debt_to_equity")
+    if borc is not None and sinif not in FINANSAL:
+        olc.append(("borç<1", 0 <= borc < 1))
+    tv = r.get("dividends_yield_current")
+    if tv is not None:
+        olc.append(("temettü", tv > 0))
+    g = r.get("total_revenue_yoy_growth_ttm")
+    if g is not None and buyume_ortanca is not None:
+        olc.append(("büyüme", g >= buyume_ortanca))
+    if len(olc) < 4:
+        return None, None
+    n = sum(1 for _, v in olc if v)
+    return round(100.0 * n / len(olc)), "%d/%d: %s" % (n, len(olc), ", ".join(a + (" ✓" if v else " ✗") for a, v in olc))
+
+
+def bedelli_bildirimleri(yol=KAP_YOL):
+    """data/kap.json (son birkaç gün) → {kod: 'YYYY-MM-DD'} bedelli sermaye artırımı bildirimi olanlar."""
+    try:
+        with open(yol, encoding="utf-8") as f:
+            kodlar = json.load(f).get("kodlar") or {}
+    except Exception:
+        return {}
+    out = {}
+    for kod, liste in kodlar.items():
+        for b in liste or []:
+            metin = ((b.get("konu") or "") + " " + (b.get("ozet") or "")).lower()
+            if "bedelli" in metin:
+                z = (b.get("zaman") or "")[:10]
+                out[kod] = max(out.get(kod, ""), z)
+    return out
+
+
 def uyarilar(r, d, tablo):
     u = []
     roe_g, _ = es_grup(tablo, "roe", r)
@@ -486,8 +547,7 @@ def uyarilar(r, d, tablo):
     roe, fcf, ni, borc = r.get("return_on_equity"), r.get("free_cash_flow"), r.get("net_income"), r.get("debt_to_equity")
     # ucuz görünüyor: harman %15+ yukarıda VEYA tek bir yaygın çarpan (F/K, PD/DD, FD/FAVÖK) fiyatın 1,5 katını gösteriyor
     # (v2.0: geometrik birleştirmede tek çarpanın "ucuz" sinyali harmanda sönümlenir; tuzak tanımı çarpana bakar)
-    carpan = [v for k, v in (d.get("yontem_oranlari") or {}).items() if k in ("fk", "fk_ileri", "pddd", "fd_favok")]
-    ucuz = (d.get("baz") and d["baz"] > 1.15) or any(v >= 1.5 for v in carpan)
+    ucuz = ucuz_mu(d)
     zayif = []
     if roe is not None and roe_g and roe < roe_g["p50"] / 2:
         zayif.append("ROE sektörün yarısından düşük")
@@ -585,6 +645,8 @@ def one_cikanlar(satirlar, n=3):
         if s.get("sinif") == "dongusel":
             p -= 10
         p += 3 * (s.get("yontemler") or "").count("%")
+        if s.get("kalite_puani") is not None:  # v2.1: Erdinç/Graham kalite katkısı ±10
+            p += (s["kalite_puani"] - 50) / 5.0
         return p
     uygun = [s for s in satirlar if s.get("adil_baz") and (s.get("potansiyel_yuzde") or 0) <= 150]
     adaylar = sorted([s for s in uygun if s.get("aday")], key=lambda s: -puan(s))
@@ -597,6 +659,7 @@ def one_cikanlar(satirlar, n=3):
                     "adil_baz": s.get("adil_baz"), "adil_iyimser": s.get("adil_iyimser"),
                     "potansiyel_yuzde": s.get("potansiyel_yuzde"), "inceleme_seviyesi": s.get("inceleme_seviyesi"),
                     "one_cikan_alanlar": one_cikan_alanlar(s), "uyarilar": s.get("uyarilar") or [],
+                    "kalite_puani": s.get("kalite_puani"), "kalite_olcutleri": s.get("kalite_olcutleri"),
                     "sonraki_bilanco": s.get("sonraki_bilanco"), "sonraki_temettu": s.get("sonraki_temettu"),
                     "puan": round(puan(s), 1)})
     return out
@@ -662,8 +725,10 @@ def guven_puani(d, gruplar, uyari_listesi):
     return p
 
 
-def degerle(bist100, tum, ayar, gecmis=None):
+def degerle(bist100, tum, ayar, gecmis=None, bedelli=None):
     kur = usd_kur(bist100) or usd_kur(tum)
+    buy = [x["total_revenue_yoy_growth_ttm"] for x in tum if x.get("total_revenue_yoy_growth_ttm") is not None]
+    buyume_ortanca = statistics.median(buy) if len(buy) >= 20 else None
     tum, bist100 = ileri_fk_ekle(tum, usd_kur(tum)), ileri_fk_ekle(bist100, kur)
     tablo = es_grup_tablosu(tum, ayar.get("es_grup_alt_pd_dilim", 0.0))
     satirlar = []
@@ -722,6 +787,16 @@ def degerle(bist100, tum, ayar, gecmis=None):
         if hedef and baz and (n_an or 0) >= 3 and abs(baz / hedef - 1) > 0.4:
             satirlar[-1]["uyarilar"].append("Analist ortalama hedefi %.2f TL (%d kurum): modelin baz değerinden belirgin farklı"
                                             % (hedef, n_an))
+        # v2.1 Yaşar Erdinç / Graham kalite süzgeci ve bedelli sermaye artırımı notu
+        kp, km = kalite_erdinc(r, gruplar["roe"][0], d["sinif"], buyume_ortanca)
+        satirlar[-1].update({"kalite_puani": kp, "kalite_olcutleri": km})
+        uy = satirlar[-1]["uyarilar"]
+        if kp is not None and kp < KALITE_ESIK and ucuz_mu(d) and not any("Değer tuzağı" in x for x in uy):
+            uy.append("⚠️ Kalite süzgeci zayıf (Erdinç/Graham ölçütleri %s): ucuz görünmesi değer tuzağı olabilir"
+                      % km.split(":")[0])
+        if (bedelli or {}).get(r["kod"]):
+            uy.append("KAP: bedelli sermaye artırımı bildirimi (%s); bu duyurulardan sonra getiri ortalamada negatif"
+                      % bedelli[r["kod"]])
         satirlar[-1]["guven_puani"] = guven_puani(d, satirlar[-1]["es_grup"], satirlar[-1]["uyarilar"])
         satirlar[-1]["durum"] = durum(kap, baz, inceleme, tl(d["iyimser"]),
                                       any("⚠" in u for u in satirlar[-1]["uyarilar"]))
@@ -736,7 +811,8 @@ CSV_SAYI = ["kapanis", "adil_kotumser", "adil_baz", "adil_iyimser", "inceleme_se
             "fk_5y_ortanca", "pddd_5y_ortanca"]
 CSV_METIN = ["kod", "ad", "sektor", "alt_sektor", "sinif", "durum", "yontemler", "sonraki_bilanco", "uyari",
              "sonraki_temettu"]
-CSV_EK_SAYI = ["guven_puani", "analist_hedef", "analist_fark_yuzde", "analist_sayisi", "fk_ileri"]  # v2.0: EN SONA
+CSV_EK_SAYI = ["guven_puani", "analist_hedef", "analist_fark_yuzde", "analist_sayisi", "fk_ileri",
+               "kalite_puani"]  # v2.0/v2.1: EN SONA
 
 
 def csv_yaz(satirlar, yol=CSV_YOL):
@@ -780,7 +856,7 @@ def main():
                 gecmis = json.load(f).get("hisseler") or {}
         except Exception:
             gecmis = {}
-        satirlar = degerle(bist100, tum, ayar, gecmis)
+        satirlar = degerle(bist100, tum, ayar, gecmis, bedelli_bildirimleri())
         cikti.update({"ayar": ayar, "evren": {"bist100": len(bist100), "es_grup_evreni": len(tum)},
                       "hisseler": satirlar, "adaylar": [x["kod"] for x in satirlar if x.get("aday")],
                       "one_cikanlar": one_cikanlar(satirlar),
