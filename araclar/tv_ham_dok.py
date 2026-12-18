@@ -33,3 +33,4 @@ json.dump({"tum": tum, "bist100": b100}, open("/tmp/tv_ham/ham.json", "w"), ensu
 ayar = D.ayar_oku(); D.tr_usd_10y_guncelle(ayar); D.abd_10y_guncelle(ayar)
 json.dump(ayar, open("/tmp/tv_ham/ayar.json", "w"), ensure_ascii=False, indent=1)
 print("tamam", len(tum), len(b100), len(gecerli))
+# Fri Dec 18 15:39:58 UTC 2026
