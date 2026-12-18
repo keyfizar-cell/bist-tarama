@@ -4430,20 +4430,8 @@
    "sira_degisim": 18,
    "tms29_duzeltildi": true
   },
-  "AKSUE": {
-   "sira": 286,
-   "toplam": 36.3,
-   "buyume": 36.8,
-   "nakit": 25.6,
-   "degerleme": 15.3,
-   "borc": 75.8,
-   "momentum": 57.9,
-   "ana_liste": false,
-   "sira_degisim": 65,
-   "tms29_duzeltildi": true
-  },
   "BSOKE": {
-   "sira": 287,
+   "sira": 286,
    "toplam": 36.3,
    "buyume": 55.3,
    "nakit": 39.6,
@@ -4451,7 +4439,19 @@
    "borc": 33.8,
    "momentum": 7.2,
    "ana_liste": true,
-   "sira_degisim": 19,
+   "sira_degisim": 20,
+   "tms29_duzeltildi": true
+  },
+  "AKSUE": {
+   "sira": 287,
+   "toplam": 36.3,
+   "buyume": 36.8,
+   "nakit": 25.6,
+   "degerleme": 15.3,
+   "borc": 75.8,
+   "momentum": 57.9,
+   "ana_liste": false,
+   "sira_degisim": 64,
    "tms29_duzeltildi": true
   },
   "CEMZY": {
