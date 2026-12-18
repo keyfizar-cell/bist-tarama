@@ -1,0 +1,806 @@
+{
+ "kapsam": {
+  "price_target_average": {
+   "dolu": 78,
+   "toplam": 648,
+   "ornek": [
+    [
+     "ASELS",
+     487.12
+    ],
+    [
+     "TUPRS",
+     400.76
+    ],
+    [
+     "THYAO",
+     444.777778
+    ]
+   ]
+  },
+  "price_target_high": {
+   "dolu": 78,
+   "toplam": 648,
+   "ornek": [
+    [
+     "ASELS",
+     625.0
+    ],
+    [
+     "TUPRS",
+     501.0
+    ],
+    [
+     "THYAO",
+     585.0
+    ]
+   ]
+  },
+  "price_target_low": {
+   "dolu": 78,
+   "toplam": 648,
+   "ornek": [
+    [
+     "ASELS",
+     387.0
+    ],
+    [
+     "TUPRS",
+     278.0
+    ],
+    [
+     "THYAO",
+     285.0
+    ]
+   ]
+  },
+  "price_target_1y": {
+   "dolu": 78,
+   "toplam": 648,
+   "ornek": [
+    [
+     "ASELS",
+     487.12
+    ],
+    [
+     "TUPRS",
+     400.76
+    ],
+    [
+     "THYAO",
+     444.777778
+    ]
+   ]
+  },
+  "recommendation_mark": {
+   "dolu": 78,
+   "toplam": 648,
+   "ornek": [
+    [
+     "ASELS",
+     1.3
+    ],
+    [
+     "TUPRS",
+     1.4
+    ],
+    [
+     "THYAO",
+     1.333333
+    ]
+   ]
+  },
+  "recommendation_total": {
+   "dolu": 78,
+   "toplam": 648,
+   "ornek": [
+    [
+     "ASELS",
+     10.0
+    ],
+    [
+     "TUPRS",
+     10.0
+    ],
+    [
+     "THYAO",
+     9.0
+    ]
+   ]
+  },
+  "recommendation_buy": {
+   "dolu": 78,
+   "toplam": 648,
+   "ornek": [
+    [
+     "ASELS",
+     7.0
+    ],
+    [
+     "TUPRS",
+     6.0
+    ],
+    [
+     "THYAO",
+     6.0
+    ]
+   ]
+  },
+  "earnings_per_share_forecast_next_fy": {
+   "dolu": 90,
+   "toplam": 648,
+   "ornek": [
+    [
+     "ASELS",
+     11.862605
+    ],
+    [
+     "TUPRS",
+     80.463988
+    ],
+    [
+     "THYAO",
+     66.289549
+    ]
+   ]
+  },
+  "earnings_per_share_forecast_fy": {
+   "dolu": 0,
+   "toplam": 648,
+   "ornek": []
+  },
+  "price_earnings_forward_fy": {
+   "dolu": 0,
+   "toplam": 648,
+   "ornek": []
+  },
+  "earnings_per_share_diluted_ttm": {
+   "dolu": 578,
+   "toplam": 648,
+   "ornek": [
+    [
+     "ASELS",
+     9.5563
+    ],
+    [
+     "TUPRS",
+     65.3752
+    ],
+    [
+     "THYAO",
+     81.5546
+    ]
+   ]
+  },
+  "earnings_per_share_fq": {
+   "dolu": 16,
+   "toplam": 648,
+   "ornek": [
+    [
+     "ASELS",
+     2.4621
+    ],
+    [
+     "TUPRS",
+     35.512781
+    ],
+    [
+     "THYAO",
+     46.516741
+    ]
+   ]
+  },
+  "free_cash_flow_fy": {
+   "dolu": 596,
+   "toplam": 648,
+   "ornek": [
+    [
+     "ASELS",
+     35000402000.0
+    ],
+    [
+     "TUPRS",
+     41483187000.0
+    ],
+    [
+     "THYAO",
+     149574000000.0
+    ]
+   ]
+  },
+  "free_cash_flow_ttm": {
+   "dolu": 556,
+   "toplam": 648,
+   "ornek": [
+    [
+     "ASELS",
+     11621019000.0
+    ],
+    [
+     "TUPRS",
+     221171713000.0
+    ],
+    [
+     "THYAO",
+     123317000000.0
+    ]
+   ]
+  },
+  "ebit_ttm": {
+   "dolu": 560,
+   "toplam": 648,
+   "ornek": [
+    [
+     "ASELS",
+     54011827000.0
+    ],
+    [
+     "TUPRS",
+     167908761000.0
+    ],
+    [
+     "THYAO",
+     34168000000.0
+    ]
+   ]
+  },
+  "oper_income_ttm": {
+   "dolu": 584,
+   "toplam": 648,
+   "ornek": [
+    [
+     "ASELS",
+     54011827000.0
+    ],
+    [
+     "TUPRS",
+     167908761000.0
+    ],
+    [
+     "THYAO",
+     34168000000.0
+    ]
+   ]
+  },
+  "return_on_invested_capital": {
+   "dolu": 577,
+   "toplam": 648,
+   "ornek": [
+    [
+     "ASELS",
+     16.0962036153975
+    ],
+    [
+     "TUPRS",
+     26.9423021024547
+    ],
+    [
+     "THYAO",
+     7.61313049134887
+    ]
+   ]
+  },
+  "return_on_assets": {
+   "dolu": 578,
+   "toplam": 648,
+   "ornek": [
+    [
+     "ASELS",
+     9.24026397549893
+    ],
+    [
+     "TUPRS",
+     15.9224913196408
+    ],
+    [
+     "THYAO",
+     5.58531993761691
+    ]
+   ]
+  },
+  "return_on_equity_fy": {
+   "dolu": 603,
+   "toplam": 648,
+   "ornek": [
+    [
+     "ASELS",
+     15.3300595731883
+    ],
+    [
+     "TUPRS",
+     9.13585595033806
+    ],
+    [
+     "THYAO",
+     14.8585672006129
+    ]
+   ]
+  },
+  "net_income_fy": {
+   "dolu": 608,
+   "toplam": 648,
+   "ornek": [
+    [
+     "ASELS",
+     29949517000.0
+    ],
+    [
+     "TUPRS",
+     29523183000.0
+    ],
+    [
+     "THYAO",
+     118208000000.0
+    ]
+   ]
+  },
+  "total_revenue_ttm": {
+   "dolu": 584,
+   "toplam": 648,
+   "ornek": [
+    [
+     "ASELS",
+     233722835000.0
+    ],
+    [
+     "TUPRS",
+     1351075904000.0
+    ],
+    [
+     "THYAO",
+     1132505000000.0
+    ]
+   ]
+  },
+  "gross_margin_ttm": {
+   "dolu": 527,
+   "toplam": 648,
+   "ornek": [
+    [
+     "ASELS",
+     31.8886633392069
+    ],
+    [
+     "TUPRS",
+     14.7934511605353
+    ],
+    [
+     "THYAO",
+     12.1279817749149
+    ]
+   ]
+  },
+  "net_margin_ttm": {
+   "dolu": 575,
+   "toplam": 648,
+   "ornek": [
+    [
+     "ASELS",
+     18.6445774543168
+    ],
+    [
+     "TUPRS",
+     9.32328758340434
+    ],
+    [
+     "THYAO",
+     9.89479075147571
+    ]
+   ]
+  },
+  "operating_margin_ttm": {
+   "dolu": 575,
+   "toplam": 648,
+   "ornek": [
+    [
+     "ASELS",
+     23.1093495849475
+    ],
+    [
+     "TUPRS",
+     12.4277814816243
+    ],
+    [
+     "THYAO",
+     3.01702862239019
+    ]
+   ]
+  },
+  "ebitda_margin_ttm": {
+   "dolu": 531,
+   "toplam": 648,
+   "ornek": [
+    [
+     "ASELS",
+     27.2307286534497
+    ],
+    [
+     "TUPRS",
+     13.7225596616073
+    ],
+    [
+     "THYAO",
+     12.7648001554077
+    ]
+   ]
+  },
+  "total_equity_fq": {
+   "dolu": 616,
+   "toplam": 648,
+   "ornek": [
+    [
+     "ASELS",
+     340068373000.0
+    ],
+    [
+     "TUPRS",
+     530825811000.0
+    ],
+    [
+     "THYAO",
+     1018453000000.0
+    ]
+   ]
+  },
+  "book_value_per_share_fq": {
+   "dolu": 614,
+   "toplam": 648,
+   "ornek": [
+    [
+     "ASELS",
+     73.45942
+    ],
+    [
+     "TUPRS",
+     271.37745
+    ],
+    [
+     "THYAO",
+     742.16472
+    ]
+   ]
+  },
+  "average_volume_30d_calc": {
+   "dolu": 648,
+   "toplam": 648,
+   "ornek": [
+    [
+     "ASELS",
+     31214705.5
+    ],
+    [
+     "TUPRS",
+     20750031.333333332
+    ],
+    [
+     "THYAO",
+     30578855.3
+    ]
+   ]
+  },
+  "Value.Traded": {
+   "dolu": 648,
+   "toplam": 648,
+   "ornek": [
+    [
+     "ASELS",
+     9764804894.0
+    ],
+    [
+     "TUPRS",
+     8392518370.0
+    ],
+    [
+     "THYAO",
+     8082170724.25
+    ]
+   ]
+  },
+  "total_revenue_yoy_growth_ttm": {
+   "dolu": 568,
+   "toplam": 648,
+   "ornek": [
+    [
+     "ASELS",
+     61.22926329992151
+    ],
+    [
+     "TUPRS",
+     74.66899860682732
+    ],
+    [
+     "THYAO",
+     37.54792901708016
+    ]
+   ]
+  },
+  "net_income_yoy_growth_ttm": {
+   "dolu": 493,
+   "toplam": 648,
+   "ornek": [
+    [
+     "ASELS",
+     115.82789986654585
+    ],
+    [
+     "TUPRS",
+     386.6331233528067
+    ],
+    [
+     "THYAO",
+     10.878147726710532
+    ]
+   ]
+  },
+  "earnings_per_share_diluted_yoy_growth_ttm": {
+   "dolu": 489,
+   "toplam": 648,
+   "ornek": [
+    [
+     "ASELS",
+     115.82988910721144
+    ],
+    [
+     "TUPRS",
+     386.63262419794256
+    ],
+    [
+     "THYAO",
+     10.919100946329323
+    ]
+   ]
+  },
+  "float_shares_percent_current": {
+   "dolu": 574,
+   "toplam": 648,
+   "ornek": [
+    [
+     "ASELS",
+     25.8048
+    ],
+    [
+     "TUPRS",
+     46.7747
+    ],
+    [
+     "THYAO",
+     50.8779
+    ]
+   ]
+  },
+  "dividends_per_share_fy": {
+   "dolu": 0,
+   "toplam": 648,
+   "ornek": []
+  },
+  "capital_expenditures_ttm": {
+   "dolu": 568,
+   "toplam": 648,
+   "ornek": [
+    [
+     "ASELS",
+     -75738072000.0
+    ],
+    [
+     "TUPRS",
+     -33205146000.0
+    ],
+    [
+     "THYAO",
+     -198496000000.0
+    ]
+   ]
+  },
+  "cash_n_short_term_invest_fq": {
+   "dolu": 594,
+   "toplam": 648,
+   "ornek": [
+    [
+     "ASELS",
+     31845162000.0
+    ],
+    [
+     "TUPRS",
+     255497943000.0
+    ],
+    [
+     "THYAO",
+     293856000000.0
+    ]
+   ]
+  },
+  "total_assets_fq": {
+   "dolu": 616,
+   "toplam": 648,
+   "ornek": [
+    [
+     "ASELS",
+     618870910000.0
+    ],
+    [
+     "TUPRS",
+     972082962000.0
+    ],
+    [
+     "THYAO",
+     2360037000000.0
+    ]
+   ]
+  },
+  "price_sales_current": {
+   "dolu": 577,
+   "toplam": 648,
+   "ornek": [
+    [
+     "ASELS",
+     6.760315054367709
+    ],
+    [
+     "TUPRS",
+     0.46812370287339533
+    ],
+    [
+     "THYAO",
+     0.4011029348532677
+    ]
+   ]
+  },
+  "enterprise_value_current": {
+   "dolu": 616,
+   "toplam": 648,
+   "ornek": [
+    [
+     "ASELS",
+     1645484903000.0
+    ],
+    [
+     "TUPRS",
+     435602362523.0
+    ],
+    [
+     "THYAO",
+     1077094000000.0
+    ]
+   ]
+  },
+  "price_free_cash_flow_ttm": {
+   "dolu": 284,
+   "toplam": 648,
+   "ornek": [
+    [
+     "ASELS",
+     139.00502184877246
+    ],
+    [
+     "TUPRS",
+     3.0273377242640427
+    ],
+    [
+     "THYAO",
+     3.758723514105922
+    ]
+   ]
+  },
+  "free_cash_flow_fq": {
+   "dolu": 595,
+   "toplam": 648,
+   "ornek": [
+    [
+     "ASELS",
+     -7538341000.0
+    ],
+    [
+     "TUPRS",
+     95694549000.0
+    ],
+    [
+     "THYAO",
+     30149000000.0
+    ]
+   ]
+  },
+  "total_revenue_fy": {
+   "dolu": 608,
+   "toplam": 648,
+   "ornek": [
+    [
+     "ASELS",
+     180444938000.0
+    ],
+    [
+     "TUPRS",
+     830356131000.0
+    ],
+    [
+     "THYAO",
+     955472000000.0
+    ]
+   ]
+  },
+  "ebitda_fy": {
+   "dolu": 586,
+   "toplam": 648,
+   "ornek": [
+    [
+     "ASELS",
+     47684362000.0
+    ],
+    [
+     "TUPRS",
+     67752543000.00001
+    ],
+    [
+     "THYAO",
+     158136000000.0
+    ]
+   ]
+  }
+ },
+ "alanlar": [
+  "name",
+  "description",
+  "close",
+  "sector",
+  "industry",
+  "market_cap_basic",
+  "price_earnings_ttm",
+  "price_book_fq",
+  "enterprise_value_ebitda_ttm",
+  "return_on_equity",
+  "debt_to_equity",
+  "free_cash_flow",
+  "net_income",
+  "ebitda",
+  "net_debt",
+  "total_debt",
+  "dividends_yield_current",
+  "dividend_payout_ratio_ttm",
+  "beta_1_year",
+  "earnings_release_next_date",
+  "ex_dividend_date_upcoming",
+  "dividend_payment_date_upcoming",
+  "price_target_average",
+  "price_target_high",
+  "price_target_low",
+  "price_target_1y",
+  "recommendation_mark",
+  "recommendation_total",
+  "recommendation_buy",
+  "earnings_per_share_forecast_next_fy",
+  "earnings_per_share_forecast_fy",
+  "price_earnings_forward_fy",
+  "earnings_per_share_diluted_ttm",
+  "earnings_per_share_fq",
+  "free_cash_flow_fy",
+  "free_cash_flow_ttm",
+  "ebit_ttm",
+  "oper_income_ttm",
+  "return_on_invested_capital",
+  "return_on_assets",
+  "return_on_equity_fy",
+  "net_income_fy",
+  "total_revenue_ttm",
+  "gross_margin_ttm",
+  "net_margin_ttm",
+  "operating_margin_ttm",
+  "ebitda_margin_ttm",
+  "total_equity_fq",
+  "book_value_per_share_fq",
+  "average_volume_30d_calc",
+  "Value.Traded",
+  "total_revenue_yoy_growth_ttm",
+  "net_income_yoy_growth_ttm",
+  "earnings_per_share_diluted_yoy_growth_ttm",
+  "float_shares_percent_current",
+  "dividends_per_share_fy",
+  "capital_expenditures_ttm",
+  "cash_n_short_term_invest_fq",
+  "total_assets_fq",
+  "price_sales_current",
+  "enterprise_value_current",
+  "price_free_cash_flow_ttm",
+  "free_cash_flow_fq",
+  "total_revenue_fy",
+  "ebitda_fy"
+ ]
+}
