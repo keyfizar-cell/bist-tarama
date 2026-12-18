@@ -52,6 +52,8 @@ v2.1 (Yaşar Erdinç + Türk akademik literatürü, 18.12.2026): (1) "kalite_pua
   (3) öne çıkanlar puanına kalite katkısı (±10); (4) data/kap.json'da bedelli sermaye artırımı bildirimi
   varsa bilgi notu (Küdük & Kandır 2025: duyuru sonrası ortalama anormal getiri negatif; Erdinç: sürekli
   bedelli yapanlardan uzak dur). Değerleme yöntemleri ve ağırlıklar DEĞİŞMEDİ.
+v2.1.1: TradingView sorgusuna total_equity_fq ve total_revenue_yoy_growth_ttm eklendi (v2.1 canlı çalışmada
+  bu iki alan sorgulanmadığı için kalite puanı 6 değil 4 ölçütle hesaplanıyordu).
 Çıktılar: data/adil_deger.json (bülten) ve data/adil_deger.csv (Google Sheets IMPORTDATA; sayılar ×100
 TAMSAYI → yerel ayar ondalık ayıracından etkilenmez).
 Ayarlar: degerleme_ayar.json (yalnız piyasa varsayımları; kişisel veri yok).
@@ -68,7 +70,7 @@ import sys
 import traceback
 import urllib.request
 
-SURUM = "2.1"
+SURUM = "2.1.1"
 VERI = "data"
 JSON_YOL = os.path.join(VERI, "adil_deger.json")
 CSV_YOL = os.path.join(VERI, "adil_deger.csv")
@@ -84,7 +86,9 @@ ALANLAR = ["name", "description", "close", "sector", "industry", "market_cap_bas
            "ex_dividend_date_upcoming", "dividend_payment_date_upcoming",
            # v2.0: kur çıkarımı, ileri F/K ve analist çapraz kontrolü (TradingView tutarları USD)
            "book_value_per_share_fq", "earnings_per_share_forecast_next_fy", "price_target_average",
-           "recommendation_total"]
+           "recommendation_total",
+           # v2.1.1: Erdinç/Graham kalite süzgecinin özkaynak ve büyüme ölçütleri
+           "total_equity_fq", "total_revenue_yoy_growth_ttm"]
 
 SEKTOR_TR = {
     "Communications": "İletişim", "Consumer Durables": "Dayanıklı Tüketim",
