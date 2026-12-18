@@ -393,4 +393,10 @@ class V21(unittest.TestCase):
 
     def test_csv_kalite_sonda(self):
         self.assertEqual(d.CSV_EK_SAYI[-1], "kalite_puani")
-        self.assertEqual(d.SURUM, "2.1")
+        self.assertEqual(d.SURUM, "2.1.1")
+
+    def test_kalite_alanlari_sorguda(self):
+        # v2.1.1: kalite ölçütlerinin kullandığı her alan TradingView sorgusunda olmalı
+        for alan in ("return_on_equity", "net_income", "total_equity_fq", "debt_to_equity",
+                     "dividends_yield_current", "total_revenue_yoy_growth_ttm"):
+            self.assertIn(alan, d.ALANLAR)
