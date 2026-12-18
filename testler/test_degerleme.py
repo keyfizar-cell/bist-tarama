@@ -188,7 +188,8 @@ class AdayVeDegisim(unittest.TestCase):
         self.assertFalse(d.aday_mi(dict(s, uyarilar=["⚠️ Değer tuzağı riski: x"])))
         self.assertFalse(d.aday_mi(dict(s, yontemler="pddd %25")))
         self.assertFalse(d.aday_mi(dict(s, kapanis=9)))
-        self.assertTrue(d.aday_mi(dict(s, uyarilar=["Kalite: ROE düşük"])))  # ⚠ olmayan not engel değil
+        self.assertTrue(d.aday_mi(dict(s, uyarilar=["Holding: tarihsel PD/DD ağırlıklı"])))  # ⚠ olmayan not engel değil
+        self.assertFalse(d.aday_mi(dict(s, uyarilar=["⚠️ Kalite: ROE düşük"])))  # v1.5: kalite notu da engeller
 
     def test_degisimler(self):
         eski = [{"kod": "A", "durum": "⚪ bant", "aday": False}, {"kod": "B", "durum": "🟢 x", "aday": True},
@@ -202,3 +203,50 @@ class AdayVeDegisim(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class V15Kurallar(unittest.TestCase):
+    def test_uyarili_en_fazla_sari(self):
+        self.assertTrue(d.durum(8, 10, 8.5, 12, uyarili=True).startswith("🟡"))
+        self.assertTrue(d.durum(8, 10, 8.5, 12, uyarili=False).startswith("🟢"))
+
+    def test_kalite_ve_zarar_uyarisi_isaretli(self):
+        t = d.es_grup_tablosu(evren())
+        r = sirket("ZRR", net_income=-5.0, price_earnings_ttm=None, return_on_equity=-10.0)
+        u = d.uyarilar(r, d.hisse_degerle(r, t, AYAR), t)
+        self.assertTrue(any(x.startswith("⚠️ Son 12 ay zarar") for x in u))
+        self.assertTrue(any(x.startswith("⚠️") and "Kalite" in x or "Değer tuzağı" in x for x in u))
+
+    def test_zarar_eden_yesil_olamaz(self):
+        satir = d.degerle([sirket("ZRR", close=1.0, net_income=-5.0, price_earnings_ttm=None, return_on_equity=-10.0)],
+                          evren(), AYAR)[0]
+        self.assertFalse(satir["durum"].startswith("🟢"))
+        self.assertFalse(satir["aday"])
+
+    def test_tavan_uyarisi(self):
+        dd = {"sinif": "sanayi", "ust": 2.0, "yontem_oranlari": {"pddd": 2.5}, "kullanilan": ["pddd", "fk"],
+              "baz": 2.0, "kotumser": 2.0, "iyimser": 2.0}
+        u = d.uyarilar(sirket("UCK"), dd, d.es_grup_tablosu(evren()))
+        self.assertTrue(any("tavana" in x for x in u))
+        self.assertTrue(any("Senaryo bandı" in x for x in u))
+
+    def test_varsayilan_tavan_iki(self):
+        self.assertEqual(d.VARSAYILAN_AYAR["tek_yontem_ust_sinir"], 2.0)
+
+    def test_sektor_etiket_ve_sinif(self):
+        self.assertEqual(d.sinif(sirket("ALARK", "Finance", "Real Estate Development")), "holding")
+        self.assertEqual(d.sektor_etiket(sirket("KCHOL", "Energy Minerals", "Oil Refining/Marketing"), "holding"), "Holding")
+        self.assertEqual(d.sektor_etiket(sirket("RGYAS", "Finance", "Real Estate Development"), "sanayi"), "Gayrimenkul")
+
+    def test_finansalda_sektor_fd_favok_bos(self):
+        satir = d.degerle([sirket("BNK1", "Finance", "Major Banks", price_book_fq=1.0, return_on_equity=25,
+                                 free_cash_flow=None, enterprise_value_ebitda_ttm=None)], evren(), AYAR)[0]
+        self.assertIsNone(satir["fd_favok_sektor"])
+
+    def test_likidite_alt_dilim(self):
+        tum = [sirket("K%02d" % i, market_cap_basic=float(i + 1), price_earnings_ttm=float(i + 1)) for i in range(20)]
+        t0 = d.es_grup_tablosu(tum)
+        t2 = d.es_grup_tablosu(tum, 0.2)
+        self.assertEqual(t0["fk"][("piyasa", "")]["n"], 20)
+        self.assertEqual(t2["fk"][("piyasa", "")]["n"], 16)
+

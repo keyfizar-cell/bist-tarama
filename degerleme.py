@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-degerleme.py  v1.3  (2026-11-11)  — BIST100 adil değer (otomatik, manuel dokunuş yok)
+degerleme.py  v1.5  (2026-12-18)  — BIST100 adil değer (otomatik, manuel dokunuş yok)
 
 Her akşam ana taramadan sonra GitHub Actions'ta çalışır:
   - TradingView tarama API'sinden (tv_tarayici.py) BIST100 üyeleri + tüm BIST (~620 hisse, eş grup
@@ -30,6 +30,11 @@ v1.3: "one_cikanlar" — Koç için her akşam en fazla 3 hisse (önce ⭐ adayl
   en belirgin 3 "öne çıkan alan" (sektöre/5 yıllık banda göre ucuzluk, kalite, ters DCF, temettü). Sıralama puanı:
   potansiyel (en fazla %100 sayılır) + kalite artıları − döngüsel/düşük güven eksileri; potansiyeli %150'yi aşan
   (aşırı uç, veri hatası şüphesi) seçilmez.
+v1.5 (Alpay onayı 18.12.2026): kalite notu, son 12 ay zarar ve "veri az" uyarıları artık ⚠️ taşır → bu hisseler
+  ⭐ aday olamaz ve en fazla 🟡 alır ("⚠ uyarılı"); yeni ⚠️ uyarılar: bir yöntem tavana dayandı, senaryo bandı
+  oluşmadı. Tek yöntem tavanı 3,0 → 2,0. Eş grup evreninden piyasa değeri en küçük %20 çıkarılır (sığ hisseler
+  ortancayı bozmasın). ALARK ve BRYAT holding sınıfında; sektör etiketi holdinglerde "Holding", GYO ve
+  gayrimenkul geliştirmede "Gayrimenkul". Banka/sigorta/aracıda sektör FD/FAVÖK boş. Ters DCF alt sınır notu.
 Çıktılar: data/adil_deger.json (bülten) ve data/adil_deger.csv (Google Sheets IMPORTDATA; sayılar ×100
 TAMSAYI → yerel ayar ondalık ayıracından etkilenmez).
 Ayarlar: degerleme_ayar.json (yalnız piyasa varsayımları; kişisel veri yok).
@@ -45,7 +50,7 @@ import sys
 import traceback
 import urllib.request
 
-SURUM = "1.3"
+SURUM = "1.5"
 VERI = "data"
 JSON_YOL = os.path.join(VERI, "adil_deger.json")
 CSV_YOL = os.path.join(VERI, "adil_deger.csv")
@@ -74,6 +79,8 @@ SIGORTA = {"Life/Health Insurance", "Multi-Line Insurance", "Property/Casualty I
 ARACI = {"Investment Banks/Brokers", "Finance/Rental/Leasing"}
 HOLDING = {"Financial Conglomerates", "Industrial Conglomerates"}
 GYO = {"Real Estate Investment Trusts"}
+HOLDING_KOD = {"ALARK", "BRYAT"}  # TradingView'da holding olarak sınıflanmayan yatırım holdingleri
+FINANSAL = ("banka", "sigorta", "araci")
 DONGUSEL_SEKTOR = {"Non-Energy Minerals", "Energy Minerals", "Process Industries", "Transportation"}
 BUYUME_SEKTOR = {"Electronic Technology", "Technology Services", "Health Technology", "Health Services"}
 SAVUNMACI_SEKTOR = {"Utilities", "Consumer Non-Durables", "Communications", "Retail Trade"}
@@ -94,7 +101,7 @@ VARSAYILAN_AYAR = {
     "tr_usd_10y_yuzde": 7.64, "tr_usd_10y_kaynak": "Bondscovery TR USD eurotahvil 10Y (26.10.2026)",
     "abd_10y_yuzde": 4.5, "abd_10y_kaynak": "varsayılan",
     "olgun_piyasa_primi_yuzde": 4.5, "ulke_primi_carpani": 1.5, "uc_buyume_yuzde": 2.5,
-    "dongusel_fcf_kirpma": 0.6, "tek_yontem_ust_sinir": 3.0, "borc_maliyeti_ek_yuzde": 2.0,
+    "dongusel_fcf_kirpma": 0.6, "tek_yontem_ust_sinir": 2.0, "es_grup_alt_pd_dilim": 0.2, "borc_maliyeti_ek_yuzde": 2.0,
     "vergi_orani_yuzde": 25.0,
     "senaryo_buyume_yuzde": {"buyume": [2.0, 7.0, 12.0], "savunmaci": [0.0, 3.0, 6.0],
                               "dongusel": [-3.0, 2.0, 6.0], "normal": [0.0, 4.0, 8.0]},
@@ -182,8 +189,12 @@ def dilimler(degerler):
     return {"p25": q[0], "p50": q[1], "p75": q[2], "n": len(d)}
 
 
-def es_grup_tablosu(tum):
-    """{alan: {('industry', ad)|('sector', ad)|('piyasa',''): dilimler}}"""
+def es_grup_tablosu(tum, alt_dilim=0.0):
+    """{alan: {('industry', ad)|('sector', ad)|('piyasa',''): dilimler}}
+    alt_dilim > 0 ise piyasa değeri en küçük o orandaki hisseler (sığ, seyrek işlem) eş gruba alınmaz."""
+    pdler = sorted(r["market_cap_basic"] for r in tum if (r.get("market_cap_basic") or 0) > 0)
+    esik = pdler[int(len(pdler) * alt_dilim)] if alt_dilim > 0 and len(pdler) >= 20 else 0.0
+    tum = [r for r in tum if not esik or (r.get("market_cap_basic") or 0) >= esik]
     tablo = {}
     kaynak = {"fk": "price_earnings_ttm", "pddd": "price_book_fq", "fd_favok": "enterprise_value_ebitda_ttm",
               "roe": "return_on_equity", "borc_ozk": "debt_to_equity"}
@@ -220,7 +231,7 @@ def es_grup(tablo, alan, r):
 # ── SINIF ──
 def sinif(r):
     ind, sek, kod = r.get("industry"), r.get("sector"), r.get("kod", "")
-    if kod.endswith("HOL"):  # SAHOL gibi bankayı konsolide eden holdingler de holding sayılır
+    if kod.endswith("HOL") or kod in HOLDING_KOD:  # SAHOL gibi bankayı konsolide eden holdingler de holding sayılır
         return "holding"
     if ind in BANKA:
         return "banka"
@@ -235,6 +246,15 @@ def sinif(r):
     if sek in DONGUSEL_SEKTOR:
         return "dongusel"
     return "sanayi"
+
+
+def sektor_etiket(r, s):
+    """Tabloda gösterilen sektör: holding ve gayrimenkulde TradingView sektörü yanıltıcı (ör. KCHOL → Rafineri)."""
+    if s == "holding":
+        return "Holding"
+    if s == "gyo" or r.get("industry") == "Real Estate Development":
+        return "Gayrimenkul"
+    return SEKTOR_TR.get(r.get("sector"), r.get("sector"))
 
 
 def senaryo_sinifi(r):
@@ -404,7 +424,7 @@ def hisse_degerle(r, tablo, ayar, gecmis=None):
         duy[etiket] = harmanla(o2, agirlik, ust)
     gm = min(0.30, 0.15 + 0.05 * max(0.0, (r.get("beta_1_year") or 1.0) - 1.0))
     ters = ters_dcf(r, wacc, g_uc) if s in ("sanayi", "dongusel") else None
-    return {"sinif": s, "zirve_fcf_kirpildi": bool(zirve), "ke": ke, "beta_duz": beta, "wacc": wacc, "senaryo": sen, "agirlik": agirlik,
+    return {"sinif": s, "ust": ust, "zirve_fcf_kirpildi": bool(zirve), "ke": ke, "beta_duz": beta, "wacc": wacc, "senaryo": sen, "agirlik": agirlik,
             "kullanilan": sorted(kullanilan), "guven_marji": gm, "ters_dcf": ters, "duyarlilik": duy, **sonuc}
 
 
@@ -424,7 +444,7 @@ def uyarilar(r, d, tablo):
     if ucuz and zayif:
         u.append("⚠️ Değer tuzağı riski: ucuz görünüyor ama " + ", ".join(zayif))
     elif zayif:
-        u.append("Kalite: " + ", ".join(zayif))
+        u.append("⚠️ Kalite: " + ", ".join(zayif))
     if d["sinif"] == "dongusel" and roe is not None and roe_g and roe > 1.5 * roe_g["p75"]:
         u.append("⚠️ Döngüsel sektörde zirve kârı olabilir: düşük F/K yanıltıcı")
     if d.get("zirve_fcf_kirpildi"):
@@ -432,19 +452,27 @@ def uyarilar(r, d, tablo):
     if d.get("ters_dcf") is not None and d["ters_dcf"] >= 0.6:
         u.append("Fiyat yıllık %60'tan fazla büyüme varsayıyor (ters DCF)")
     if ni is not None and ni <= 0:
-        u.append("Son 12 ay zarar: F/K kullanılamadı")
+        u.append("⚠️ Son 12 ay zarar: F/K kullanılamadı")
     if len(d.get("kullanilan") or []) <= 1:
-        u.append("Veri az: tek yöntemle hesaplandı, güven düşük")
+        u.append("⚠️ Veri az: tek yöntemle hesaplandı, güven düşük")
+    ust = d.get("ust")
+    if ust and any(v >= ust for v in (d.get("yontem_oranlari") or {}).values()):
+        u.append("⚠️ En az bir yöntem tavana (fiyatın %.0f katı) dayandı: verileri kontrol et" % ust)
+    if d.get("baz") and d.get("kotumser") and d.get("iyimser") and d["iyimser"] - d["kotumser"] < 0.02 * d["baz"]:
+        u.append("⚠️ Senaryo bandı oluşmadı (kötümser = iyimser): tahmin güvenilmez")
+    if d.get("ters_dcf") is not None and d["ters_dcf"] <= -0.30:
+        u.append("Ters DCF alt sınırda (−%30): fiyat daha da sert küçülme varsayıyor olabilir")
     if d["sinif"] == "holding":
         u.append("Holding: tarihsel PD/DD (kendi holding iskontosu) ağırlıklı; iştirak bazlı net varlık değeri yok")
     return u
 
 
-def durum(kapanis, baz, inceleme, iyimser):
+def durum(kapanis, baz, inceleme, iyimser, uyarili=False):
+    """uyarili: uyarılarda ⚠ var → en fazla 🟡 (Apps Script'teki "Durum (canlı)" formülüyle AYNI kural)."""
     if not baz:
         return "⚪ veri yok"
     if kapanis <= inceleme:
-        return "🟢 güven marjının altında"
+        return "🟡 adil değerin altında · ⚠ uyarılı" if uyarili else "🟢 güven marjının altında"
     if kapanis <= baz:
         return "🟡 adil değerin altında"
     if iyimser and kapanis > iyimser:
@@ -542,14 +570,14 @@ def bant_notu(guncel, bant, ad):
     if guncel is None or not bant or guncel <= 0:
         return None
     if guncel < bant["min"]:
-        return "%s 5 yıllık bandının altında (%.2f < en düşük %.2f)" % (ad, guncel, bant["min"])
+        return "%s 5 yıllık bandının altında (%.3f < en düşük %.3f)" % (ad, guncel, bant["min"])
     if guncel > bant["max"]:
-        return "%s 5 yıllık bandının üstünde (%.2f > en yüksek %.2f)" % (ad, guncel, bant["max"])
+        return "%s 5 yıllık bandının üstünde (%.3f > en yüksek %.3f)" % (ad, guncel, bant["max"])
     return None
 
 
 def degerle(bist100, tum, ayar, gecmis=None):
-    tablo = es_grup_tablosu(tum)
+    tablo = es_grup_tablosu(tum, ayar.get("es_grup_alt_pd_dilim", 0.0))
     satirlar = []
     for r in sorted(bist100, key=lambda x: x["kod"]):
         kap = r.get("close")
@@ -566,7 +594,7 @@ def degerle(bist100, tum, ayar, gecmis=None):
         gruplar = {a: es_grup(tablo, a, r) for a in ("fk", "pddd", "fd_favok", "roe")}
         nxt = r.get("earnings_release_next_date")
         satirlar.append({
-            "kod": r["kod"], "ad": r.get("description"), "sektor": SEKTOR_TR.get(r.get("sector"), r.get("sector")),
+            "kod": r["kod"], "ad": r.get("description"), "sektor": sektor_etiket(r, d["sinif"]),
             "alt_sektor": r.get("industry"), "sinif": d["sinif"], "kapanis": kap,
             "adil_kotumser": tl(d["kotumser"]), "adil_baz": baz, "adil_iyimser": tl(d["iyimser"]),
             "inceleme_seviyesi": inceleme, "guven_marji_yuzde": round(d["guven_marji"] * 100, 1),
@@ -575,7 +603,7 @@ def degerle(bist100, tum, ayar, gecmis=None):
             "ters_dcf_buyume_yuzde": round(d["ters_dcf"] * 100, 1) if d["ters_dcf"] is not None else None,
             "fk": r.get("price_earnings_ttm"), "fk_sektor": (gruplar["fk"][0] or {}).get("p50"),
             "pddd": r.get("price_book_fq"), "pddd_sektor": (gruplar["pddd"][0] or {}).get("p50"),
-            "fd_favok": r.get("enterprise_value_ebitda_ttm"), "fd_favok_sektor": (gruplar["fd_favok"][0] or {}).get("p50"),
+            "fd_favok": r.get("enterprise_value_ebitda_ttm"), "fd_favok_sektor": None if d["sinif"] in FINANSAL else (gruplar["fd_favok"][0] or {}).get("p50"),
             "roe_yuzde": r.get("return_on_equity"), "roe_sektor": (gruplar["roe"][0] or {}).get("p50"),
             "borc_ozk": r.get("debt_to_equity"),
             "fcf_kar_donusum": (r["free_cash_flow"] / r["net_income"]) if r.get("free_cash_flow") is not None
@@ -585,7 +613,6 @@ def degerle(bist100, tum, ayar, gecmis=None):
             "es_grup": gruplar["fk"][1] or gruplar["pddd"][1],
             "yontemler": ", ".join("%s %%%d" % (k, round(d["agirlik"][k] * 100)) for k in d["kullanilan"]),
             "sonraki_bilanco": dt.datetime.fromtimestamp(nxt, dt.timezone.utc).strftime("%Y-%m-%d") if nxt else None,
-            "durum": durum(kap, baz, inceleme, tl(d["iyimser"])),
             "uyarilar": uyarilar(r, d, tablo),
             "sonraki_temettu": tarih(r.get("ex_dividend_date_upcoming")),
             "temettu_odeme": tarih(r.get("dividend_payment_date_upcoming")),
@@ -597,6 +624,8 @@ def degerle(bist100, tum, ayar, gecmis=None):
         for n_ in (bant_notu(r.get("price_earnings_ttm"), fb, "F/K"), bant_notu(r.get("price_book_fq"), pb, "PD/DD")):
             if n_:
                 satirlar[-1]["uyarilar"].append(n_)
+        satirlar[-1]["durum"] = durum(kap, baz, inceleme, tl(d["iyimser"]),
+                                      any("⚠" in u for u in satirlar[-1]["uyarilar"]))
         satirlar[-1]["aday"] = aday_mi(satirlar[-1])
     return satirlar
 
