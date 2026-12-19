@@ -106,3 +106,45 @@ class BultenKocV2(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReelSutun(unittest.TestCase):
+    def test_bolum3_reel_sutunu_ve_toplam(self):
+        pf = {"pozisyonlar": [{"kod": "AAA", "tur": "Hisse", "tarama_kodu": "AAA", "ortalama": 10.0}],
+              "reel": {"kodlar": {"AAA": {"reel_yuzde": -8.7, "reel_tl": -113.8}}, "tufe_son_ay": "2026-11", "tahmini_ay": 1,
+                       "ozet": {"getiri_yuzde": 20.0, "tufe_yuzde": 31.4, "reel_yuzde": -8.7, "reel_tl": -113.8,
+                                "tufe_yenen": 0, "pozisyon": 1}, "dislanan": {"COIN": "güncel değer yok"}}}
+        h = b.bolum3(pf, {"AAA": {"kapanis": 12.0, "gunluk_yuzde": 1.0}}, {}, None, None, None, None, None)
+        self.assertIn("Reel (ilk alımdan)", h)
+        self.assertIn("-114 TL", h)                            # −113,8 TL tam sayıya yuvarlanır
+        self.assertIn("hesap dışı: COIN", h)
+        self.assertIn("1 ay son oranla tahmini", h)
+        bos = b.bolum3({"pozisyonlar": pf["pozisyonlar"]}, {}, {}, None, None, None, None, None)
+        self.assertNotIn("Reel (ilk alımdan)", bos)            # --tufe verilmezse sütun yok
+
+
+import tufe_cek  # noqa: E402
+
+
+class TufeCek(unittest.TestCase):
+    HTML = ("<html><table><tr><th>ÜFE</th></tr></table><table><tr><th>Ay-Yıl</th><th>Yıllık (%)</th><th>Aylık (%)</th></tr>"
+            "<tr><td>11-2026</td><td>30,08</td><td>1,11</td></tr><tr><td>10-2026</td><td>29,77</td><td>2,58</td></tr>"
+            "<tr><td>bozuk</td><td>x</td><td>y</td></tr></table></html>")
+
+    def test_ayristir(self):
+        v = tufe_cek.ayristir(self.HTML)
+        self.assertEqual(v, {"2026-11": (30.08, 1.11), "2026-10": (29.77, 2.58)})
+
+    def test_bozuk_sayfa_eski_seriyi_korur(self):
+        import json
+        import subprocess
+        import tempfile
+        d = tempfile.mkdtemp()
+        js, ht = os.path.join(d, "t.json"), os.path.join(d, "s.html")
+        json.dump({"aylik": {"2026-01": 4.0}, "yillik": {"2026-01": 30.0}}, open(js, "w"))
+        open(ht, "w", encoding="utf-8").write(self.HTML)                 # 2 ay < EN_AZ_AY → hata
+        subprocess.run([sys.executable, os.path.join(KOK, "araclar", "tufe_cek.py"), "--json", js, "--html", ht],
+                       capture_output=True, check=True)
+        c = json.load(open(js, encoding="utf-8"))
+        self.assertIn("yalnız 2 ay", c["hata"])
+        self.assertEqual(c["aylik"], {"2026-01": 4.0})

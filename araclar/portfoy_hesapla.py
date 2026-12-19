@@ -31,7 +31,8 @@ Kurallar:
         DB - VEri'de olmayan pozisyonun (ör. AVAX) dosyadaki güncel değeri işlem defterinden (N) okunur.
   v1.2 (Koç v2, Alpay onayı 19.12.2026): davranis (davranış karnesi — işlem defterinden kazanan/kaybeden elde
         tutma süresi, gerçekleşen/kâğıt kâr-zarar oranları (Odean PGR/PLR yaklaşığı), aynı gün al-sat, işlem sıklığı),
-        son_islemler (son 7 gün; karar günlüğü için), reel (--tufe verilirse pozisyon bazında TÜFE ve mevduat kıyası).
+        son_islemler (son 7 gün; karar günlüğü için), reel (--tufe verilirse Veri sayfasındaki açık lotlardan, her lot kendi
+        alım tarihinden: reel getiri % ve enflasyona göre kazanç/kayıp TL; bülten 3. bölüm sütunu ve aylık karne).
 """
 import argparse
 import datetime as dt
@@ -250,64 +251,100 @@ def _ay_ekle(y, m, k=1):
     return y + (m - 1) // 12, (m - 1) % 12 + 1
 
 
-def birikimli_tufe(tufe, bas, bitis):
-    """tufe: {"YYYY-AA": aylık %}. bas tarihinin ayı kalan gün oranıyla, sonraki aylar tam; veri olan son aya kadar."""
-    if not tufe:
-        return None, None
-    son_ay = max(tufe)
-    y, m = bas.year, bas.month
-    carpan, kullanilan = 1.0, None
+def birikimli_tufe(tufe, bas, bitis, tahmin=True):
+    """Birikimli TÜFE % (bas → bitis). tufe: {"YYYY-AA": aylık %}.
+    Alım ayı kalan gün oranıyla, bitiş ayı geçen gün oranıyla sayılır. Açıklanmamış aylar (son veriden sonra)
+    tahmin=True ise SON açıklanan aylık oranla doldurulur. Döner: (yüzde, son_açıklanan_ay, tahmini_ay_sayısı)."""
     import calendar
-    ilk = True
-    while "%04d-%02d" % (y, m) <= min(son_ay, "%04d-%02d" % (bitis.year, bitis.month)):
-        a = tufe.get("%04d-%02d" % (y, m))
+    if not tufe or bitis < bas:
+        return None, None, 0
+    son_ay = max(tufe)
+    son_oran = tufe[son_ay]
+    y, m = bas.year, bas.month
+    carpan, tahmini = 1.0, 0
+    while (y, m) <= (bitis.year, bitis.month):
+        ay = "%04d-%02d" % (y, m)
+        a = tufe.get(ay)
         if a is None:
-            return None, None
-        oran = 1.0
-        if ilk:
-            gunler = calendar.monthrange(y, m)[1]
-            oran = (gunler - bas.day + 1) / gunler
-            ilk = False
+            if ay < son_ay or not tahmin:
+                if ay > son_ay:
+                    break
+                return None, None, 0
+            a = son_oran
+            tahmini += 1
+        gunler = calendar.monthrange(y, m)[1]
+        ilk = bas.day - 1 if (y, m) == (bas.year, bas.month) else 0
+        son = bitis.day if (y, m) == (bitis.year, bitis.month) else gunler
+        oran = max(0, son - ilk) / gunler
         carpan *= (1 + a / 100.0) ** oran
-        kullanilan = "%04d-%02d" % (y, m)
         y, m = _ay_ekle(y, m)
-    return 100.0 * (carpan - 1), kullanilan
+    return 100.0 * (carpan - 1), son_ay, tahmini
 
 
-def reel(pozisyonlar, tufe, bugun, mevduat_yillik=None):
-    """Pozisyon bazında maliyete göre getiri vs aynı dönemin TÜFE'si (ve verilirse brüt mevduat)."""
-    satir, tm, tg, tt, tmv = [], 0.0, 0.0, 0.0, 0.0
+def reel(satirlar, pozisyonlar, tufe, bugun, mevduat_yillik=None):
+    """Veri sayfasındaki AÇIK alış lotlarından, her lot kendi alım tarihinden: nominal getiri, aynı dönemin TÜFE'si,
+    reel getiri % ve enflasyona göre kazanç/kayıp TL (= güncel − maliyet × (1 + TÜFE)).
+    Güncel değer: bugünkü kapanış × adet (taramada varsa), yoksa dosyadaki 'Toplam Güncel' (N)."""
+    fiyat = {}
     for p in pozisyonlar:
-        ilk = dt.date.fromisoformat(p["ilk_alim"]) if p.get("ilk_alim") else None
-        g = (p.get("bugun") or {}).get("maliyete_gore_kz_yuzde")
-        if g is None and sayi(p.get("guncel_tl_dosya")) and sayi(p.get("maliyet_tl")) and p["maliyet_tl"]:
-            g = 100.0 * (p["guncel_tl_dosya"] / p["maliyet_tl"] - 1)
-        if not ilk or not sayi(g):
+        b = p.get("bugun") or {}
+        if sayi(b.get("kapanis")):
+            fiyat[p["kod"]] = b["kapanis"]
+    kodlar, tahmini_ay, dislanan = {}, 0, {}
+    son_ay = None
+    for x in satirlar:
+        if x["sonuc"] != "Açık" or x["islem"] != "Alış" or not x["tarih"] or not sayi(x["j"]) or x["j"] <= 0:
             continue
-        t, son_ay = birikimli_tufe(tufe, ilk, bugun)
+        if x["kod"] in fiyat and sayi(x["adet"]):
+            guncel = fiyat[x["kod"]] * x["adet"]
+        elif sayi(x.get("n")):
+            guncel = x["n"]
+        else:
+            dislanan[x["kod"]] = "güncel değer yok"
+            continue
+        t, sa, th = birikimli_tufe(tufe, x["tarih"], bugun)
         if t is None:
+            dislanan[x["kod"]] = "TÜFE serisi %s alımını kapsamıyor" % x["tarih"].isoformat()
             continue
-        gun = (bugun - ilk).days
-        mv = 100.0 * ((1 + mevduat_yillik / 100.0) ** (gun / 365.0) - 1) if sayi(mevduat_yillik) else None
-        r = 100.0 * ((1 + g / 100.0) / (1 + t / 100.0) - 1)
-        satir.append({"kod": p["kod"], "gun": gun, "getiri_yuzde": yuv(g), "tufe_yuzde": yuv(t), "reel_yuzde": yuv(r),
-                      "mevduat_yuzde": yuv(mv), "tufe_yendi": r > 0, "mevduat_yendi": (g > mv) if mv is not None else None,
-                      "tufe_son_ay": son_ay})
-        m = p.get("maliyet_tl")
-        if sayi(m) and m > 0:
-            tm += m
-            tg += m * g
-            tt += m * t
-            tmv += m * (mv or 0)
+        son_ay = sa
+        tahmini_ay = max(tahmini_ay, th)
+        gun = (bugun - x["tarih"]).days
+        mv = (1 + mevduat_yillik / 100.0) ** (gun / 365.0) if sayi(mevduat_yillik) else None
+        k = kodlar.setdefault(x["kod"], {"kod": x["kod"], "tur": x["tur"], "ilk_alim": x["tarih"], "lot": 0,
+                                         "maliyet": 0.0, "guncel": 0.0, "enf_maliyet": 0.0, "mevduat_deger": 0.0})
+        k["ilk_alim"] = min(k["ilk_alim"], x["tarih"])
+        k["lot"] += 1
+        k["maliyet"] += x["j"]
+        k["guncel"] += guncel
+        k["enf_maliyet"] += x["j"] * (1 + t / 100.0)
+        k["mevduat_deger"] += x["j"] * mv if mv else 0.0
+
+    def satir(k):
+        m, g, e = k["maliyet"], k["guncel"], k["enf_maliyet"]
+        return {"kod": k["kod"], "tur": k["tur"], "ilk_alim": k["ilk_alim"].isoformat(), "lot": k["lot"],
+                "gun": (bugun - k["ilk_alim"]).days, "maliyet_tl": yuv(m), "guncel_tl": yuv(g),
+                "getiri_yuzde": yuv(100.0 * (g / m - 1)), "tufe_yuzde": yuv(100.0 * (e / m - 1)),
+                "reel_yuzde": yuv(100.0 * (g / e - 1)), "reel_tl": yuv(g - e),
+                "mevduat_yuzde": yuv(100.0 * (k["mevduat_deger"] / m - 1)) if sayi(mevduat_yillik) else None,
+                "tufe_yendi": g > e}
+    liste = sorted((satir(k) for k in kodlar.values()), key=lambda r: r["reel_yuzde"])
     ozet = None
-    if tm:
-        g, t = tg / tm, tt / tm
-        ozet = {"getiri_yuzde": yuv(g), "tufe_yuzde": yuv(t), "reel_yuzde": yuv(100.0 * ((1 + g / 100) / (1 + t / 100) - 1)),
-                "mevduat_yuzde": yuv(tmv / tm) if sayi(mevduat_yillik) else None,
-                "tufe_yenen": sum(s["tufe_yendi"] for s in satir), "pozisyon": len(satir)}
-    return {"ozet": ozet, "pozisyonlar": sorted(satir, key=lambda s: s["reel_yuzde"]),
-            "not": "Maliyet ağırlıklı; her pozisyon kendi ilk alım tarihinden. TÜFE aylık (TCMB/TÜİK), alım ayı gün oranıyla. "
-                   "Mevduat brüt ve sabit oran varsayımıyla yaklaşıktır. Ek alımların tarihleri ayrıca ele alınmaz (ilk alım esas)."}
+    if kodlar:
+        m = sum(k["maliyet"] for k in kodlar.values())
+        g = sum(k["guncel"] for k in kodlar.values())
+        e = sum(k["enf_maliyet"] for k in kodlar.values())
+        mv = sum(k["mevduat_deger"] for k in kodlar.values())
+        ozet = {"maliyet_tl": yuv(m), "guncel_tl": yuv(g), "enf_maliyet_tl": yuv(e),
+                "getiri_yuzde": yuv(100.0 * (g / m - 1)), "tufe_yuzde": yuv(100.0 * (e / m - 1)),
+                "reel_yuzde": yuv(100.0 * (g / e - 1)), "reel_tl": yuv(g - e),
+                "mevduat_yuzde": yuv(100.0 * (mv / m - 1)) if sayi(mevduat_yillik) else None,
+                "tufe_yenen": sum(r["tufe_yendi"] for r in liste), "pozisyon": len(liste)}
+    return {"ozet": ozet, "pozisyonlar": liste, "kodlar": {r["kod"]: r for r in liste},
+            "tufe_son_ay": son_ay, "tahmini_ay": tahmini_ay,
+            "dislanan": {k: v for k, v in dislanan.items() if k not in kodlar},
+            "not": ("Veri sayfasındaki açık alış lotları; her lot kendi alım tarihinden. TÜFE aylık (TCMB/TÜİK), alım ve bugünün ayı "
+                    "gün oranıyla; açıklanmamış aylar son açıklanan aylık oranla tahmin edilir. Reel TL = güncel − maliyet×(1+TÜFE). "
+                    "Mevduat brüt ve sabit oran varsayımıyla yaklaşıktır.")}
 
 
 def hesapla(wb, bugun, latest=None, kodlar_7c=None, tufe=None, mevduat_yillik=None):
@@ -355,7 +392,7 @@ def hesapla(wb, bugun, latest=None, kodlar_7c=None, tufe=None, mevduat_yillik=No
         sonuc["davranis"] = davranis(satirlar, pozisyonlar, bugun)
         sonuc["son_islemler"] = son_islemler(satirlar, bugun)
         if tufe:
-            sonuc["reel"] = reel(pozisyonlar, tufe, bugun, mevduat_yillik)
+            sonuc["reel"] = reel(satirlar, pozisyonlar, tufe, bugun, mevduat_yillik)
     except Exception as e:  # noqa: BLE001 — ek ölçüler ana hesabı bozmaz
         uyarilar.append("davranış/reel hesabı: %s" % str(e)[:120])
     if kodlar_7c:
@@ -373,7 +410,7 @@ def main(argv=None):
     ap.add_argument("--bulten-girdi", help="data/bulten_girdi.json (7c kodları buradan)")
     ap.add_argument("--kodlar", help="virgülle ayrılmış ek kodlar (7c için)")
     ap.add_argument("--bugun", help="YYYY-AA-GG (varsayılan: bugün)")
-    ap.add_argument("--tufe", help='aylık TÜFE json {"YYYY-AA": aylık %} (reel getiri karnesi için)')
+    ap.add_argument("--tufe", help='data/tufe.json ya da {"YYYY-AA": aylık %} (reel getiri)')
     ap.add_argument("--mevduat-yillik", type=float, help="brüt yıllık mevduat faizi %% (isteğe bağlı)")
     ap.add_argument("--cikti", required=True, help="yerel çıktı yolu (ör. /tmp/portfoy_hesap.json)")
     a = ap.parse_args(argv)
@@ -390,6 +427,8 @@ def main(argv=None):
     if a.kodlar:
         kodlar += [k.strip() for k in a.kodlar.split(",") if k.strip()]
     tufe = json.load(open(a.tufe, encoding="utf-8")) if a.tufe else None
+    if isinstance(tufe, dict) and "aylik" in tufe:      # data/tufe.json biçimi
+        tufe = tufe["aylik"]
     sonuc = hesapla(wb, bugun, latest, sorted(set(kodlar)) or None, tufe, a.mevduat_yillik)
     with open(a.cikti, "w", encoding="utf-8") as f:
         json.dump(sonuc, f, ensure_ascii=False, indent=1, default=str)

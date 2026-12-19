@@ -99,6 +99,8 @@ def sicaklik(g, konum, kap_var):
 
 def bolum3(pf, th, tp, kap, abd, nvo_kap, nvo_onc, usdtry):
     satir, sirali = [], []
+    rl = pf.get("reel") or {}
+    rk = rl.get("kodlar") or {}
     kodlar_kap = (kap or {}).get("kodlar", {})
     tarih = (kap or {}).get("tarih", "")
     for p in pf["pozisyonlar"]:
@@ -133,18 +135,42 @@ def bolum3(pf, th, tp, kap, abd, nvo_kap, nvo_onc, usdtry):
         s = sicaklik(g, konum, bool(bugun_kap))
         sirali.append((("🔥", "🟡", "⚪").index(s), -(abs(g) if sayi(g) else 0),
                        [s, kod_h, kap_s, pct(g), "%" + n(p.get("pay_yuzde")) if sayi(p.get("pay_yuzde")) else "—",
-                        n(ort, 3 if sayi(ort) and ort < 10 else 2), pct(kz), " · ".join(notlar) or "—"]))
+                        n(ort, 3 if sayi(ort) and ort < 10 else 2), pct(kz)]
+                       + ([reel_hucre(rk.get(kod))] if rk else []) + [" · ".join(notlar) or "—"]))
     satir = [r for _, _, r in sorted(sirali, key=lambda x: (x[0], x[1]))]
-    o = tablo(["Sıc.", "Kod", "Kapanış", "Günlük %", "Ağırlık %", "Ort. Maliyet", "Maliyete Göre K/Z %", "Katalizör"], satir,
+    o = tablo(["Sıc.", "Kod", "Kapanış", "Günlük %", "Ağırlık %", "Ort. Maliyet", "Maliyete Göre K/Z %"]
+              + (["Reel (ilk alımdan)"] if rk else []) + ["Katalizör"], satir,
               "Kapanış: GitHub taraması (BIST) · NVO: ABD kapanışı, K/Z TL bazında USD/TRY ile. Ağırlık %: dosyanın \"DB - VEri\" payı. "
-              "K/Z %: bugünkü kapanış ÷ ortalama maliyet. Sıcaklık ve katalizör otomatik ön dolumdur (|günlük| ≥%5 veya bugün KAP → 🔥; "
+              + (f"Reel: Veri sayfasındaki açık lotlar, her lot kendi alım tarihinden aynı dönemin TÜFE'sine göre (TÜFE son ay {rl.get('tufe_son_ay')}"
+                 + (f", sonraki {rl['tahmini_ay']} ay son oranla tahmini" if rl.get("tahmini_ay") else "") + "); TL = enflasyona göre kazanç/kayıp. "
+                 if rk else "")
+              + "K/Z %: bugünkü kapanış ÷ ortalama maliyet. Sıcaklık ve katalizör otomatik ön dolumdur (|günlük| ≥%5 veya bugün KAP → 🔥; "
               "≥%2 veya 52H dibe ≤%2 → 🟡); model gerekirse düzeltir.")
     ap = (pf.get("toplam") or {}).get("aktif_portfoy") or {}
     m, a = (ap.get("maliyet_tl") or {}).get("Toplam"), (ap.get("aktif_tl") or {}).get("Toplam")
     if sayi(m) and sayi(a):
         o += (f'<p style="margin:6px 0"><b>Portföy toplamı</b> ("Aktif Portföy" özeti, dosya değerleri): maliyet <b>{n(m, 0)} TL</b> · '
               f'güncel <b>{n(a, 0)} TL</b> · K/Z {pct(ap.get("kz_yuzde"), 1)} ({n(ap.get("kz_tl"), 0)} TL)</p>')
+    oz = rl.get("ozet")
+    if oz:
+        o += (f'<p style="margin:6px 0"><b>Enflasyona göre</b> (tüm açık lotlar, hisse+kripto+fon): nominal {pct(oz["getiri_yuzde"], 1)} · aynı dönemin TÜFE\'si '
+              f'%{n(oz["tufe_yuzde"], 1)} · <b>reel {pct(oz["reel_yuzde"], 1)}</b> ({pct_tl(oz["reel_tl"])}) · TÜFE\'yi yenen {oz["tufe_yenen"]}/{oz["pozisyon"]}'
+              + (f' · hesap dışı: {html.escape(", ".join(sorted(rl["dislanan"])))}' if rl.get("dislanan") else "") + "</p>")
     return o
+
+
+def pct_tl(x):
+    if not sayi(x):
+        return "veri yok"
+    c = YESIL if x > 0 else (KIRMIZI if x < 0 else "#333")
+    return f'<b style="color:{c}">{"+" if x > 0 else ""}{n(x, 0)} TL</b>'
+
+
+def reel_hucre(r):
+    """Bölüm 3 / kripto tablosu: reel % ve enflasyona göre TL kazanç/kayıp."""
+    if not r:
+        return "veri yok"
+    return f'{pct(r.get("reel_yuzde"), 1)}<br><span style="font-size:11px">{pct_tl(r.get("reel_tl"))}</span>'
 
 
 # ── Bölüm 4: teknik plan ──
@@ -616,8 +642,9 @@ def bolumAY(pf, latest, ad):
                  f'{pct(oz["getiri_yuzde"], 1)} · aynı dönemde TÜFE %{n(oz["tufe_yuzde"], 1)} · <b>reel {pct(oz["reel_yuzde"], 1)}</b>'
                  + (f' · brüt mevduat ≈%{n(oz["mevduat_yuzde"], 1)}' if sayi(oz.get("mevduat_yuzde")) else "")
                  + f' · TÜFE\'yi yenen: {oz["tufe_yenen"]}/{oz["pozisyon"]}</p>')
-        o.append(tablo(["Kod", "Gün", "Getiri", "TÜFE", "Reel", "Mevduat ≈"],
+        o.append(tablo(["Kod", "Gün", "Getiri", "TÜFE", "Reel", "Reel TL", "Mevduat ≈"],
                        [[html.escape(x["kod"]), str(x["gun"]), pct(x["getiri_yuzde"], 1), "%" + n(x["tufe_yuzde"], 1), pct(x["reel_yuzde"], 1),
+                         pct_tl(x.get("reel_tl")),
                          ("%" + n(x["mevduat_yuzde"], 1)) if sayi(x.get("mevduat_yuzde")) else "—"] for x in rl.get("pozisyonlar", [])],
                        html.escape(rl.get("not", "")) + " <!--REEL_TUIK-->"))
     dv = pf.get("davranis") or {}
