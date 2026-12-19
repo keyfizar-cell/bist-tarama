@@ -424,6 +424,68 @@ DETAY_PENCERE = 40      # uyumsuzluk arama penceresi (is gunu)
 FIB_PENCERE = 126       # ~6 ay salinim (swing) araligi
 
 
+# --- BIST 100 endeks kapanisi (oneri 2026-H51-1, 19.12.2026) ------------------
+# Bulten basligi ve Pusula endeksi haber sitelerinden almak zorunda kalmasin: iki bagimsiz kaynak
+# (TradingView ticker sorgusu + Yahoo XU100.IS gunluk bar) karsilastirilir. Hicbir hata ana taramayi bozmaz.
+ENDEKS_FARK_ESIGI = 0.5   # iki kaynak arasi kapanis farki (%) bunun altindaysa "dogrulandi"
+
+
+def _tv_endeks(sembol="BIST:XU100"):
+    _, df = Query().select("name", "close", "change").set_tickers(sembol).get_scanner_data()
+    for r in df.to_dict("records"):
+        c = r.get("close")
+        if c is not None and c == c:
+            return {"kapanis": float(c), "gunluk_yuzde": float(r["change"]) if r.get("change") == r.get("change") else None}
+    return None
+
+
+def _yahoo_endeks(sembol="XU100.IS"):
+    import yfinance as yf
+    h = yf.Ticker(sembol).history(period="10d", interval="1d", auto_adjust=False)
+    c = pd.to_numeric(h["Close"], errors="coerce").dropna() if h is not None and len(h) else None
+    if c is None or len(c) < 2:
+        return None
+    son, once = float(c.iloc[-1]), float(c.iloc[-2])
+    return {"kapanis": son, "onceki_kapanis": once, "gunluk_yuzde": (son / once - 1) * 100,
+            "veri_tarihi": c.index[-1].date().isoformat()}
+
+
+def endeks_cek(bugun=None, tv_fn=_tv_endeks, yahoo_fn=_yahoo_endeks):
+    """{'XU100': {...}} — kapanis, gunluk_yuzde, kaynak, veri_tarihi, guncel, dogrulandi. Her durumda sozluk doner."""
+    bugun = bugun or (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=3)).date().isoformat()
+    sonuc, hatalar = {}, []
+    for ad, fn in (("TradingView", tv_fn), ("Yahoo", yahoo_fn)):
+        try:
+            v = fn()
+            if v and v.get("kapanis"):
+                sonuc[ad] = v
+            else:
+                hatalar.append(ad + ": veri yok")
+        except Exception as e:  # ag/kaynak hatasi taramayi bozmaz
+            hatalar.append("%s: %s %s" % (ad, type(e).__name__, str(e)[:80]))
+    tv, ya = sonuc.get("TradingView"), sonuc.get("Yahoo")
+    ana = tv or ya
+    if not ana:
+        return {"XU100": {"hata": "; ".join(hatalar) or "kaynak yok"}}
+    out = {"kapanis": round(ana["kapanis"], 2),
+           "gunluk_yuzde": round(ana["gunluk_yuzde"], 2) if ana.get("gunluk_yuzde") is not None else None,
+           "kaynak": "TradingView" if tv else "Yahoo",
+           "veri_tarihi": (ya or {}).get("veri_tarihi"), "dogrulandi": False}
+    if ya and ya.get("onceki_kapanis"):
+        out["onceki_kapanis"] = round(ya["onceki_kapanis"], 2)
+    if tv and ya:
+        fark = abs(tv["kapanis"] / ya["kapanis"] - 1) * 100
+        out["kaynak_farki_yuzde"] = round(fark, 2)
+        out["dogrulandi"] = fark < ENDEKS_FARK_ESIGI
+        if out["gunluk_yuzde"] is None and ya.get("gunluk_yuzde") is not None:
+            out["gunluk_yuzde"] = round(ya["gunluk_yuzde"], 2)
+    # guncel: Yahoo'nun son bari bugunun (TR) mu? Yahoo yoksa bilinemez -> None
+    out["guncel"] = (out["veri_tarihi"] == bugun) if out["veri_tarihi"] else None
+    if hatalar:
+        out["notlar"] = hatalar
+    return {"XU100": out}
+
+
 def _rsi(c, n=14):
     d = c.diff()
     up = d.clip(lower=0).ewm(alpha=1/n, adjust=False).mean()
@@ -684,6 +746,7 @@ def main():
         "tam_kurulum_watchlist_disi": tam_disi,
         "trend_baslangici": [ozet(k) for k in trend_bas],
         "watchlist_durum": watchlist_durum,
+        "endeks": endeks_cek(),
         "yakin_adaylar": yakin[:10],
         "tum_hisseler": kayitlar,
     }

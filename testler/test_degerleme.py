@@ -230,6 +230,22 @@ class V15Kurallar(unittest.TestCase):
         self.assertTrue(any("tavana" in x for x in u))
         self.assertTrue(any("Senaryo bandı" in x for x in u))
 
+    def test_tavanli_yontem_haric_baz(self):
+        """Öneri 2026-H51-3: tavana dayanan yöntem hariç baz değer ayrıca raporlanır."""
+        t = d.es_grup_tablosu(evren())
+        r = sirket("UCK", price_book_fq=0.3)          # PD/DD ortancanın çok altında → pddd tavana dayanır
+        dd = d.hisse_degerle(r, t, AYAR)
+        self.assertIn("pddd", dd["tavanli_yontemler"])
+        self.assertIsNotNone(dd["baz_tavan_haric"])
+        self.assertLess(dd["baz_tavan_haric"], dd["baz"])
+        self.assertTrue(any("hariç adil değer" in x for x in d.uyarilar(r, dd, t)))
+        satir = d.degerle([r], evren(), AYAR)[0]
+        self.assertAlmostEqual(satir["adil_baz_tavan_haric"], round(10.0 * dd["baz_tavan_haric"], 2), places=2)
+        self.assertEqual(satir["tavanli_yontemler"], dd["tavanli_yontemler"])
+        # tavan yoksa alanlar boş
+        normal = d.degerle([sirket("SAN2")], evren(), AYAR)[0]
+        self.assertIsNone(normal["adil_baz_tavan_haric"])
+
     def test_varsayilan_tavan_iki(self):
         self.assertEqual(d.VARSAYILAN_AYAR["tek_yontem_ust_sinir"], 2.0)
 
@@ -393,7 +409,7 @@ class V21(unittest.TestCase):
 
     def test_csv_kalite_sonda(self):
         self.assertEqual(d.CSV_EK_SAYI[-1], "kalite_puani")
-        self.assertEqual(d.SURUM, "2.2.1")
+        self.assertEqual(d.SURUM, "2.3")
 
     def test_kalite_alanlari_sorguda(self):
         # v2.1.1: kalite ölçütlerinin kullandığı her alan TradingView sorgusunda olmalı

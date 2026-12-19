@@ -267,7 +267,9 @@ def bolum7g(ad, pf):
             continue
         durum = "⭐ inceleme adayı" if k in adaylar else html.escape(str(h.get("durum") or "—"))
         u = (h.get("uyarilar") or [""])[0] or "—"
-        satir.append([tv(k), n(h.get("kapanis")), f'{n(h.get("adil_kotumser"))} / <b>{n(h.get("adil_baz"))}</b> / {n(h.get("adil_iyimser"))}',
+        th = (f'<br><span style="font-size:11px">tavanlı yöntem hariç baz: {n(h["adil_baz_tavan_haric"])} '
+              f'({pct(h.get("potansiyel_tavan_haric_yuzde"), 1)})</span>') if h.get("adil_baz_tavan_haric") else ""
+        satir.append([tv(k), n(h.get("kapanis")), f'{n(h.get("adil_kotumser"))} / <b>{n(h.get("adil_baz"))}</b> / {n(h.get("adil_iyimser"))}{th}',
                       n(h.get("inceleme_seviyesi")), pct(h.get("potansiyel_yuzde"), 1), durum, html.escape(u)])
     o = [tablo(["Kod", "Kapanış", "Adil değer (kötümser / BAZ / iyimser)", "İnceleme seviyesi", "Potansiyel %", "Durum", "Uyarı"], satir,
                ("BIST100 dışında, model kapsamı yok: " + ", ".join(disarida)) if disarida else None)]

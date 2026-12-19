@@ -77,3 +77,37 @@ class DundenEksikler(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Endeks(unittest.TestCase):
+    """Oneri 2026-H51-1: latest.json'a BIST100 kapanisi (iki kaynak karsilastirmali; ag yok)."""
+    TV = staticmethod(lambda: {"kapanis": 11010.4, "gunluk_yuzde": 0.85})
+    YA = staticmethod(lambda: {"kapanis": 11012.0, "onceki_kapanis": 10917.2, "gunluk_yuzde": 0.87,
+                               "veri_tarihi": "2026-12-18"})
+
+    def test_iki_kaynak_uyumlu_dogrulandi(self):
+        x = tarama.endeks_cek("2026-12-18", self.TV, self.YA)["XU100"]
+        self.assertEqual((x["kapanis"], x["gunluk_yuzde"], x["kaynak"]), (11010.4, 0.85, "TradingView"))
+        self.assertTrue(x["dogrulandi"])
+        self.assertTrue(x["guncel"])
+        self.assertEqual(x["onceki_kapanis"], 10917.2)
+
+    def test_kaynaklar_celisirse_dogrulanmaz(self):
+        x = tarama.endeks_cek("2026-12-18", lambda: {"kapanis": 10800.0, "gunluk_yuzde": None}, self.YA)["XU100"]
+        self.assertFalse(x["dogrulandi"])
+        self.assertGreater(x["kaynak_farki_yuzde"], 0.5)
+        self.assertEqual(x["gunluk_yuzde"], 0.87)   # TV vermediyse Yahoo'nunki
+
+    def test_bayat_veri_guncel_degil(self):
+        x = tarama.endeks_cek("2026-12-19", self.TV, self.YA)["XU100"]
+        self.assertFalse(x["guncel"])
+
+    def test_hata_taramayi_bozmaz(self):
+        def bozuk():
+            raise RuntimeError("ag yok")
+        x = tarama.endeks_cek("2026-12-18", bozuk, self.YA)["XU100"]
+        self.assertEqual(x["kaynak"], "Yahoo")
+        self.assertFalse(x["dogrulandi"])
+        self.assertTrue(any("TradingView" in n for n in x["notlar"]))
+        y = tarama.endeks_cek("2026-12-18", bozuk, lambda: None)["XU100"]
+        self.assertIn("hata", y)

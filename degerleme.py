@@ -63,6 +63,9 @@ v2.2.1: BIST100 dışında adil değeri hesaplanamayan satırlar (altın/endeks 
   şirketler; 19.12 canlıda 13 satır "⚪ veri yok") listeden çıkarıldı; "evren.bist100_disi" gerçek satır sayısını yazar.
 v2.1.1: TradingView sorgusuna total_equity_fq ve total_revenue_yoy_growth_ttm eklendi (v2.1 canlı çalışmada
   bu iki alan sorgulanmadığı için kalite puanı 6 değil 4 ölçütle hesaplanıyordu).
+v2.3 (öneri 2026-H51-3, Alpay onayı 19.12.2026): "yöntem tavana dayandı" uyarısı olan hissede baz değer tavanlı
+  yöntem(ler) hariç de hesaplanır: "adil_baz_tavan_haric", "potansiyel_tavan_haric_yuzde", "tavanli_yontemler"
+  (JSON; uyarı metninde ve bültenin 7g tablosunda da görünür). Durum/aday kuralı değişmedi; CSV sütunları değişmedi.
 Çıktılar: data/adil_deger.json (bülten) ve data/adil_deger.csv (Google Sheets IMPORTDATA; sayılar ×100
 TAMSAYI → yerel ayar ondalık ayıracından etkilenmez).
 Ayarlar: degerleme_ayar.json (yalnız piyasa varsayımları; kişisel veri yok).
@@ -79,7 +82,7 @@ import sys
 import traceback
 import urllib.request
 
-SURUM = "2.2.1"
+SURUM = "2.3"
 VERI = "data"
 JSON_YOL = os.path.join(VERI, "adil_deger.json")
 CSV_YOL = os.path.join(VERI, "adil_deger.csv")
@@ -484,6 +487,11 @@ def hisse_degerle(r, tablo, ayar, gecmis=None):
             agirlik_baz = ag
             sonuc["yontem_oranlari"] = {k: round(v, 3) for k, v in o.items() if v}
             sonuc["celiski_kat"] = celiski_kat(o, ag, ust)
+            # v2.3 (öneri 2026-H51-3): tavana dayanan yöntem(ler) hariç baz değer de raporlanır
+            tavanli = sorted(k for k in ag if o.get(k) and o[k] >= ust)
+            if tavanli:
+                sonuc["tavanli_yontemler"] = tavanli
+                sonuc["baz_tavan_haric"] = harmanla(o, {k: v for k, v in ag.items() if k not in tavanli}, ust, geo)
     # sıralı olsun (kötümser ≤ baz ≤ iyimser)
     seri = sorted(x for x in (sonuc["kotumser"], sonuc["baz"], sonuc["iyimser"]) if x)
     if len(seri) == 3:
@@ -587,7 +595,13 @@ def uyarilar(r, d, tablo):
         u.append("⚠️ Veri az: tek yöntemle hesaplandı, güven düşük")
     ust = d.get("ust")
     if ust and any(v >= ust for v in (d.get("yontem_oranlari") or {}).values()):
-        u.append("⚠️ En az bir yöntem tavana (fiyatın %.0f katı) dayandı: verileri kontrol et" % ust)
+        ek = ""
+        if d.get("tavanli_yontemler"):
+            th, kap = d.get("baz_tavan_haric"), r.get("close")
+            ek = " · tavanlı (%s) hariç adil değer: %s" % (
+                ", ".join(d["tavanli_yontemler"]),
+                ("%.2f TL (%+.0f%%)" % (kap * th, (th - 1) * 100)) if th and kap else "hesaplanamadı (kalan yöntem yok)")
+        u.append("⚠️ En az bir yöntem tavana (fiyatın %.0f katı) dayandı: verileri kontrol et%s" % (ust, ek))
     if d.get("baz") and d.get("kotumser") and d.get("iyimser") and d["iyimser"] - d["kotumser"] < 0.02 * d["baz"]:
         u.append("⚠️ Senaryo bandı oluşmadı (kötümser = iyimser): tahmin güvenilmez")
     if d.get("ters_dcf") is not None and d["ters_dcf"] <= TERS_DCF_ALT:
@@ -803,6 +817,9 @@ def degerle(bist100, tum, ayar, gecmis=None, bedelli=None, ek=None):
             "adil_kotumser": tl(d["kotumser"]), "adil_baz": baz, "adil_iyimser": tl(d["iyimser"]),
             "inceleme_seviyesi": inceleme, "guven_marji_yuzde": round(d["guven_marji"] * 100, 1),
             "potansiyel_yuzde": round((baz / kap - 1) * 100, 1) if baz else None,
+            "tavanli_yontemler": d.get("tavanli_yontemler"),
+            "adil_baz_tavan_haric": tl(d.get("baz_tavan_haric")),
+            "potansiyel_tavan_haric_yuzde": round((d["baz_tavan_haric"] - 1) * 100, 1) if d.get("baz_tavan_haric") else None,
             "duyarlilik_ke_eksi2": tl(d["duyarlilik"]["ke_eksi2"]), "duyarlilik_ke_arti2": tl(d["duyarlilik"]["ke_arti2"]),
             "ters_dcf_buyume_yuzde": round(d["ters_dcf"] * 100, 1) if d["ters_dcf"] is not None else None,
             "fk": r.get("price_earnings_ttm"), "fk_sektor": (gruplar["fk"][0] or {}).get("p50"),
