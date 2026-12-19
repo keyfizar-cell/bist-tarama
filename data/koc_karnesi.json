@@ -1,0 +1,185 @@
+{
+ "surum": "1.0",
+ "tarih": "2026-12-19",
+ "hata": null,
+ "ufuklar_is_gunu": [
+  20,
+  60
+ ],
+ "not": "Gözlem = hissenin listeye girdiği gün. Fazla getiri = hisse − BIST evreni eşit ağırlıklı ortalama. Geçmiş isabet geleceği garanti etmez; yatırım tavsiyesi değildir.",
+ "anlik_gun": 33,
+ "one_cikanlar": {
+  "giris_sayisi": 13,
+  "20": {
+   "gozlem": 7,
+   "isabet_yuzde": 28.6,
+   "ort_fazla_puan": -6.92,
+   "ortanca_fazla_puan": -9.51,
+   "ort_getiri_yuzde": -18.98
+  },
+  "60": {
+   "gozlem": 0
+  },
+  "son_girisler": [
+   {
+    "tarih": "2026-11-11",
+    "kod": "MAVI",
+    "fazla_20": -10.15,
+    "fazla_60": null
+   },
+   {
+    "tarih": "2026-11-11",
+    "kod": "TSKB",
+    "fazla_20": -9.51,
+    "fazla_60": null
+   },
+   {
+    "tarih": "2026-11-15",
+    "kod": "MGROS",
+    "fazla_20": 2.86,
+    "fazla_60": null
+   },
+   {
+    "tarih": "2026-11-16",
+    "kod": "MAVI",
+    "fazla_20": -13.65,
+    "fazla_60": null
+   },
+   {
+    "tarih": "2026-11-17",
+    "kod": "MGROS",
+    "fazla_20": 2.17,
+    "fazla_60": null
+   },
+   {
+    "tarih": "2026-11-18",
+    "kod": "MAVI",
+    "fazla_20": -10.99,
+    "fazla_60": null
+   },
+   {
+    "tarih": "2026-11-25",
+    "kod": "MGROS",
+    "fazla_20": null,
+    "fazla_60": null
+   },
+   {
+    "tarih": "2026-12-04",
+    "kod": "TSKB",
+    "fazla_20": null,
+    "fazla_60": null
+   },
+   {
+    "tarih": "2026-12-07",
+    "kod": "MGROS",
+    "fazla_20": null,
+    "fazla_60": null
+   },
+   {
+    "tarih": "2026-12-09",
+    "kod": "ALBRK",
+    "fazla_20": null,
+    "fazla_60": null
+   },
+   {
+    "tarih": "2026-12-18",
+    "kod": "FROTO",
+    "fazla_20": null,
+    "fazla_60": null
+   },
+   {
+    "tarih": "2026-12-18",
+    "kod": "VAKBN",
+    "fazla_20": null,
+    "fazla_60": null
+   }
+  ]
+ },
+ "adaylar": {
+  "giris_sayisi": 22,
+  "20": {
+   "gozlem": 15,
+   "isabet_yuzde": 53.3,
+   "ort_fazla_puan": 0.2,
+   "ortanca_fazla_puan": 0.95,
+   "ort_getiri_yuzde": -10.81
+  },
+  "60": {
+   "gozlem": 0
+  },
+  "son_girisler": [
+   {
+    "tarih": "2026-11-11",
+    "kod": "TSKB",
+    "fazla_20": -9.51,
+    "fazla_60": null
+   },
+   {
+    "tarih": "2026-11-11",
+    "kod": "VAKBN",
+    "fazla_20": -2.11,
+    "fazla_60": null
+   },
+   {
+    "tarih": "2026-11-17",
+    "kod": "ANSGR",
+    "fazla_20": 10.63,
+    "fazla_60": null
+   },
+   {
+    "tarih": "2026-11-17",
+    "kod": "TABGD",
+    "fazla_20": 4.32,
+    "fazla_60": null
+   },
+   {
+    "tarih": "2026-11-18",
+    "kod": "TRMET",
+    "fazla_20": 5.21,
+    "fazla_60": null
+   },
+   {
+    "tarih": "2026-11-24",
+    "kod": "TABGD",
+    "fazla_20": null,
+    "fazla_60": null
+   },
+   {
+    "tarih": "2026-11-26",
+    "kod": "ANSGR",
+    "fazla_20": null,
+    "fazla_60": null
+   },
+   {
+    "tarih": "2026-11-30",
+    "kod": "ANSGR",
+    "fazla_20": null,
+    "fazla_60": null
+   },
+   {
+    "tarih": "2026-12-03",
+    "kod": "KRDMD",
+    "fazla_20": null,
+    "fazla_60": null
+   },
+   {
+    "tarih": "2026-12-04",
+    "kod": "AEFES",
+    "fazla_20": null,
+    "fazla_60": null
+   },
+   {
+    "tarih": "2026-12-08",
+    "kod": "ENJSA",
+    "fazla_20": null,
+    "fazla_60": null
+   },
+   {
+    "tarih": "2026-12-15",
+    "kod": "TRMET",
+    "fazla_20": null,
+    "fazla_60": null
+   }
+  ]
+ }
+}
