@@ -59,6 +59,8 @@ v2.2 (19.12.2026, Alpay'ın seçimi): BIST100'e ek olarak BIST100 dışından (a
   sona "evren" sütunu eklendi. Ek hisseler tüm piyasa sorgusundan gelir (tutarlar TL, kur ≈ 1), bu yüzden analist
   hedefi ve ileri F/K kendi kuruyla çevrilir. Sığ hisseler (eşik altı) bilerek dışarıda: güven puanı düşük, ucuz
   görünmeleri sığ piyasadan olabilir. BIST100 satırlarının hesabı değişmedi.
+v2.2.1: BIST100 dışında adil değeri hesaplanamayan satırlar (altın/endeks fonları, sertifikalar, verisi olmayan yeni
+  şirketler; 19.12 canlıda 13 satır "⚪ veri yok") listeden çıkarıldı; "evren.bist100_disi" gerçek satır sayısını yazar.
 v2.1.1: TradingView sorgusuna total_equity_fq ve total_revenue_yoy_growth_ttm eklendi (v2.1 canlı çalışmada
   bu iki alan sorgulanmadığı için kalite puanı 6 değil 4 ölçütle hesaplanıyordu).
 Çıktılar: data/adil_deger.json (bülten) ve data/adil_deger.csv (Google Sheets IMPORTDATA; sayılar ×100
@@ -77,7 +79,7 @@ import sys
 import traceback
 import urllib.request
 
-SURUM = "2.2"
+SURUM = "2.2.1"
 VERI = "data"
 JSON_YOL = os.path.join(VERI, "adil_deger.json")
 CSV_YOL = os.path.join(VERI, "adil_deger.csv")
@@ -850,7 +852,8 @@ def degerle(bist100, tum, ayar, gecmis=None, bedelli=None, ek=None):
         satirlar[-1]["durum"] = durum(kap, baz, inceleme, tl(d["iyimser"]),
                                       any("⚠" in u for u in satirlar[-1]["uyarilar"]))
         satirlar[-1]["aday"] = aday_mi(satirlar[-1])
-    return satirlar
+    # v2.2.1: BIST100 dışında adil değeri hesaplanamayan satırlar (ETF, sertifika, verisi olmayan yeni şirket) listeye girmez
+    return [x for x in satirlar if x.get("evren", "BIST100") == "BIST100" or x.get("adil_baz")]
 
 
 CSV_SAYI = ["kapanis", "adil_kotumser", "adil_baz", "adil_iyimser", "inceleme_seviyesi", "guven_marji_yuzde",
@@ -910,7 +913,7 @@ def main():
         ek = ek_evren(tum, {r["kod"] for r in bist100}, esik, izleme_listesi())
         satirlar = degerle(bist100, tum, ayar, gecmis, bedelli_bildirimleri(), ek)
         cikti.update({"ayar": ayar, "evren": {"bist100": len(bist100), "es_grup_evreni": len(tum),
-                                              "bist100_disi": len(ek),
+                                              "bist100_disi": sum(1 for x in satirlar if x.get("evren") != "BIST100"),
                                               "bist100_disi_izleme": sorted(k for k, v in ek.items() if "izleme" in v),
                                               "likidite_esigi_mn_tl": esik / 1e6},
                       "hisseler": satirlar, "adaylar": [x["kod"] for x in satirlar if x.get("aday")],

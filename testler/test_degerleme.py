@@ -393,7 +393,7 @@ class V21(unittest.TestCase):
 
     def test_csv_kalite_sonda(self):
         self.assertEqual(d.CSV_EK_SAYI[-1], "kalite_puani")
-        self.assertEqual(d.SURUM, "2.2")
+        self.assertEqual(d.SURUM, "2.2.1")
 
     def test_kalite_alanlari_sorguda(self):
         # v2.1.1: kalite ölçütlerinin kullandığı her alan TradingView sorgusunda olmalı
@@ -454,3 +454,11 @@ class V22(unittest.TestCase):
     def test_likidite_alani_sorguda(self):
         self.assertIn("average_volume_30d_calc", d.ALANLAR)
         self.assertEqual(d.ayar_oku("/yok")["ek_likidite_esik_mn_tl"], 50.0)
+
+    def test_ek_satirda_adil_deger_yoksa_listeye_girmez(self):
+        # v2.2.1: ETF / sertifika gibi hesaplanamayan BIST100 dışı satır düşer; BIST100 satırı her durumda kalır
+        etf = sirket("ETF", sektor="Miscellaneous", ind="Investment Trusts/Mutual Funds", price_earnings_ttm=None,
+                     price_book_fq=None, enterprise_value_ebitda_ttm=None, net_income=None, free_cash_flow=None,
+                     ebitda=None, return_on_equity=None, dividends_yield_current=None)
+        s = d.degerle([dict(etf, kod="ETFB", name="ETFB")], evren() + [etf], AYAR, ek={"ETF": "BIST100 dışı · likit"})
+        self.assertEqual([x["kod"] for x in s], ["ETFB"])
