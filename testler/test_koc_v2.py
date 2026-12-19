@@ -143,7 +143,8 @@ class TufeCek(unittest.TestCase):
         js, ht = os.path.join(d, "t.json"), os.path.join(d, "s.html")
         json.dump({"aylik": {"2026-01": 4.0}, "yillik": {"2026-01": 30.0}}, open(js, "w"))
         open(ht, "w", encoding="utf-8").write(self.HTML)                 # 2 ay < EN_AZ_AY → hata
-        subprocess.run([sys.executable, os.path.join(KOK, "araclar", "tufe_cek.py"), "--json", js, "--html", ht],
+        subprocess.run([sys.executable, os.path.join(KOK, "araclar", "tufe_cek.py"), "--json", js, "--html", ht,
+                        "--csv", os.path.join(d, "e.csv")],                # repo data/'ya YAZMA
                        capture_output=True, check=True)
         c = json.load(open(js, encoding="utf-8"))
         self.assertIn("yalnız 2 ay", c["hata"])
