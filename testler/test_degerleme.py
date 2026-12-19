@@ -318,7 +318,7 @@ class V20(unittest.TestCase):
                 rows = list(csv.reader(f))
         eski = d.CSV_METIN[:5] + [c + "_x100" for c in d.CSV_SAYI] + d.CSV_METIN[5:]
         self.assertEqual(rows[0][:len(eski)], eski)  # eski sütunların sırası korunur
-        self.assertEqual(rows[0][len(eski):], [c + "_x100" for c in d.CSV_EK_SAYI])
+        self.assertEqual(rows[0][len(eski):], [c + "_x100" for c in d.CSV_EK_SAYI] + d.CSV_SON_METIN)
         self.assertEqual(len(rows[1]), len(rows[0]))
 
     def test_ters_dcf_alt_sinir(self):
@@ -393,10 +393,64 @@ class V21(unittest.TestCase):
 
     def test_csv_kalite_sonda(self):
         self.assertEqual(d.CSV_EK_SAYI[-1], "kalite_puani")
-        self.assertEqual(d.SURUM, "2.1.1")
+        self.assertEqual(d.SURUM, "2.2")
 
     def test_kalite_alanlari_sorguda(self):
         # v2.1.1: kalite ölçütlerinin kullandığı her alan TradingView sorgusunda olmalı
         for alan in ("return_on_equity", "net_income", "total_equity_fq", "debt_to_equity",
                      "dividends_yield_current", "total_revenue_yoy_growth_ttm"):
             self.assertIn(alan, d.ALANLAR)
+
+
+class V22(unittest.TestCase):
+    """v2.2: BIST100 dışından likit hisseler ve izleme listesi, "evren" etiketi ve CSV'de en sondaki sütun."""
+
+    def test_ek_evren_likit_izleme_ve_sig(self):
+        tum = [sirket("B100", average_volume_30d_calc=1e7), sirket("LIKIT", average_volume_30d_calc=6e6),
+               sirket("SIG", average_volume_30d_calc=1e5), sirket("IZL", average_volume_30d_calc=1e3),
+               sirket("BOS")]
+        ek = d.ek_evren(tum, {"B100"}, 50e6, {"IZL"})
+        self.assertEqual(ek, {"LIKIT": "BIST100 dışı · likit", "IZL": "BIST100 dışı · izleme listesi"})
+
+    def test_degerle_ek_satirlar_etiketli_bist100_degismez(self):
+        tum = evren()
+        once = d.degerle([sirket("SAN2")], tum, AYAR)
+        sonra = d.degerle([sirket("SAN2")], tum, AYAR, ek={"SAN4": "BIST100 dışı · likit", "SAN2": "BIST100 dışı · likit"})
+        self.assertEqual([s["kod"] for s in sonra], ["SAN2", "SAN4"])
+        self.assertEqual(sonra[0]["evren"], "BIST100")  # BIST100 üyesi ek listede olsa da BIST100 kalır
+        self.assertEqual(sonra[1]["evren"], "BIST100 dışı · likit")
+        self.assertEqual({k: v for k, v in sonra[0].items() if k != "evren"},
+                         {k: v for k, v in once[0].items() if k != "evren"})
+
+    def test_ek_satirda_analist_hedefi_kendi_kuruyla(self):
+        # BIST100 sorgusu USD (kur ≈ 40), tüm piyasa TL (kur ≈ 1): ek hissenin TL hedefi 40 ile çarpılmamalı
+        tum = [dict(x, book_value_per_share_fq=x["close"] / x["price_book_fq"]) for x in evren()] * 3
+        tum.append(sirket("EKH", price_target_average=15.0, recommendation_total=5,
+                          book_value_per_share_fq=5.0, price_book_fq=2.0))
+        b = [dict(sirket("SAN2"), book_value_per_share_fq=10.0 / 2.0 / 40.0)] * 1 + \
+            [dict(sirket("U%d" % i), book_value_per_share_fq=10.0 / 2.0 / 40.0) for i in range(25)]
+        s = {x["kod"]: x for x in d.degerle(b, tum, AYAR, ek={"EKH": "BIST100 dışı · likit"})}
+        self.assertEqual(s["EKH"]["analist_hedef"], 15.0)
+
+    def test_izleme_listesi_dosya_yoksa_bos(self):
+        self.assertEqual(d.izleme_listesi("/yok/latest.json"), set())
+        with tempfile.TemporaryDirectory() as t:
+            yol = os.path.join(t, "latest.json")
+            with open(yol, "w", encoding="utf-8") as f:
+                f.write('{"watchlist_durum": {"eupwr": {}, "GESAN": {}}}')
+            self.assertEqual(d.izleme_listesi(yol), {"EUPWR", "GESAN"})
+
+    def test_csv_evren_en_sonda(self):
+        s = d.degerle([sirket("SAN2")], evren(), AYAR, ek={"SAN4": "BIST100 dışı · likit"})
+        with tempfile.TemporaryDirectory() as t:
+            yol = os.path.join(t, "a.csv")
+            d.csv_yaz(s, yol)
+            with open(yol, encoding="utf-8") as f:
+                satirlar = list(csv.reader(f))
+        self.assertEqual(satirlar[0][-1], "evren")
+        self.assertEqual(satirlar[0][-2], "kalite_puani_x100")  # eski sütunlar yerinde
+        self.assertEqual([r[-1] for r in satirlar[1:]], ["BIST100", "BIST100 dışı · likit"])
+
+    def test_likidite_alani_sorguda(self):
+        self.assertIn("average_volume_30d_calc", d.ALANLAR)
+        self.assertEqual(d.ayar_oku("/yok")["ek_likidite_esik_mn_tl"], 50.0)
