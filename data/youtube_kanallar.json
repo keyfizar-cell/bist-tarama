@@ -184,8 +184,8 @@
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
-      "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-18T15:28:10.366338+00:00"
+      "son7_uzun_video": 0,
+      "son_kontrol_utc": "2026-12-19T15:28:36.886097+00:00"
     },
     "@cybist": {
       "ad": "@cybist",
@@ -811,7 +811,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 4,
-      "son_kontrol_utc": "2026-12-18T15:28:10.366365+00:00"
+      "son_kontrol_utc": "2026-12-19T15:28:36.886130+00:00"
     },
     "@AhmetBeyefendi": {
       "ad": "@AhmetBeyefendi",
@@ -903,8 +903,8 @@
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
-      "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-18T15:28:10.366371+00:00"
+      "son7_uzun_video": 0,
+      "son_kontrol_utc": "2026-12-19T15:28:36.886137+00:00"
     },
     "@birhissebiranalizunverdoktrini": {
       "ad": "@birhissebiranalizunverdoktrini",
@@ -1072,8 +1072,8 @@
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
-      "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-18T15:28:10.366376+00:00"
+      "son7_uzun_video": 0,
+      "son_kontrol_utc": "2026-12-19T15:28:36.886144+00:00"
     },
     "@cevikfinance": {
       "ad": "@cevikfinance",
@@ -1451,7 +1451,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-18T15:28:10.366383+00:00"
+      "son_kontrol_utc": "2026-12-19T15:28:36.886153+00:00"
     },
     "@DevrimAkyıl": {
       "ad": "@DevrimAkyıl",
@@ -2082,7 +2082,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-18T15:28:10.366398+00:00"
+      "son_kontrol_utc": "2026-12-19T15:28:36.886173+00:00"
     },
     "@DrSerkanUnal": {
       "ad": "@DrSerkanUnal",
@@ -2098,7 +2098,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-18T15:28:10.366401+00:00"
+      "son_kontrol_utc": "2026-12-19T15:28:36.886176+00:00"
     },
     "@dragonomiYT": {
       "ad": "@dragonomiYT",
@@ -2114,7 +2114,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-18T15:28:10.366403+00:00"
+      "son_kontrol_utc": "2026-12-19T15:28:36.886178+00:00"
     },
     "@efeutkaner": {
       "ad": "@efeutkaner",
@@ -2447,40 +2447,6 @@
           "icerik_turu": "piyasa_yorumu",
           "transkript_kaynagi": "gemini:gemini-3-flash-preview",
           "islendi_utc": "2026-11-21T17:35:37.548532+00:00"
-        },
-        {
-          "video_id": "zigiIm16ftI",
-          "baslik": "Turcas Holding #TRCAS Temel Analizi",
-          "yayin_tarihi": "2026-11-18T18:38:13+00:00",
-          "url": "https://www.youtube.com/watch?v=zigiIm16ftI",
-          "kanal_adi": "Efe Utkaner",
-          "sure_dk": 14.5,
-          "canli": false,
-          "ana_mesaj": "Turcas Holding enerji disinda gayrimenkul ve girisim sermayesi yatirimlariyla buyuyen ve temettu dagitma potansiyeli yuksek bir yatirim platformudur.",
-          "ozet": [
-            "Turcas Holding, enerji alaninin yaninda gayrimenkul ve girisim sermayesi gibi farkli sektorlere yatirim yapmaktadir.",
-            "Sirket gelirlerinin onemli bir kismini Shell Turcas ve RWE Turcas ortakliklarindan elde ettigi temettulerden saglamaktadir.",
-            "2017 sonrasi borclanma sorunlari nedeniyle ara verilen temettu odemeleri borclarin bitirilmesiyle yeniden baslamistir.",
-            "Akaryakit dagitiminda Shell & Turcas JV pazar payi liderlerindendir ve hacim bazinda buyume kaydetmektedir.",
-            "RWE Turcas elektrik uretim sirketi, dogal gaz santraliyle faaliyet gostermekte olup enerji fiyatlarina bagli olarak kar [?] degiskenlik gostermektedir.",
-            "ABD'de Manhattan'da 242 East 71st Street projesi [?] yatirimi olarak baslatilmis ve 2027-2028 yillarinda tamamlanmasi hedeflenmektedir.",
-            "BEK Ventures girisim sermayesi fonu ile teknoloji ve yazilim girisimlerine yatirimlar yapilmaktadir.",
-            "Sirket gelecege donuk planlarinda net nakit pozisyonunu korumayi ve duzenli temettu dagitmayi hedeflemektedir."
-          ],
-          "bahsedilen_hisseler": [
-            {
-              "kod": "TRCAS",
-              "ne_dedi": "Enerji, gayrimenkul ve girisim sermayesi alanlarinda faaliyet gosteren, temettu odemelerine yeniden baslayan bir yatirim holdingidir."
-            },
-            {
-              "kod": "AKSOY",
-              "ne_dedi": "Turcas'in hakim ortagidir ve yurt disinda gayrimenkul ve girisim sermayesi alaninda yatirimlari bulunmaktadir."
-            }
-          ],
-          "konusmacinin_riskleri": [],
-          "icerik_turu": "piyasa_yorumu",
-          "transkript_kaynagi": "gemini:gemini-flash-lite-latest",
-          "islendi_utc": "2026-11-19T15:38:35.212213+00:00"
         }
       ],
       "bekleyenler": [],
@@ -2488,7 +2454,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-18T15:28:10.366417+00:00"
+      "son_kontrol_utc": "2026-12-19T15:28:36.886196+00:00"
     },
     "@erdemkaynar": {
       "ad": "@erdemkaynar",
@@ -2640,7 +2606,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-18T15:28:10.366422+00:00"
+      "son_kontrol_utc": "2026-12-19T15:28:36.886204+00:00"
     },
     "@ErkanÖz-i5m": {
       "ad": "@ErkanÖz-i5m",
@@ -2785,53 +2751,6 @@
           "icerik_turu": "reklam_sponsorlu",
           "transkript_kaynagi": "gemini:gemini-3-flash-preview",
           "islendi_utc": "2026-11-26T15:31:22.471895+00:00"
-        },
-        {
-          "video_id": "K92RbYDgnSw",
-          "baslik": "The Economist 2027 Kapağından Gizlenen Mesaj Ne?",
-          "yayin_tarihi": "2026-11-18T16:35:10+00:00",
-          "url": "https://www.youtube.com/watch?v=K92RbYDgnSw",
-          "kanal_adi": "Erkan Öz",
-          "sure_dk": 84.8,
-          "canli": false,
-          "ana_mesaj": "The Economist 2027 kapağı, yapay zeka merkezli bir dünya düzenine geçişi, jeopolitik çatışmaları ve küresel finansal sistemde köklü bir değişim ihtimalini simgeliyor.",
-          "ozet": [
-            "The Economist dergisinin hisse yapısındaki değişim ve Agnelli ailesinin dergi üzerindeki etkisi ele alınıyor.",
-            "2026 yılı kapağındaki tahminlerin (İran-İsrail çatışması, yapay zeka gelişmeleri vb.) büyük oranda gerçekleştiği belirtiliyor.",
-            "2027 kapağının merkezinde yapay zekanın yer alması, teknolojinin hayatın her alanına nüfuz edeceğini gösteriyor.",
-            "Kapakta yer alan semboller üzerinden Orta Doğu, Rusya ve Fransa'daki olası askeri ve siyasi gerilimler yorumlanıyor.",
-            "Türkiye'nin ay-yıldız sembolüyle Orta Doğu denklemine ve bölgesel çatışmalara daha fazla çekilebileceği öngörülüyor.",
-            "Finansal sistemde 'buzdağı' etkisi yaratacak beklenmedik bir olayın, mevcut kapitalist düzeni sarsabileceği vurgulanıyor.",
-            "Dijital finansal sistemlere yönelik siber saldırı ve hackleme risklerinin 2027'de zirve yapabileceği uyarısı yapılıyor.",
-            "Sistem risklerine karşı fiziksel altın ve Bitcoin'in uzun vadeli birer koruma kalkanı olarak önemi tartışılıyor."
-          ],
-          "bahsedilen_hisseler": [
-            {
-              "kod": "NVDA",
-              "ne_dedi": "Yapay zeka liderliği ve İsrail ile olan stratejik bağları nedeniyle küresel sistemde kritik bir aktör olarak görülüyor."
-            },
-            {
-              "kod": "Altın",
-              "ne_dedi": "Siber saldırı ve finansal sistem risklerine karşı fiziksel olarak tutulması gereken en önemli güvenli liman varlığı."
-            },
-            {
-              "kod": "Gümüş",
-              "ne_dedi": "Altınla benzer bir koruma işlevi görse de şu anki teknik görünümünün zayıf ve düşüş eğiliminde olduğu belirtiliyor."
-            },
-            {
-              "kod": "Bitcoin",
-              "ne_dedi": "Merkeziyetsiz yapısı sayesinde siber saldırılara karşı en güvenli ağlardan biri olarak serveti koruma aracı olarak değerlendiriliyor."
-            }
-          ],
-          "konusmacinin_riskleri": [
-            "Bankacılık sistemine ve merkezi kripto borsalarına yönelik büyük çaplı siber saldırılar.",
-            "Küresel kapitalist düzenin çatırdaması ve mevcut finansal sistemin çöküş riski.",
-            "Bölgesel çatışmaların ve sıcak savaşların Türkiye'yi de içine alacak şekilde yayılması.",
-            "Yapay zekanın toplumlar üzerinde bir gözetim ve kontrol mekanizmasına dönüşmesi."
-          ],
-          "icerik_turu": "piyasa_yorumu",
-          "transkript_kaynagi": "gemini:gemini-3-flash-preview",
-          "islendi_utc": "2026-11-19T15:47:46.963560+00:00"
         }
       ],
       "bekleyenler": [],
@@ -2839,7 +2758,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-18T15:28:10.366429+00:00"
+      "son_kontrol_utc": "2026-12-19T15:28:36.886214+00:00"
     },
     "@FinansLabGulsah": {
       "ad": "@FinansLabGulsah",
@@ -2848,8 +2767,78 @@
       "channel_id": "UCGafAOiXbT2XgX-WK5AC4zg",
       "kanal_adi": "FinansLab | Gülşah Bıçkı",
       "hata": null,
-      "son_basarili_utc": "2026-12-13T02:03:29.780061+00:00",
+      "son_basarili_utc": "2026-12-19T15:28:36.886069+00:00",
       "videolar": [
+        {
+          "video_id": "eE-tdi0nSNg",
+          "baslik": "Para Nereye Gitti? Ev Satılmıyor, Esnaf Tahsilat Yapamıyor",
+          "yayin_tarihi": "2026-12-18T18:00:24+00:00",
+          "url": "https://www.youtube.com/watch?v=eE-tdi0nSNg",
+          "kanal_adi": "FinansLab | Gülşah Bıçkı",
+          "sure_dk": 5.2,
+          "canli": false,
+          "ana_mesaj": "Küresel ve yerel ekonomik belirsizliklerin piyasalar üzerindeki etkileri ile finansal okuryazarlığın risk yönetimi açısından önemi vurgulanmaktadır.",
+          "ozet": [
+            "Türkiye'de ve dünyada ekonomik bir durgunluk ve belirsizlik dönemi yaşanmaktadır.",
+            "Yapay zeka sektöründeki büyük yatırımlar, finansman sıkıntıları nedeniyle yavaşlama riskiyle karşı karşıyadır.",
+            "Orta Doğu'daki çatışmalar petrol fiyatlarını ve sevkiyat rotalarını olumsuz etkilemektedir.",
+            "ABD Merkez Bankası'nın (Fed) faiz artırımları küresel yatırım iştahını ve kredi maliyetlerini etkilemektedir.",
+            "Petrol fiyatlarındaki her 10 dolarlık artış, Türkiye'nin cari açığını yaklaşık 2,6 milyar dolar büyütmektedir.",
+            "Yabancı yatırımcılar 4 Aralık haftasında Türkiye piyasasından 1,1 milyar dolarlık hisse ve tahvil satışı yapmıştır.",
+            "Gram altın fiyatı, ons altın ve dolar kurundaki değişimlerin bileşkesiyle belirlenmektedir.",
+            "Konuşmacı, finansal piyasalardaki riskleri ve davranışları fizik tabanlı modellerle analiz ederek finansal okuryazarlığı artırmayı hedeflemektedir."
+          ],
+          "bahsedilen_hisseler": [
+            {
+              "kod": "PETROL",
+              "ne_dedi": "Fiyatın 10 dolar pahalı kalması durumunda Türkiye'nin yıllık cari açığının 2,6 milyar dolar artacağı belirtiliyor."
+            },
+            {
+              "kod": "ONS ALTIN",
+              "ne_dedi": "Yıl içinde yaklaşık %14 değer kaybetmesine rağmen dolar kurundaki artışla gram altının dengelendiği ifade ediliyor."
+            },
+            {
+              "kod": "USD/TRY",
+              "ne_dedi": "Yıl içinde %19 oranında artış göstererek gram altın fiyatını desteklediği belirtiliyor."
+            },
+            {
+              "kod": "GRAM ALTIN",
+              "ne_dedi": "Ons altın ve dolar kuruna bağlı olduğu, ons düşerken dolar arttığı için fiyatının yerinde saydığı söyleniyor."
+            },
+            {
+              "kod": "KRİPTO PARALAR",
+              "ne_dedi": "Fiyat düştükten sonra piyasanın yükseliş sonrasına göre daha fazla dalgalandığı ve riskin arttığı tespit edilmiş."
+            },
+            {
+              "kod": "BIST",
+              "ne_dedi": "4 Aralık haftasında yabancıların 1,1 milyar dolarlık satış yaptığı ve piyasadaki risk değişimlerinin ölçüleceği belirtiliyor."
+            },
+            {
+              "kod": "BES",
+              "ne_dedi": "Fon dağılımının ve risk yönetiminin emeklilik birikimi üzerindeki kritik önemi vurgulanıyor."
+            }
+          ],
+          "konusmacinin_riskleri": [
+            "Petrol fiyatlarındaki artışın enflasyon, nakliye ve cari açık üzerindeki baskısı.",
+            "Yapay zeka yatırımlarının finansman bulma zorluğu ve beklenen kazancı getirememe ihtimali.",
+            "Yabancı yatırımcının Türkiye piyasasından hızlı çıkış yapması.",
+            "Kripto paralarda fiyat düşüşü sonrası artan oynaklık ve belirsizlik.",
+            "Bireysel emeklilik sisteminde yanlış fon seçimi nedeniyle oluşabilecek birikim kayıpları."
+          ],
+          "icerik_turu": "piyasa_yorumu",
+          "transkript_kaynagi": "gemini:gemini-3-flash-preview",
+          "islendi_utc": "2026-12-19T15:28:36.886050+00:00"
+        },
+        {
+          "video_id": "5smFayQTStA",
+          "baslik": "HEKTAŞ’ta Brüt Kâr Döndü. Kasaya Para Girdi mi?",
+          "yayin_tarihi": "2026-12-18T16:00:19+00:00",
+          "url": "https://www.youtube.com/watch?v=5smFayQTStA",
+          "kanal_adi": "FinansLab | Gülşah Bıçkı",
+          "sure_dk": 0.8,
+          "canli": false,
+          "atlandi": "sure 1 dk"
+        },
         {
           "video_id": "bLr2Not1EEc",
           "baslik": "HEKTAŞ’ta Borç Düştü, Net Borç Nasıl Arttı?",
@@ -3044,26 +3033,6 @@
           "sure_dk": 0.6,
           "canli": false,
           "atlandi": "sure 1 dk"
-        },
-        {
-          "video_id": "tMjdVhSAnEs",
-          "baslik": "FİTCH SASA NOTU AÇIKLANDI",
-          "yayin_tarihi": "2026-12-02T09:00:32+00:00",
-          "url": "https://www.youtube.com/watch?v=tMjdVhSAnEs",
-          "kanal_adi": "FinansLab | Gülşah Bıçkı",
-          "sure_dk": 0.7,
-          "canli": false,
-          "atlandi": "sure 1 dk"
-        },
-        {
-          "video_id": "cApwDqpCERg",
-          "baslik": "SASA ANALİZİ",
-          "yayin_tarihi": "2026-12-01T09:00:19+00:00",
-          "url": "https://www.youtube.com/watch?v=cApwDqpCERg",
-          "kanal_adi": "FinansLab | Gülşah Bıçkı",
-          "sure_dk": 0.6,
-          "canli": false,
-          "atlandi": "sure 1 dk"
         }
       ],
       "bekleyenler": [],
@@ -3071,7 +3040,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 2,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-18T15:28:10.366448+00:00"
+      "son_kontrol_utc": "2026-12-19T15:28:36.886240+00:00"
     },
     "@FxMatik": {
       "ad": "@FxMatik",
@@ -3336,7 +3305,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 2,
-      "son_kontrol_utc": "2026-12-18T15:28:10.366497+00:00"
+      "son_kontrol_utc": "2026-12-19T15:28:36.886261+00:00"
     },
     "@KARAOĞLUEKONOMİ": {
       "ad": "@KARAOĞLUEKONOMİ",
@@ -3621,7 +3590,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-18T15:28:10.366508+00:00"
+      "son_kontrol_utc": "2026-12-19T15:28:36.886274+00:00"
     },
     "@KendineYATIRIMCI": {
       "ad": "@KendineYATIRIMCI",
@@ -4321,9 +4290,9 @@
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 1,
+      "aday_sayisi": 0,
       "son7_uzun_video": 2,
-      "son_kontrol_utc": "2026-12-18T15:28:10.366521+00:00"
+      "son_kontrol_utc": "2026-12-19T15:28:36.886287+00:00"
     },
     "@KendineMilyoner": {
       "ad": "@KendineMilyoner",
@@ -4575,9 +4544,9 @@
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 1,
+      "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-18T15:28:10.366529+00:00"
+      "son_kontrol_utc": "2026-12-19T15:28:36.886297+00:00"
     },
     "@koraynomi": {
       "ad": "@koraynomi",
@@ -4829,16 +4798,6 @@
           "icerik_turu": "piyasa_yorumu",
           "transkript_kaynagi": "gemini:gemini-3-flash-preview",
           "islendi_utc": "2026-11-21T17:39:05.068973+00:00"
-        },
-        {
-          "video_id": "tj3_htID5g0",
-          "baslik": "2013'te Kaç Yaşındaydın? GTA 5'ten GTA 6'ya Türkiye'nin 13 Yıllık Fiyat Hafızası",
-          "yayin_tarihi": "2026-11-19T15:15:33+00:00",
-          "url": "https://www.youtube.com/watch?v=tj3_htID5g0",
-          "kanal_adi": "koraynomi",
-          "sure_dk": 2.7,
-          "canli": false,
-          "atlandi": "sure 3 dk"
         }
       ],
       "bekleyenler": [],
@@ -4846,7 +4805,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 2,
-      "son_kontrol_utc": "2026-12-18T15:28:10.366541+00:00"
+      "son_kontrol_utc": "2026-12-19T15:28:36.886311+00:00"
     },
     "@MentalYatirim": {
       "ad": "@MentalYatirim",
@@ -5036,8 +4995,8 @@
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
-      "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-18T15:28:10.366549+00:00"
+      "son7_uzun_video": 0,
+      "son_kontrol_utc": "2026-12-19T15:28:36.886322+00:00"
     },
     "@mr_rakun35": {
       "ad": "@mr_rakun35",
@@ -5098,7 +5057,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-18T15:28:10.366553+00:00"
+      "son_kontrol_utc": "2026-12-19T15:28:36.886327+00:00"
     },
     "@OkanYORGANCI": {
       "ad": "@OkanYORGANCI",
@@ -5207,7 +5166,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-18T15:28:10.366558+00:00"
+      "son_kontrol_utc": "2026-12-19T15:28:36.886333+00:00"
     },
     "@Selcoin": {
       "ad": "@Selcoin",
@@ -5686,64 +5645,6 @@
           "icerik_turu": "piyasa_yorumu",
           "transkript_kaynagi": "gemini:gemini-3-flash-preview",
           "islendi_utc": "2026-11-25T15:34:18.006698+00:00"
-        },
-        {
-          "video_id": "CRX9AieAh6g",
-          "baslik": "Adamlar Düğmeye Bastı! / Hayırlı Olsun 2027",
-          "yayin_tarihi": "2026-11-19T14:00:25+00:00",
-          "url": "https://www.youtube.com/watch?v=CRX9AieAh6g",
-          "kanal_adi": "Selçuk Ergin ",
-          "sure_dk": 17.7,
-          "canli": false,
-          "ana_mesaj": "2027 yılına dair küresel siyasi ve ekonomik belirsizliklerin arttığı bir dönemde, yapay zeka ve jeopolitik rekabetin piyasalar üzerindeki belirleyici etkileri analiz edilmektedir.",
-          "ozet": [
-            "The Economist'in 2027 kapağındaki altı lider figürü üzerinden küresel güç dengeleri ve G20 zirvesi yorumlanmıştır.",
-            "ABD ve Çin arasındaki yapay zeka, yarı iletkenler ve Tayvan meselesi üzerindeki rekabetin derinleştiği vurgulanmıştır.",
-            "Anthropic şirketinin halka arzı ve bunun teknoloji hisseleri üzerindeki olumlu etkisi değerlendirilmiştir.",
-            "S&P 500 ve Nasdaq endekslerindeki long/short oranları üzerinden piyasa duyarlılığı analiz edilmiştir.",
-            "Altın ve Bitcoin gibi varlıklarda potansiyel dip seviyelerin oluştuğu ve toparlanma beklentisi dile getirilmiştir.",
-            "Küçük altcoinlerden uzak durulması ve portföy yönetiminde büyük risklerden kaçınılması tavsiye edilmiştir.",
-            "Küresel istikrarsızlıklar, gıda enflasyonu ve yüksek kamu borçlarının yarattığı kaos ortamına dikkat çekilmiştir."
-          ],
-          "bahsedilen_hisseler": [
-            {
-              "kod": "Anthropic",
-              "ne_dedi": "Bugün borsaya girmesiyle 1.5-2 trilyon dolarlık bir değerlemeye ulaşması ve ilk günlerde yükseliş trendi göstermesi bekleniyor."
-            },
-            {
-              "kod": "SPX",
-              "ne_dedi": "Ciddi oranda short pozisyonların azaldığı ancak hala yoğun bir short baskısının bulunduğu belirtiliyor."
-            },
-            {
-              "kod": "NASDAQ",
-              "ne_dedi": "Teknoloji hisselerinde long ağırlığının arttığı ve Anthropic etkisiyle pozitif bir gidişat olduğu söyleniyor."
-            },
-            {
-              "kod": "XAU",
-              "ne_dedi": "3750 dolar seviyelerinde fiyatlanan ons altının potansiyel dip bölgelerde olduğu ifade ediliyor."
-            },
-            {
-              "kod": "BTC",
-              "ne_dedi": "Yükselen kama formasyonunun kırılmasından sonra potansiyel dip bölgesini oluşturduğu ve toparlanma ihtimalinin yüksek olduğu belirtiliyor."
-            },
-            {
-              "kod": "ETH",
-              "ne_dedi": "Zararlarını telafi edebilecek hareketler gösterebilecek ana coinlerden biri olarak zikrediliyor."
-            },
-            {
-              "kod": "XRP",
-              "ne_dedi": "Piyasadaki dalgalanmalara rağmen toparlanma potansiyeli olan varlıklar arasında sayılıyor."
-            }
-          ],
-          "konusmacinin_riskleri": [
-            "Siber güvenliğin yapay zeka kadar hızlı gelişmemesi.",
-            "Küçük altcoinlerdeki zararların telafi edilmesinin çok zor olması.",
-            "Yüksek kaldıraçlı işlemler ve büyük riskler alarak portföy inşa etmenin batışa yol açabileceği.",
-            "Küresel istikrarsızlıklar, gıda enflasyonu ve yüksek kamu borçları."
-          ],
-          "icerik_turu": "piyasa_yorumu",
-          "transkript_kaynagi": "gemini:gemini-3-flash-preview",
-          "islendi_utc": "2026-11-20T15:36:38.224795+00:00"
         }
       ],
       "bekleyenler": [],
@@ -5751,7 +5652,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 2,
-      "son_kontrol_utc": "2026-12-18T15:28:10.366571+00:00"
+      "son_kontrol_utc": "2026-12-19T15:28:36.886362+00:00"
     },
     "@borsaciselim": {
       "ad": "@borsaciselim",
@@ -6047,10 +5948,10 @@
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 14,
+      "aday_sayisi": 9,
       "son7_uzun_video": 8,
       "liste_disi": "her gun video yukluyor (son 7 gunde 8 uzun video)",
-      "son_kontrol_utc": "2026-12-18T15:28:10.366582+00:00"
+      "son_kontrol_utc": "2026-12-19T15:28:36.886378+00:00"
     },
     "@tanselciftci": {
       "ad": "@tanselciftci",
@@ -6463,7 +6364,7 @@
       "aday_sayisi": 15,
       "son7_uzun_video": 6,
       "liste_disi": "her gun video yukluyor (son 7 gunde 6 uzun video)",
-      "son_kontrol_utc": "2026-12-18T15:28:10.366598+00:00"
+      "son_kontrol_utc": "2026-12-19T15:28:36.886401+00:00"
     },
     "@tuncay-tursucu": {
       "ad": "@tuncay-tursucu",
@@ -6479,7 +6380,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-18T15:28:10.366601+00:00"
+      "son_kontrol_utc": "2026-12-19T15:28:36.886404+00:00"
     },
     "@WallStDiaries": {
       "ad": "@WallStDiaries",
@@ -6495,7 +6396,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-18T15:28:10.366603+00:00"
+      "son_kontrol_utc": "2026-12-19T15:28:36.886406+00:00"
     }
   },
   "hata": null,
@@ -6513,31 +6414,15 @@
   ],
   "butce": {
     "toplam_sinir": 20,
-    "islenen": 2,
+    "islenen": 1,
     "bekleyen": 0,
     "kota_bitti": false,
     "kullanilan_modeller": {
-      "gemini-3.8-flash": 2
+      "gemini-3-flash-preview": 1
     },
     "kotasi_dolan_modeller": []
   },
   "kota_gunlugu": [
-    {
-      "toplam_sinir": 20,
-      "islenen": 3,
-      "bekleyen": 1,
-      "kota_bitti": false,
-      "kullanilan_modeller": {
-        "gemini-flash-lite-latest": 1,
-        "gemini-3-flash-preview": 1,
-        "gemini-flash-latest": 1
-      },
-      "kotasi_dolan_modeller": [
-        "gemini-omni-1.2-flash",
-        "gemini-omni-flash-preview"
-      ],
-      "zaman_utc": "2026-11-19T16:10:49.333702+00:00"
-    },
     {
       "toplam_sinir": 20,
       "islenen": 3,
@@ -6902,12 +6787,23 @@
       },
       "kotasi_dolan_modeller": [],
       "zaman_utc": "2026-12-18T15:28:10.366618+00:00"
+    },
+    {
+      "toplam_sinir": 20,
+      "islenen": 1,
+      "bekleyen": 0,
+      "kota_bitti": false,
+      "kullanilan_modeller": {
+        "gemini-3-flash-preview": 1
+      },
+      "kotasi_dolan_modeller": [],
+      "zaman_utc": "2026-12-19T15:28:36.886420+00:00"
     }
   ],
   "surum": "1.2",
-  "uretim_zamani_utc": "2026-12-18T15:28:10.366622+00:00",
+  "uretim_zamani_utc": "2026-12-19T15:28:36.886424+00:00",
   "denemeler": [
-    "Gemini gemini-3.8-flash: 0 karakter, bitis=STOP",
-    "Gemini gemini-3.8-flash: 0 karakter, bitis=STOP"
+    "Gemini gemini-3.8-flash hata: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "Gemini gemini-3-flash-preview: 0 karakter, bitis=STOP"
   ]
 }
