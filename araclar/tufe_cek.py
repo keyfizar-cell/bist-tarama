@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-tufe_cek.py  v1.0  (2026-12-19, Koç v2 — reel getiri; Alpay isteği "ilk alımdan bu yana reel getiri/kayıp")
+tufe_cek.py  v1.1  (2026-12-19; v1.1: tufe_endeks.csv, Koç v2 — reel getiri; Alpay isteği "ilk alımdan bu yana reel getiri/kayıp")
 
 TCMB "Enflasyon Verileri" sayfasındaki TÜFE tablosunu (ay · yıllık % · aylık %) okur ve data/tufe.json'a yazar.
 Kullananlar: araclar/portfoy_hesapla.py --tufe (akşam bülteni 3. bölüm "Reel" sütunu) ve portföy dosyasındaki
 "Reel Getiri" sayfası (araclar/reel_getiri_apps_script.gs). Kamuya açık veri; kişisel veri içermez.
 Ayrıştırma yöntemi borsapy (Apache-2.0, _providers/tcmb.py) ile aynıdır; bağımlılık eklememek için stdlib ile yazıldı.
+v1.1: data/tufe_endeks.csv — E-Tablo formülleri için (IMPORTDATA; Türkçe yerel ayarda ondalık sorunu olmasın diye
+TAMSAYI): yil, ay, endeks_x1e6 (ay BAŞI birikimli endeks, ilk ay = 1.000.000), aylik_x10000 (o ayın aylık %'si ×10000),
+tahmin (1 = açıklanmamış ay, son açıklanan oranla; son aydan sonra 3 ay). Portföy dosyasındaki "Reel Getiri" sayfası kullanır.
 Sayfa okunamazsa mevcut dosyadaki seri KORUNUR, yalnız "hata" alanı yazılır. Her durumda exit(0).
 Kullanım: python araclar/tufe_cek.py [--json data/tufe.json] [--html yerel.html]
 """
@@ -20,7 +23,8 @@ import sys
 import traceback
 import urllib.request
 
-SURUM = "1.0"
+SURUM = "1.1"
+TAHMIN_AY = 3
 URL = "https://www.tcmb.gov.tr/wps/wcm/connect/tr/tcmb+tr/main+menu/istatistikler/enflasyon+verileri"
 EN_AZ_AY = 24          # ayrıştırma bundan az ay verirse sayfa bozuk sayılır
 
@@ -60,6 +64,28 @@ def ayristir(metin):
     return {}
 
 
+def endeks_csv(aylik, tahmin_ay=TAHMIN_AY):
+    """aylik {"YYYY-AA": %} → CSV metni (tamsayı). Endeks ay başı; sonraki ayın başı = bu ay × (1 + aylık)."""
+    if not aylik:
+        return "yil,ay,endeks_x1e6,aylik_x10000,tahmin\n"
+    aylar = sorted(aylik)
+    y, m = map(int, aylar[0].split("-"))
+    son = aylar[-1]
+    satir, e = ["yil,ay,endeks_x1e6,aylik_x10000,tahmin"], 1.0
+    while True:
+        k = "%04d-%02d" % (y, m)
+        tahmin = k > son
+        if tahmin and int(k[:4]) * 12 + int(k[5:]) > int(son[:4]) * 12 + int(son[5:]) + tahmin_ay:
+            break
+        a = aylik.get(k, aylik[son] if tahmin else None)
+        if a is None:
+            raise ValueError("TÜFE serisinde boşluk: %s" % k)
+        satir.append("%d,%d,%d,%d,%d" % (y, m, round(e * 1e6), round(a * 1e4), 1 if tahmin else 0))
+        e *= 1 + a / 100.0
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    return "\n".join(satir) + "\n"
+
+
 def indir(url=URL):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (bist-tarama tufe_cek)", "Accept-Language": "tr-TR,tr;q=0.9"})
     with urllib.request.urlopen(req, timeout=40) as r:
@@ -70,6 +96,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", default="data/tufe.json")
     ap.add_argument("--html", help="yerel HTML (test)")
+    ap.add_argument("--csv", default="data/tufe_endeks.csv")
     a = ap.parse_args()
     eski = {}
     if os.path.exists(a.json):
@@ -97,6 +124,12 @@ def main():
     os.makedirs(os.path.dirname(a.json) or ".", exist_ok=True)
     with open(a.json, "w", encoding="utf-8") as f:
         json.dump(cikti, f, ensure_ascii=False, indent=1, sort_keys=False)
+    try:
+        if cikti["aylik"]:
+            with open(a.csv, "w", encoding="utf-8") as f:
+                f.write(endeks_csv(cikti["aylik"]))
+    except Exception:
+        traceback.print_exc()
     print("TÜFE:", cikti["ilk_ay"], "→", cikti["son_ay"], "|", len(cikti["aylik"]), "ay | hata:", cikti["hata"])
 
 
