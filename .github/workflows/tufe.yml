@@ -1,6 +1,7 @@
 name: TUFE Guncelle
 
 # v1.0 (2026-12-19, Koc v2 reel getiri): araclar/tufe_cek.py -> data/tufe.json (TCMB Enflasyon Verileri).
+# v1.1: + data/tufe_endeks.csv (E-Tablo "Reel Getiri" sayfasi IMPORTDATA ile okur).
 # TUIK TUFE'yi ayin 3'unde 10:00 TR'de aciklar; is her gun 08:23 UTC'de calisir, degisiklik yoksa commit etmez.
 # Kullananlar: portfoy_hesapla.py --tufe (aksam bulteni Reel sutunu) ve portfoy dosyasindaki "Reel Getiri" sayfasi.
 on:
@@ -34,15 +35,17 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet -- data/tufe.json && git ls-files --error-unmatch data/tufe.json >/dev/null 2>&1; then
+          git add -N data/tufe_endeks.csv 2>/dev/null || true
+          if git diff --quiet -- data/tufe.json data/tufe_endeks.csv && git ls-files --error-unmatch data/tufe_endeks.csv >/dev/null 2>&1; then
             echo "Degisiklik yok."; exit 0
           fi
           # Yalniz zaman damgasi degistiyse commit etme
           if git ls-files --error-unmatch data/tufe.json >/dev/null 2>&1 && \
+             git ls-files --error-unmatch data/tufe_endeks.csv >/dev/null 2>&1 && git diff --quiet -- data/tufe_endeks.csv && \
              [ "$(git diff -U0 -- data/tufe.json | grep '^[+-] ' | grep -vc guncelleme_utc)" = "0" ]; then
             git checkout -- data/tufe.json; echo "Yalniz zaman damgasi degisti."; exit 0
           fi
-          git add data/tufe.json
+          git add data/tufe.json data/tufe_endeks.csv
           git commit -m "tufe guncelle [skip ci]" || true
           for i in 1 2 3 4 5; do
             git pull --rebase --autostash origin main || true

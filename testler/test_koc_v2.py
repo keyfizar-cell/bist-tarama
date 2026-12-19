@@ -148,3 +148,14 @@ class TufeCek(unittest.TestCase):
         c = json.load(open(js, encoding="utf-8"))
         self.assertIn("yalnız 2 ay", c["hata"])
         self.assertEqual(c["aylik"], {"2026-01": 4.0})
+
+
+class TufeEndeks(unittest.TestCase):
+    def test_endeks_csv_ve_tahmin(self):
+        c = tufe_cek.endeks_csv({"2026-01": 2.0, "2026-02": 1.0}, tahmin_ay=2).strip().split("\n")
+        self.assertEqual(c[1], "2026,1,1000000,20000,0")
+        self.assertEqual(c[2], "2026,2,1020000,10000,0")
+        self.assertEqual(c[3], "2026,3,1030200,10000,1")          # son oranla tahmin
+        self.assertEqual(len(c), 5)                                 # başlık + 2 gerçek + 2 tahmin
+        with self.assertRaises(ValueError):
+            tufe_cek.endeks_csv({"2026-01": 2.0, "2026-03": 1.0})  # boşluk
