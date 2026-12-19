@@ -1,5 +1,5 @@
 {
- "surum": "1.0",
+ "surum": "1.1",
  "kaynak": "TCMB Enflasyon Verileri (TÜİK TÜFE)",
  "url": "https://www.tcmb.gov.tr/wps/wcm/connect/tr/tcmb+tr/main+menu/istatistikler/enflasyon+verileri",
  "aylik": {
@@ -532,7 +532,7 @@
   "2026-10": 29.77,
   "2026-11": 30.08
  },
- "guncelleme_utc": "2026-12-19T12:45:42+00:00",
+ "guncelleme_utc": "2026-12-19T12:55:06+00:00",
  "hata": null,
  "not": "aylik = bir önceki aya göre %, yillik = 12 aylık %. Anahtar YYYY-AA.",
  "son_ay": "2026-11",
