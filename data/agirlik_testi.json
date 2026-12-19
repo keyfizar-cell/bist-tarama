@@ -1,0 +1,201 @@
+{
+ "tarih": "2026-12-19",
+ "hata": null,
+ "setler": {
+  "mevcut (40/20/20/10/10)": {
+   "buyume": 0.4,
+   "nakit": 0.2,
+   "degerleme": 0.2,
+   "borc": 0.1,
+   "momentum": 0.1
+  },
+  "eşit (20×5)": {
+   "buyume": 0.2,
+   "nakit": 0.2,
+   "degerleme": 0.2,
+   "borc": 0.2,
+   "momentum": 0.2
+  },
+  "değer ağırlıklı": {
+   "buyume": 0.2,
+   "nakit": 0.2,
+   "degerleme": 0.4,
+   "borc": 0.1,
+   "momentum": 0.1
+  },
+  "momentum ağırlıklı": {
+   "buyume": 0.3,
+   "nakit": 0.15,
+   "degerleme": 0.15,
+   "borc": 0.1,
+   "momentum": 0.3
+  },
+  "kalite (nakit+borç)": {
+   "buyume": 0.25,
+   "nakit": 0.3,
+   "degerleme": 0.2,
+   "borc": 0.25,
+   "momentum": 0.0
+  }
+ },
+ "not": "Geriye dönük test; geçmiş getiri geleceği garanti etmez. Ağırlık otomatik değişmez.",
+ "sonuc": {
+  "5": {
+   "ufuk_islem_gunu": 5,
+   "test_gunu": 21,
+   "ortusmeyen_donem": 5,
+   "ilk": "2026-11-12",
+   "son": "2026-12-11",
+   "faktor_ic": {
+    "buyume": {
+     "ort_ic": 0.067,
+     "isabet": 0.67,
+     "t_ortusmeyen": 1.17
+    },
+    "nakit": {
+     "ort_ic": 0.062,
+     "isabet": 0.71,
+     "t_ortusmeyen": 1.0
+    },
+    "degerleme": {
+     "ort_ic": 0.006,
+     "isabet": 0.48,
+     "t_ortusmeyen": 0.06
+    },
+    "borc": {
+     "ort_ic": -0.009,
+     "isabet": 0.48,
+     "t_ortusmeyen": -1.24
+    },
+    "momentum": {
+     "ort_ic": 0.174,
+     "isabet": 0.86,
+     "t_ortusmeyen": 2.77
+    }
+   },
+   "setler": {
+    "mevcut (40/20/20/10/10)": {
+     "ort_ic": 0.071,
+     "sepet_ort_fazla_getiri_puan": 1.167,
+     "sepet_evreni_gecme_orani": 0.57,
+     "farkli_sepet_sayisi": 4,
+     "mevcudu_yenme_orani_ortusmeyen": null,
+     "ic_farki_t_ortusmeyen": null
+    },
+    "eşit (20×5)": {
+     "ort_ic": 0.078,
+     "sepet_ort_fazla_getiri_puan": 1.169,
+     "sepet_evreni_gecme_orani": 0.62,
+     "farkli_sepet_sayisi": 4,
+     "mevcudu_yenme_orani_ortusmeyen": 0.8,
+     "ic_farki_t_ortusmeyen": 2.0
+    },
+    "değer ağırlıklı": {
+     "ort_ic": 0.052,
+     "sepet_ort_fazla_getiri_puan": 0.174,
+     "sepet_evreni_gecme_orani": 0.57,
+     "farkli_sepet_sayisi": 1,
+     "mevcudu_yenme_orani_ortusmeyen": 0.6,
+     "ic_farki_t_ortusmeyen": -1.64
+    },
+    "momentum ağırlıklı": {
+     "ort_ic": 0.11,
+     "sepet_ort_fazla_getiri_puan": 0.953,
+     "sepet_evreni_gecme_orani": 0.52,
+     "farkli_sepet_sayisi": 2,
+     "mevcudu_yenme_orani_ortusmeyen": 0.6,
+     "ic_farki_t_ortusmeyen": 3.71
+    },
+    "kalite (nakit+borç)": {
+     "ort_ic": 0.037,
+     "sepet_ort_fazla_getiri_puan": 1.169,
+     "sepet_evreni_gecme_orani": 0.62,
+     "farkli_sepet_sayisi": 2,
+     "mevcudu_yenme_orani_ortusmeyen": 0.8,
+     "ic_farki_t_ortusmeyen": -2.07
+    }
+   },
+   "karar": "veri yetersiz: 21 test günü var, karar için en az 60 gerekir; mevcut ağırlık kalır",
+   "karar_kurali": "≥60 gün, örtüşmeyen dönemlerin ≥%70'inde mevcudu yenme ve IC farkı t≥2"
+  },
+  "10": {
+   "ufuk_islem_gunu": 10,
+   "test_gunu": 16,
+   "ortusmeyen_donem": 2,
+   "ilk": "2026-11-12",
+   "son": "2026-12-04",
+   "faktor_ic": {
+    "buyume": {
+     "ort_ic": 0.119,
+     "isabet": 0.75,
+     "t_ortusmeyen": null
+    },
+    "nakit": {
+     "ort_ic": 0.064,
+     "isabet": 0.81,
+     "t_ortusmeyen": null
+    },
+    "degerleme": {
+     "ort_ic": -0.002,
+     "isabet": 0.38,
+     "t_ortusmeyen": null
+    },
+    "borc": {
+     "ort_ic": 0.001,
+     "isabet": 0.56,
+     "t_ortusmeyen": null
+    },
+    "momentum": {
+     "ort_ic": 0.242,
+     "isabet": 1.0,
+     "t_ortusmeyen": null
+    }
+   },
+   "setler": {
+    "mevcut (40/20/20/10/10)": {
+     "ort_ic": 0.104,
+     "sepet_ort_fazla_getiri_puan": 2.81,
+     "sepet_evreni_gecme_orani": 0.81,
+     "farkli_sepet_sayisi": 4,
+     "mevcudu_yenme_orani_ortusmeyen": null,
+     "ic_farki_t_ortusmeyen": null
+    },
+    "eşit (20×5)": {
+     "ort_ic": 0.109,
+     "sepet_ort_fazla_getiri_puan": 2.776,
+     "sepet_evreni_gecme_orani": 0.81,
+     "farkli_sepet_sayisi": 4,
+     "mevcudu_yenme_orani_ortusmeyen": 0.0,
+     "ic_farki_t_ortusmeyen": null
+    },
+    "değer ağırlıklı": {
+     "ort_ic": 0.069,
+     "sepet_ort_fazla_getiri_puan": 0.545,
+     "sepet_evreni_gecme_orani": 0.62,
+     "farkli_sepet_sayisi": 1,
+     "mevcudu_yenme_orani_ortusmeyen": 0.5,
+     "ic_farki_t_ortusmeyen": null
+    },
+    "momentum ağırlıklı": {
+     "ort_ic": 0.156,
+     "sepet_ort_fazla_getiri_puan": 3.507,
+     "sepet_evreni_gecme_orani": 0.75,
+     "farkli_sepet_sayisi": 2,
+     "mevcudu_yenme_orani_ortusmeyen": 0.0,
+     "ic_farki_t_ortusmeyen": null
+    },
+    "kalite (nakit+borç)": {
+     "ort_ic": 0.052,
+     "sepet_ort_fazla_getiri_puan": 2.986,
+     "sepet_evreni_gecme_orani": 0.88,
+     "farkli_sepet_sayisi": 2,
+     "mevcudu_yenme_orani_ortusmeyen": 0.5,
+     "ic_farki_t_ortusmeyen": null
+    }
+   },
+   "karar": "veri yetersiz: 16 test günü var, karar için en az 60 gerekir; mevcut ağırlık kalır",
+   "karar_kurali": "≥60 gün, örtüşmeyen dönemlerin ≥%70'inde mevcudu yenme ve IC farkı t≥2"
+  }
+ },
+ "anlik_gun": 32
+}
