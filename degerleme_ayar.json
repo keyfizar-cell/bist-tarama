@@ -14,5 +14,7 @@
   "tek_yontem_ust_sinir": 2.0,
   "geometrik_birlestirme": true,
   "es_grup_alt_pd_dilim": 0.2,
+  "ek_likidite_esik_mn_tl": 50.0,
+  "ek_likidite_kaynak": "v2.2: BIST100 dışından yalnız 30 gün ortalama günlük işlem tutarı bu eşiğin (milyon TL) üstündekiler + izleme listesi değerlenir",
   "senaryo_buyume_yuzde": {"buyume": [2.0, 7.0, 12.0], "savunmaci": [0.0, 3.0, 6.0], "dongusel": [-3.0, 2.0, 6.0], "normal": [0.0, 4.0, 8.0]}
 }

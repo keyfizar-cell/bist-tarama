@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-degerleme.py  v2.0  (2026-12-18)  — BIST100 adil değer (otomatik, manuel dokunuş yok)
+degerleme.py  v2.2  (2026-12-19)  — BIST100 + likit BIST100 dışı adil değer (otomatik, manuel dokunuş yok)
 
 Her akşam ana taramadan sonra GitHub Actions'ta çalışır:
   - TradingView tarama API'sinden (tv_tarayici.py) BIST100 üyeleri + tüm BIST (~620 hisse, eş grup
@@ -52,6 +52,13 @@ v2.1 (Yaşar Erdinç + Türk akademik literatürü, 18.12.2026): (1) "kalite_pua
   (3) öne çıkanlar puanına kalite katkısı (±10); (4) data/kap.json'da bedelli sermaye artırımı bildirimi
   varsa bilgi notu (Küdük & Kandır 2025: duyuru sonrası ortalama anormal getiri negatif; Erdinç: sürekli
   bedelli yapanlardan uzak dur). Değerleme yöntemleri ve ağırlıklar DEĞİŞMEDİ.
+v2.2 (19.12.2026, Alpay'ın seçimi): BIST100'e ek olarak BIST100 dışından (a) son 30 günlük ortalama günlük
+  işlem tutarı (ortalama hacim × kapanış) en az "ek_likidite_esik_mn_tl" (varsayılan 50 milyon TL) olan hisseler ve
+  (b) akşam taramasının izleme listesindeki (data/latest.json → watchlist_durum) BIST100 dışı hisseler değerlenir.
+  Her satıra "evren" yazılır: "BIST100", "BIST100 dışı · likit" veya "BIST100 dışı · izleme listesi"; CSV'de en
+  sona "evren" sütunu eklendi. Ek hisseler tüm piyasa sorgusundan gelir (tutarlar TL, kur ≈ 1), bu yüzden analist
+  hedefi ve ileri F/K kendi kuruyla çevrilir. Sığ hisseler (eşik altı) bilerek dışarıda: güven puanı düşük, ucuz
+  görünmeleri sığ piyasadan olabilir. BIST100 satırlarının hesabı değişmedi.
 v2.1.1: TradingView sorgusuna total_equity_fq ve total_revenue_yoy_growth_ttm eklendi (v2.1 canlı çalışmada
   bu iki alan sorgulanmadığı için kalite puanı 6 değil 4 ölçütle hesaplanıyordu).
 Çıktılar: data/adil_deger.json (bülten) ve data/adil_deger.csv (Google Sheets IMPORTDATA; sayılar ×100
@@ -70,13 +77,14 @@ import sys
 import traceback
 import urllib.request
 
-SURUM = "2.1.1"
+SURUM = "2.2"
 VERI = "data"
 JSON_YOL = os.path.join(VERI, "adil_deger.json")
 CSV_YOL = os.path.join(VERI, "adil_deger.csv")
 AYAR_YOL = "degerleme_ayar.json"
 GECMIS_YOL = os.path.join(VERI, "degerleme_gecmis.json")
 KAP_YOL = os.path.join(VERI, "kap.json")
+LATEST_YOL = os.path.join(VERI, "latest.json")
 KALITE_ESIK = 50  # v2.1: bu puanın altında + ucuz görünüyor → ⚠ kalite süzgeci
 
 ALANLAR = ["name", "description", "close", "sector", "industry", "market_cap_basic", "price_earnings_ttm",
@@ -88,7 +96,9 @@ ALANLAR = ["name", "description", "close", "sector", "industry", "market_cap_bas
            "book_value_per_share_fq", "earnings_per_share_forecast_next_fy", "price_target_average",
            "recommendation_total",
            # v2.1.1: Erdinç/Graham kalite süzgecinin özkaynak ve büyüme ölçütleri
-           "total_equity_fq", "total_revenue_yoy_growth_ttm"]
+           "total_equity_fq", "total_revenue_yoy_growth_ttm",
+           # v2.2: BIST100 dışı likidite süzgeci (30 günlük ortalama hacim, adet)
+           "average_volume_30d_calc"]
 
 SEKTOR_TR = {
     "Communications": "İletişim", "Consumer Durables": "Dayanıklı Tüketim",
@@ -130,7 +140,7 @@ VARSAYILAN_AYAR = {
     "abd_10y_yuzde": 4.5, "abd_10y_kaynak": "varsayılan",
     "olgun_piyasa_primi_yuzde": 4.17, "ulke_primi_carpani": 1.5, "uc_buyume_yuzde": 2.5,
     "dongusel_fcf_kirpma": 0.6, "tek_yontem_ust_sinir": 2.0, "geometrik_birlestirme": True, "es_grup_alt_pd_dilim": 0.2, "borc_maliyeti_ek_yuzde": 2.0,
-    "vergi_orani_yuzde": 25.0,
+    "vergi_orani_yuzde": 25.0, "ek_likidite_esik_mn_tl": 50.0,
     "senaryo_buyume_yuzde": {"buyume": [2.0, 7.0, 12.0], "savunmaci": [0.0, 3.0, 6.0],
                               "dongusel": [-3.0, 2.0, 6.0], "normal": [0.0, 4.0, 8.0]},
 }
@@ -658,7 +668,7 @@ def one_cikanlar(satirlar, n=3):
                     and not any("⚠" in u for u in s.get("uyarilar") or [])], key=lambda s: -puan(s))
     out = []
     for s in (adaylar + yedek)[:n]:
-        out.append({"kod": s["kod"], "ad": s.get("ad"), "sektor": s.get("sektor"), "sinif": s.get("sinif"),
+        out.append({"kod": s["kod"], "evren": s.get("evren"), "ad": s.get("ad"), "sektor": s.get("sektor"), "sinif": s.get("sinif"),
                     "aday": bool(s.get("aday")), "kapanis": s.get("kapanis"), "adil_kotumser": s.get("adil_kotumser"),
                     "adil_baz": s.get("adil_baz"), "adil_iyimser": s.get("adil_iyimser"),
                     "potansiyel_yuzde": s.get("potansiyel_yuzde"), "inceleme_seviyesi": s.get("inceleme_seviyesi"),
@@ -729,14 +739,49 @@ def guven_puani(d, gruplar, uyari_listesi):
     return p
 
 
-def degerle(bist100, tum, ayar, gecmis=None, bedelli=None):
+def izleme_listesi(yol=LATEST_YOL):
+    """v2.2: akşam taramasının izleme listesi kodları (data/latest.json → watchlist_durum); hata olursa boş küme."""
+    try:
+        with open(yol, encoding="utf-8") as f:
+            w = json.load(f).get("watchlist_durum") or {}
+        return {str(k).upper() for k in w}
+    except Exception:
+        return set()
+
+
+def gunluk_islem_tl(r):
+    """30 günlük ortalama hacim (adet) × kapanış (TL) ≈ ortalama günlük işlem tutarı, TL."""
+    v, c = r.get("average_volume_30d_calc"), r.get("close")
+    return v * c if v and c and v > 0 and c > 0 else None
+
+
+def ek_evren(tum, bist100_kodlar, esik_tl, izleme=()):
+    """v2.2: BIST100 dışında değerlenecek hisseler → {kod: evren etiketi}. İzleme listesi likiditeden bağımsız girer."""
+    out = {}
+    for r in tum:
+        k = r.get("kod")
+        if not k or k in bist100_kodlar or not r.get("close"):
+            continue
+        if k in izleme:
+            out[k] = "BIST100 dışı · izleme listesi"
+        elif (gunluk_islem_tl(r) or 0) >= esik_tl:
+            out[k] = "BIST100 dışı · likit"
+    return out
+
+
+def degerle(bist100, tum, ayar, gecmis=None, bedelli=None, ek=None):
     kur = usd_kur(bist100) or usd_kur(tum)
     buy = [x["total_revenue_yoy_growth_ttm"] for x in tum if x.get("total_revenue_yoy_growth_ttm") is not None]
     buyume_ortanca = statistics.median(buy) if len(buy) >= 20 else None
-    tum, bist100 = ileri_fk_ekle(tum, usd_kur(tum)), ileri_fk_ekle(bist100, kur)
+    kur_tum = usd_kur(tum) or 1.0
+    tum, bist100 = ileri_fk_ekle(tum, kur_tum), ileri_fk_ekle(bist100, kur)
     tablo = es_grup_tablosu(tum, ayar.get("es_grup_alt_pd_dilim", 0.0))
+    # v2.2: BIST100 satırları kendi (USD) sorgusundan; ek hisseler tüm piyasa sorgusundan (TL, kur ≈ 1)
+    b_kodlar = {r["kod"] for r in bist100}
+    liste = [(r, kur, "BIST100") for r in bist100] + \
+            [(r, kur_tum, (ek or {})[r["kod"]]) for r in tum if r.get("kod") in (ek or {}) and r["kod"] not in b_kodlar]
     satirlar = []
-    for r in sorted(bist100, key=lambda x: x["kod"]):
+    for r, kur_r, evren in sorted(liste, key=lambda x: x[0]["kod"]):
         kap = r.get("close")
         if not kap:
             continue
@@ -751,7 +796,7 @@ def degerle(bist100, tum, ayar, gecmis=None, bedelli=None):
         gruplar = {a: es_grup(tablo, a, r) for a in ("fk", "pddd", "fd_favok", "roe")}
         nxt = r.get("earnings_release_next_date")
         satirlar.append({
-            "kod": r["kod"], "ad": r.get("description"), "sektor": sektor_etiket(r, d["sinif"]),
+            "kod": r["kod"], "evren": evren, "ad": r.get("description"), "sektor": sektor_etiket(r, d["sinif"]),
             "alt_sektor": r.get("industry"), "sinif": d["sinif"], "kapanis": kap,
             "adil_kotumser": tl(d["kotumser"]), "adil_baz": baz, "adil_iyimser": tl(d["iyimser"]),
             "inceleme_seviyesi": inceleme, "guven_marji_yuzde": round(d["guven_marji"] * 100, 1),
@@ -783,7 +828,7 @@ def degerle(bist100, tum, ayar, gecmis=None, bedelli=None):
                 satirlar[-1]["uyarilar"].append(n_)
         # v2.0 analist çapraz kontrolü (modele girmez): TradingView hedef fiyatı USD → TL
         pta, n_an = r.get("price_target_average"), r.get("recommendation_total")
-        hedef = round(pta * kur, 2) if pta and kur else None
+        hedef = round(pta * kur_r, 2) if pta and kur_r else None
         satirlar[-1].update({"analist_hedef": hedef, "analist_sayisi": int(n_an) if n_an else None,
                              "analist_fark_yuzde": round((hedef / kap - 1) * 100, 1) if hedef else None,
                              "fk_ileri": round(r["fk_ileri"], 2) if r.get("fk_ileri") else None,
@@ -817,6 +862,7 @@ CSV_METIN = ["kod", "ad", "sektor", "alt_sektor", "sinif", "durum", "yontemler",
              "sonraki_temettu"]
 CSV_EK_SAYI = ["guven_puani", "analist_hedef", "analist_fark_yuzde", "analist_sayisi", "fk_ileri",
                "kalite_puani"]  # v2.0/v2.1: EN SONA
+CSV_SON_METIN = ["evren"]  # v2.2: metin sütunu, sayıların da ARKASINDA (eski sütunlar kaymaz)
 
 
 def csv_yaz(satirlar, yol=CSV_YOL):
@@ -824,7 +870,7 @@ def csv_yaz(satirlar, yol=CSV_YOL):
     os.makedirs(os.path.dirname(yol), exist_ok=True)
     with open(yol, "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow(CSV_METIN[:5] + [c + "_x100" for c in CSV_SAYI] + CSV_METIN[5:] + [c + "_x100" for c in CSV_EK_SAYI])
+        w.writerow(CSV_METIN[:5] + [c + "_x100" for c in CSV_SAYI] + CSV_METIN[5:] + [c + "_x100" for c in CSV_EK_SAYI] + CSV_SON_METIN)
         for s in satirlar:
             if s.get("hata"):
                 continue
@@ -832,7 +878,7 @@ def csv_yaz(satirlar, yol=CSV_YOL):
             metin2 = [s.get("durum") or "", s.get("yontemler") or "", s.get("sonraki_bilanco") or "",
                       " | ".join(s.get("uyarilar") or []), s.get("sonraki_temettu") or ""]
             ek = ["" if s.get(c) is None else str(int(round(s[c] * 100))) for c in CSV_EK_SAYI]
-            w.writerow([s.get(c) or "" for c in CSV_METIN[:5]] + sayilar + metin2 + ek)
+            w.writerow([s.get(c) or "" for c in CSV_METIN[:5]] + sayilar + metin2 + ek + [s.get(c) or "" for c in CSV_SON_METIN])
 
 
 def yaz_json(d, yol=JSON_YOL):
@@ -860,8 +906,13 @@ def main():
                 gecmis = json.load(f).get("hisseler") or {}
         except Exception:
             gecmis = {}
-        satirlar = degerle(bist100, tum, ayar, gecmis, bedelli_bildirimleri())
-        cikti.update({"ayar": ayar, "evren": {"bist100": len(bist100), "es_grup_evreni": len(tum)},
+        esik = float(ayar.get("ek_likidite_esik_mn_tl") or 50.0) * 1e6
+        ek = ek_evren(tum, {r["kod"] for r in bist100}, esik, izleme_listesi())
+        satirlar = degerle(bist100, tum, ayar, gecmis, bedelli_bildirimleri(), ek)
+        cikti.update({"ayar": ayar, "evren": {"bist100": len(bist100), "es_grup_evreni": len(tum),
+                                              "bist100_disi": len(ek),
+                                              "bist100_disi_izleme": sorted(k for k, v in ek.items() if "izleme" in v),
+                                              "likidite_esigi_mn_tl": esik / 1e6},
                       "hisseler": satirlar, "adaylar": [x["kod"] for x in satirlar if x.get("aday")],
                       "one_cikanlar": one_cikanlar(satirlar),
                       "degisimler": degisimler(satirlar, eski_hisseler)})

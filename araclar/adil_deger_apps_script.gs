@@ -1,6 +1,6 @@
 /**
  * Adil Değer sayfası — Google Apps Script (Alpay Portföy Takip dosyasına bir kez yapıştırılır)
- * Sürüm 1.8 (2026-12-18) — satırlar script'te sıralanır (⭐/🟢/🟡/⚪/🔴, sonra kod) ve filtre tüm sütunları kapsar (sıralayınca sütun kayması olmaz); ⚠ uyarılı hisse en fazla 🟡 · 1.7: renk kuralları yerel ayara uygun (TR); karşılaştırma sütunları açık mavi; ⭐ satırları açık gri; Kod'a tıklayınca TradingView grafiği; 5 yıllık bantlar + temettü; ⭐ aday; ayırıcı otomatik · kaynak: github.com/keyfizar-cell/bist-tarama → araclar/adil_deger_apps_script.gs
+ * Sürüm 1.9 (2026-12-19) — "Endeks" sütunu: BIST100 / BIST100 dışı · likit / BIST100 dışı · izleme listesi (degerleme.py v2.2); başlık BIST100 + likit BIST100 dışı · 1.8: satırlar script'te sıralanır (⭐/🟢/🟡/⚪/🔴, sonra kod) ve filtre tüm sütunları kapsar (sıralayınca sütun kayması olmaz); ⚠ uyarılı hisse en fazla 🟡 · 1.7: renk kuralları yerel ayara uygun (TR); karşılaştırma sütunları açık mavi; ⭐ satırları açık gri; Kod'a tıklayınca TradingView grafiği; 5 yıllık bantlar + temettü; ⭐ aday; ayırıcı otomatik · kaynak: github.com/keyfizar-cell/bist-tarama → araclar/adil_deger_apps_script.gs
  *
  * KURULUM (tek sefer): Uzantılar → Apps Script → yeni dosya "AdilDeger" → bu metni yapıştır → Kaydet →
  * üstteki işlev listesinden "adilDegerKur" seç → Çalıştır → Google'ın izin ekranında İzin ver.
@@ -11,7 +11,7 @@
  * Canlı fiyat, potansiyel ve durum sayfada formülle (GOOGLEFINANCE) hesaplanır.
  * Model çıktısıdır, yatırım tavsiyesi değildir.
  */
-var AD_SURUM = '1.8';
+var AD_SURUM = '1.9';
 var AD_URL = 'https://raw.githubusercontent.com/keyfizar-cell/bist-tarama/main/data/adil_deger.csv';
 var AD_SAYFA = 'Adil Değer';
 var AD_SILINECEK = 'Risk Tablosu';
@@ -54,6 +54,7 @@ var AD_KOLON = [
   ['F/K 5 yıllık ortanca', 'fk_5y_ortanca_x100', 100, '0.0'],
   ['PD/DD 5 yıllık ortanca', 'pddd_5y_ortanca_x100', 100, '0.00'],
   ['Sonraki Temettü (hak kullanım)', 'sonraki_temettu', 0, null],
+  ['Endeks', 'evren', 0, null],  // v1.9: Kapanış (veri) son sütun kalır; formüllerdeki sütun harfleri kaymaz
   ['Kapanış (veri)', 'kapanis_x100', 100, '#,##0.00']
 ];
 
@@ -102,10 +103,10 @@ function adilDegerGuncelle() {
   sh.clear();
   sh.clearConditionalFormatRules();
   var n = AD_KOLON.length;
-  sh.getRange(1, 1).setValue('📐 ADİL DEĞER — BIST100 (otomatik)').setFontWeight('bold').setFontSize(14);
+  sh.getRange(1, 1).setValue('📐 ADİL DEĞER — BIST100 + likit BIST100 dışı (otomatik)').setFontWeight('bold').setFontSize(14);
   sh.getRange(2, 1).setValue('Son güncelleme: ' + Utilities.formatDate(new Date(), 'Europe/Istanbul', 'dd.MM.yyyy HH:mm') +
     ' · script v' + AD_SURUM + ' · ' + veri.length + ' hisse · Yöntem: göreli çarpanlar (eş grup %25/%50/%75 = kötümser/baz/iyimser) + USD DCF + DDM + bankalarda ROE ayarlı PD/DD + ters DCF. Model çıktısıdır, yatırım tavsiyesi değildir.');
-  sh.getRange(3, 1).setValue('⭐ inceleme adayı = 🟢 + en az 3 yöntem · 🟢 fiyat güven marjlı inceleme seviyesinin altında ve uyarı (⚠️) yok · 🟡 baz adil değerin altında (⚠️ uyarılı hisseler en fazla 🟡) · ⚪ bant içinde · 🔴 iyimser senaryonun üstünde · 🔵 portföyde · Sıralamak için filtre oklarını kullan (tüm sütunlar birlikte sıralanır)');
+  sh.getRange(3, 1).setValue('⭐ inceleme adayı = 🟢 + en az 3 yöntem · 🟢 fiyat güven marjlı inceleme seviyesinin altında ve uyarı (⚠️) yok · 🟡 baz adil değerin altında (⚠️ uyarılı hisseler en fazla 🟡) · ⚪ bant içinde · 🔴 iyimser senaryonun üstünde · 🔵 portföyde · Endeks sütunu: BIST100 dışından yalnız günlük ortalama işlemi 50 milyon TL üstü olanlar ve izleme listesi girer · Sıralamak için filtre oklarını kullan (tüm sütunlar birlikte sıralanır)');
   sh.getRange(4, 1, 1, n).setValues([AD_KOLON.map(function (k) { return k[0]; })])
     .setFontWeight('bold').setBackground('#DCE6F1').setWrap(true).setVerticalAlignment('middle');
   sh.setRowHeight(4, 48);
@@ -149,7 +150,7 @@ function adilDegerGuncelle() {
   AD_KOLON.forEach(function (k, c) {
     if (k[3]) sh.getRange(AD_ILK, c + 1, satirlar.length, 1).setNumberFormat(k[3]);
   });
-  var genislik = [70, 60, 160, 80, 85, 95, 95, 95, 110, 85, 200, 70, 110, 95, 95, 60, 70, 60, 70, 70, 80, 60, 70, 70, 70, 70, 55, 95, 220, 380, 240, 80, 80, 110, 85];
+  var genislik = [70, 60, 160, 80, 85, 95, 95, 95, 110, 85, 200, 70, 110, 95, 95, 60, 70, 60, 70, 70, 80, 60, 70, 70, 70, 70, 55, 95, 220, 380, 240, 80, 80, 110, 150, 85];
   genislik.forEach(function (w, c) { sh.setColumnWidth(c + 1, w); });
   sh.setFrozenRows(4);
   sh.setFrozenColumns(1);
