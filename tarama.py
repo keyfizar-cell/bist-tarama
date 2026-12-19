@@ -666,6 +666,15 @@ def detay_analiz(kodlar):
 
 
 
+def _rejim(kayitlar):
+    """Piyasa genişliği (piyasa_rejimi.py, Koç v2). Hata taramayı bozmaz."""
+    try:
+        import piyasa_rejimi
+        return piyasa_rejimi.hesapla(kayitlar, dt.date.today().isoformat())
+    except Exception as e:  # noqa: BLE001
+        return {"hata": str(e)[:200]}
+
+
 def main():
     not_ekle("TV oturum cerezi: " + ("tanimli" if COOKIES else "tanimsiz"))
     df, etiket, alanlar, api_toplam = veri_cek()
@@ -747,6 +756,7 @@ def main():
         "trend_baslangici": [ozet(k) for k in trend_bas],
         "watchlist_durum": watchlist_durum,
         "endeks": endeks_cek(),
+        "rejim": _rejim(kayitlar),
         "yakin_adaylar": yakin[:10],
         "tum_hisseler": kayitlar,
     }

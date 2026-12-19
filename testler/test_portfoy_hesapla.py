@@ -108,3 +108,51 @@ class PortfoyHesapla(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+@unittest.skipIf(openpyxl is None, "openpyxl yok")
+class KocV2Portfoy(unittest.TestCase):
+    """v1.2: davranış karnesi, son işlemler, reel getiri (kurgusal veri)."""
+    def setUp(self):
+        self.wb = sahte_kitap()
+        self.latest = {"tum_hisseler": [{"kod": "KARMA", "kapanis": 12.0, "gunluk_yuzde": 1.5}]}
+
+    def test_davranis_ayni_gun_ve_turlar(self):
+        s = p.hesapla(self.wb, dt.date(2026, 11, 7), self.latest)
+        d = s["davranis"]
+        self.assertEqual(d["ayni_gun_al_sat"], 1)                 # GUNICI 09.10
+        self.assertEqual(d["kapali_tur"], 3)                      # GUNICI, KARMA, HATALI
+        self.assertEqual(d["kazanan"], 2)
+        self.assertTrue(any("aynı gün" in b for b in d["bulgular"]))
+        self.assertEqual(d["kagit_kazanan"], 1)                   # KARMA 12 > 10
+
+    def test_son_islemler_7_gun(self):
+        s = p.hesapla(self.wb, dt.date(2026, 11, 7), self.latest)
+        self.assertEqual([x["kod"] for x in s["son_islemler"]], ["YENI"])
+
+    def test_birikimli_tufe_kismi_ay_ve_tahmin(self):
+        t, son, th = p.birikimli_tufe({"2026-01": 3.1, "2026-02": 2.0}, dt.date(2026, 1, 16), dt.date(2026, 3, 10))
+        beklenen = 100 * ((1.031 ** (16 / 31)) * 1.02 * (1.02 ** (10 / 31)) - 1)   # Mart: son oranla tahmin
+        self.assertAlmostEqual(t, beklenen, places=6)
+        self.assertEqual((son, th), ("2026-02", 1))
+        t2, _, _ = p.birikimli_tufe({"2026-01": 3.1, "2026-02": 2.0}, dt.date(2026, 1, 16), dt.date(2026, 3, 10), tahmin=False)
+        self.assertAlmostEqual(t2, 100 * ((1.031 ** (16 / 31)) * 1.02 - 1), places=6)
+        self.assertEqual(p.birikimli_tufe({"2026-02": 2.0}, dt.date(2026, 1, 16), dt.date(2026, 3, 10))[0], None)  # eksik geçmiş ay
+
+    def test_reel_lot_bazli(self):
+        tufe = {"2026-%02d" % m: 3.0 for m in range(1, 12)}
+        s = p.hesapla(self.wb, dt.date(2026, 11, 7), self.latest, tufe=tufe, mevduat_yillik=40.0)
+        r = s["reel"]
+        karma = r["kodlar"]["KARMA"]                               # yalnız AÇIK lot (100 @ 10, 01.02), kapalı lot dışarıda
+        self.assertEqual(karma["lot"], 1)
+        self.assertAlmostEqual(karma["guncel_tl"], 1200.0)         # bugünkü kapanış 12 × 100
+        self.assertAlmostEqual(karma["getiri_yuzde"], 20.0)
+        enf = 1000 * 1.03 ** (9 + 7 / 30)                          # Şub–Eki tam, Kas 7/30
+        self.assertAlmostEqual(karma["reel_tl"], round(1200 - enf, 2), places=1)
+        self.assertFalse(karma["tufe_yendi"])                      # nominal kâr, reel kayıp
+        self.assertIn("COIN", r["dislanan"])                       # fiyat yok, N boş
+        kisa = p.hesapla(self.wb, dt.date(2026, 11, 7), self.latest, tufe={"2026-%02d" % m: 3.0 for m in range(3, 12)})
+        self.assertIn("kapsamıyor", kisa["reel"]["dislanan"]["KARMA"])   # 01.02 alımı, seri Mart'tan
+        self.assertEqual(r["dislanan"]["YENI"], "güncel değer yok")  # taramada yok, N boş
+        self.assertEqual(r["ozet"]["pozisyon"], len(r["pozisyonlar"]))
+        self.assertIsNotNone(r["ozet"]["mevduat_yuzde"])

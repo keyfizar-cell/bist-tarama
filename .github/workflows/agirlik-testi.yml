@@ -3,6 +3,8 @@ name: Faktor Agirlik Testi
 # v1.0 (2026-12-19, oneri 2026-H51-2): araclar/agirlik_testi.py -> data/agirlik_testi.json.
 # Git gecmisindeki gunluk faktor_skor.json anliklari + data/<tarih>.json kapanislari ile 5 faktor
 # agirliklarinin geriye donuk testi. Agirligi DEGISTIRMEZ; karar alani bultene/Alpay'a gider. Haftalik + elle.
+# v1.1 (2026-12-19, Koc v2): araclar/koc_karnesi.py -> data/koc_karnesi.json (kocun one cikardigi hisselerin
+# 20/60 is gunu sonraki fazla getirisi). Ayni gecmisle calisir.
 on:
   schedule:
     - cron: "41 5 * * 6"
@@ -31,16 +33,18 @@ jobs:
           python-version: "3.12"
       - name: Geriye donuk test
         run: python araclar/agirlik_testi.py --json data/agirlik_testi.json
+      - name: Koc karnesi
+        run: python araclar/koc_karnesi.py --json data/koc_karnesi.json
       - name: Ciktiyi commit et
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/agirlik_testi.json || true
+          git add data/agirlik_testi.json data/koc_karnesi.json || true
           if git diff --cached --quiet; then
             echo "Degisiklik yok."
             exit 0
           fi
-          git commit -m "faktor agirlik testi guncelle [skip ci]" || true
+          git commit -m "faktor agirlik testi ve koc karnesi guncelle [skip ci]" || true
           for i in 1 2 3 4 5; do
             git pull --rebase --autostash origin main || true
             if git push origin HEAD:main; then echo "Push basarili."; exit 0; fi
