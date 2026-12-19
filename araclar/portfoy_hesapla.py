@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-araclar/portfoy_hesapla.py  v1.1  (2026-12-08; v1.0: 2026-11-07)  — Aşama 2 (portföy)
+araclar/portfoy_hesapla.py  v1.2  (2026-12-19; v1.1: 2026-12-08; v1.0: 2026-11-07)  — Aşama 2 (portföy)
 
 "Alpay - Porfoy Takip" tablosunun xlsx dışa aktarımından portföy hesaplarını yapar.
 GİZLİLİK: Bu repo herkese açıktır. Betik YALNIZ zamanlanmış görevin kendi oturumunda,
@@ -29,13 +29,16 @@ Kurallar:
   v1.1: KOD_ESLEME (dosya kodu → tarama kodu; ALTIN.S1 → ALTIN) ile bugünkü kapanış bulunur;
         DashBoard "Aktif Portföy" toplamları (TL Maliyet / Aktif TL; kripto dahil) toplam.aktif_portfoy'a,
         DB - VEri'de olmayan pozisyonun (ör. AVAX) dosyadaki güncel değeri işlem defterinden (N) okunur.
+  v1.2 (Koç v2, Alpay onayı 19.12.2026): davranis (davranış karnesi — işlem defterinden kazanan/kaybeden elde
+        tutma süresi, gerçekleşen/kâğıt kâr-zarar oranları (Odean PGR/PLR yaklaşığı), aynı gün al-sat, işlem sıklığı),
+        son_islemler (son 7 gün; karar günlüğü için), reel (--tufe verilirse pozisyon bazında TÜFE ve mevduat kıyası).
 """
 import argparse
 import datetime as dt
 import json
 import sys
 
-SURUM = "1.1"
+SURUM = "1.2"
 KOD_ESLEME = {"ALTIN.S1": "ALTIN"}  # dosyadaki kod → tarama (latest.json) kodu
 YENI_POZISYON_GUN = 7
 
@@ -177,7 +180,137 @@ def defterden_ortalama(satirlar, kod):
     return (t / a if a else None), t
 
 
-def hesapla(wb, bugun, latest=None, kodlar_7c=None):
+# ── v1.2: davranış karnesi, son işlemler, reel getiri ──
+def _medyan(xs):
+    xs = sorted(x for x in xs if sayi(x))
+    if not xs:
+        return None
+    m = len(xs) // 2
+    return xs[m] if len(xs) % 2 else (xs[m - 1] + xs[m]) / 2
+
+
+def davranis(satirlar, pozisyonlar, bugun):
+    """İşlem defterinden davranış ölçüleri (saf). Kişisel veri: yalnız /tmp çıktısına yazılır."""
+    kapali_kodlar = sorted({x["kod"] for x in satirlar if x["sonuc"] == "Kapalı"})
+    turlar = []
+    for kod in kapali_kodlar:
+        k = kod_kar(satirlar, kod).get("kapali") or {}
+        kap = [x for x in satirlar if x["kod"] == kod and x["sonuc"] == "Kapalı" and x["tarih"]]
+        alis = [x["tarih"] for x in kap if x["islem"] == "Alış"]
+        satis = [x["tarih"] for x in kap if x["islem"] == "Satış"]
+        if not alis or not satis or not sayi(k.get("kar_yuzde")):
+            continue
+        turlar.append({"kod": kod, "kar_yuzde": k["kar_yuzde"], "gun": (max(satis) - min(alis)).days})
+    kaz = [t for t in turlar if t["kar_yuzde"] > 0]
+    kay = [t for t in turlar if t["kar_yuzde"] <= 0]
+    kagit = [p["bugun"]["maliyete_gore_kz_yuzde"] for p in pozisyonlar
+             if p.get("bugun") and sayi(p["bugun"].get("maliyete_gore_kz_yuzde"))]
+    kagit_kaz, kagit_kay = sum(x > 0 for x in kagit), sum(x <= 0 for x in kagit)
+    pgr = len(kaz) / (len(kaz) + kagit_kaz) if (len(kaz) + kagit_kaz) else None
+    plr = len(kay) / (len(kay) + kagit_kay) if (len(kay) + kagit_kay) else None
+    ayni_gun = set()
+    for x in satirlar:
+        if x["islem"] == "Satış" and x["tarih"] and any(y["kod"] == x["kod"] and y["islem"] == "Alış" and y["tarih"] == x["tarih"] for y in satirlar):
+            ayni_gun.add((x["kod"], x["tarih"]))
+    tarihli = [x for x in satirlar if x["tarih"]]
+    son30 = sum(1 for x in tarihli if 0 <= (bugun - x["tarih"]).days <= 30)
+    son90 = sum(1 for x in tarihli if 0 <= (bugun - x["tarih"]).days <= 90)
+    mk, mky = _medyan([t["gun"] for t in kaz]), _medyan([t["gun"] for t in kay])
+    bulgular = []
+    if mk is not None and mky is not None and mky > 1.5 * max(mk, 1):
+        bulgular.append("Kaybedenler kazananlardan belirgin uzun tutulmuş (medyan %d gün / %d gün) — 'kaybedeni bekletme' eğilimi olabilir." % (mky, mk))
+    if pgr is not None and plr is not None and pgr > plr + 0.15:
+        bulgular.append("Kârı gerçekleştirme oranı zararı gerçekleştirme oranından yüksek (%.0f%% / %.0f%%) — disposition etkisi işareti (yaklaşık ölçü)." % (100 * pgr, 100 * plr))
+    if ayni_gun:
+        bulgular.append("%d kez aynı gün al-sat yapılmış — planlı mı, dürtüsel mi?" % len(ayni_gun))
+    if son90 and son30 > 0.6 * son90:
+        bulgular.append("Son 30 günün işlem sayısı son 90 günün %%%.0f'i — işlem temposu hızlanmış." % (100.0 * son30 / son90))
+    return {"kapali_tur": len(turlar), "kazanan": len(kaz), "kaybeden": len(kay),
+            "isabet_yuzde": yuv(100.0 * len(kaz) / len(turlar), 1) if turlar else None,
+            "ort_kazanc_yuzde": yuv(sum(t["kar_yuzde"] for t in kaz) / len(kaz)) if kaz else None,
+            "ort_kayip_yuzde": yuv(sum(t["kar_yuzde"] for t in kay) / len(kay)) if kay else None,
+            "odul_risk": yuv(abs((sum(t["kar_yuzde"] for t in kaz) / len(kaz)) / (sum(t["kar_yuzde"] for t in kay) / len(kay))))
+            if kaz and kay and sum(t["kar_yuzde"] for t in kay) else None,
+            "medyan_gun_kazanan": mk, "medyan_gun_kaybeden": mky,
+            "pgr_yuzde": yuv(100 * pgr, 1) if pgr is not None else None, "plr_yuzde": yuv(100 * plr, 1) if plr is not None else None,
+            "kagit_kazanan": kagit_kaz, "kagit_kaybeden": kagit_kay,
+            "ayni_gun_al_sat": len(ayni_gun), "islem_son30": son30, "islem_son90": son90,
+            "en_iyi": sorted(turlar, key=lambda t: -t["kar_yuzde"])[:3], "en_kotu": sorted(turlar, key=lambda t: t["kar_yuzde"])[:3],
+            "bulgular": bulgular,
+            "not": "Yaklaşık ölçüler: kapalı tur = kodun kapalı lotlarının toplamı; PGR/PLR bugünkü açık pozisyonlarla kıyaslanır."}
+
+
+def son_islemler(satirlar, bugun, gun=7):
+    return [{"tarih": x["tarih"].isoformat(), "islem": x["islem"], "kod": x["kod"], "adet": x["adet"], "birim": yuv(x["birim"], 6)}
+            for x in satirlar if x["tarih"] and 0 <= (bugun - x["tarih"]).days <= gun]
+
+
+def _ay_ekle(y, m, k=1):
+    m += k
+    return y + (m - 1) // 12, (m - 1) % 12 + 1
+
+
+def birikimli_tufe(tufe, bas, bitis):
+    """tufe: {"YYYY-AA": aylık %}. bas tarihinin ayı kalan gün oranıyla, sonraki aylar tam; veri olan son aya kadar."""
+    if not tufe:
+        return None, None
+    son_ay = max(tufe)
+    y, m = bas.year, bas.month
+    carpan, kullanilan = 1.0, None
+    import calendar
+    ilk = True
+    while "%04d-%02d" % (y, m) <= min(son_ay, "%04d-%02d" % (bitis.year, bitis.month)):
+        a = tufe.get("%04d-%02d" % (y, m))
+        if a is None:
+            return None, None
+        oran = 1.0
+        if ilk:
+            gunler = calendar.monthrange(y, m)[1]
+            oran = (gunler - bas.day + 1) / gunler
+            ilk = False
+        carpan *= (1 + a / 100.0) ** oran
+        kullanilan = "%04d-%02d" % (y, m)
+        y, m = _ay_ekle(y, m)
+    return 100.0 * (carpan - 1), kullanilan
+
+
+def reel(pozisyonlar, tufe, bugun, mevduat_yillik=None):
+    """Pozisyon bazında maliyete göre getiri vs aynı dönemin TÜFE'si (ve verilirse brüt mevduat)."""
+    satir, tm, tg, tt, tmv = [], 0.0, 0.0, 0.0, 0.0
+    for p in pozisyonlar:
+        ilk = dt.date.fromisoformat(p["ilk_alim"]) if p.get("ilk_alim") else None
+        g = (p.get("bugun") or {}).get("maliyete_gore_kz_yuzde")
+        if g is None and sayi(p.get("guncel_tl_dosya")) and sayi(p.get("maliyet_tl")) and p["maliyet_tl"]:
+            g = 100.0 * (p["guncel_tl_dosya"] / p["maliyet_tl"] - 1)
+        if not ilk or not sayi(g):
+            continue
+        t, son_ay = birikimli_tufe(tufe, ilk, bugun)
+        if t is None:
+            continue
+        gun = (bugun - ilk).days
+        mv = 100.0 * ((1 + mevduat_yillik / 100.0) ** (gun / 365.0) - 1) if sayi(mevduat_yillik) else None
+        r = 100.0 * ((1 + g / 100.0) / (1 + t / 100.0) - 1)
+        satir.append({"kod": p["kod"], "gun": gun, "getiri_yuzde": yuv(g), "tufe_yuzde": yuv(t), "reel_yuzde": yuv(r),
+                      "mevduat_yuzde": yuv(mv), "tufe_yendi": r > 0, "mevduat_yendi": (g > mv) if mv is not None else None,
+                      "tufe_son_ay": son_ay})
+        m = p.get("maliyet_tl")
+        if sayi(m) and m > 0:
+            tm += m
+            tg += m * g
+            tt += m * t
+            tmv += m * (mv or 0)
+    ozet = None
+    if tm:
+        g, t = tg / tm, tt / tm
+        ozet = {"getiri_yuzde": yuv(g), "tufe_yuzde": yuv(t), "reel_yuzde": yuv(100.0 * ((1 + g / 100) / (1 + t / 100) - 1)),
+                "mevduat_yuzde": yuv(tmv / tm) if sayi(mevduat_yillik) else None,
+                "tufe_yenen": sum(s["tufe_yendi"] for s in satir), "pozisyon": len(satir)}
+    return {"ozet": ozet, "pozisyonlar": sorted(satir, key=lambda s: s["reel_yuzde"]),
+            "not": "Maliyet ağırlıklı; her pozisyon kendi ilk alım tarihinden. TÜFE aylık (TCMB/TÜİK), alım ayı gün oranıyla. "
+                   "Mevduat brüt ve sabit oran varsayımıyla yaklaşıktır. Ek alımların tarihleri ayrıca ele alınmaz (ilk alım esas)."}
+
+
+def hesapla(wb, bugun, latest=None, kodlar_7c=None, tufe=None, mevduat_yillik=None):
     acik = acik_pozisyonlar(wb, bugun)
     db = db_veri(wb)
     satirlar = defter(wb)
@@ -218,6 +351,13 @@ def hesapla(wb, bugun, latest=None, kodlar_7c=None):
         "sahipler": sorted({x["sahip"] for x in satirlar if x["sahip"]}),
         "uyarilar": uyarilar,
     }
+    try:
+        sonuc["davranis"] = davranis(satirlar, pozisyonlar, bugun)
+        sonuc["son_islemler"] = son_islemler(satirlar, bugun)
+        if tufe:
+            sonuc["reel"] = reel(pozisyonlar, tufe, bugun, mevduat_yillik)
+    except Exception as e:  # noqa: BLE001 — ek ölçüler ana hesabı bozmaz
+        uyarilar.append("davranış/reel hesabı: %s" % str(e)[:120])
     if kodlar_7c:
         sonuc["kar_7c"] = {k: kod_kar(satirlar, k) for k in kodlar_7c}
         hatali = [k for k, v in sonuc["kar_7c"].items() if v.get("kapali") and not v["kapali"]["mantik_denetimi_gecti"]]
@@ -233,6 +373,8 @@ def main(argv=None):
     ap.add_argument("--bulten-girdi", help="data/bulten_girdi.json (7c kodları buradan)")
     ap.add_argument("--kodlar", help="virgülle ayrılmış ek kodlar (7c için)")
     ap.add_argument("--bugun", help="YYYY-AA-GG (varsayılan: bugün)")
+    ap.add_argument("--tufe", help='aylık TÜFE json {"YYYY-AA": aylık %} (reel getiri karnesi için)')
+    ap.add_argument("--mevduat-yillik", type=float, help="brüt yıllık mevduat faizi %% (isteğe bağlı)")
     ap.add_argument("--cikti", required=True, help="yerel çıktı yolu (ör. /tmp/portfoy_hesap.json)")
     a = ap.parse_args(argv)
     if a.cikti.startswith("data/") or "/data/" in a.cikti:
@@ -247,7 +389,8 @@ def main(argv=None):
         kodlar += [s["kod"] for s in (bg.get("sinyal_gecmisi") or {}).get("satirlar", [])]
     if a.kodlar:
         kodlar += [k.strip() for k in a.kodlar.split(",") if k.strip()]
-    sonuc = hesapla(wb, bugun, latest, sorted(set(kodlar)) or None)
+    tufe = json.load(open(a.tufe, encoding="utf-8")) if a.tufe else None
+    sonuc = hesapla(wb, bugun, latest, sorted(set(kodlar)) or None, tufe, a.mevduat_yillik)
     with open(a.cikti, "w", encoding="utf-8") as f:
         json.dump(sonuc, f, ensure_ascii=False, indent=1, default=str)
     print("YAZILDI:", a.cikti, "| açık pozisyon:", sonuc["acik_pozisyon_sayisi"], sonuc["tur_sayilari"],

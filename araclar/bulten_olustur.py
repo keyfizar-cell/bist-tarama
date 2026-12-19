@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-araclar/bulten_olustur.py  v1.0  (2026-12-08) — akşam bülteninin KURALLI tablolarını hazır HTML olarak üretir.
+araclar/bulten_olustur.py  v1.1  (2026-12-19; v1.0: 2026-12-08) — akşam bülteninin KURALLI tablolarını hazır HTML olarak üretir.
 
 Amaç (Alpay isteği 08.12.2026, kredi tasarrufu): tabloları her akşam elle kurmak yerine bu betik üretir;
 model yalnız yorum gerektiren bölümleri (2 Öne Çıkanlar, 5 Kripto notları, 7d–7f videolar, Pusula, Koç, 10)
@@ -17,13 +17,17 @@ Kullanım (görevde):
 Çıktı: bölüm işaretli HTML parçaları (<!--BOLUM:3--> … <!--/BOLUM:3-->), sonda boyut özeti stdout'ta.
 Bölümler: 3 (özet tablo + toplam satırı), 4 (teknik plan), 7abc (Emir Bozkurt 7a/7b/7c), 7g (adil değer),
 K4 (öne çıkan 3 hisse; koç cümlesi için <!--KOC:KOD--> yer tutucusu), K5 (faktör/sepet; --tam-k5 ile tam gösterim).
+v1.1 (Koç v2, Alpay onayı 19.12.2026): KP (koç paneli: günün ipucu yer tutucusu <!--IPUCU-->, piyasa rejimi,
+portföy sağlık puanı, koçun kendi karnesi — her gün), KM (haftalık karar masası, --karar-masasi; plan yer tutucusu
+<!--PLAN:KOD-->), KK (karar kartı mekanik puanları, --karar-karti KOD[,KOD]), AY (aylık karne: reel getiri, davranış,
+döngü termometresi; --aylik). Puan kuralları kodda sabittir; model yalnız yorum ve yer tutucuları yazar.
 """
 import argparse
 import html
 import json
 import sys
 
-SURUM = "1.0"
+SURUM = "1.1"
 TV = "https://tr.tradingview.com/chart/R7WkWdv4/?symbol="
 TH = 'bgcolor="#d9e2ec" style="color:#0f2b46;border:1px solid #b9c6d4;text-align:left"'
 TD = 'style="border:1px solid #e2e8f0"'
@@ -336,6 +340,308 @@ def bolumK5(fs, ms, pf, tam):
     return "".join(o)
 
 
+# ── v1.1 Koç v2 ──
+def _dogru(x, x0, y0, x1, y1):
+    """x0→y0, x1→y1 doğrusal; uçlarda kırpılır."""
+    if not sayi(x):
+        return None
+    if x1 == x0:
+        return y0
+    t = max(0.0, min(1.0, (x - x0) / (x1 - x0)))
+    return y0 + t * (y1 - y0)
+
+
+def _agirliklar(pf):
+    """{kod: (pozisyon, ağırlık 0-1)} — dosyadaki güncel TL (yoksa maliyet) ile."""
+    deg = {}
+    for p in pf.get("pozisyonlar", []):
+        v = p.get("guncel_tl_dosya") if sayi(p.get("guncel_tl_dosya")) else p.get("maliyet_tl")
+        if sayi(v) and v > 0:
+            deg[p["kod"]] = (p, v)
+    top = sum(v for _, v in deg.values())
+    return {k: (p, v / top) for k, (p, v) in deg.items()} if top else {}
+
+
+def _kz(p):
+    b = p.get("bugun") or {}
+    if sayi(b.get("maliyete_gore_kz_yuzde")):
+        return b["maliyete_gore_kz_yuzde"]
+    if sayi(p.get("guncel_tl_dosya")) and sayi(p.get("maliyet_tl")) and p["maliyet_tl"]:
+        return 100.0 * (p["guncel_tl_dosya"] / p["maliyet_tl"] - 1)
+    return None
+
+
+def saglik_puani(pf, th, ad=None):
+    """Portföy sağlık puanı 0–100 (kural sabit; veri olmayan bileşen ölçeğe katılmaz)."""
+    w = _agirliklar(pf)
+    if not w:
+        return None
+    adh = {h["kod"]: h for h in (ad or {}).get("hisseler", [])}
+    b, bulgu = {}, []
+    enb_kod, (enb_p, enb) = max(w.items(), key=lambda kv: kv[1][1])
+    b["tek_pozisyon"] = (_dogru(100 * enb, 15, 15, 35, 0), 15, "en büyük %s %%%s" % (enb_kod, n(100 * enb, 1)))
+    if enb > 0.15:
+        bulgu.append("%s portföyün %%%s'i — tek pozisyon sınırı (%%15) aşılmış." % (enb_kod, n(100 * enb, 1)))
+    neff = 1.0 / sum(a * a for _, a in w.values())
+    b["cesitlilik"] = (_dogru(neff, 3, 0, 10, 10), 10, "etkin pozisyon sayısı %s" % n(neff, 1))
+    sek = {}
+    for k, (p, a) in w.items():
+        if p.get("tur") == "Fon":
+            continue
+        s_ = "Kripto" if p.get("tur") == "Kripto" else (p.get("sektor") or (adh.get(p.get("tarama_kodu", k)) or {}).get("sektor") or k)
+        sek[s_] = sek.get(s_, 0) + a
+    if sek:
+        ms, ma = max(sek.items(), key=lambda kv: kv[1])
+        b["sektor"] = (_dogru(100 * ma, 30, 15, 60, 0), 15, "en yoğun tema %s %%%s" % (ms, n(100 * ma, 1)))
+        if ma > 0.30:
+            bulgu.append("%s teması %%%s — tema yoğunluğu yüksek." % (ms, n(100 * ma, 1)))
+    tr_t, tr_a = 0.0, 0.0
+    for k, (p, a) in w.items():
+        h = th.get(p.get("tarama_kodu", k))
+        if p.get("tur") != "Hisse" or not h or not sayi(h.get("kapanis")):
+            continue
+        if sayi(h.get("sma200")) and h["kapanis"] > h["sma200"]:
+            tr_t += a
+        elif sayi(h.get("ema50")) and h["kapanis"] > h["ema50"]:
+            tr_t += 0.5 * a
+        tr_a += a
+    if tr_a:
+        b["trend"] = (20 * tr_t / tr_a, 20, "hisselerin %%%s'i trend üstünde (200G=tam, yalnız 50G=yarım)" % n(100 * tr_t / tr_a, 0))
+    zr = [(k, a, _kz(p)) for k, (p, a) in w.items() if sayi(_kz(p))]
+    if zr:
+        derin = [(k, a, z) for k, a, z in zr if z <= -20]
+        pay = sum(a for _, a, _ in derin) / sum(a for _, a, _ in zr)
+        b["zarar_disiplini"] = (max(0.0, 20 * (1 - 2 * pay)), 20, "maliyetten −%%20'den derin: %s" % (", ".join(k for k, _, _ in derin) or "yok"))
+        if derin:
+            bulgu.append("Maliyetten %%20'den fazla zararda: %s — vazgeçme ölçütün neydi?" % ", ".join("%s (%s)" % (k, pct(z, 0)) for k, _, z in derin))
+    hs = [(k, a) for k, (p, a) in w.items() if p.get("tur") == "Hisse" and p.get("tarama_kodu", k) in adh]
+    if hs:
+        kir = [k for k, _ in hs if str(adh[w[k][0].get("tarama_kodu", k)].get("durum") or "").startswith("🔴")]
+        pay = sum(a for k, a in hs if k in kir) / sum(a for _, a in hs)
+        b["degerleme"] = (max(0.0, 10 * (1 - 2 * pay)), 10, "🔴 (iyimser üstü): %s" % (", ".join(kir) or "yok"))
+    kr = sum(a for _, (p, a) in w.items() if p.get("tur") == "Kripto")
+    b["spekulatif"] = (_dogru(100 * kr, 10, 10, 30, 0), 10, "kripto payı %%%s" % n(100 * kr, 1))
+    kul = {k: v for k, v in b.items() if v[0] is not None}
+    puan = round(100.0 * sum(v[0] for v in kul.values()) / sum(v[1] for v in kul.values()))
+    et = "🟢" if puan >= 75 else ("🟡" if puan >= 55 else "🔴")
+    return {"puan": puan, "etiket": et, "bilesen": {k: {"puan": round(v[0], 1), "en_cok": v[1], "aciklama": v[2]} for k, v in kul.items()},
+            "bulgular": bulgu}
+
+
+SAGLIK_AD = {"tek_pozisyon": "Tek pozisyon", "cesitlilik": "Çeşitlilik", "sektor": "Tema yoğunluğu", "trend": "Trend sağlığı",
+             "zarar_disiplini": "Zarar disiplini", "degerleme": "Değerleme", "spekulatif": "Spekülatif pay"}
+
+
+def bolumKP(rejim, saglik, kk, tam=False):
+    o = ['<div style="border:2px solid #0f2b46;padding:8px 10px;margin:8px 0"><b>🎯 Günün ipucu:</b> <!--IPUCU--></div>']
+    if rejim and not rejim.get("hata"):
+        d5 = rejim.get("ema50_degisim_5g")
+        o.append(f'<p style="margin:6px 0"><b>Piyasa rejimi:</b> {rejim.get("etiket")} · hisselerin %{n(rejim.get("ema50_ustu_yuzde"), 0)}\'i 50G, '
+                 f'%{n(rejim.get("sma200_ustu_yuzde"), 0)}\'i 200G ortalamanın üstünde'
+                 + (f' (5 günde {"+" if d5 > 0 else ""}{n(d5, 1)} puan, {rejim.get("egilim")})' if sayi(d5) else "")
+                 + f' · 52H zirveye yakın {rejim.get("zirveye_yakin")}, dibe yakın {rejim.get("dibe_yakin")}<br>'
+                 f'<span style="font-size:12px;color:#555">{html.escape(rejim.get("aciklama") or "")}</span></p>')
+    if saglik:
+        zayif = sorted(saglik["bilesen"].items(), key=lambda kv: kv[1]["puan"] / kv[1]["en_cok"])[:2]
+        o.append(f'<p style="margin:6px 0"><b>Portföy sağlığı:</b> {saglik["etiket"]} <b>{saglik["puan"]}/100</b> · en zayıf: '
+                 + "; ".join(f'{SAGLIK_AD.get(k, k)} {n(v["puan"], 0)}/{v["en_cok"]} ({html.escape(v["aciklama"])})' for k, v in zayif) + "</p>")
+        if tam:
+            o.append(tablo(["Bileşen", "Puan", "Ölçü"], [[SAGLIK_AD.get(k, k), f'{n(v["puan"], 1)} / {v["en_cok"]}', html.escape(v["aciklama"])]
+                                                        for k, v in saglik["bilesen"].items()],
+                           "Kural sabit (bulten_olustur.py v1.1): %15 tek pozisyon, %30 tema, −%20 zarar, 🔴 adil değer, %10 kripto eşikleri. Eğitim amaçlıdır."))
+            if saglik["bulgular"]:
+                o.append("<ul>" + "".join(f"<li>{x}</li>" for x in saglik["bulgular"]) + "</ul>")
+    if kk and not kk.get("hata"):
+        p = []
+        for alan, ad_ in (("one_cikanlar", "öne çıkan 3"), ("adaylar", "⭐ adaylar")):
+            z = (kk.get(alan) or {}).get("20") or {}
+            if z.get("gozlem"):
+                p.append(f'{ad_}: {z["gozlem"]} gözlemde isabet %{n(z["isabet_yuzde"], 0)}, evrene göre ort. {"+" if z["ort_fazla_puan"] > 0 else ""}{n(z["ort_fazla_puan"], 1)} puan')
+        if p:
+            o.append(f'<p style="margin:6px 0"><b>Koçun karnesi (20 iş günü):</b> ' + " · ".join(p)
+                     + f' <span style="font-size:11px;color:#666">({kk.get("tarih")})</span></p>')
+    return "".join(o)
+
+
+def bolumKM(pf, th, ad, bugun=None):
+    import datetime as _dt
+    bugun = _dt.date.fromisoformat(bugun) if bugun else _dt.date.today()
+    adh = {h["kod"]: h for h in (ad or {}).get("hisseler", [])}
+    satir = []
+    for p in pf.get("pozisyonlar", []):
+        if p.get("tur") != "Hisse":
+            continue
+        k = p.get("tarama_kodu", p["kod"])
+        h, a, t = th.get(k) or {}, adh.get(k) or {}, []
+        c = h.get("kapanis")
+        if sayi(c) and sayi(h.get("h52_zirve")) and h["h52_zirve"] and c >= 0.97 * h["h52_zirve"]:
+            t.append("52H zirveye yakın")
+        if sayi(c) and sayi(h.get("h52_dip")) and h["h52_dip"] and c <= 1.05 * h["h52_dip"]:
+            t.append("52H dibe yakın")
+        if sayi(c) and sayi(h.get("sma200")) and c < h["sma200"]:
+            t.append("200G altında")
+        if sayi(h.get("rsi")) and h["rsi"] >= 70:
+            t.append(f"RSI {n(h['rsi'], 0)} (aşırı alım)")
+        if sayi(h.get("rsi")) and h["rsi"] <= 30:
+            t.append(f"RSI {n(h['rsi'], 0)} (aşırı satım)")
+        z = _kz(p)
+        if sayi(z) and z <= -15:
+            t.append(f"maliyetten {pct(z, 0)}")
+        if sayi(z) and z >= 30:
+            t.append(f"kârda {pct(z, 0)}")
+        if str(a.get("durum") or "").startswith("🔴"):
+            t.append("adil değer 🔴")
+        olay = []
+        for alan, ad_ in (("sonraki_bilanco", "bilanço"), ("sonraki_temettu", "temettü")):
+            v = a.get(alan)
+            try:
+                g = (_dt.date.fromisoformat(str(v)[:10]) - bugun).days
+            except ValueError:
+                continue
+            if 0 <= g <= 21:
+                olay.append(f"{ad_} {tr_tarih(str(v))}")
+        if t or olay:
+            satir.append([tv(k), "<br>".join(t) or "—", ", ".join(olay) or "—", f"<!--PLAN:{k}-->"])
+    if not satir:
+        return '<p style="margin:6px 0">Karar masası: önümüzdeki hafta için tetik ya da yaklaşan olay yok.</p>'
+    return tablo(["Kod", "Tetik", "Yaklaşan olay (21 gün)", "Eğer–ise planı"], satir,
+                 "Tetikler kuraldan gelir (52H ±%3/%5, 200G, RSI 70/30, maliyete göre −%15/+%30, adil değer 🔴). "
+                 "Plan sütunu koçun önceden düşünme önerisidir; emir değildir.")
+
+
+KART_AG = {"temel": .25, "degerleme": .25, "teknik": .20, "uyum": .15, "zamanlama": .15}
+KART_AD = {"temel": "Temel", "degerleme": "Değerleme", "teknik": "Teknik/trend", "uyum": "Portföye uyum", "zamanlama": "Zamanlama/rejim"}
+
+
+def karar_karti(kod, th, ad, fs, pf, rejim):
+    """Mekanik alt puanlar 0–100 (veri yoksa None) ve ağırlıklı toplam."""
+    h = th.get(kod) or {}
+    a = {x["kod"]: x for x in (ad or {}).get("hisseler", [])}.get(kod) or {}
+    f = ((fs or {}).get("tum") or {}).get(kod) or {}
+    p, gerekce = {}, {}
+    if f:
+        p["temel"] = 0.5 * f.get("buyume", 0) + 0.3 * f.get("nakit", 0) + 0.2 * f.get("borc", 0)
+        gerekce["temel"] = f'5 faktör: büyüme {n(f.get("buyume"), 0)}, nakit {n(f.get("nakit"), 0)}, borç {n(f.get("borc"), 0)} (sıra {f.get("sira")})'
+    dv = []
+    if sayi(f.get("degerleme")):
+        dv.append(f["degerleme"])
+    if sayi(a.get("potansiyel_yuzde")):
+        dv.append(_dogru(a["potansiyel_yuzde"], -30, 0, 50, 100))
+    if dv:
+        p["degerleme"] = sum(dv) / len(dv)
+        gerekce["degerleme"] = (f'adil değer potansiyeli {pct(a.get("potansiyel_yuzde"), 0)} · {html.escape(str(a.get("durum") or "model kapsamı dışında"))}'
+                                + (f' · faktör değerleme {n(f.get("degerleme"), 0)}' if f else ""))
+    c = h.get("kapanis")
+    if sayi(c):
+        tk, g = 0, []
+        if sayi(h.get("sma200")):
+            tk += 30 if c > h["sma200"] else 0
+            g.append("200G " + ("üstü" if c > h["sma200"] else "altı"))
+        if sayi(h.get("ema50")):
+            tk += 25 if c > h["ema50"] else 0
+            g.append("50G " + ("üstü" if c > h["ema50"] else "altı"))
+        tk += 15 if h.get("sma50_sma200_ustu") else 0
+        r = h.get("rsi")
+        if sayi(r):
+            tk += 15 if 40 <= r <= 65 else (5 if r < 30 else (0 if r > 75 else 8))
+            g.append(f"RSI {n(r, 0)}")
+        tk += 15 if h.get("macd_yukseliyor") else 0
+        p["teknik"], gerekce["teknik"] = tk, ", ".join(g)
+    w = _agirliklar(pf or {})
+    mevcut = sum(x for kk_, (pp, x) in w.items() if pp.get("tarama_kodu", kk_) == kod)
+    sek = a.get("sektor")
+    sek_pay = sum(x for kk_, (pp, x) in w.items() if sek and (pp.get("sektor") == sek or
+                  ({y["kod"]: y for y in (ad or {}).get("hisseler", [])}.get(pp.get("tarama_kodu", kk_)) or {}).get("sektor") == sek))
+    p["uyum"] = max(0.0, 100 - (40 if mevcut >= 0.10 else 0) - (30 if sek_pay >= 0.30 else (15 if sek_pay >= 0.20 else 0)))
+    gerekce["uyum"] = f'portföyde %{n(100 * mevcut, 1)}; aynı sektör ({html.escape(str(sek or "?"))}) %{n(100 * sek_pay, 1)}'
+    if rejim and not rejim.get("hata"):
+        z = {"🟢": 80, "🟡": 60, "🔴": 40}.get(str(rejim.get("etiket"))[:1], 50)
+        g = [str(rejim.get("etiket"))]
+        if sayi(h.get("rsi")) and h["rsi"] > 70:
+            z -= 20
+            g.append("RSI>70: kovalama riski")
+        if sayi(h.get("gunluk_yuzde")) and h["gunluk_yuzde"] > 5:
+            z -= 10
+            g.append("bugün +%5 üstü")
+        p["zamanlama"], gerekce["zamanlama"] = max(0, z), ", ".join(g)
+    kul = {k: v for k, v in p.items() if v is not None}
+    top = round(sum(v * KART_AG[k] for k, v in kul.items()) / sum(KART_AG[k] for k in kul)) if kul else None
+    return {"kod": kod, "alt": {k: round(v) for k, v in kul.items()}, "gerekce": gerekce, "mekanik": top,
+            "olay": {"bilanco": a.get("sonraki_bilanco"), "temettu": a.get("sonraki_temettu")}}
+
+
+def bolumKK(kodlar, th, ad, fs, pf, rejim):
+    o = []
+    for kod in kodlar:
+        k = karar_karti(kod, th, ad, fs, pf, rejim)
+        o.append(f'<div style="border:1px solid #b9c6d4;padding:6px 8px;margin:8px 0"><b>🗂️ Karar kartı: {tv(kod)}</b> · mekanik puan '
+                 f'<b>{k["mekanik"] if k["mekanik"] is not None else "veri yok"}/100</b> · süreç puanı <!--SUREC:{kod}-->/100 · '
+                 f'<b>toplam <!--TOPLAM:{kod}-->/100</b>')
+        o.append(tablo(["Boyut", "Puan", "Dayanak"], [[KART_AD[x], str(k["alt"].get(x, "veri yok")), k["gerekce"].get(x, "veri yok")] for x in KART_AG]))
+        o.append(f"<!--KART:{kod}--></div>")
+    return "".join(o)
+
+
+def termometre(latest, ad):
+    """Döngü termometresi — kodla ölçülebilen 4 gösterge (1 = soğuk/korku/ucuz, 10 = sıcak/coşku/pahalı)."""
+    r = (latest or {}).get("rejim") or {}
+    g = {}
+    if sayi(r.get("ema50_ustu_yuzde")):
+        g["genislik"] = (_dogru(r["ema50_ustu_yuzde"], 0, 1, 80, 10), f'50G üstü %{n(r["ema50_ustu_yuzde"], 0)}')
+    if sayi(r.get("rsi70_ustu_yuzde")) and sayi(r.get("rsi30_alti_yuzde")):
+        f_ = r["rsi70_ustu_yuzde"] - r["rsi30_alti_yuzde"]
+        g["rsi"] = (_dogru(f_, -20, 1, 20, 10), f'RSI>70 %{n(r["rsi70_ustu_yuzde"], 1)} − RSI<30 %{n(r["rsi30_alti_yuzde"], 1)}')
+    if sayi(r.get("zirveye_yakin")) and sayi(r.get("dibe_yakin")) and (r["zirveye_yakin"] + r["dibe_yakin"]):
+        o_ = r["zirveye_yakin"] / (r["zirveye_yakin"] + r["dibe_yakin"])
+        g["zirve_dip"] = (_dogru(o_, 0, 1, 1, 10), f'zirveye yakın {r["zirveye_yakin"]} / dibe yakın {r["dibe_yakin"]}')
+    oran = sorted(h["fk"] / h["fk_5y_ortanca"] for h in (ad or {}).get("hisseler", [])
+                  if sayi(h.get("fk")) and sayi(h.get("fk_5y_ortanca")) and h["fk"] > 0 and h["fk_5y_ortanca"] > 0)
+    if len(oran) >= 10:
+        m = oran[len(oran) // 2]
+        g["degerleme"] = (_dogru(m, 0.6, 1, 1.4, 10), f'BIST100 medyan F/K ÷ 5 yıl ortancası = {n(m, 2)} ({len(oran)} hisse)')
+    if not g:
+        return None
+    return {"kod_puani": round(sum(v[0] for v in g.values()) / len(g), 1), "gosterge": {k: (round(v[0], 1), v[1]) for k, v in g.items()}}
+
+
+TERM_AD = {"genislik": "Genişlik", "rsi": "RSI dağılımı", "zirve_dip": "Zirve/dip dengesi", "degerleme": "Değerleme (F/K)"}
+
+
+def bolumAY(pf, latest, ad):
+    o = []
+    rl = pf.get("reel") or {}
+    oz = rl.get("ozet")
+    if oz:
+        o.append(f'<h3 style="font-size:14px;color:#0f2b46;margin:14px 0 6px">💰 Reel getiri karnesi</h3><p style="margin:6px 0">Açık pozisyonlar ilk alımdan bu yana '
+                 f'{pct(oz["getiri_yuzde"], 1)} · aynı dönemde TÜFE %{n(oz["tufe_yuzde"], 1)} · <b>reel {pct(oz["reel_yuzde"], 1)}</b>'
+                 + (f' · brüt mevduat ≈%{n(oz["mevduat_yuzde"], 1)}' if sayi(oz.get("mevduat_yuzde")) else "")
+                 + f' · TÜFE\'yi yenen: {oz["tufe_yenen"]}/{oz["pozisyon"]}</p>')
+        o.append(tablo(["Kod", "Gün", "Getiri", "TÜFE", "Reel", "Mevduat ≈"],
+                       [[html.escape(x["kod"]), str(x["gun"]), pct(x["getiri_yuzde"], 1), "%" + n(x["tufe_yuzde"], 1), pct(x["reel_yuzde"], 1),
+                         ("%" + n(x["mevduat_yuzde"], 1)) if sayi(x.get("mevduat_yuzde")) else "—"] for x in rl.get("pozisyonlar", [])],
+                       html.escape(rl.get("not", "")) + " <!--REEL_TUIK-->"))
+    dv = pf.get("davranis") or {}
+    if dv.get("kapali_tur"):
+        o.append('<h3 style="font-size:14px;color:#0f2b46;margin:14px 0 6px">🧠 Davranış karnesi</h3>')
+        o.append(tablo(["Ölçü", "Değer"], [
+            ["Kapanan tur / isabet", f'{dv["kapali_tur"]} · %{n(dv.get("isabet_yuzde"), 0)} ({dv["kazanan"]} kazanan, {dv["kaybeden"]} kaybeden)'],
+            ["Ort. kazanç / kayıp", f'{pct(dv.get("ort_kazanc_yuzde"), 1)} / {pct(dv.get("ort_kayip_yuzde"), 1)} · ödül/risk {n(dv.get("odul_risk"), 2)}'],
+            ["Medyan elde tutma (gün)", f'kazanan {dv.get("medyan_gun_kazanan", "—")} · kaybeden {dv.get("medyan_gun_kaybeden", "—")}'],
+            ["Kâr/zarar gerçekleştirme oranı", f'%{n(dv.get("pgr_yuzde"), 0)} / %{n(dv.get("plr_yuzde"), 0)}'],
+            ["İşlem temposu", f'son 30 gün {dv["islem_son30"]} · son 90 gün {dv["islem_son90"]} · aynı gün al-sat {dv["ayni_gun_al_sat"]}']],
+            html.escape(dv.get("not", ""))))
+        if dv.get("bulgular"):
+            o.append("<ul>" + "".join(f"<li>{html.escape(x)}</li>" for x in dv["bulgular"]) + "</ul>")
+        o.append("<!--DAVRANIS_YORUM-->")
+    t = termometre(latest, ad)
+    if t:
+        o.append(f'<h3 style="font-size:14px;color:#0f2b46;margin:14px 0 6px">🌡️ Döngü termometresi</h3><p style="margin:6px 0">Kodla ölçülen 4 gösterge: '
+                 f'<b>{n(t["kod_puani"], 1)}/10</b> (1 soğuk-korku-ucuz · 10 sıcak-coşku-pahalı) · koçun nihai puanı <!--TERMO--></p>')
+        o.append(tablo(["Gösterge", "Puan (1–10)", "Ölçü"], [[TERM_AD[k], n(v[0], 1), html.escape(v[1])] for k, v in t["gosterge"].items()],
+                       "Howard Marks'ın 'döngünün neresindeyiz' sorusundan uyarlandı; eşikler sınanmamıştır, eğitim amaçlıdır."))
+    return "".join(o)
+
+
 def bolum(ad, icerik):
     return f"<!--BOLUM:{ad}-->{icerik}<!--/BOLUM:{ad}-->\n"
 
@@ -348,6 +654,11 @@ def main(argv=None):
     ap.add_argument("--nvo-onceki", type=float)
     ap.add_argument("--usdtry", type=float)
     ap.add_argument("--tam-k5", action="store_true", help="haftanın ilk iş günü tam gösterim")
+    ap.add_argument("--koc-karnesi", help="data/koc_karnesi.json")
+    ap.add_argument("--karar-masasi", action="store_true", help="haftanın son iş günü: karar masası + sağlık ayrıntısı")
+    ap.add_argument("--karar-karti", help="virgülle kodlar (Alpay'ın 'KOÇ: karar KOD' yanıtları)")
+    ap.add_argument("--aylik", action="store_true", help="aylık karne günü: reel getiri, davranış, termometre")
+    ap.add_argument("--bugun", help="YYYY-AA-GG (test)")
     ap.add_argument("--cikti", required=True)
     a = ap.parse_args(argv)
     if a.cikti.startswith("data/") or "/data/" in a.cikti:
@@ -367,6 +678,19 @@ def main(argv=None):
     parca.append(bolum("K4", bolumK4(ad) if ad else ""))
     fs, ms = yukle(a.faktor), yukle(a.sepet)
     parca.append(bolum("K5", bolumK5(fs, ms, pf, a.tam_k5) if fs and ms else ""))
+    rejim = latest.get("rejim")
+    saglik = None
+    try:
+        saglik = saglik_puani(pf, th, ad)
+    except Exception as e:  # noqa: BLE001 — panel ana tabloları bozmaz
+        print("UYARI sağlık puanı:", e)
+    parca.append(bolum("KP", bolumKP(rejim, saglik, yukle(a.koc_karnesi), a.karar_masasi)))
+    if a.karar_masasi:
+        parca.append(bolum("KM", bolumKM(pf, th, ad, a.bugun)))
+    if a.karar_karti:
+        parca.append(bolum("KK", bolumKK([k.strip().upper() for k in a.karar_karti.split(",") if k.strip()], th, ad, fs, pf, rejim)))
+    if a.aylik:
+        parca.append(bolum("AY", bolumAY(pf, latest, ad)))
     metin = "".join(parca)
     with open(a.cikti, "w", encoding="utf-8") as f:
         f.write(metin)

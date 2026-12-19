@@ -1,0 +1,108 @@
+# -*- coding: utf-8 -*-
+"""Koç v2 testleri: piyasa_rejimi.py, koc_karnesi.py ve bulten_olustur.py v1.1 bölümleri (KURGUSAL veri)."""
+import os
+import sys
+import unittest
+
+KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, KOK)
+sys.path.insert(0, os.path.join(KOK, "araclar"))
+import piyasa_rejimi as pr  # noqa: E402
+import koc_karnesi as kk  # noqa: E402
+import bulten_olustur as b  # noqa: E402
+
+
+def hisse(kod, kapanis, ema50, sma200, rsi=50.0, zirve=None, dip=None, gunluk=0.0):
+    return {"kod": kod, "kapanis": kapanis, "ema50": ema50, "sma200": sma200, "rsi": rsi,
+            "h52_zirve": zirve or kapanis * 2, "h52_dip": dip or kapanis / 2, "gunluk_yuzde": gunluk}
+
+
+class Rejim(unittest.TestCase):
+    def test_genislik_ve_etiket(self):
+        tum = [hisse("A%d" % i, 10, 9, 8) for i in range(7)] + [hisse("B%d" % i, 10, 11, 12) for i in range(3)]
+        g = pr.genislik(tum)
+        self.assertEqual(g["ema50_ustu_yuzde"], 70.0)
+        self.assertEqual(pr.etiketle(g)[0], "🟢 güçlü katılım")
+        zayif = pr.genislik([hisse("C%d" % i, 10, 11, 12) for i in range(9)] + [hisse("D", 10, 9, 8)])
+        self.assertTrue(pr.etiketle(zayif)[0].startswith("🔴"))
+        self.assertIn("aşırı satım", pr.etiketle(zayif)[1])
+
+    def test_sermaye_islemi_ve_bozuk_veri_disarida(self):
+        tum = [hisse("A", 10, 9, 8), dict(hisse("S", 10, 20, 20), olasi_sermaye_islemi=True), {"kod": "X", "kapanis": None}]
+        self.assertEqual(pr.genislik(tum)["hisse_sayisi"], 1)
+
+    def test_hesapla_hata_vermez(self):
+        r = pr.hesapla([hisse("A", 10, 9, 8)], "2026-01-05", veri="/olmayan/klasor")
+        self.assertEqual(r["gecmis"], [])
+        self.assertIsNone(r["ema50_degisim_5g"])
+
+
+class KocKarnesi(unittest.TestCase):
+    def test_girisler_yalniz_ilk_gun(self):
+        an = {"2026-01-01": {"one_cikanlar": ["A"]}, "2026-01-02": {"one_cikanlar": ["A", "B"]},
+              "2026-01-03": {"one_cikanlar": ["B"]}, "2026-01-04": {"one_cikanlar": ["A"]}}
+        self.assertEqual(kk.girisler(an, "one_cikanlar"), [("2026-01-01", "A"), ("2026-01-02", "B"), ("2026-01-04", "A")])
+
+    def test_fazla_getiri_ve_sermaye_islemi(self):
+        gunler = ["2026-01-%02d" % i for i in range(1, 6)]
+        fy = {g: {"A": (10.0 * (1 + 0.1 * i), 1.0), "B": (10.0, 0.0)} for i, g in enumerate(gunler)}
+        r = kk.getiri(fy, gunler, "2026-01-01", "A", 2)
+        self.assertAlmostEqual(r[0], 20.0)
+        self.assertAlmostEqual(r[1], 10.0)                       # evren = (A %20 + B %0) / 2
+        self.assertIsNone(kk.getiri(fy, gunler, "2026-01-04", "A", 2))   # süre dolmadı
+        fy["2026-01-02"]["A"] = (11.0, 20.0)                      # bölünme şüphesi
+        self.assertIsNone(kk.getiri(fy, gunler, "2026-01-01", "A", 2))
+
+
+PF = {"pozisyonlar": [
+    {"kod": "AAA", "tur": "Hisse", "tarama_kodu": "AAA", "sektor": "Enerji", "maliyet_tl": 1000, "guncel_tl_dosya": 1300,
+     "bugun": {"maliyete_gore_kz_yuzde": 30.0}},
+    {"kod": "BBB", "tur": "Hisse", "tarama_kodu": "BBB", "sektor": "Banka", "maliyet_tl": 1000, "guncel_tl_dosya": 700,
+     "bugun": {"maliyete_gore_kz_yuzde": -30.0}},
+    {"kod": "KRP", "tur": "Kripto", "maliyet_tl": 100, "guncel_tl_dosya": 100}]}
+TH = {"AAA": hisse("AAA", 100, 90, 80, rsi=72, zirve=101), "BBB": hisse("BBB", 50, 55, 60, rsi=28, dip=49)}
+AD = {"hisseler": [{"kod": "AAA", "sektor": "Enerji", "durum": "🔴 iyimser senaryonun üstünde", "potansiyel_yuzde": -20,
+                    "sonraki_bilanco": "2026-01-10", "fk": 12, "fk_5y_ortanca": 10}]}
+
+
+class BultenKocV2(unittest.TestCase):
+    def test_saglik_puani(self):
+        s = b.saglik_puani(PF, TH, AD)
+        self.assertEqual(s["bilesen"]["tek_pozisyon"]["puan"], 0)        # AAA %61,9
+        self.assertTrue(any("BBB" in x for x in s["bulgular"]))          # −%30 zarar
+        self.assertEqual(s["bilesen"]["degerleme"]["puan"], 0)          # tek hisse 🔴, ağırlık > %50
+        self.assertTrue(0 <= s["puan"] <= 100)
+        self.assertEqual(s["etiket"], "🔴")
+
+    def test_karar_masasi_tetikleri(self):
+        h = b.bolumKM(PF, TH, AD, "2026-01-02")
+        self.assertIn("52H zirveye yakın", h)
+        self.assertIn("RSI 72", h)
+        self.assertIn("bilanço 10.01.2026", h)
+        self.assertIn("<!--PLAN:BBB-->", h)
+        self.assertIn("200G altında", h)
+
+    def test_karar_karti_mekanik(self):
+        k = b.karar_karti("AAA", TH, AD, {"tum": {"AAA": {"buyume": 80, "nakit": 60, "borc": 50, "degerleme": 40, "sira": 3}}},
+                          PF, {"etiket": "🟡 karışık"})
+        self.assertEqual(k["alt"]["temel"], 68)                          # .5×80 + .3×60 + .2×50
+        self.assertEqual(k["alt"]["zamanlama"], 40)                      # 60 − 20 (RSI>70)
+        self.assertEqual(k["alt"]["uyum"], 30)                           # zaten %62 + aynı sektör
+        self.assertTrue(0 <= k["mekanik"] <= 100)
+        bos = b.karar_karti("YOK", {}, {}, {}, PF, None)
+        self.assertNotIn("teknik", bos["alt"])
+
+    def test_termometre_ve_panel(self):
+        latest = {"rejim": {"ema50_ustu_yuzde": 40.0, "rsi70_ustu_yuzde": 5.0, "rsi30_alti_yuzde": 5.0,
+                            "zirveye_yakin": 10, "dibe_yakin": 10, "etiket": "🟡 karışık", "aciklama": "x"}}
+        t = b.termometre(latest, AD)
+        self.assertEqual(t["gosterge"]["genislik"][0], 5.5)
+        self.assertEqual(t["gosterge"]["rsi"][0], 5.5)
+        self.assertNotIn("degerleme", t["gosterge"])                      # 10'dan az hisse
+        p = b.bolumKP(latest["rejim"], b.saglik_puani(PF, TH, AD), {"tarih": "2026-01-01", "one_cikanlar": {"20": {"gozlem": 4, "isabet_yuzde": 50.0, "ort_fazla_puan": -1.0}}})
+        self.assertIn("<!--IPUCU-->", p)
+        self.assertIn("isabet %50", p)
+
+
+if __name__ == "__main__":
+    unittest.main()

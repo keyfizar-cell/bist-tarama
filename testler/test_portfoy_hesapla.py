@@ -108,3 +108,40 @@ class PortfoyHesapla(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+@unittest.skipIf(openpyxl is None, "openpyxl yok")
+class KocV2Portfoy(unittest.TestCase):
+    """v1.2: davranış karnesi, son işlemler, reel getiri (kurgusal veri)."""
+    def setUp(self):
+        self.wb = sahte_kitap()
+        self.latest = {"tum_hisseler": [{"kod": "KARMA", "kapanis": 12.0, "gunluk_yuzde": 1.5}]}
+
+    def test_davranis_ayni_gun_ve_turlar(self):
+        s = p.hesapla(self.wb, dt.date(2026, 11, 7), self.latest)
+        d = s["davranis"]
+        self.assertEqual(d["ayni_gun_al_sat"], 1)                 # GUNICI 09.10
+        self.assertEqual(d["kapali_tur"], 3)                      # GUNICI, KARMA, HATALI
+        self.assertEqual(d["kazanan"], 2)
+        self.assertTrue(any("aynı gün" in b for b in d["bulgular"]))
+        self.assertEqual(d["kagit_kazanan"], 1)                   # KARMA 12 > 10
+
+    def test_son_islemler_7_gun(self):
+        s = p.hesapla(self.wb, dt.date(2026, 11, 7), self.latest)
+        self.assertEqual([x["kod"] for x in s["son_islemler"]], ["YENI"])
+
+    def test_birikimli_tufe_kismi_ay(self):
+        t, son = p.birikimli_tufe({"2026-01": 3.1, "2026-02": 2.0}, dt.date(2026, 1, 16), dt.date(2026, 3, 10))
+        self.assertAlmostEqual(t, 100 * ((1.031 ** (16 / 31)) * 1.02 - 1), places=6)
+        self.assertEqual(son, "2026-02")
+        self.assertEqual(p.birikimli_tufe({"2026-02": 2.0}, dt.date(2026, 1, 16), dt.date(2026, 3, 10)), (None, None))
+
+    def test_reel_ozet(self):
+        tufe = {"2026-%02d" % m: 2.0 for m in range(1, 12)}
+        s = p.hesapla(self.wb, dt.date(2026, 11, 7), self.latest, tufe=tufe, mevduat_yillik=40.0)
+        r = s["reel"]
+        karma = [x for x in r["pozisyonlar"] if x["kod"] == "KARMA"][0]
+        self.assertAlmostEqual(karma["getiri_yuzde"], 20.0)       # 12 / 10
+        self.assertGreater(karma["tufe_yuzde"], 20.0)             # Şub–Kas ~%2/ay ≈ %22 > %20 getiri
+        self.assertFalse(karma["tufe_yendi"])                     # nominal kâr, reel kayıp
+        self.assertIsNotNone(r["ozet"]["mevduat_yuzde"])
