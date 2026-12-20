@@ -1,6 +1,6 @@
 {
  "surum": "1.1",
- "uretim_zamani_utc": "2026-12-13T21:43:12+00:00",
+ "uretim_zamani_utc": "2026-12-20T12:23:31+00:00",
  "hata": null,
  "hisseler": {
   "AHGAZ": {
@@ -620,7 +620,7 @@
      "pddd": 0.43
     }
    },
-   "guncelleme": "2026-12-13",
+   "guncelleme": "2026-12-20",
    "fk_bant": null,
    "pddd_bant": null
   },
@@ -670,7 +670,7 @@
      "pddd": 2.56
     }
    },
-   "guncelleme": "2026-12-13",
+   "guncelleme": "2026-12-20",
    "fk_bant": null,
    "pddd_bant": null
   },
@@ -909,7 +909,7 @@
      "pddd": 1.55
     }
    },
-   "guncelleme": "2026-12-13",
+   "guncelleme": "2026-12-20",
    "fk_bant": null,
    "pddd_bant": null
   },
@@ -1039,7 +1039,7 @@
      "pddd": 1.68
     }
    },
-   "guncelleme": "2026-12-13",
+   "guncelleme": "2026-12-20",
    "fk_bant": null,
    "pddd_bant": null
   },
@@ -1127,7 +1127,7 @@
      "pddd": 0.63
     }
    },
-   "guncelleme": "2026-12-13",
+   "guncelleme": "2026-12-20",
    "fk_bant": null,
    "pddd_bant": null
   },
@@ -1214,7 +1214,7 @@
      "pddd": 0.28
     }
    },
-   "guncelleme": "2026-12-13",
+   "guncelleme": "2026-12-20",
    "fk_bant": null,
    "pddd_bant": null
   },
@@ -1450,7 +1450,7 @@
      "pddd": 1.55
     }
    },
-   "guncelleme": "2026-12-13",
+   "guncelleme": "2026-12-20",
    "fk_bant": null,
    "pddd_bant": null
   },
@@ -2140,7 +2140,7 @@
      "pddd": 2.55
     }
    },
-   "guncelleme": "2026-12-13",
+   "guncelleme": "2026-12-20",
    "fk_bant": null,
    "pddd_bant": null
   },
@@ -2741,7 +2741,7 @@
      "pddd": 1.62
     }
    },
-   "guncelleme": "2026-12-13",
+   "guncelleme": "2026-12-20",
    "fk_bant": null,
    "pddd_bant": null
   },
@@ -3491,6 +3491,2954 @@
     "max": 1.06,
     "n": 5
    }
+  },
+  "AKENR": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": null,
+     "pddd": 0.84
+    },
+    "2022": {
+     "fk": 1.85,
+     "pddd": 0.39
+    },
+    "2023": {
+     "fk": 0.43,
+     "pddd": 0.16
+    },
+    "2024": {
+     "fk": null,
+     "pddd": 0.54
+    },
+    "2025": {
+     "fk": null,
+     "pddd": 0.51
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": {
+    "min": 0.16,
+    "ortanca": 0.51,
+    "max": 0.84,
+    "n": 5
+   }
+  },
+  "AKFIS": {
+   "grup": "XI_29",
+   "yillar": {
+    "2025": {
+     "fk": 6.13,
+     "pddd": 0.33
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": null
+  },
+  "ALKLC": {
+   "grup": "XI_29",
+   "yillar": {
+    "2024": {
+     "fk": 133.06,
+     "pddd": 1.64
+    },
+    "2025": {
+     "fk": null,
+     "pddd": 7.23
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": null
+  },
+  "ANELE": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": null,
+     "pddd": 1.04
+    },
+    "2022": {
+     "fk": 5.24,
+     "pddd": 0.59
+    },
+    "2023": {
+     "fk": 10.09,
+     "pddd": 1.07
+    },
+    "2024": {
+     "fk": null,
+     "pddd": 1.35
+    },
+    "2025": {
+     "fk": null,
+     "pddd": 1.48
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": {
+    "min": 0.59,
+    "ortanca": 1.07,
+    "max": 1.48,
+    "n": 5
+   }
+  },
+  "ARDYZ": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 8.24,
+     "pddd": 3.84
+    },
+    "2022": {
+     "fk": 6.38,
+     "pddd": 1.38
+    },
+    "2023": {
+     "fk": 7.17,
+     "pddd": 1.79
+    },
+    "2024": {
+     "fk": 14.27,
+     "pddd": 1.87
+    },
+    "2025": {
+     "fk": 8.39,
+     "pddd": 0.9
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 6.38,
+    "ortanca": 8.24,
+    "max": 14.27,
+    "n": 5
+   },
+   "pddd_bant": {
+    "min": 0.9,
+    "ortanca": 1.79,
+    "max": 3.84,
+    "n": 5
+   }
+  },
+  "ARMGD": {
+   "grup": "XI_29",
+   "yillar": {
+    "2025": {
+     "fk": 21.66,
+     "pddd": 2.49
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": null
+  },
+  "ATATP": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 34.46,
+     "pddd": 7.85
+    },
+    "2022": {
+     "fk": null,
+     "pddd": 3.31
+    },
+    "2023": {
+     "fk": 58.22,
+     "pddd": 7.38
+    },
+    "2024": {
+     "fk": 17.29,
+     "pddd": 4.69
+    },
+    "2025": {
+     "fk": 4.88,
+     "pddd": 2.27
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 4.88,
+    "ortanca": 25.88,
+    "max": 58.22,
+    "n": 4
+   },
+   "pddd_bant": {
+    "min": 2.27,
+    "ortanca": 4.69,
+    "max": 7.85,
+    "n": 5
+   }
+  },
+  "ATATR": {
+   "grup": "XI_29",
+   "yillar": {},
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": null
+  },
+  "AYDEM": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": null,
+     "pddd": 0.43
+    },
+    "2022": {
+     "fk": 3.75,
+     "pddd": 0.64
+    },
+    "2023": {
+     "fk": null,
+     "pddd": 0.3
+    },
+    "2024": {
+     "fk": null,
+     "pddd": 0.46
+    },
+    "2025": {
+     "fk": null,
+     "pddd": 0.35
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": {
+    "min": 0.3,
+    "ortanca": 0.43,
+    "max": 0.64,
+    "n": 5
+   }
+  },
+  "BAHKM": {
+   "grup": "XI_29",
+   "yillar": {
+    "2024": {
+     "fk": null,
+     "pddd": 1.79
+    },
+    "2025": {
+     "fk": null,
+     "pddd": 2.49
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": null
+  },
+  "BALSU": {
+   "grup": "XI_29",
+   "yillar": {
+    "2025": {
+     "fk": 71.61,
+     "pddd": 3.03
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": null
+  },
+  "BESTE": {
+   "grup": "XI_29",
+   "yillar": {},
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": null
+  },
+  "BIGEN": {
+   "grup": "XI_29",
+   "yillar": {
+    "2025": {
+     "fk": null,
+     "pddd": 1.25
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": null
+  },
+  "BIGTK": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 136.95,
+     "pddd": 56.59
+    },
+    "2022": {
+     "fk": null,
+     "pddd": 27.07
+    },
+    "2023": {
+     "fk": null,
+     "pddd": 33.97
+    },
+    "2024": {
+     "fk": null,
+     "pddd": null
+    },
+    "2025": {
+     "fk": null,
+     "pddd": 4.13
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": {
+    "min": 4.13,
+    "ortanca": 30.52,
+    "max": 56.59,
+    "n": 4
+   }
+  },
+  "BINBN": {
+   "grup": "XI_29",
+   "yillar": {
+    "2024": {
+     "fk": null,
+     "pddd": 4.53
+    },
+    "2025": {
+     "fk": null,
+     "pddd": 8.6
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": null
+  },
+  "BLUME": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": null,
+     "pddd": 7.13
+    },
+    "2022": {
+     "fk": 20.65,
+     "pddd": 2.71
+    },
+    "2023": {
+     "fk": 30.65,
+     "pddd": 2.77
+    },
+    "2024": {
+     "fk": 82.65,
+     "pddd": 4.1
+    },
+    "2025": {
+     "fk": null,
+     "pddd": 13.11
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 20.65,
+    "ortanca": 30.65,
+    "max": 82.65,
+    "n": 3
+   },
+   "pddd_bant": {
+    "min": 2.71,
+    "ortanca": 4.1,
+    "max": 13.11,
+    "n": 5
+   }
+  },
+  "BMSTL": {
+   "grup": "XI_29",
+   "yillar": {
+    "2022": {
+     "fk": 11.21,
+     "pddd": 2.3
+    },
+    "2023": {
+     "fk": 123.16,
+     "pddd": 2.21
+    },
+    "2024": {
+     "fk": null,
+     "pddd": 2.9
+    },
+    "2025": {
+     "fk": null,
+     "pddd": 7.56
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": {
+    "min": 2.21,
+    "ortanca": 2.6,
+    "max": 7.56,
+    "n": 4
+   }
+  },
+  "BSOKE": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": null,
+     "pddd": 35.65
+    },
+    "2022": {
+     "fk": null,
+     "pddd": 0.91
+    },
+    "2023": {
+     "fk": 3.66,
+     "pddd": 0.84
+    },
+    "2024": {
+     "fk": 58.21,
+     "pddd": 1.92
+    },
+    "2025": {
+     "fk": null,
+     "pddd": 1.66
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": {
+    "min": 0.84,
+    "ortanca": 1.66,
+    "max": 35.65,
+    "n": 5
+   }
+  },
+  "CELHA": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 44.44,
+     "pddd": 6.54
+    },
+    "2022": {
+     "fk": null,
+     "pddd": 5.07
+    },
+    "2023": {
+     "fk": 34.2,
+     "pddd": 3.75
+    },
+    "2024": {
+     "fk": null,
+     "pddd": 0.53
+    },
+    "2025": {
+     "fk": null,
+     "pddd": 0.6
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": {
+    "min": 0.53,
+    "ortanca": 3.75,
+    "max": 6.54,
+    "n": 5
+   }
+  },
+  "CEMZY": {
+   "grup": "XI_29",
+   "yillar": {
+    "2024": {
+     "fk": 44.0,
+     "pddd": 1.19
+    },
+    "2025": {
+     "fk": null,
+     "pddd": 3.54
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": null
+  },
+  "CGCAM": {
+   "grup": "XI_29",
+   "yillar": {
+    "2024": {
+     "fk": 23.19,
+     "pddd": 1.47
+    },
+    "2025": {
+     "fk": 10.8,
+     "pddd": 1.07
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": null
+  },
+  "CITAS": {
+   "grup": "XI_29",
+   "yillar": {},
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": null
+  },
+  "CRFSA": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": null,
+     "pddd": null
+    },
+    "2022": {
+     "fk": 8.25,
+     "pddd": 2.31
+    },
+    "2023": {
+     "fk": 8.27,
+     "pddd": 1.93
+    },
+    "2024": {
+     "fk": null,
+     "pddd": 2.32
+    },
+    "2025": {
+     "fk": null,
+     "pddd": null
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": {
+    "min": 1.93,
+    "ortanca": 2.31,
+    "max": 2.32,
+    "n": 3
+   }
+  },
+  "DAPGM": {
+   "grup": "XI_29",
+   "yillar": {
+    "2022": {
+     "fk": 7.38,
+     "pddd": 3.58
+    },
+    "2023": {
+     "fk": 4.38,
+     "pddd": 1.06
+    },
+    "2024": {
+     "fk": 16.82,
+     "pddd": 1.34
+    },
+    "2025": {
+     "fk": 24.22,
+     "pddd": 1.72
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 4.38,
+    "ortanca": 12.1,
+    "max": 24.22,
+    "n": 4
+   },
+   "pddd_bant": {
+    "min": 1.06,
+    "ortanca": 1.53,
+    "max": 3.58,
+    "n": 4
+   }
+  },
+  "DMRGD": {
+   "grup": "XI_29",
+   "yillar": {
+    "2023": {
+     "fk": 9.95,
+     "pddd": 1.03
+    },
+    "2024": {
+     "fk": 12.67,
+     "pddd": 1.22
+    },
+    "2025": {
+     "fk": 37.03,
+     "pddd": 2.29
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 9.95,
+    "ortanca": 12.67,
+    "max": 37.03,
+    "n": 3
+   },
+   "pddd_bant": {
+    "min": 1.03,
+    "ortanca": 1.22,
+    "max": 2.29,
+    "n": 3
+   }
+  },
+  "DOFRB": {
+   "grup": "XI_29",
+   "yillar": {
+    "2025": {
+     "fk": 39.75,
+     "pddd": 4.71
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": null
+  },
+  "DSTKF": {
+   "grup": null,
+   "yillar": {
+    "2025": {
+     "fk": null,
+     "pddd": null
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": null
+  },
+  "DUNYH": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 8.7,
+     "pddd": 1.62
+    },
+    "2022": {
+     "fk": 1.83,
+     "pddd": 1.05
+    },
+    "2023": {
+     "fk": 9.83,
+     "pddd": 3.51
+    },
+    "2024": {
+     "fk": 4.63,
+     "pddd": 2.69
+    },
+    "2025": {
+     "fk": 4.32,
+     "pddd": 2.19
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 1.83,
+    "ortanca": 4.63,
+    "max": 9.83,
+    "n": 5
+   },
+   "pddd_bant": {
+    "min": 1.05,
+    "ortanca": 2.19,
+    "max": 3.51,
+    "n": 5
+   }
+  },
+  "EDATA": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 16.88,
+     "pddd": 5.27
+    },
+    "2022": {
+     "fk": 164.52,
+     "pddd": 2.6
+    },
+    "2023": {
+     "fk": 23.29,
+     "pddd": 2.92
+    },
+    "2024": {
+     "fk": null,
+     "pddd": 1.89
+    },
+    "2025": {
+     "fk": null,
+     "pddd": 2.2
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 16.88,
+    "ortanca": 23.29,
+    "max": 164.52,
+    "n": 3
+   },
+   "pddd_bant": {
+    "min": 1.89,
+    "ortanca": 2.6,
+    "max": 5.27,
+    "n": 5
+   }
+  },
+  "EFOR": {
+   "grup": "XI_29",
+   "yillar": {
+    "2024": {
+     "fk": 36.81,
+     "pddd": 4.16
+    },
+    "2025": {
+     "fk": null,
+     "pddd": 9.2
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": null
+  },
+  "EGEGY": {
+   "grup": "XI_29",
+   "yillar": {
+    "2025": {
+     "fk": 5.22,
+     "pddd": 2.47
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": null
+  },
+  "EMPAE": {
+   "grup": "XI_29",
+   "yillar": {},
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": null
+  },
+  "EUPWR": {
+   "grup": "XI_29",
+   "yillar": {
+    "2023": {
+     "fk": 32.28,
+     "pddd": 4.86
+    },
+    "2024": {
+     "fk": 74.99,
+     "pddd": 2.21
+    },
+    "2025": {
+     "fk": 29.0,
+     "pddd": 1.65
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 29.0,
+    "ortanca": 32.28,
+    "max": 74.99,
+    "n": 3
+   },
+   "pddd_bant": {
+    "min": 1.65,
+    "ortanca": 2.21,
+    "max": 4.86,
+    "n": 3
+   }
+  },
+  "FONET": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 13.74,
+     "pddd": 3.91
+    },
+    "2022": {
+     "fk": 29.47,
+     "pddd": 1.33
+    },
+    "2023": {
+     "fk": 4.27,
+     "pddd": 0.94
+    },
+    "2024": {
+     "fk": 12.3,
+     "pddd": 1.65
+    },
+    "2025": {
+     "fk": 9.42,
+     "pddd": 1.24
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 4.27,
+    "ortanca": 12.3,
+    "max": 29.47,
+    "n": 5
+   },
+   "pddd_bant": {
+    "min": 0.94,
+    "ortanca": 1.33,
+    "max": 3.91,
+    "n": 5
+   }
+  },
+  "FZLGY": {
+   "grup": "XI_29",
+   "yillar": {
+    "2023": {
+     "fk": 10.66,
+     "pddd": 0.96
+    },
+    "2024": {
+     "fk": null,
+     "pddd": 1.92
+    },
+    "2025": {
+     "fk": null,
+     "pddd": 3.17
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": {
+    "min": 0.96,
+    "ortanca": 1.92,
+    "max": 3.17,
+    "n": 3
+   }
+  },
+  "GENIL": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 14.81,
+     "pddd": 3.59
+    },
+    "2022": {
+     "fk": 24.28,
+     "pddd": 5.56
+    },
+    "2023": {
+     "fk": 21.43,
+     "pddd": 2.01
+    },
+    "2024": {
+     "fk": 184.99,
+     "pddd": 3.76
+    },
+    "2025": {
+     "fk": 58.96,
+     "pddd": 4.65
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 14.81,
+    "ortanca": 24.28,
+    "max": 184.99,
+    "n": 5
+   },
+   "pddd_bant": {
+    "min": 2.01,
+    "ortanca": 3.76,
+    "max": 5.56,
+    "n": 5
+   }
+  },
+  "GEREL": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 51.83,
+     "pddd": 2.72
+    },
+    "2022": {
+     "fk": null,
+     "pddd": 1.44
+    },
+    "2023": {
+     "fk": null,
+     "pddd": 2.69
+    },
+    "2024": {
+     "fk": 7.34,
+     "pddd": 2.08
+    },
+    "2025": {
+     "fk": 57.09,
+     "pddd": 1.74
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 7.34,
+    "ortanca": 51.83,
+    "max": 57.09,
+    "n": 3
+   },
+   "pddd_bant": {
+    "min": 1.44,
+    "ortanca": 2.08,
+    "max": 2.72,
+    "n": 5
+   }
+  },
+  "GESAN": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 8.92,
+     "pddd": 2.16
+    },
+    "2022": {
+     "fk": 42.1,
+     "pddd": 7.1
+    },
+    "2023": {
+     "fk": 30.88,
+     "pddd": 3.42
+    },
+    "2024": {
+     "fk": 12.33,
+     "pddd": 1.7
+    },
+    "2025": {
+     "fk": 19.0,
+     "pddd": 1.26
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 8.92,
+    "ortanca": 19.0,
+    "max": 42.1,
+    "n": 5
+   },
+   "pddd_bant": {
+    "min": 1.26,
+    "ortanca": 2.16,
+    "max": 7.1,
+    "n": 5
+   }
+  },
+  "GIPTA": {
+   "grup": "XI_29",
+   "yillar": {
+    "2023": {
+     "fk": 18.87,
+     "pddd": 1.59
+    },
+    "2024": {
+     "fk": 24.45,
+     "pddd": 1.78
+    },
+    "2025": {
+     "fk": 32.87,
+     "pddd": 2.22
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 18.87,
+    "ortanca": 24.45,
+    "max": 32.87,
+    "n": 3
+   },
+   "pddd_bant": {
+    "min": 1.59,
+    "ortanca": 1.78,
+    "max": 2.22,
+    "n": 3
+   }
+  },
+  "GMTAS": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 6.93,
+     "pddd": 1.0
+    },
+    "2022": {
+     "fk": null,
+     "pddd": 0.56
+    },
+    "2023": {
+     "fk": null,
+     "pddd": 0.46
+    },
+    "2024": {
+     "fk": 3.29,
+     "pddd": 0.4
+    },
+    "2025": {
+     "fk": null,
+     "pddd": 1.4
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": {
+    "min": 0.4,
+    "ortanca": 0.56,
+    "max": 1.4,
+    "n": 5
+   }
+  },
+  "GRTHO": {
+   "grup": "XI_29",
+   "yillar": {
+    "2023": {
+     "fk": 7.0,
+     "pddd": 1.24
+    },
+    "2024": {
+     "fk": 17.13,
+     "pddd": 2.79
+    },
+    "2025": {
+     "fk": 16.09,
+     "pddd": 3.21
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 7.0,
+    "ortanca": 16.09,
+    "max": 17.13,
+    "n": 3
+   },
+   "pddd_bant": {
+    "min": 1.24,
+    "ortanca": 2.79,
+    "max": 3.21,
+    "n": 3
+   }
+  },
+  "HATSN": {
+   "grup": "XI_29",
+   "yillar": {
+    "2023": {
+     "fk": 10.42,
+     "pddd": 2.77
+    },
+    "2024": {
+     "fk": 12.03,
+     "pddd": 1.67
+    },
+    "2025": {
+     "fk": null,
+     "pddd": 1.19
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": {
+    "min": 1.19,
+    "ortanca": 1.67,
+    "max": 2.77,
+    "n": 3
+   }
+  },
+  "HDFGS": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 37.01,
+     "pddd": 1.43
+    },
+    "2022": {
+     "fk": 3.11,
+     "pddd": 0.67
+    },
+    "2023": {
+     "fk": null,
+     "pddd": 0.42
+    },
+    "2024": {
+     "fk": null,
+     "pddd": 0.31
+    },
+    "2025": {
+     "fk": 9.67,
+     "pddd": 0.76
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 3.11,
+    "ortanca": 9.67,
+    "max": 37.01,
+    "n": 3
+   },
+   "pddd_bant": {
+    "min": 0.31,
+    "ortanca": 0.67,
+    "max": 1.43,
+    "n": 5
+   }
+  },
+  "HEDEF": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 25.41,
+     "pddd": 2.48
+    },
+    "2022": {
+     "fk": 4.65,
+     "pddd": 1.97
+    },
+    "2023": {
+     "fk": null,
+     "pddd": 2.7
+    },
+    "2024": {
+     "fk": null,
+     "pddd": 1.74
+    },
+    "2025": {
+     "fk": 40.46,
+     "pddd": 10.92
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 4.65,
+    "ortanca": 25.41,
+    "max": 40.46,
+    "n": 3
+   },
+   "pddd_bant": {
+    "min": 1.74,
+    "ortanca": 2.48,
+    "max": 10.92,
+    "n": 5
+   }
+  },
+  "HRKET": {
+   "grup": "XI_29",
+   "yillar": {
+    "2024": {
+     "fk": null,
+     "pddd": 0.99
+    },
+    "2025": {
+     "fk": null,
+     "pddd": 0.98
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": null
+  },
+  "HUNER": {
+   "grup": "XI_29",
+   "yillar": {
+    "2022": {
+     "fk": 40.15,
+     "pddd": 3.62
+    },
+    "2023": {
+     "fk": 55.12,
+     "pddd": 1.16
+    },
+    "2024": {
+     "fk": 5.84,
+     "pddd": 0.64
+    },
+    "2025": {
+     "fk": null,
+     "pddd": 0.49
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 5.84,
+    "ortanca": 40.15,
+    "max": 55.12,
+    "n": 3
+   },
+   "pddd_bant": {
+    "min": 0.49,
+    "ortanca": 0.9,
+    "max": 3.62,
+    "n": 4
+   }
+  },
+  "IEYHO": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 2.1,
+     "pddd": 0.87
+    },
+    "2022": {
+     "fk": null,
+     "pddd": 0.62
+    },
+    "2023": {
+     "fk": 3.45,
+     "pddd": 0.76
+    },
+    "2024": {
+     "fk": null,
+     "pddd": 1.88
+    },
+    "2025": {
+     "fk": null,
+     "pddd": 12.82
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": {
+    "min": 0.62,
+    "ortanca": 0.87,
+    "max": 12.82,
+    "n": 5
+   }
+  },
+  "IHLAS": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 3.95,
+     "pddd": 0.53
+    },
+    "2022": {
+     "fk": null,
+     "pddd": 0.61
+    },
+    "2023": {
+     "fk": 0.67,
+     "pddd": 0.25
+    },
+    "2024": {
+     "fk": null,
+     "pddd": 0.86
+    },
+    "2025": {
+     "fk": null,
+     "pddd": 0.96
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": {
+    "min": 0.25,
+    "ortanca": 0.61,
+    "max": 0.96,
+    "n": 5
+   }
+  },
+  "IHLGM": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 7.34,
+     "pddd": 0.82
+    },
+    "2022": {
+     "fk": null,
+     "pddd": 0.61
+    },
+    "2023": {
+     "fk": null,
+     "pddd": 1.03
+    },
+    "2024": {
+     "fk": null,
+     "pddd": 1.94
+    },
+    "2025": {
+     "fk": 2.52,
+     "pddd": 0.95
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": {
+    "min": 0.61,
+    "ortanca": 0.95,
+    "max": 1.94,
+    "n": 5
+   }
+  },
+  "INFO": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 7.02,
+     "pddd": 2.93
+    },
+    "2022": {
+     "fk": 4.54,
+     "pddd": 2.16
+    },
+    "2023": {
+     "fk": 8.7,
+     "pddd": 1.58
+    },
+    "2024": {
+     "fk": 41.91,
+     "pddd": 1.04
+    },
+    "2025": {
+     "fk": 4.27,
+     "pddd": 0.91
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 4.27,
+    "ortanca": 7.02,
+    "max": 41.91,
+    "n": 5
+   },
+   "pddd_bant": {
+    "min": 0.91,
+    "ortanca": 1.58,
+    "max": 2.93,
+    "n": 5
+   }
+  },
+  "INTET": {
+   "grup": "XI_29",
+   "yillar": {},
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": null
+  },
+  "ISKPL": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 16.08,
+     "pddd": 2.85
+    },
+    "2022": {
+     "fk": null,
+     "pddd": 1.57
+    },
+    "2023": {
+     "fk": 10.39,
+     "pddd": 0.92
+    },
+    "2024": {
+     "fk": 10.31,
+     "pddd": 1.62
+    },
+    "2025": {
+     "fk": 63.03,
+     "pddd": 4.92
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 10.31,
+    "ortanca": 13.23,
+    "max": 63.03,
+    "n": 4
+   },
+   "pddd_bant": {
+    "min": 0.92,
+    "ortanca": 1.62,
+    "max": 4.92,
+    "n": 5
+   }
+  },
+  "IZFAS": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 23.1,
+     "pddd": 4.09
+    },
+    "2022": {
+     "fk": null,
+     "pddd": 1.91
+    },
+    "2023": {
+     "fk": null,
+     "pddd": 4.11
+    },
+    "2024": {
+     "fk": null,
+     "pddd": 13.27
+    },
+    "2025": {
+     "fk": null,
+     "pddd": 20.18
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": {
+    "min": 1.91,
+    "ortanca": 4.11,
+    "max": 20.18,
+    "n": 5
+   }
+  },
+  "KARCL": {
+   "grup": "XI_29",
+   "yillar": {},
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": null
+  },
+  "KARTN": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 10.54,
+     "pddd": 4.5
+    },
+    "2022": {
+     "fk": 13.86,
+     "pddd": 2.25
+    },
+    "2023": {
+     "fk": null,
+     "pddd": 1.58
+    },
+    "2024": {
+     "fk": null,
+     "pddd": 1.9
+    },
+    "2025": {
+     "fk": null,
+     "pddd": 1.89
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": {
+    "min": 1.58,
+    "ortanca": 1.9,
+    "max": 4.5,
+    "n": 5
+   }
+  },
+  "KBORU": {
+   "grup": "XI_29",
+   "yillar": {
+    "2023": {
+     "fk": 13.3,
+     "pddd": 1.74
+    },
+    "2024": {
+     "fk": 9.16,
+     "pddd": 1.97
+    },
+    "2025": {
+     "fk": 10.87,
+     "pddd": 1.57
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 9.16,
+    "ortanca": 10.87,
+    "max": 13.3,
+    "n": 3
+   },
+   "pddd_bant": {
+    "min": 1.57,
+    "ortanca": 1.74,
+    "max": 1.97,
+    "n": 3
+   }
+  },
+  "KGYO": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 9.81,
+     "pddd": 2.23
+    },
+    "2022": {
+     "fk": null,
+     "pddd": 4.81
+    },
+    "2023": {
+     "fk": 1.25,
+     "pddd": 0.9
+    },
+    "2024": {
+     "fk": null,
+     "pddd": 1.57
+    },
+    "2025": {
+     "fk": null,
+     "pddd": 3.31
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": {
+    "min": 0.9,
+    "ortanca": 2.23,
+    "max": 4.81,
+    "n": 5
+   }
+  },
+  "KLRHO": {
+   "grup": "XI_29",
+   "yillar": {
+    "2022": {
+     "fk": 7.5,
+     "pddd": 1.62
+    },
+    "2023": {
+     "fk": 9.12,
+     "pddd": 2.59
+    },
+    "2024": {
+     "fk": 29.24,
+     "pddd": 1.79
+    },
+    "2025": {
+     "fk": 147.4,
+     "pddd": 12.23
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 7.5,
+    "ortanca": 19.18,
+    "max": 147.4,
+    "n": 4
+   },
+   "pddd_bant": {
+    "min": 1.62,
+    "ortanca": 2.19,
+    "max": 12.23,
+    "n": 4
+   }
+  },
+  "KPEKS": {
+   "grup": "XI_29",
+   "yillar": {},
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": null
+  },
+  "KRDMA": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 2.28,
+     "pddd": 0.88
+    },
+    "2022": {
+     "fk": 18.7,
+     "pddd": 0.57
+    },
+    "2023": {
+     "fk": 10.07,
+     "pddd": 0.43
+    },
+    "2024": {
+     "fk": null,
+     "pddd": 0.5
+    },
+    "2025": {
+     "fk": null,
+     "pddd": 0.26
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 2.28,
+    "ortanca": 10.07,
+    "max": 18.7,
+    "n": 3
+   },
+   "pddd_bant": {
+    "min": 0.26,
+    "ortanca": 0.5,
+    "max": 0.88,
+    "n": 5
+   }
+  },
+  "KRDMB": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 2.28,
+     "pddd": 0.88
+    },
+    "2022": {
+     "fk": 17.23,
+     "pddd": 0.52
+    },
+    "2023": {
+     "fk": 9.45,
+     "pddd": 0.41
+    },
+    "2024": {
+     "fk": null,
+     "pddd": 0.42
+    },
+    "2025": {
+     "fk": null,
+     "pddd": 0.25
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 2.28,
+    "ortanca": 9.45,
+    "max": 17.23,
+    "n": 3
+   },
+   "pddd_bant": {
+    "min": 0.25,
+    "ortanca": 0.42,
+    "max": 0.88,
+    "n": 5
+   }
+  },
+  "KRGYO": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 21.29,
+     "pddd": 3.6
+    },
+    "2022": {
+     "fk": 6.45,
+     "pddd": 0.95
+    },
+    "2023": {
+     "fk": 10.12,
+     "pddd": 1.74
+    },
+    "2024": {
+     "fk": 29.79,
+     "pddd": 1.65
+    },
+    "2025": {
+     "fk": 15.96,
+     "pddd": 0.94
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 6.45,
+    "ortanca": 15.96,
+    "max": 29.79,
+    "n": 5
+   },
+   "pddd_bant": {
+    "min": 0.94,
+    "ortanca": 1.65,
+    "max": 3.6,
+    "n": 5
+   }
+  },
+  "KTLEV": {
+   "grup": null,
+   "yillar": {
+    "2023": {
+     "fk": null,
+     "pddd": null
+    },
+    "2024": {
+     "fk": null,
+     "pddd": null
+    },
+    "2025": {
+     "fk": null,
+     "pddd": null
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": null
+  },
+  "KUYAS": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 4.01,
+     "pddd": 1.79
+    },
+    "2022": {
+     "fk": null,
+     "pddd": 2.5
+    },
+    "2023": {
+     "fk": 28.1,
+     "pddd": 2.92
+    },
+    "2024": {
+     "fk": 44.35,
+     "pddd": 3.27
+    },
+    "2025": {
+     "fk": null,
+     "pddd": 12.67
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 4.01,
+    "ortanca": 28.1,
+    "max": 44.35,
+    "n": 3
+   },
+   "pddd_bant": {
+    "min": 1.79,
+    "ortanca": 2.92,
+    "max": 12.67,
+    "n": 5
+   }
+  },
+  "LIDER": {
+   "grup": "XI_29",
+   "yillar": {
+    "2022": {
+     "fk": 7.53,
+     "pddd": 2.33
+    },
+    "2023": {
+     "fk": 12.09,
+     "pddd": 2.21
+    },
+    "2024": {
+     "fk": 27.34,
+     "pddd": 3.52
+    },
+    "2025": {
+     "fk": 25.53,
+     "pddd": 4.95
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 7.53,
+    "ortanca": 18.81,
+    "max": 27.34,
+    "n": 4
+   },
+   "pddd_bant": {
+    "min": 2.21,
+    "ortanca": 2.92,
+    "max": 4.95,
+    "n": 4
+   }
+  },
+  "LYDHO": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 10.07,
+     "pddd": 1.99
+    },
+    "2022": {
+     "fk": 2.18,
+     "pddd": 1.19
+    },
+    "2023": {
+     "fk": null,
+     "pddd": 3.25
+    },
+    "2024": {
+     "fk": null,
+     "pddd": 9.05
+    },
+    "2025": {
+     "fk": 72.83,
+     "pddd": 4.34
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 2.18,
+    "ortanca": 10.07,
+    "max": 72.83,
+    "n": 3
+   },
+   "pddd_bant": {
+    "min": 1.19,
+    "ortanca": 3.25,
+    "max": 9.05,
+    "n": 5
+   }
+  },
+  "LYDYE": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": null,
+     "pddd": 36.24
+    },
+    "2022": {
+     "fk": null,
+     "pddd": 29.31
+    },
+    "2023": {
+     "fk": 52.91,
+     "pddd": 37.5
+    },
+    "2024": {
+     "fk": 17.0,
+     "pddd": 11.18
+    },
+    "2025": {
+     "fk": 10.32,
+     "pddd": 5.98
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 10.32,
+    "ortanca": 17.0,
+    "max": 52.91,
+    "n": 3
+   },
+   "pddd_bant": {
+    "min": 5.98,
+    "ortanca": 29.31,
+    "max": 37.5,
+    "n": 5
+   }
+  },
+  "MAGEN": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 3.85,
+     "pddd": 0.9
+    },
+    "2022": {
+     "fk": null,
+     "pddd": 1.59
+    },
+    "2023": {
+     "fk": 24.93,
+     "pddd": 0.88
+    },
+    "2024": {
+     "fk": null,
+     "pddd": 1.5
+    },
+    "2025": {
+     "fk": null,
+     "pddd": 7.0
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": {
+    "min": 0.88,
+    "ortanca": 1.5,
+    "max": 7.0,
+    "n": 5
+   }
+  },
+  "MANAS": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 78.66,
+     "pddd": 2.78
+    },
+    "2022": {
+     "fk": null,
+     "pddd": 3.25
+    },
+    "2023": {
+     "fk": 10.36,
+     "pddd": 0.8
+    },
+    "2024": {
+     "fk": null,
+     "pddd": 1.41
+    },
+    "2025": {
+     "fk": null,
+     "pddd": 3.46
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": {
+    "min": 0.8,
+    "ortanca": 2.78,
+    "max": 3.46,
+    "n": 5
+   }
+  },
+  "MARTI": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 17.93,
+     "pddd": 6.55
+    },
+    "2022": {
+     "fk": null,
+     "pddd": 3.01
+    },
+    "2023": {
+     "fk": null,
+     "pddd": 0.64
+    },
+    "2024": {
+     "fk": 6.91,
+     "pddd": 0.34
+    },
+    "2025": {
+     "fk": null,
+     "pddd": 0.2
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": {
+    "min": 0.2,
+    "ortanca": 0.64,
+    "max": 6.55,
+    "n": 5
+   }
+  },
+  "MASFN": {
+   "grup": "XI_29",
+   "yillar": {},
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": null
+  },
+  "MCARD": {
+   "grup": "XI_29",
+   "yillar": {},
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": null
+  },
+  "MEGMT": {
+   "grup": "XI_29",
+   "yillar": {
+    "2023": {
+     "fk": 19.71,
+     "pddd": 2.14
+    },
+    "2024": {
+     "fk": 15.24,
+     "pddd": 1.76
+    },
+    "2025": {
+     "fk": 7.85,
+     "pddd": 2.9
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 7.85,
+    "ortanca": 15.24,
+    "max": 19.71,
+    "n": 3
+   },
+   "pddd_bant": {
+    "min": 1.76,
+    "ortanca": 2.14,
+    "max": 2.9,
+    "n": 3
+   }
+  },
+  "MIATK": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 24.19,
+     "pddd": 5.34
+    },
+    "2022": {
+     "fk": 10.92,
+     "pddd": 4.08
+    },
+    "2023": {
+     "fk": 24.51,
+     "pddd": 7.02
+    },
+    "2024": {
+     "fk": 6.99,
+     "pddd": 3.3
+    },
+    "2025": {
+     "fk": null,
+     "pddd": 2.87
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 6.99,
+    "ortanca": 17.55,
+    "max": 24.51,
+    "n": 4
+   },
+   "pddd_bant": {
+    "min": 2.87,
+    "ortanca": 4.08,
+    "max": 7.02,
+    "n": 5
+   }
+  },
+  "MRGYO": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 1.29,
+     "pddd": 0.19
+    },
+    "2022": {
+     "fk": 1.72,
+     "pddd": 0.7
+    },
+    "2023": {
+     "fk": 1.32,
+     "pddd": 0.23
+    },
+    "2024": {
+     "fk": 0.62,
+     "pddd": 0.16
+    },
+    "2025": {
+     "fk": 1.4,
+     "pddd": 0.17
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 0.62,
+    "ortanca": 1.32,
+    "max": 1.72,
+    "n": 5
+   },
+   "pddd_bant": {
+    "min": 0.16,
+    "ortanca": 0.19,
+    "max": 0.7,
+    "n": 5
+   }
+  },
+  "NETAS": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": null,
+     "pddd": 29.69
+    },
+    "2022": {
+     "fk": null,
+     "pddd": 203.28
+    },
+    "2023": {
+     "fk": 26.85,
+     "pddd": 12.29
+    },
+    "2024": {
+     "fk": null,
+     "pddd": 921.6
+    },
+    "2025": {
+     "fk": null,
+     "pddd": null
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": {
+    "min": 12.29,
+    "ortanca": 116.48,
+    "max": 921.6,
+    "n": 4
+   }
+  },
+  "NETCD": {
+   "grup": "XI_29",
+   "yillar": {},
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": null
+  },
+  "NETGL": {
+   "grup": "XI_29",
+   "yillar": {},
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": null
+  },
+  "ODINE": {
+   "grup": "XI_29",
+   "yillar": {
+    "2024": {
+     "fk": 28.09,
+     "pddd": 5.96
+    },
+    "2025": {
+     "fk": null,
+     "pddd": 12.58
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": null
+  },
+  "ONCSM": {
+   "grup": "XI_29",
+   "yillar": {
+    "2023": {
+     "fk": null,
+     "pddd": 10.67
+    },
+    "2024": {
+     "fk": null,
+     "pddd": 7.05
+    },
+    "2025": {
+     "fk": 100.12,
+     "pddd": 12.4
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": {
+    "min": 7.05,
+    "ortanca": 10.67,
+    "max": 12.4,
+    "n": 3
+   }
+  },
+  "ORGE": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 4.77,
+     "pddd": 1.44
+    },
+    "2022": {
+     "fk": 15.34,
+     "pddd": 1.93
+    },
+    "2023": {
+     "fk": 15.74,
+     "pddd": 2.6
+    },
+    "2024": {
+     "fk": 7.6,
+     "pddd": 2.07
+    },
+    "2025": {
+     "fk": 7.45,
+     "pddd": 1.12
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 4.77,
+    "ortanca": 7.6,
+    "max": 15.74,
+    "n": 5
+   },
+   "pddd_bant": {
+    "min": 1.12,
+    "ortanca": 1.93,
+    "max": 2.6,
+    "n": 5
+   }
+  },
+  "OZATD": {
+   "grup": "XI_29",
+   "yillar": {
+    "2024": {
+     "fk": 21.54,
+     "pddd": 1.42
+    },
+    "2025": {
+     "fk": null,
+     "pddd": 2.11
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": null
+  },
+  "PASEU": {
+   "grup": "XI_29",
+   "yillar": {
+    "2023": {
+     "fk": 25.99,
+     "pddd": 5.57
+    },
+    "2024": {
+     "fk": 73.57,
+     "pddd": 8.39
+    },
+    "2025": {
+     "fk": 66.62,
+     "pddd": 20.87
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 25.99,
+    "ortanca": 66.62,
+    "max": 73.57,
+    "n": 3
+   },
+   "pddd_bant": {
+    "min": 5.57,
+    "ortanca": 8.39,
+    "max": 20.87,
+    "n": 3
+   }
+  },
+  "PATEK": {
+   "grup": "XI_29",
+   "yillar": {
+    "2024": {
+     "fk": null,
+     "pddd": 14.09
+    },
+    "2025": {
+     "fk": 9.12,
+     "pddd": 2.5
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": null
+  },
+  "PEKGY": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 1.31,
+     "pddd": 0.37
+    },
+    "2022": {
+     "fk": null,
+     "pddd": 0.65
+    },
+    "2023": {
+     "fk": 14.11,
+     "pddd": 5.02
+    },
+    "2024": {
+     "fk": 26.89,
+     "pddd": 0.89
+    },
+    "2025": {
+     "fk": null,
+     "pddd": 8.96
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 1.31,
+    "ortanca": 14.11,
+    "max": 26.89,
+    "n": 3
+   },
+   "pddd_bant": {
+    "min": 0.37,
+    "ortanca": 0.89,
+    "max": 8.96,
+    "n": 5
+   }
+  },
+  "POLHO": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 7.88,
+     "pddd": 1.08
+    },
+    "2022": {
+     "fk": 4.81,
+     "pddd": 1.02
+    },
+    "2023": {
+     "fk": 9.92,
+     "pddd": 0.66
+    },
+    "2024": {
+     "fk": null,
+     "pddd": 0.45
+    },
+    "2025": {
+     "fk": null,
+     "pddd": 0.72
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 4.81,
+    "ortanca": 7.88,
+    "max": 9.92,
+    "n": 3
+   },
+   "pddd_bant": {
+    "min": 0.45,
+    "ortanca": 0.72,
+    "max": 1.08,
+    "n": 5
+   }
+  },
+  "PRZMA": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 131.23,
+     "pddd": 1.61
+    },
+    "2022": {
+     "fk": 7.62,
+     "pddd": 0.92
+    },
+    "2023": {
+     "fk": 15.37,
+     "pddd": 2.81
+    },
+    "2024": {
+     "fk": null,
+     "pddd": 1.16
+    },
+    "2025": {
+     "fk": null,
+     "pddd": 1.32
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 7.62,
+    "ortanca": 15.37,
+    "max": 131.23,
+    "n": 3
+   },
+   "pddd_bant": {
+    "min": 0.92,
+    "ortanca": 1.32,
+    "max": 2.81,
+    "n": 5
+   }
+  },
+  "PSGYO": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 129.47,
+     "pddd": 2.96
+    },
+    "2022": {
+     "fk": 1.46,
+     "pddd": 0.8
+    },
+    "2023": {
+     "fk": 5.61,
+     "pddd": 0.44
+    },
+    "2024": {
+     "fk": 2.42,
+     "pddd": 0.32
+    },
+    "2025": {
+     "fk": 3.68,
+     "pddd": 0.3
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 1.46,
+    "ortanca": 3.68,
+    "max": 129.47,
+    "n": 5
+   },
+   "pddd_bant": {
+    "min": 0.3,
+    "ortanca": 0.44,
+    "max": 2.96,
+    "n": 5
+   }
+  },
+  "QUAGR": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 5.16,
+     "pddd": 2.65
+    },
+    "2022": {
+     "fk": 7.31,
+     "pddd": 2.59
+    },
+    "2023": {
+     "fk": 25.02,
+     "pddd": 1.35
+    },
+    "2024": {
+     "fk": null,
+     "pddd": 0.8
+    },
+    "2025": {
+     "fk": null,
+     "pddd": 0.63
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 5.16,
+    "ortanca": 7.31,
+    "max": 25.02,
+    "n": 3
+   },
+   "pddd_bant": {
+    "min": 0.63,
+    "ortanca": 1.35,
+    "max": 2.65,
+    "n": 5
+   }
+  },
+  "QUICK": {
+   "grup": null,
+   "yillar": {},
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": null
+  },
+  "RTALB": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 8.31,
+     "pddd": 3.04
+    },
+    "2022": {
+     "fk": 8.33,
+     "pddd": 1.22
+    },
+    "2023": {
+     "fk": null,
+     "pddd": 0.89
+    },
+    "2024": {
+     "fk": 21.22,
+     "pddd": 0.66
+    },
+    "2025": {
+     "fk": 1.57,
+     "pddd": 0.47
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 1.57,
+    "ortanca": 8.32,
+    "max": 21.22,
+    "n": 4
+   },
+   "pddd_bant": {
+    "min": 0.47,
+    "ortanca": 0.89,
+    "max": 3.04,
+    "n": 5
+   }
+  },
+  "RUZYE": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 8.31,
+     "pddd": 1.26
+    },
+    "2022": {
+     "fk": null,
+     "pddd": 2.05
+    },
+    "2023": {
+     "fk": null,
+     "pddd": 1.76
+    },
+    "2024": {
+     "fk": 106.52,
+     "pddd": 1.37
+    },
+    "2025": {
+     "fk": null,
+     "pddd": 1.65
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": {
+    "min": 1.26,
+    "ortanca": 1.65,
+    "max": 2.05,
+    "n": 5
+   }
+  },
+  "RYGYO": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 1.22,
+     "pddd": 0.48
+    },
+    "2022": {
+     "fk": 0.93,
+     "pddd": 0.66
+    },
+    "2023": {
+     "fk": 1.07,
+     "pddd": 0.3
+    },
+    "2024": {
+     "fk": 2.82,
+     "pddd": 0.57
+    },
+    "2025": {
+     "fk": 1.28,
+     "pddd": 0.39
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 0.93,
+    "ortanca": 1.22,
+    "max": 2.82,
+    "n": 5
+   },
+   "pddd_bant": {
+    "min": 0.3,
+    "ortanca": 0.48,
+    "max": 0.66,
+    "n": 5
+   }
+  },
+  "SEGMN": {
+   "grup": "XI_29",
+   "yillar": {
+    "2024": {
+     "fk": 17.22,
+     "pddd": 0.95
+    },
+    "2025": {
+     "fk": 9.28,
+     "pddd": 0.53
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": null
+  },
+  "SELEC": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 7.94,
+     "pddd": 1.68
+    },
+    "2022": {
+     "fk": 39.56,
+     "pddd": 1.65
+    },
+    "2023": {
+     "fk": 118.7,
+     "pddd": 1.76
+    },
+    "2024": {
+     "fk": 18.44,
+     "pddd": 1.62
+    },
+    "2025": {
+     "fk": null,
+     "pddd": 1.45
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 7.94,
+    "ortanca": 29.0,
+    "max": 118.7,
+    "n": 4
+   },
+   "pddd_bant": {
+    "min": 1.45,
+    "ortanca": 1.65,
+    "max": 1.76,
+    "n": 5
+   }
+  },
+  "SKBNK": {
+   "grup": "UFRS",
+   "yillar": {
+    "2021": {
+     "fk": 7.38,
+     "pddd": 0.64
+    },
+    "2022": {
+     "fk": 3.79,
+     "pddd": 1.21
+    },
+    "2023": {
+     "fk": 3.27,
+     "pddd": 1.05
+    },
+    "2024": {
+     "fk": 5.85,
+     "pddd": 1.11
+    },
+    "2025": {
+     "fk": 9.36,
+     "pddd": 1.46
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 3.27,
+    "ortanca": 5.85,
+    "max": 9.36,
+    "n": 5
+   },
+   "pddd_bant": {
+    "min": 0.64,
+    "ortanca": 1.11,
+    "max": 1.46,
+    "n": 5
+   }
+  },
+  "SMART": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 46.7,
+     "pddd": 2.58
+    },
+    "2022": {
+     "fk": null,
+     "pddd": 1.98
+    },
+    "2023": {
+     "fk": 14.03,
+     "pddd": 2.74
+    },
+    "2024": {
+     "fk": 57.75,
+     "pddd": 2.05
+    },
+    "2025": {
+     "fk": null,
+     "pddd": 1.31
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 14.03,
+    "ortanca": 46.7,
+    "max": 57.75,
+    "n": 3
+   },
+   "pddd_bant": {
+    "min": 1.31,
+    "ortanca": 2.05,
+    "max": 2.74,
+    "n": 5
+   }
+  },
+  "SOHOE": {
+   "grup": "XI_29",
+   "yillar": {},
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": null
+  },
+  "SVGYO": {
+   "grup": "XI_29",
+   "yillar": {},
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": null
+  },
+  "TEHOL": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 11.2,
+     "pddd": 1.18
+    },
+    "2022": {
+     "fk": 1.43,
+     "pddd": 0.84
+    },
+    "2023": {
+     "fk": 3.57,
+     "pddd": 1.2
+    },
+    "2024": {
+     "fk": 4.32,
+     "pddd": 1.16
+    },
+    "2025": {
+     "fk": 19.15,
+     "pddd": 6.6
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 1.43,
+    "ortanca": 4.32,
+    "max": 19.15,
+    "n": 5
+   },
+   "pddd_bant": {
+    "min": 0.84,
+    "ortanca": 1.18,
+    "max": 6.6,
+    "n": 5
+   }
+  },
+  "TGSAS": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 16.73,
+     "pddd": 3.38
+    },
+    "2022": {
+     "fk": 43.8,
+     "pddd": 2.23
+    },
+    "2023": {
+     "fk": 12.71,
+     "pddd": 2.4
+    },
+    "2024": {
+     "fk": 7.96,
+     "pddd": 3.14
+    },
+    "2025": {
+     "fk": 22.69,
+     "pddd": 6.33
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 7.96,
+    "ortanca": 16.73,
+    "max": 43.8,
+    "n": 5
+   },
+   "pddd_bant": {
+    "min": 2.23,
+    "ortanca": 3.14,
+    "max": 6.33,
+    "n": 5
+   }
+  },
+  "TKNKA": {
+   "grup": "XI_29",
+   "yillar": {},
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": null
+  },
+  "TMPOL": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 8.23,
+     "pddd": 3.11
+    },
+    "2022": {
+     "fk": 13.98,
+     "pddd": 1.03
+    },
+    "2023": {
+     "fk": 48.85,
+     "pddd": 2.0
+    },
+    "2024": {
+     "fk": 22.73,
+     "pddd": 1.2
+    },
+    "2025": {
+     "fk": null,
+     "pddd": 3.98
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 8.23,
+    "ortanca": 18.36,
+    "max": 48.85,
+    "n": 4
+   },
+   "pddd_bant": {
+    "min": 1.03,
+    "ortanca": 2.0,
+    "max": 3.98,
+    "n": 5
+   }
+  },
+  "TSPOR": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": null,
+     "pddd": null
+    },
+    "2022": {
+     "fk": null,
+     "pddd": null
+    },
+    "2023": {
+     "fk": null,
+     "pddd": 4.18
+    },
+    "2024": {
+     "fk": null,
+     "pddd": 1.15
+    },
+    "2025": {
+     "fk": null,
+     "pddd": 0.63
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": {
+    "min": 0.63,
+    "ortanca": 1.15,
+    "max": 4.18,
+    "n": 3
+   }
+  },
+  "UFUK": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 2.86,
+     "pddd": 1.32
+    },
+    "2022": {
+     "fk": null,
+     "pddd": 1.51
+    },
+    "2023": {
+     "fk": null,
+     "pddd": 2.43
+    },
+    "2024": {
+     "fk": null,
+     "pddd": 13.99
+    },
+    "2025": {
+     "fk": 130.73,
+     "pddd": 27.18
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": {
+    "min": 1.32,
+    "ortanca": 2.43,
+    "max": 27.18,
+    "n": 5
+   }
+  },
+  "USHOL": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": null,
+     "pddd": 8.75
+    },
+    "2022": {
+     "fk": 3.68,
+     "pddd": 1.29
+    },
+    "2023": {
+     "fk": null,
+     "pddd": 6.78
+    },
+    "2024": {
+     "fk": 9.81,
+     "pddd": 4.53
+    },
+    "2025": {
+     "fk": 10.08,
+     "pddd": 3.4
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 3.68,
+    "ortanca": 9.81,
+    "max": 10.08,
+    "n": 3
+   },
+   "pddd_bant": {
+    "min": 1.29,
+    "ortanca": 4.53,
+    "max": 8.75,
+    "n": 5
+   }
+  },
+  "VEYAS": {
+   "grup": "XI_29",
+   "yillar": {},
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": null
+  },
+  "YEOTK": {
+   "grup": "XI_29",
+   "yillar": {
+    "2021": {
+     "fk": 24.66,
+     "pddd": 6.6
+    },
+    "2022": {
+     "fk": 32.67,
+     "pddd": 9.26
+    },
+    "2023": {
+     "fk": 25.75,
+     "pddd": 8.88
+    },
+    "2024": {
+     "fk": 15.65,
+     "pddd": 5.42
+    },
+    "2025": {
+     "fk": 7.06,
+     "pddd": 2.53
+    }
+   },
+   "guncelleme": "2026-12-20",
+   "fk_bant": {
+    "min": 7.06,
+    "ortanca": 24.66,
+    "max": 32.67,
+    "n": 5
+   },
+   "pddd_bant": {
+    "min": 2.53,
+    "ortanca": 6.6,
+    "max": 9.26,
+    "n": 5
+   }
+  },
+  "ZGYO": {
+   "grup": "XI_29",
+   "yillar": {},
+   "guncelleme": "2026-12-20",
+   "fk_bant": null,
+   "pddd_bant": null
   }
  },
  "not": "Yıl sonu PD / yıllık net kâr ve özkaynak (İş Yatırım). 2023+ TMS 29: eski yıllarla kıyas sınırlı.",
@@ -3501,6 +6449,6 @@
   2024,
   2025
  ],
- "basari": 91,
+ "basari": 164,
  "hata_sayisi": 0
 }
