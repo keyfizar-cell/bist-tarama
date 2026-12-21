@@ -1,50 +1,43 @@
 {
  "surum": "1.2",
- "uretim_zamani_utc": "2026-12-20T13:14:47.582980+00:00",
+ "uretim_zamani_utc": "2026-12-21T16:49:39.253459+00:00",
  "video": {
-  "video_id": "mIaGAvB3kD0",
-  "baslik": "Bu 10 ABD Hissesi Neden Düşüyor ? Rakamlar Tam Tersini Söylüyor!",
-  "sure_sn": 1319,
+  "video_id": "8uTqWNnHNzk",
+  "baslik": "Siber Güvenlik Hisseleri Uçtu: AI Bilançoya Geldi mi, Yoksa Fiyat Önden mi Gitti?",
+  "sure_sn": 1108,
   "esik": 1000
  },
  "deneyler": [
   {
    "ad": "gemini_teshis",
-   "durum": "basarili",
-   "karakter": 20031,
-   "turkce": true,
-   "sure_sn": 86.6,
-   "not": "model=gemini-3-flash-preview bitis=STOP",
-   "onizleme": "Herkese iyi pazarlar dilerim. Geçen hafta Borsa İstanbul tarafında hisse fiyatları düşerken bilançosunda iyileştirme gösteren 10 şirketi analiz etmiştik. Siz de o serilere ilgi göstermiştiniz, çok teşekkür ediyorum tekrardan. Şimdi bunu biraz daha ilginç hale getirip bir de ABD tarafında benzer bir çalışma yapmak istedim. Yani son dönemde fiyatları gerileyecek ama bilanço olarak iyileşecek ve iyil"
+   "durum": "hata",
+   "karakter": 0,
+   "turkce": false,
+   "sure_sn": 46.9,
+   "not": "gemini-3.8-flash: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in dem; gemini-3-flash-preview: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in dem; gemini-flash-latest: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing",
+   "onizleme": ""
   },
   {
    "ad": "gemini_parca",
    "durum": "basarili",
-   "karakter": 19946,
+   "karakter": 17003,
    "turkce": true,
-   "sure_sn": 126.3,
-   "not": "gemini-3.8-flash: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in dem; gemini-3.8-flash: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in dem; gemini-3.8-flash: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high dem",
-   "onizleme": "Herkese iyi pazarlar dilerim. Geçen hafta Borsa İstanbul tarafında hisse fiyatları düşerken bilançosunda iyileştirme gösteren 10 şirketi analiz etmiştik. Siz de o serilere ilgi göstermiştiniz, çok teşekkür ediyorum tekrardan. Şimdi bunu biraz daha ilginç hale getirip bir de ABD tarafında benzer bir çalışma yapmak istedim. Yani son dönemde fiyatları gerileyecek ama bilançoları iyileşecek ve iyileşm",
+   "sure_sn": 149.9,
+   "not": "gemini-3.8-flash: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in dem; gemini-3.8-flash: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in dem",
+   "onizleme": "Herkese merhaba. İki haftalık bir aranın ardından tekrardan karşınızdayım. Aslında kasıtlı bir ara verdim. Hem kripto tarafı hem ABD tarafı hem de Borsa İstanbul tarafında sert fiyatlamalar görünce açıkçası biraz daha böyle o dönemde dinlenmenin daha iyi olacağını düşündüm. Çünkü ister istemez vebal altına giriyorsunuz burada iyi analizler yapsak da iyi şirketler anlatsak da fiyatlama bozuk olduğu",
    "parcalar": [
     {
      "bas": 0,
      "bit": 600,
      "model": "gemini-3-flash-preview",
-     "karakter": 8755,
+     "karakter": 9076,
      "bitis": "STOP"
     },
     {
      "bas": 600,
-     "bit": 1200,
+     "bit": 1108,
      "model": "gemini-3-flash-preview",
-     "karakter": 9224,
-     "bitis": "STOP"
-    },
-    {
-     "bas": 1200,
-     "bit": 1319,
-     "model": "gemini-3-flash-preview",
-     "karakter": 1965,
+     "karakter": 7926,
      "bitis": "STOP"
     }
    ]
@@ -54,8 +47,8 @@
    "durum": "hata",
    "karakter": 0,
    "turkce": false,
-   "sure_sn": 1.7,
-   "not": "ube] No supported JavaScript runtime could be found. Only deno is enabled by default; to use another runtime add  --js-runtimes RUNTIME[:PATH]  to your command/config. YouTube extraction without a JS runtime has been deprecated, and some formats may be missing. See  https://github.com/yt-dlp/yt-dlp/wiki/EJS  for details on installing one\nERROR: [youtube] mIaGAvB3kD0: This content isn’t available.\n",
+   "sure_sn": 15.5,
+   "not": "  for details on installing one\nWARNING: [youtube] 8uTqWNnHNzk: Unable to download API page: HTTP Error 403: Forbidden (caused by <HTTPError 403: Forbidden>)\nERROR: [youtube] 8uTqWNnHNzk: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U\n",
    "onizleme": ""
   },
   {
@@ -63,8 +56,8 @@
    "durum": "hata",
    "karakter": 0,
    "turkce": false,
-   "sure_sn": 1.4,
-   "not": "ube] No supported JavaScript runtime could be found. Only deno is enabled by default; to use another runtime add  --js-runtimes RUNTIME[:PATH]  to your command/config. YouTube extraction without a JS runtime has been deprecated, and some formats may be missing. See  https://github.com/yt-dlp/yt-dlp/wiki/EJS  for details on installing one\nERROR: [youtube] mIaGAvB3kD0: This content isn’t available.\n",
+   "sure_sn": 14.9,
+   "not": "  for details on installing one\nWARNING: [youtube] 8uTqWNnHNzk: Unable to download API page: HTTP Error 403: Forbidden (caused by <HTTPError 403: Forbidden>)\nERROR: [youtube] 8uTqWNnHNzk: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U\n",
    "onizleme": ""
   },
   {
@@ -90,7 +83,7 @@
    "durum": "hata",
    "karakter": 0,
    "turkce": false,
-   "sure_sn": 0.4,
+   "sure_sn": 0.5,
    "not": "model=glm-4.6v-flash HTTP 429 {\"error\":{\"code\":\"1305\",\"message\":\"The service may be temporarily overloaded, please try again later\"}}",
    "onizleme": ""
   },
@@ -132,16 +125,10 @@
   }
  ],
  "basarili_yollar": [
-  "gemini_teshis",
   "gemini_parca"
  ],
  "gecmis": {
   "gemini_teshis": [
-   {
-    "tarih": "2026-11-20T16:05:39.675496+00:00",
-    "durum": "basarili",
-    "karakter": 19361
-   },
    {
     "tarih": "2026-11-21T15:18:57.156675+00:00",
     "durum": "basarili",
@@ -286,14 +273,14 @@
     "tarih": "2026-12-20T13:14:47.582980+00:00",
     "durum": "basarili",
     "karakter": 20031
+   },
+   {
+    "tarih": "2026-12-21T16:49:39.253459+00:00",
+    "durum": "hata",
+    "karakter": 0
    }
   ],
   "gemini_parca": [
-   {
-    "tarih": "2026-11-20T16:05:39.675496+00:00",
-    "durum": "basarili",
-    "karakter": 19318
-   },
    {
     "tarih": "2026-11-21T15:18:57.156675+00:00",
     "durum": "basarili",
@@ -438,14 +425,14 @@
     "tarih": "2026-12-20T13:14:47.582980+00:00",
     "durum": "basarili",
     "karakter": 19946
+   },
+   {
+    "tarih": "2026-12-21T16:49:39.253459+00:00",
+    "durum": "basarili",
+    "karakter": 17003
    }
   ],
   "ytdlp_altyazi": [
-   {
-    "tarih": "2026-11-20T16:05:39.675496+00:00",
-    "durum": "hata",
-    "karakter": 0
-   },
    {
     "tarih": "2026-11-21T15:18:57.156675+00:00",
     "durum": "hata",
@@ -588,17 +575,17 @@
    },
    {
     "tarih": "2026-12-20T13:14:47.582980+00:00",
+    "durum": "hata",
+    "karakter": 0
+   },
+   {
+    "tarih": "2026-12-21T16:49:39.253459+00:00",
     "durum": "hata",
     "karakter": 0
    }
   ],
   "ytdlp_ses": [
    {
-    "tarih": "2026-11-20T16:05:39.675496+00:00",
-    "durum": "hata",
-    "karakter": 0
-   },
-   {
     "tarih": "2026-11-21T15:18:57.156675+00:00",
     "durum": "hata",
     "karakter": 0
@@ -740,17 +727,17 @@
    },
    {
     "tarih": "2026-12-20T13:14:47.582980+00:00",
+    "durum": "hata",
+    "karakter": 0
+   },
+   {
+    "tarih": "2026-12-21T16:49:39.253459+00:00",
     "durum": "hata",
     "karakter": 0
    }
   ],
   "qwen_url": [
    {
-    "tarih": "2026-11-20T16:05:39.675496+00:00",
-    "durum": "anahtar_yok",
-    "karakter": 0
-   },
-   {
     "tarih": "2026-11-21T15:18:57.156675+00:00",
     "durum": "anahtar_yok",
     "karakter": 0
@@ -892,17 +879,17 @@
    },
    {
     "tarih": "2026-12-20T13:14:47.582980+00:00",
+    "durum": "anahtar_yok",
+    "karakter": 0
+   },
+   {
+    "tarih": "2026-12-21T16:49:39.253459+00:00",
     "durum": "anahtar_yok",
     "karakter": 0
    }
   ],
   "qwen_ses": [
    {
-    "tarih": "2026-11-20T16:05:39.675496+00:00",
-    "durum": "anahtar_yok",
-    "karakter": 0
-   },
-   {
     "tarih": "2026-11-21T15:18:57.156675+00:00",
     "durum": "anahtar_yok",
     "karakter": 0
@@ -1044,17 +1031,17 @@
    },
    {
     "tarih": "2026-12-20T13:14:47.582980+00:00",
+    "durum": "anahtar_yok",
+    "karakter": 0
+   },
+   {
+    "tarih": "2026-12-21T16:49:39.253459+00:00",
     "durum": "anahtar_yok",
     "karakter": 0
    }
   ],
   "glm_url": [
    {
-    "tarih": "2026-11-20T16:05:39.675496+00:00",
-    "durum": "hata",
-    "karakter": 0
-   },
-   {
     "tarih": "2026-11-21T15:18:57.156675+00:00",
     "durum": "hata",
     "karakter": 0
@@ -1196,17 +1183,17 @@
    },
    {
     "tarih": "2026-12-20T13:14:47.582980+00:00",
+    "durum": "hata",
+    "karakter": 0
+   },
+   {
+    "tarih": "2026-12-21T16:49:39.253459+00:00",
     "durum": "hata",
     "karakter": 0
    }
   ],
   "glm_ses": [
    {
-    "tarih": "2026-11-20T16:05:39.675496+00:00",
-    "durum": "ses_yok",
-    "karakter": 0
-   },
-   {
     "tarih": "2026-11-21T15:18:57.156675+00:00",
     "durum": "ses_yok",
     "karakter": 0
@@ -1348,17 +1335,17 @@
    },
    {
     "tarih": "2026-12-20T13:14:47.582980+00:00",
+    "durum": "ses_yok",
+    "karakter": 0
+   },
+   {
+    "tarih": "2026-12-21T16:49:39.253459+00:00",
     "durum": "ses_yok",
     "karakter": 0
    }
   ],
   "siliconflow_ses": [
    {
-    "tarih": "2026-11-20T16:05:39.675496+00:00",
-    "durum": "anahtar_yok",
-    "karakter": 0
-   },
-   {
     "tarih": "2026-11-21T15:18:57.156675+00:00",
     "durum": "anahtar_yok",
     "karakter": 0
@@ -1500,17 +1487,17 @@
    },
    {
     "tarih": "2026-12-20T13:14:47.582980+00:00",
+    "durum": "anahtar_yok",
+    "karakter": 0
+   },
+   {
+    "tarih": "2026-12-21T16:49:39.253459+00:00",
     "durum": "anahtar_yok",
     "karakter": 0
    }
   ],
   "kimi_url": [
    {
-    "tarih": "2026-11-20T16:05:39.675496+00:00",
-    "durum": "anahtar_yok",
-    "karakter": 0
-   },
-   {
     "tarih": "2026-11-21T15:18:57.156675+00:00",
     "durum": "anahtar_yok",
     "karakter": 0
@@ -1652,17 +1639,17 @@
    },
    {
     "tarih": "2026-12-20T13:14:47.582980+00:00",
+    "durum": "anahtar_yok",
+    "karakter": 0
+   },
+   {
+    "tarih": "2026-12-21T16:49:39.253459+00:00",
     "durum": "anahtar_yok",
     "karakter": 0
    }
   ],
   "deepseek": [
    {
-    "tarih": "2026-11-20T16:05:39.675496+00:00",
-    "durum": "uygulanamaz",
-    "karakter": 0
-   },
-   {
     "tarih": "2026-11-21T15:18:57.156675+00:00",
     "durum": "uygulanamaz",
     "karakter": 0
@@ -1804,6 +1791,11 @@
    },
    {
     "tarih": "2026-12-20T13:14:47.582980+00:00",
+    "durum": "uygulanamaz",
+    "karakter": 0
+   },
+   {
+    "tarih": "2026-12-21T16:49:39.253459+00:00",
     "durum": "uygulanamaz",
     "karakter": 0
    }
