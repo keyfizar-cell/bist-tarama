@@ -1,6 +1,6 @@
 {
  "surum": "1.0",
- "uretim_zamani_utc": "2026-12-20T15:46:42.532339+00:00",
+ "uretim_zamani_utc": "2026-12-21T16:11:10.570291+00:00",
  "kisiler": {
   "Yaşar Erdinç": {
    "islenenler": [
@@ -812,6 +812,77 @@
      "bahsedilen_hisseler": [],
      "konusmaci_dogrulandi": false,
      "yaklasik_tarih": "2024"
+    },
+    {
+     "video_id": "2YVJLrylj5Q",
+     "baslik": "Yaşar Erdinç Hocamın Hisse Senetlerinde Temettü, Bedelsiz ve Bedelli artırımları sunumu.",
+     "kanal": "Mcafinans",
+     "yayin_tarihi": "2021-04-24T10:58:43Z",
+     "url": "https://www.youtube.com/watch?v=2YVJLrylj5Q",
+     "sure_dk": 103.2,
+     "islenme_utc": "2026-12-21T16:12:41.645757+00:00",
+     "kaynak": "gemini:gemini-3-flash-preview",
+     "ilkeler": [
+      "Bedelsiz sermaye artırımı, şirketin geçmiş yıl karlarını sermayeye ekleyerek özkaynak yapısını resmileştirmesidir.",
+      "Bedelsiz artırımda hisse fiyatı bölünürken lot sayısı artar, yatırımcının toplam varlık değeri başlangıçta değişmez.",
+      "Bedelli sermaye artırımında yatırımcı rüçhan hakkını kullanarak şirkete yeni kaynak sağlar.",
+      "Hisse fiyatı 1 TL'nin altında olan şirketler, bedelli artırım yapabilmek için sermaye azaltımı yoluna gidebilir.",
+      "Özkaynaklarını, satışlarını ve net karını her dönem artıran şirketlere uzun vadeli ortak olunmalıdır.",
+      "Temettü yatırımcılığında amaç, alınan nakit kar payı ile tekrar hisse alarak lot sayısını ve gelecekteki geliri artırmaktır.",
+      "Temettü verimi, şirketin dağıttığı nakit paranın hisse fiyatına oranıdır ve alternatif getiri araçlarıyla kıyaslanmalıdır.",
+      "Fiyatı 1 TL'nin altında olan ve sürekli zarar eden şirketlerden uzak durulmalıdır.",
+      "Yatırımcı hisse fiyatındaki dalgalanmalardan ziyade şirketin büyüme potansiyeline ve karlılığına odaklanmalıdır.",
+      "Kayıtlı sermaye tavanı artışı, şirketin gelecekte bedelli veya bedelsiz sermaye artırımı yapabilme yetkisini genişletir.",
+      "İkincil halka arz süreçlerinde arz fiyatı beklentisi, mevcut piyasa fiyatı üzerinde baskı oluşturabilir.",
+      "Şirketin defter değeri, toplam özkaynakların hisse sayısına bölünmesiyle bulunur ve hissenin ucuzluğu hakkında fikir verir."
+     ],
+     "ozet": [
+      "Sermaye artırımları ve temettü ödemelerinin matematiksel işleyişi ile yatırımcı portföyüne etkileri detaylıca açıklanmıştır.",
+      "Şirket seçiminde özkaynak büyümesi, satış hacmi ve net kar artışının uzun vadeli yatırım başarısındaki kritik önemi vurgulanmıştır.",
+      "Fiyatı 1 TL'nin altında kalan şirketlerin finansal zayıflıkları ve bu tür hisselerdeki bedelli sermaye artırımı riskleri anlatılmıştır.",
+      "Aselsan'ın sermaye tavanı artışı başvurusu ve olası ikincil halka arzının hisse fiyatlaması üzerindeki etkileri değerlendirilmiştir.",
+      "Yatırımcılara kısa vadeli fiyat hareketleri yerine şirketin karlılığına ortak olma bilinciyle hareket etmeleri tavsiye edilmiştir."
+     ],
+     "bahsedilen_hisseler": [
+      {
+       "kod": "ASELS",
+       "ne_dedi": "Kayıtlı sermaye tavanını artırdığı ve ikincil halka arz beklentisinin fiyat üzerinde baskı oluşturabileceği belirtildi."
+      },
+      {
+       "kod": "EGEEN",
+       "ne_dedi": "Özkaynaklarını ve karlarını yıllar içinde istikrarlı şekilde artırarak yatırımcısına yüksek getiri sağlayan başarılı bir örnek olarak gösterildi."
+      },
+      {
+       "kod": "AKMGY",
+       "ne_dedi": "Gayrimenkul yatırım ortaklıkları arasında yüksek temettü verimiyle düzenli nakit akışı sağlayan bir örnek olarak incelendi."
+      },
+      {
+       "kod": "AKPAZ",
+       "ne_dedi": "Satışları düşen, zararı artan ve fiyatı 1 TL'nin altına gerileyen riskli şirketlere örnek verildi."
+      },
+      {
+       "kod": "KERVN",
+       "ne_dedi": "Sürekli zarar eden ve borsa endeksinin performansının çok gerisinde kalan bir şirket olarak değinildi."
+      },
+      {
+       "kod": "BIRKO",
+       "ne_dedi": "Özkaynakları eriyen ve hisse başına düşen defter değeri azalan şirketler arasında zikredildi."
+      },
+      {
+       "kod": "TUPRS",
+       "ne_dedi": "2000 yılındaki ikincil halka arzında uygulanan fiyatlama stratejisi üzerinden tarihsel bir örnekleme yapıldı."
+      },
+      {
+       "kod": "TOASO",
+       "ne_dedi": "Geçmişte bedelsiz hisse veren ve düzenli temettü dağıtan köklü şirketlerden biri olarak anıldı."
+      },
+      {
+       "kod": "MAKTK",
+       "ne_dedi": "1 TL altındaki fiyatı nedeniyle bedelli artırım yapabilmek için sermaye azaltımı yöntemini kullanabileceği varsayıldı."
+      }
+     ],
+     "konusmaci_dogrulandi": true,
+     "yaklasik_tarih": "2017"
     }
    ],
    "hatali": {
@@ -820,20 +891,12 @@
    },
    "adaylar": [
     {
-     "video_id": "jsrYFSKqmI4",
-     "baslik": "(Fx Matik) Yaşar Erdinç ile Röportaj: Borsa Bitcoin Hakkında Konuştuk",
-     "kanal": "Fx Matik",
-     "yayin_tarihi": "2017-10-29T14:17:05Z",
-     "url": "https://www.youtube.com/watch?v=jsrYFSKqmI4",
-     "sure_dk": 8.2
-    },
-    {
-     "video_id": "5jdPrBs8HpU",
-     "baslik": "YAŞAR ERDİNÇ VE HAP BORSA BİLGİLERİ (Güncel Taramalar ile)",
-     "kanal": "ibrahim Ethem Afacan",
-     "yayin_tarihi": "2022-04-15T09:25:02Z",
-     "url": "https://www.youtube.com/watch?v=5jdPrBs8HpU",
-     "sure_dk": 21.1
+     "video_id": "8kAo6Vy1y94",
+     "baslik": "Dr. Yaşar Erdinç - İleri Düzey Teknik Analiz Eğitimi",
+     "kanal": "Aycan Demirel [Uzun Vadeli Yatırım, Borsa]",
+     "yayin_tarihi": "2014-06-20T04:23:19Z",
+     "url": "https://www.youtube.com/watch?v=8kAo6Vy1y94",
+     "sure_dk": 101.7
     },
     {
      "video_id": "fULrCZFKzx0",
@@ -852,36 +915,44 @@
      "sure_dk": 115.8
     },
     {
-     "video_id": "8kAo6Vy1y94",
-     "baslik": "Dr. Yaşar Erdinç - İleri Düzey Teknik Analiz Eğitimi",
-     "kanal": "Aycan Demirel [Uzun Vadeli Yatırım, Borsa]",
-     "yayin_tarihi": "2014-06-20T04:23:19Z",
-     "url": "https://www.youtube.com/watch?v=8kAo6Vy1y94",
-     "sure_dk": 101.7
-    },
-    {
-     "video_id": "yau4HnVsdKI",
-     "baslik": "Yaşar Erdinç - Nasrullah Ayan",
-     "kanal": "Adem Güleryüz",
-     "yayin_tarihi": "2021-05-29T20:30:12Z",
-     "url": "https://www.youtube.com/watch?v=yau4HnVsdKI",
-     "sure_dk": 12.6
-    },
-    {
-     "video_id": "gTxxdnaDUSU",
-     "baslik": "YAŞAR ERDİNÇ Bir Hisseye Değer Biçmek",
-     "kanal": "YATIRIMCI SİZSİNİZ",
-     "yayin_tarihi": "2021-06-02T23:00:10Z",
-     "url": "https://www.youtube.com/watch?v=gTxxdnaDUSU",
-     "sure_dk": 10.4
-    },
-    {
      "video_id": "8OtS78GCfqI",
      "baslik": "Uluslararası Finansal Sistem ve Kriz Dinamikleri | Dr. Yaşar Erdinç",
      "kanal": "Turing Kültür Sanat",
      "yayin_tarihi": "2018-01-10T06:34:41Z",
      "url": "https://www.youtube.com/watch?v=8OtS78GCfqI",
      "sure_dk": 74.3
+    },
+    {
+     "video_id": "5jdPrBs8HpU",
+     "baslik": "YAŞAR ERDİNÇ VE HAP BORSA BİLGİLERİ (Güncel Taramalar ile)",
+     "kanal": "ibrahim Ethem Afacan",
+     "yayin_tarihi": "2022-04-15T09:25:02Z",
+     "url": "https://www.youtube.com/watch?v=5jdPrBs8HpU",
+     "sure_dk": 21.1
+    },
+    {
+     "video_id": "jsrYFSKqmI4",
+     "baslik": "(Fx Matik) Yaşar Erdinç ile Röportaj: Borsa Bitcoin Hakkında Konuştuk",
+     "kanal": "Fx Matik",
+     "yayin_tarihi": "2017-10-29T14:17:05Z",
+     "url": "https://www.youtube.com/watch?v=jsrYFSKqmI4",
+     "sure_dk": 8.2
+    },
+    {
+     "video_id": "eLzWF-WJ_lk",
+     "baslik": "07.05.2013-Salı-Paranin Rotasi-Yasar Erdinc-BugunTV-Record-Konuk-Nasrullah Ayan",
+     "kanal": "Paranin Rotasi",
+     "yayin_tarihi": "2013-05-07T11:14:30Z",
+     "url": "https://www.youtube.com/watch?v=eLzWF-WJ_lk",
+     "sure_dk": 34.4
+    },
+    {
+     "video_id": "LAxpceeuAB8",
+     "baslik": "Dr  Yaşar Erdinç, Uzun Vade Hisse Senedi Yatırımı Neden Çok Kazandırır  Anlatıyor.Borsada Başarı",
+     "kanal": "İKTİSÂDÎ HAYAT",
+     "yayin_tarihi": "2023-01-21T21:08:37Z",
+     "url": "https://www.youtube.com/watch?v=LAxpceeuAB8",
+     "sure_dk": 10.0
     },
     {
      "video_id": "8qs4y3sdfX8",
@@ -900,36 +971,12 @@
      "sure_dk": 18.7
     },
     {
-     "video_id": "LAxpceeuAB8",
-     "baslik": "Dr  Yaşar Erdinç, Uzun Vade Hisse Senedi Yatırımı Neden Çok Kazandırır  Anlatıyor.Borsada Başarı",
-     "kanal": "İKTİSÂDÎ HAYAT",
-     "yayin_tarihi": "2023-01-21T21:08:37Z",
-     "url": "https://www.youtube.com/watch?v=LAxpceeuAB8",
-     "sure_dk": 10.0
-    },
-    {
-     "video_id": "PHt2ufIeoUQ",
-     "baslik": "RAHMETLİ YAŞAR ERDİNÇ HOCAMIZIN BORSA İLE İLGİLİ BİZLERE NASİHATLERİ..MUTLAKA İZLE PİŞMAN OLMAZSIN.",
-     "kanal": "finans yunus",
-     "yayin_tarihi": "2021-02-24T11:48:02Z",
-     "url": "https://www.youtube.com/watch?v=PHt2ufIeoUQ",
-     "sure_dk": 7.7
-    },
-    {
-     "video_id": "6Y_Bqb1oaks",
-     "baslik": "YATIRIMCI TEKNİK ANALİZ SORGULANIYOR:  Yaşar ERDİNÇ",
-     "kanal": "FİNANSIN ŞİFRELERİ",
-     "yayin_tarihi": "2025-12-13T07:38:56Z",
-     "url": "https://www.youtube.com/watch?v=6Y_Bqb1oaks",
-     "sure_dk": 5.5
-    },
-    {
-     "video_id": "h7A1mjFU2ZQ",
-     "baslik": "Piyasadaki Borsa Eğitimleri : Yaşar Erdinç ve Gökhan Ugan",
-     "kanal": "Fx Matik",
-     "yayin_tarihi": "2017-10-21T15:01:17Z",
-     "url": "https://www.youtube.com/watch?v=h7A1mjFU2ZQ",
-     "sure_dk": 10.2
+     "video_id": "gTxxdnaDUSU",
+     "baslik": "YAŞAR ERDİNÇ Bir Hisseye Değer Biçmek",
+     "kanal": "YATIRIMCI SİZSİNİZ",
+     "yayin_tarihi": "2021-06-02T23:00:10Z",
+     "url": "https://www.youtube.com/watch?v=gTxxdnaDUSU",
+     "sure_dk": 10.4
     },
     {
      "video_id": "vuHakSb6RUg",
@@ -940,6 +987,30 @@
      "sure_dk": 6.3
     },
     {
+     "video_id": "PHt2ufIeoUQ",
+     "baslik": "RAHMETLİ YAŞAR ERDİNÇ HOCAMIZIN BORSA İLE İLGİLİ BİZLERE NASİHATLERİ..MUTLAKA İZLE PİŞMAN OLMAZSIN.",
+     "kanal": "finans yunus",
+     "yayin_tarihi": "2021-02-24T11:48:02Z",
+     "url": "https://www.youtube.com/watch?v=PHt2ufIeoUQ",
+     "sure_dk": 7.7
+    },
+    {
+     "video_id": "2YVJLrylj5Q",
+     "baslik": "Yaşar Erdinç Hocamın Hisse Senetlerinde Temettü, Bedelsiz ve Bedelli artırımları sunumu.",
+     "kanal": "Mcafinans",
+     "yayin_tarihi": "2021-04-24T10:58:43Z",
+     "url": "https://www.youtube.com/watch?v=2YVJLrylj5Q",
+     "sure_dk": 103.2
+    },
+    {
+     "video_id": "sna34JWPclc",
+     "baslik": "Borsa İçin KAMU SPOTU",
+     "kanal": "Mehmet Akif ÖZEN",
+     "yayin_tarihi": "2018-12-22T20:19:36Z",
+     "url": "https://www.youtube.com/watch?v=sna34JWPclc",
+     "sure_dk": 12.6
+    },
+    {
      "video_id": "7TE8v2KOC2Y",
      "baslik": "Piyasa uzun vadede her şeyi doğru fiyatlar (Dr Yaşar Erdinç Hoca'dan inciler",
      "kanal": "Genç Borsacı",
@@ -948,12 +1019,28 @@
      "sure_dk": 8.2
     },
     {
-     "video_id": "eLzWF-WJ_lk",
-     "baslik": "07.05.2013-Salı-Paranin Rotasi-Yasar Erdinc-BugunTV-Record-Konuk-Nasrullah Ayan",
-     "kanal": "Paranin Rotasi",
-     "yayin_tarihi": "2013-05-07T11:14:30Z",
-     "url": "https://www.youtube.com/watch?v=eLzWF-WJ_lk",
-     "sure_dk": 34.4
+     "video_id": "t3zKii4TIbc",
+     "baslik": "Yaşar Erdinç - İleri Düzey Teknik Analiz Eğitimi",
+     "kanal": "Borfin",
+     "yayin_tarihi": "2012-10-12T08:12:31Z",
+     "url": "https://www.youtube.com/watch?v=t3zKii4TIbc",
+     "sure_dk": 8.1
+    },
+    {
+     "video_id": "6_PO0FwfIgQ",
+     "baslik": "Yaşar Erdinç - A'dan Z'ye Yatırımcılıık Eğitimi",
+     "kanal": "Borfin",
+     "yayin_tarihi": "2012-10-12T07:59:57Z",
+     "url": "https://www.youtube.com/watch?v=6_PO0FwfIgQ",
+     "sure_dk": 7.3
+    },
+    {
+     "video_id": "BVjEZ_ukvwM",
+     "baslik": "Dr. Yaşar Erdinç'in CnnTurk Parametre programında 2 Temmuz 2018 konuşması",
+     "kanal": "llazarus",
+     "yayin_tarihi": "2018-07-03T08:58:58Z",
+     "url": "https://www.youtube.com/watch?v=BVjEZ_ukvwM",
+     "sure_dk": 31.1
     },
     {
      "video_id": "GY-bf6wUG1o",
@@ -964,24 +1051,16 @@
      "sure_dk": 129.9
     },
     {
-     "video_id": "kn7B4OF-Qn4",
-     "baslik": "Bazı coinlerin SONUNU bu olay getirecek !!! Dr. Yaşar Erdinç Uyarıyor",
+     "video_id": "ObsQDDIwSxY",
+     "baslik": "Fiyatı 1 tl ve kuruş olan hisselerden uzak durun -Yaşar Erdinç",
      "kanal": "Genç Borsacı",
-     "yayin_tarihi": "2021-03-31T18:04:25Z",
-     "url": "https://www.youtube.com/watch?v=kn7B4OF-Qn4",
-     "sure_dk": 8.5
-    },
-    {
-     "video_id": "6_PO0FwfIgQ",
-     "baslik": "Yaşar Erdinç - A'dan Z'ye Yatırımcılıık Eğitimi",
-     "kanal": "Borfin",
-     "yayin_tarihi": "2012-10-12T07:59:57Z",
-     "url": "https://www.youtube.com/watch?v=6_PO0FwfIgQ",
-     "sure_dk": 7.3
+     "yayin_tarihi": "2021-04-07T17:36:12Z",
+     "url": "https://www.youtube.com/watch?v=ObsQDDIwSxY",
+     "sure_dk": 8.2
     }
    ],
-   "aday_guncelleme_utc": "2026-12-14T01:56:02.903508+00:00",
-   "kalan_aday": 0,
+   "aday_guncelleme_utc": "2026-12-21T16:11:11.512397+00:00",
+   "kalan_aday": 4,
    "not": "Rahmetli; arşiv videoları (ders, seminer, röportaj). Yöntemleri öğrenilir; eski tarihli hisse görüşleri güncel tavsiye sayılmaz.",
    "hata": null
   }

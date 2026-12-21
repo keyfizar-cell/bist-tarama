@@ -3,7 +3,7 @@
     "Işık Ökte": {
       "ad": "Işık Ökte",
       "not": "Not: Nisan 2026'da açıklanan Borsa İstanbul manipülasyon iddianamesinde şüpheliler arasında yer alıyor; iddianamede medya yorumlarıyla hisse yönlendirdiği iddia ediliyor (iddia, mahkeme kararı değil). Bahsettiği hisseler ihtiyatla değerlendirilmeli.",
-      "hata": null,
+      "hata": "gemini: RuntimeError: Gemini basarisiz: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again late",
       "son_basarili_utc": "2026-12-20T15:43:03.737575+00:00",
       "videolar": [
         {
@@ -232,16 +232,21 @@
           "islendi_utc": "2026-12-10T15:24:56.382654+00:00"
         }
       ],
-      "son_arama_utc": "2026-12-20T15:43:03.737603+00:00",
+      "son_arama_utc": "2026-12-21T15:35:27.987886+00:00",
       "aday_sayisi": 3
     }
   },
   "hata": null,
   "surum": "1.0",
-  "uretim_zamani_utc": "2026-12-20T15:43:03.737610+00:00",
+  "uretim_zamani_utc": "2026-12-21T15:35:27.987894+00:00",
   "denemeler": [
-    "Gemini gemini-3.8-flash: 12282 karakter, bitis=STOP",
     "Gemini gemini-3.8-flash hata: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "Gemini gemini-3-flash-preview: 8723 karakter, bitis=STOP"
+    "Gemini gemini-3-flash-preview hata: TimeoutError: The read operation timed out",
+    "Gemini gemini-flash-latest hata: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "Gemini gemini-omni-flash-preview gunluk kota doldu; siradaki model denenecek",
+    "Gemini gemini-omni-1.2-flash gunluk kota doldu; siradaki model denenecek",
+    "Gemini gemini-flash-lite-latest hata: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "Gemini gemini-3.5-flash-lite hata: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "Işık Ökte / gWxNvrkzo_c Gemini hatasi: gemini: RuntimeError: Gemini basarisiz: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again late"
   ]
 }
