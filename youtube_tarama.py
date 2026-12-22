@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# youtube_tarama.py  v2.7  (2026-12-08)
+# youtube_tarama.py  v2.8  (2026-12-22)
+# v2.8: PARCALI GEMINI YEDEGI — tam video basarisiz ya da kisa kalirsa ayni video 10'ar dk parcalarla
+#       (videoMetadata startOffset/endOffset), duz metin istenir ve birlestirilir. youtube_deney.py'nin
+#       'gemini_parca' yolu (21.12.2026: tam video 503 verdigi gun 17.003 karakter); deney kaldirildi.
 # v2.7: GEMINI TOKEN KAYDI — her generateContent yanitinin usageMetadata'si model basina toplanir (KULLANIM);
 #       youtube_emir.json'a "gemini_kullanim" yazilir, bu modulu kullanan her betik cikista tek satir
 #       "GEMINI_KULLANIM ..." basar (Actions gunlugu). Davranis degismez.
@@ -66,6 +69,8 @@ MIN_TRANSKRIPT = 1000  # bundan kisa metin "basarili" sayilmaz
 KISA_VIDEO_SN = 180  # v2.6: bundan kisa videoda esik sureye gore
 KARAKTER_PER_SN = 8  # v2.6: Turkce konusma ~12-15 krk/sn; temkinli alt sinir
 KISA_YENIDEN_DENEME = 2  # v2.4: kisa yanitta en fazla bu kadar ek model denenir (kota korunur)
+PARCA_SN = 600  # v2.8: parcali yedekte parca uzunlugu
+PARCA_EN_FAZLA = 6  # shortcut: en fazla 60 dk; daha uzun video kesik isaretlenir, uzun videolar artarsa yukselt
 
 OUT_PATH = os.path.join("data", "youtube_emir.json")
 RSS_KANAL = "https://www.youtube.com/feeds/videos.xml?channel_id=" + CHANNEL_ID
@@ -450,6 +455,54 @@ def gemini_transkript(video_url, istem=None, sema=None, fps=0.1, min_karakter=No
     raise RuntimeError("Gemini basarisiz: %s" % son_hata)
 
 
+def parca_planla(sure_sn, adim=PARCA_SN, en_fazla=PARCA_EN_FAZLA):
+    """v2.8: [(bas, bit), ...] saniye; sure bilinmiyorsa en_fazla parca."""
+    if not sure_sn:
+        sure_sn = adim * en_fazla
+    plan, bas = [], 0
+    while bas < sure_sn and len(plan) < en_fazla:
+        plan.append((bas, min(bas + adim, sure_sn)))
+        bas += adim
+    return plan
+
+
+def gemini_parcali(video_url, sure_sn):
+    """v2.8: parcalar sirayla, her biri icin ilk calisan model. Donus: (metin, model, parca_sayisi, kesik).
+    Bir parca hicbir modelde alinamazsa orada durur (eldeki parcalar doner)."""
+    anahtar = os.environ.get("GOOGLE_API_KEY", "").strip()
+    if not anahtar:
+        raise RuntimeError("GOOGLE_API_KEY yok")
+    parcalar, son_model, kesik = [], None, bool(sure_sn and sure_sn > PARCA_SN * PARCA_EN_FAZLA)
+    for bas, bit in parca_planla(sure_sn):
+        metin = None
+        for model in gemini_modelleri(anahtar):
+            if model in TUKENEN:
+                continue
+            govde = {"contents": [{"role": "user", "parts": [
+                {"fileData": {"fileUri": video_url},
+                 "videoMetadata": {"fps": 0.1, "startOffset": "%ds" % bas, "endOffset": "%ds" % bit}},
+                {"text": GEMINI_YALNIZ_TRANSKRIPT}]}],
+                "generationConfig": {"temperature": 0, "maxOutputTokens": 32768, "responseMimeType": "text/plain"}}
+            url = "%s/models/%s:generateContent?key=%s" % (GEMINI_TABAN, model, anahtar)
+            try:
+                _, txt = http_post_json(url, govde)
+                metin, bitis = _gemini_cevap_metni(txt)
+                son_model, kesik = model, kesik or bitis == "MAX_TOKENS"
+                break
+            except urllib.error.HTTPError as e:
+                if e.code == 429:
+                    TUKENEN.add(model)
+                log("Gemini parca %d-%d %s hata: %s" % (bas, bit, model, _hata_metni(e)))
+            except Exception as e:
+                log("Gemini parca %d-%d %s hata: %s" % (bas, bit, model, _hata_metni(e)))
+        if metin is None:
+            kesik = kesik or bool(parcalar)
+            break
+        parcalar.append(re.sub(r"\s+", " ", metin or "").strip())
+        log("Gemini parca %d-%d %s: %d karakter" % (bas, bit, son_model, len(parcalar[-1])))
+    return " ".join(p for p in parcalar if p), son_model, len(parcalar), kesik
+
+
 # ── 3) YAZMA ──
 def onceki_veri():
     try:
@@ -508,6 +561,7 @@ def main():
         log("Kisa video (%s sn): transkript esigi %d karakter" % (sure_sn, esik))
 
     transkript, dil, kaynak, ozet, hisseler, thata, bitis = "", None, None, [], [], None, None
+    parca_kesik = False
     ayni_video_hazir = (onceki_v.get("video_id") == en_yeni["video_id"]
                         and len(onceki_v.get("transkript") or "") >= esik)
     if ayni_video_hazir:
@@ -528,6 +582,17 @@ def main():
         except Exception as e:
             hatalar.append(_hata_metni(e)[:200])
             log(hatalar[-1])
+        if not transkript:  # v2.8: parcali yedek
+            try:
+                pmetin, pmodel, pn, pkesik = gemini_parcali(en_yeni["url"], sure_sn)
+                if len(pmetin) >= esik:
+                    transkript, dil, kaynak = pmetin, "tr", "gemini:%s (%d parca x %d dk)" % (pmodel, pn, PARCA_SN // 60)
+                    parca_kesik = pkesik
+                else:
+                    hatalar.append("gemini parcali kisa/bos (%d)" % len(pmetin))
+            except Exception as e:
+                hatalar.append("parcali: " + _hata_metni(e)[:200])
+                log(hatalar[-1])
         if not transkript:
             thata = " | ".join(hatalar) or "transkript alinamadi"
 
@@ -536,7 +601,7 @@ def main():
     if transkript and len(transkript) > TRANSKRIPT_MAX_KARAKTER:
         transkript = transkript[:TRANSKRIPT_MAX_KARAKTER]
         kesildi = True
-    if bitis == "MAX_TOKENS":
+    if bitis == "MAX_TOKENS" or parca_kesik:
         kesildi = True
     yaz({
         "uretim_zamani_utc": now_utc(),

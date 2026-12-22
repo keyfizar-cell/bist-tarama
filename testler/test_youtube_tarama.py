@@ -197,3 +197,80 @@ class KullanimKaydi(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def duz(metin):
+    return 200, json.dumps({"candidates": [{"content": {"parts": [{"text": metin}]}, "finishReason": "STOP"}]})
+
+
+class ParcaliYedek(unittest.TestCase):
+    """v2.8: youtube_deney.py 'gemini_parca' yolu ana hatta (deneyin parca plani testi buraya tasindi)."""
+
+    def setUp(self):
+        yt.TUKENEN.clear()
+        self.env = mock.patch.dict(os.environ, {"GOOGLE_API_KEY": "k", "GEMINI_MODEL": ""})
+        self.env.start()
+        self.liste = mock.patch.object(yt, "gemini_modelleri", return_value=["m1", "m2"])
+        self.liste.start()
+
+    def tearDown(self):
+        self.env.stop()
+        self.liste.stop()
+        yt.TUKENEN.clear()
+
+    def test_parca_plani(self):
+        self.assertEqual(yt.parca_planla(1500, 600, 4), [(0, 600), (600, 1200), (1200, 1500)])
+        self.assertEqual(len(yt.parca_planla(99999, 600, 4)), 4)
+        self.assertEqual(yt.parca_planla(None, 600, 2), [(0, 600), (600, 1200)])
+
+    def test_ofsetler_ve_503te_siradaki_model(self):
+        cagri = []
+
+        def post(url, govde):
+            meta = govde["contents"][0]["parts"][0]["videoMetadata"]
+            cagri.append((url.split("/models/")[1].split(":")[0], meta["startOffset"], meta["endOffset"]))
+            if "m1" in url:
+                raise urllib.error.HTTPError("u", 503, "yogun", {}, io.BytesIO(b"high demand"))
+            return duz("parca %s  metin" % meta["startOffset"])
+
+        with mock.patch.object(yt, "http_post_json", side_effect=post):
+            metin, model, n, kesik = yt.gemini_parcali("https://y/v", 1108)
+        self.assertEqual(n, 2)
+        self.assertEqual(model, "m2")
+        self.assertEqual(metin, "parca 0s metin parca 600s metin")
+        self.assertFalse(kesik)
+        self.assertEqual(cagri, [("m1", "0s", "600s"), ("m2", "0s", "600s"),
+                                 ("m1", "600s", "1108s"), ("m2", "600s", "1108s")])
+        self.assertNotIn("m1", yt.TUKENEN)  # 503 kota sayilmaz
+
+    def test_parca_alinamazsa_durur_ve_kesik(self):
+        sayac = {"n": 0}
+
+        def post(url, govde):
+            sayac["n"] += 1
+            if govde["contents"][0]["parts"][0]["videoMetadata"]["startOffset"] != "0s":
+                raise urllib.error.HTTPError("u", 429, "kota", {}, io.BytesIO(b"PerDay"))
+            return duz("ilk")
+
+        with mock.patch.object(yt, "http_post_json", side_effect=post):
+            metin, _, n, kesik = yt.gemini_parcali("https://y/v", 1800)
+        self.assertEqual((metin, n, kesik), ("ilk", 1, True))
+        self.assertEqual(sayac["n"], 3)  # 3. parcaya gecilmez; iki model de 429 ile birakildi
+
+
+class AnaHatParcaliYedek(unittest.TestCase):
+    def test_tam_video_hata_verince_parcali_transkript_yazilir(self):
+        vid = {"video_id": "abc", "baslik": "b", "yayin_tarihi": "2026-12-21", "url": "https://y/abc"}
+        yazilan = {}
+        with mock.patch.object(yt, "onceki_veri", return_value=None), \
+             mock.patch.object(yt, "video_listesi", return_value=([vid], "rss")), \
+             mock.patch.object(yt, "video_suresi", return_value=1108), \
+             mock.patch.object(yt, "gemini_transkript", side_effect=RuntimeError("Gemini basarisiz: HTTP 503")), \
+             mock.patch.object(yt, "gemini_parcali", return_value=("x" * 5000, "m2", 2, False)) as gp, \
+             mock.patch.object(yt, "yaz", side_effect=yazilan.update):
+            yt.main()
+        gp.assert_called_once_with("https://y/abc", 1108)
+        self.assertTrue(yazilan["transkript_var"])
+        self.assertIsNone(yazilan["hata"])
+        self.assertEqual(yazilan["en_yeni_video"]["transkript_kaynagi"], "gemini:m2 (2 parca x 10 dk)")
+        self.assertFalse(yazilan["en_yeni_video"]["transkript_kesildi"])
