@@ -108,7 +108,7 @@ E-POSTAYA (bulgu varsa): tablo — Kaynak | Tür (kendi yazısı / röportaj / d
 
 ═══ (J) KURAL LABORATUVARI — AYDA BİR SINANABİLİR FİKİR (Alpay isteği 22.12.2026) ═══
 ZAMAN: Yalnız N=4 haftasında, en fazla ~10 dk. AMAÇ: Kanıt Motoru'na (kanit_motoru.py → data/kanit.json) eklenmeye değer TEK yeni fikir bulmak.
- 1) data/kanit.json'dan yalnız durumlar[].karar ve izleme[].canli alanlarını çek (dosyanın tamamını okuma). E-postaya tek satır: "Canlı karne: Bozkurt <n> sinyal, <puan>; Güç kırılımı <n> sinyal, <puan>". Canlı sinyal < 30 ise "karar için erken" yaz.
+ 1) data/kanit.json'dan yalnız durumlar[].karar ve canli alanlarını çek (dosyanın tamamını okuma). E-postaya tek satır: "Canlı karne: Bozkurt / Güç kırılımı: <sonuclanan> sonuç, <ort_fazla> puan, güven %<guven>, <hukum>" (hükmü kod verir).
  2) FİKİR KAYNAĞI: Erdinç okumaları ve video iddiaları ya da BIST üzerine akademik çalışma (WebSearch; TR Dizin, DergiPark, SSRN). Fikir yalnız günlük fiyat/hacimle sınanabilmeli ve listedeki durumlardan farklı olmalı.
  3) E-POSTAYA fikir kartı: kural (tek cümle, sayısal eşikler ÖNCEDEN yazılı) · neden işe yarasın · kaynak linki · beklenen yön. Sonucu TAHMİN ETME, kod yazma. Alpay onaylarsa Claude Code oturumunda sınanır; eşikler sonuç görüldükten sonra değiştirilmez.
 

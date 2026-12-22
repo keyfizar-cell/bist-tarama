@@ -68,7 +68,38 @@ class Testler(unittest.TestCase):
         self.assertIsNone(x[0]["getiri"])                        # bugünkü sinyalin sonucu yok
         self.assertEqual((x[1]["getiri"], x[1]["fazla"], x[1]["ort50_alti"]), (5.0, 2.5, True))
         self.assertEqual(k.karne(x), {"sinyal": 1, "ort_fazla": 2.5, "gecen": 1})
-        self.assertEqual(k.karne(x, "2026-01-07")["sinyal"], 0)  # canlı karne eski sinyali almaz
+
+    def test_defter_canli_kalir(self):
+        gun = [(dt.date(2026, 12, 14) + dt.timedelta(i)).isoformat() for i in range(60)]
+        F = np.full((60, 2), .05); F[:, 1] = -.05
+        S = np.zeros((60, 2), bool); S[2, 0] = S[10, 0] = True          # biri canlı tarihten önce, biri sonra
+        d = k.defter_isle({}, {"guc_kirilimi": S[:12]}, F[:12], F[:12], gun[:12], ["AAA", "BBB"])
+        sin = d["kurallar"]["guc_kirilimi"]["sinyaller"]
+        self.assertEqual([(s["sinyal"], s["fazla20"]) for s in sin], [(gun[10], None)])
+        S[11, 1] = True                                                  # geçmişe sonradan düşen sinyal EKLENMEZ
+        k.defter_isle(d, {"guc_kirilimi": S}, F, F, gun, ["AAA", "BBB"])
+        self.assertEqual([(s["kod"], s["fazla20"]) for s in sin], [("AAA", 5.0)])
+        k.defter_isle(d, {"guc_kirilimi": S}, F * 9, F, gun, ["AAA", "BBB"])
+        self.assertEqual(sin[0]["fazla20"], 5.0)                         # sonuç dondurulur
+
+    def test_defter_veri_kaybi_sayilir(self):
+        gun = [(dt.date(2026, 12, 22) + dt.timedelta(i)).isoformat() for i in range(40)]
+        d = {"son_gun": gun[0], "kurallar": {"bozkurt": {"sinyaller": [{"kod": "YOK", "sinyal": gun[0], "fazla20": None}], "kontroller": []}}}
+        k.defter_isle(d, {"bozkurt": np.zeros((40, 1), bool)}, np.zeros((40, 1)), np.zeros((40, 1)), gun, ["AAA"])
+        self.assertEqual(d["kurallar"]["bozkurt"]["ozet"]["veri_yok"], 1)
+
+    def test_hukum_ve_kontrol_noktasi(self):
+        self.assertEqual(k.hukum(30, 95), "karar için erken")            # 30 sinyal güven hükmüne yetmez
+        self.assertEqual(k.hukum(100, 90), "güvenilir")
+        self.assertEqual(k.hukum(30, 30), "elendi")
+        self.assertEqual(k.hukum(20, 5), "karar için erken")
+        g = [k.guven("guc_kirilimi", x) for x in ([-8.0] * 100, [], [5.0] * 100)]
+        self.assertTrue(g[0] < 40 < g[1] < 85 < g[2], g)
+        gun = [(dt.date(2027, 1, 1) + dt.timedelta(i)).isoformat() for i in range(40)]
+        d = {"son_gun": gun[-1], "kurallar": {"bozkurt": {"kontroller": [], "sinyaller": [{"kod": "A", "sinyal": "x", "fazla20": -9.0}] * 31}}}
+        for _ in range(2):                                               # aynı nokta iki kez bildirilmez
+            k.defter_isle(d, {"bozkurt": np.zeros((40, 1), bool)}, np.zeros((40, 1)), np.zeros((40, 1)), gun, ["A"])
+        self.assertEqual([y["esik"] for y in d["kurallar"]["bozkurt"]["kontroller"]], [30])
 
     def test_yarim_mum(self):
         u = dt.timezone.utc

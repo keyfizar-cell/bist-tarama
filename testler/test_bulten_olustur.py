@@ -125,10 +125,14 @@ class KanitTestleri(unittest.TestCase):
         k["durumlar"].update(bozkurt=d, guc_kirilimi=dict(d, karar="orta ↑"))
         z = {"sinyal": 0, "ort_fazla": None, "gecen": 0}
         s = {"kod": "XAAAA", "sinyal": "2026-01-05", "gun": 0, "getiri": None, "fazla": None, "ort50_alti": False}
-        k.update(canli_ilk="2026-01-05", genislik50_yuzde=19.0, izleme={"bozkurt": {"liste": [], "son60": z, "canli": z},
-                 "guc_kirilimi": {"liste": [s], "son60": z, "canli": z}})
+        k.update(canli_ilk="2026-01-05", genislik50_yuzde=19.0, izleme={"bozkurt": {"liste": [], "son60": z},
+                 "guc_kirilimi": {"liste": [s], "son60": z}})
+        c = {"toplam": 40, "sonuclanan": 31, "veri_yok": 1, "ort_fazla": -9.0, "gecen": 9, "guven": 30, "hukum": "elendi", "sonraki_kontrol": 60}
+        k["canli"] = {"guc_kirilimi": dict(c, kontroller=[dict(c, esik=30, tarih="2026-01-05")])}
+        self.assertIn("30 canlı sinyal sonuçlandı → elendi", b.kontrol_bildirimi(k, "2026-01-08"))
+        self.assertEqual(b.kontrol_bildirimi(k, "2026-02-08"), "")
         h = b.bolum7d_kural(k, self.PF)
-        for x in ("🟢 BUGÜN", "🔵", "belirgin avantaj görülmedi", "henüz sonuç yok", "deneme"):
+        for x in ("🟢 BUGÜN", "🔵", "belirgin avantaj görülmedi", "henüz sonuç yok", "31 sonuçlandı, 8 bekliyor", "deneme"):
             self.assertIn(x, h)
         self.assertEqual(b.bolum7d_kural(_kanit(), self.PF), "")   # eski sürüm dosyada bölüm yok
 
