@@ -116,7 +116,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-22T10:39:37.477592+00:00"
+      "son_kontrol_utc": "2026-12-22T15:22:06.174461+00:00"
     },
     "@cybist": {
       "ad": "@cybist",
@@ -757,7 +757,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 3,
-      "son_kontrol_utc": "2026-12-22T10:39:37.477623+00:00"
+      "son_kontrol_utc": "2026-12-22T15:22:06.174490+00:00"
     },
     "@AhmetBeyefendi": {
       "ad": "@AhmetBeyefendi",
@@ -850,7 +850,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-22T10:39:37.477654+00:00"
+      "son_kontrol_utc": "2026-12-22T15:22:06.174496+00:00"
     },
     "@birhissebiranalizunverdoktrini": {
       "ad": "@birhissebiranalizunverdoktrini",
@@ -1019,7 +1019,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-22T10:39:37.477661+00:00"
+      "son_kontrol_utc": "2026-12-22T15:22:06.174503+00:00"
     },
     "@cevikfinance": {
       "ad": "@cevikfinance",
@@ -1514,7 +1514,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-22T10:39:37.477671+00:00"
+      "son_kontrol_utc": "2026-12-22T15:22:06.174514+00:00"
     },
     "@DevrimAkyıl": {
       "ad": "@DevrimAkyıl",
@@ -2160,73 +2160,6 @@
           "icerik_turu": "piyasa_yorumu",
           "transkript_kaynagi": "gemini:gemini-3.8-flash",
           "islendi_utc": "2026-11-28T18:23:39.166394+00:00"
-        },
-        {
-          "video_id": "JRHK-qQ2bvI",
-          "baslik": "Altın’da Makro’da Sürdürülemez Baskı!",
-          "yayin_tarihi": "2026-11-22T12:00:24+00:00",
-          "url": "https://www.youtube.com/watch?v=JRHK-qQ2bvI",
-          "kanal_adi": "Devrim Akyıl",
-          "sure_dk": 22.9,
-          "canli": false,
-          "ana_mesaj": "ABD'deki sistemik kriz ve borç yükü nedeniyle doların devalüe edileceği, altın ve gümüşün bu süreçte en güvenli limanlar olarak öne çıkacağı savunulmaktadır.",
-          "ozet": [
-            "ABD'de havacılık, bankacılık ve teknoloji altyapısında yaşanan sistemik çökmelerin piyasalarda likidite krizine yol açtığı belirtilmektedir.",
-            "Altın ve gümüşteki fiyat düşüşlerinin fiziksel talepten bağımsız, kontratlar üzerinden yapılan yapay bir baskılama olduğu iddia edilmektedir.",
-            "ABD'nin devasa borç yükünü yönetmek için parayı enflasyon yoluyla değersizleştirme (devalüasyon) stratejisini izleyeceği öngörülmektedir.",
-            "Luke Gromen'in analizine dayanarak, borç krizinin derinleşmesiyle altının 18.000 dolar seviyelerine ulaşabileceği ifade edilmektedir.",
-            "Nasdaq'taki yapay zeka odaklı fiyatlamaların sürdürülemez olduğu ve tahvil faizlerindeki düşüşün altına destek vereceği savunulmaktadır.",
-            "Çin Yuanı'nın dolar karşısında değer kazanmasının ABD'nin borç krizinden çıkışı için bir zorunluluk haline geldiği vurgulanmaktadır."
-          ],
-          "bahsedilen_hisseler": [
-            {
-              "kod": "XAUUSD",
-              "ne_dedi": "3696 dolar trend takip seviyesi olup, 3822 doların üzerine çıkılması düşüşün bittiğini teyit edecektir."
-            },
-            {
-              "kod": "XAGUSD",
-              "ne_dedi": "43.83 dolar günlük takip seviyesidir; 46.84 doların üzerine atması durumunda dönüş sinyali oluşacaktır."
-            },
-            {
-              "kod": "XPTUSD",
-              "ne_dedi": "1386 ve 1434 dolar seviyeleri yukarı kırılırsa orta vadeli al sinyali üretecektir."
-            },
-            {
-              "kod": "WHEAT",
-              "ne_dedi": "604 ve 612 dolar seviyeleri geçilmediği sürece baskı devam etmektedir."
-            },
-            {
-              "kod": "BRENT",
-              "ne_dedi": "100 ve 95.80 dolar seviyelerinin altında kaldığı sürece yön aşağıdır."
-            },
-            {
-              "kod": "NATGAS",
-              "ne_dedi": "3.28 dolar seviyesinin üzerinde kaldığı sürece ralli güçlenebilir."
-            },
-            {
-              "kod": "EURUSD",
-              "ne_dedi": "1.1010 seviyesinin üzerine çıkarsa alış yönlü işlemler değerlendirilebilir."
-            },
-            {
-              "kod": "USDJPY",
-              "ne_dedi": "159.84 seviyesinin altında kaldığı sürece yön aşağıdır."
-            },
-            {
-              "kod": "US10Y",
-              "ne_dedi": "4.93 ve 5.0 seviyeleri takip edilmektedir; 5 seviyesinin altında ikili tepe olasılığı bulunmaktadır."
-            },
-            {
-              "kod": "XAU/XAG",
-              "ne_dedi": "82.75 seviyesi takip edilmekte olup, bu seviyenin altına inilmesi gümüş lehine dönüş sinyali olacaktır."
-            }
-          ],
-          "konusmacinin_riskleri": [
-            "Kaldıraçlı pozisyonlarda yanlış büyüklük ayarlanmasının bu tür sert düşüşlerde panik ve büyük zararlara yol açabileceği uyarısı yapılmıştır.",
-            "Kısa vadeli depresif piyasa koşullarının bir süre daha devam edebileceği belirtilmiştir."
-          ],
-          "icerik_turu": "piyasa_yorumu",
-          "transkript_kaynagi": "gemini:gemini-3-flash-preview",
-          "islendi_utc": "2026-11-22T18:07:52.796946+00:00"
         }
       ],
       "bekleyenler": [],
@@ -2234,7 +2167,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 3,
-      "son_kontrol_utc": "2026-12-22T10:39:37.477693+00:00"
+      "son_kontrol_utc": "2026-12-22T15:22:06.174533+00:00"
     },
     "@DrSerkanUnal": {
       "ad": "@DrSerkanUnal",
@@ -2250,7 +2183,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-22T10:39:37.477696+00:00"
+      "son_kontrol_utc": "2026-12-22T15:22:06.174536+00:00"
     },
     "@dragonomiYT": {
       "ad": "@dragonomiYT",
@@ -2266,7 +2199,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-22T10:39:37.477698+00:00"
+      "son_kontrol_utc": "2026-12-22T15:22:06.174538+00:00"
     },
     "@efeutkaner": {
       "ad": "@efeutkaner",
@@ -2597,7 +2530,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-22T10:39:37.477716+00:00"
+      "son_kontrol_utc": "2026-12-22T15:22:06.174554+00:00"
     },
     "@erdemkaynar": {
       "ad": "@erdemkaynar",
@@ -2749,7 +2682,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-22T10:39:37.477725+00:00"
+      "son_kontrol_utc": "2026-12-22T15:22:06.174561+00:00"
     },
     "@ErkanÖz-i5m": {
       "ad": "@ErkanÖz-i5m",
@@ -2901,7 +2834,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-22T10:39:37.477732+00:00"
+      "son_kontrol_utc": "2026-12-22T15:22:06.174568+00:00"
     },
     "@FinansLabGulsah": {
       "ad": "@FinansLabGulsah",
@@ -3149,9 +3082,9 @@
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 1,
+      "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-22T10:39:37.477759+00:00"
+      "son_kontrol_utc": "2026-12-22T15:22:06.174587+00:00"
     },
     "@FxMatik": {
       "ad": "@FxMatik",
@@ -3393,7 +3326,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-22T10:39:37.477776+00:00"
+      "son_kontrol_utc": "2026-12-22T15:22:06.174604+00:00"
     },
     "@KARAOĞLUEKONOMİ": {
       "ad": "@KARAOĞLUEKONOMİ",
@@ -3616,7 +3549,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-22T10:39:37.477787+00:00"
+      "son_kontrol_utc": "2026-12-22T15:22:06.174613+00:00"
     },
     "@KendineYATIRIMCI": {
       "ad": "@KendineYATIRIMCI",
@@ -4318,7 +4251,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 2,
-      "son_kontrol_utc": "2026-12-22T10:39:37.477802+00:00"
+      "son_kontrol_utc": "2026-12-22T15:22:06.174629+00:00"
     },
     "@KendineMilyoner": {
       "ad": "@KendineMilyoner",
@@ -4515,7 +4448,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-22T10:39:37.477810+00:00"
+      "son_kontrol_utc": "2026-12-22T15:22:06.174638+00:00"
     },
     "@koraynomi": {
       "ad": "@koraynomi",
@@ -4692,7 +4625,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 3,
-      "son_kontrol_utc": "2026-12-22T10:39:37.477822+00:00"
+      "son_kontrol_utc": "2026-12-22T15:22:06.174650+00:00"
     },
     "@MentalYatirim": {
       "ad": "@MentalYatirim",
@@ -4891,7 +4824,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 1,
-      "son_kontrol_utc": "2026-12-22T10:39:37.477831+00:00"
+      "son_kontrol_utc": "2026-12-22T15:22:06.174659+00:00"
     },
     "@mr_rakun35": {
       "ad": "@mr_rakun35",
@@ -4952,7 +4885,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-22T10:39:37.477835+00:00"
+      "son_kontrol_utc": "2026-12-22T15:22:06.174662+00:00"
     },
     "@OkanYORGANCI": {
       "ad": "@OkanYORGANCI",
@@ -5061,7 +4994,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-22T10:39:37.477840+00:00"
+      "son_kontrol_utc": "2026-12-22T15:22:06.174668+00:00"
     },
     "@Selcoin": {
       "ad": "@Selcoin",
@@ -5072,6 +5005,16 @@
       "hata": null,
       "son_basarili_utc": "2026-12-21T15:45:59.952643+00:00",
       "videolar": [
+        {
+          "video_id": "Xo0Bz4bIFVM",
+          "baslik": "Bugün Piyasaya Gireceklere Tavsiyemiz",
+          "yayin_tarihi": "2026-12-22T13:31:37+00:00",
+          "url": "https://www.youtube.com/watch?v=Xo0Bz4bIFVM",
+          "kanal_adi": "Selçuk Ergin ",
+          "sure_dk": 0.2,
+          "canli": false,
+          "atlandi": "sure 0 dk"
+        },
         {
           "video_id": "oCAz6vn5ZO8",
           "baslik": "KUR ŞOKU OLURSA PARAYI BURAYA GÖMERİM! Altın Borsa?",
@@ -5595,9 +5538,9 @@
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 0,
+      "aday_sayisi": 1,
       "son7_uzun_video": 2,
-      "son_kontrol_utc": "2026-12-22T10:39:37.477857+00:00"
+      "son_kontrol_utc": "2026-12-22T15:22:06.174691+00:00"
     },
     "@borsaciselim": {
       "ad": "@borsaciselim",
@@ -5893,10 +5836,10 @@
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 10,
+      "aday_sayisi": 11,
       "son7_uzun_video": 9,
       "liste_disi": "her gun video yukluyor (son 7 gunde 9 uzun video)",
-      "son_kontrol_utc": "2026-12-22T10:39:37.477872+00:00"
+      "son_kontrol_utc": "2026-12-22T15:22:06.174706+00:00"
     },
     "@tanselciftci": {
       "ad": "@tanselciftci",
@@ -6306,10 +6249,10 @@
       "bekleyenler": [],
       "kimlik_kaynagi": "onbellek",
       "liste_kaynagi": "rss",
-      "aday_sayisi": 11,
+      "aday_sayisi": 12,
       "son7_uzun_video": 6,
       "liste_disi": "her gun video yukluyor (son 7 gunde 6 uzun video)",
-      "son_kontrol_utc": "2026-12-22T10:39:37.477891+00:00"
+      "son_kontrol_utc": "2026-12-22T15:22:06.174725+00:00"
     },
     "@tuncay-tursucu": {
       "ad": "@tuncay-tursucu",
@@ -6325,7 +6268,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-22T10:39:37.477893+00:00"
+      "son_kontrol_utc": "2026-12-22T15:22:06.174728+00:00"
     },
     "@WallStDiaries": {
       "ad": "@WallStDiaries",
@@ -6341,7 +6284,7 @@
       "liste_kaynagi": "rss",
       "aday_sayisi": 0,
       "son7_uzun_video": 0,
-      "son_kontrol_utc": "2026-12-22T10:39:37.477896+00:00"
+      "son_kontrol_utc": "2026-12-22T15:22:06.174730+00:00"
     }
   },
   "hata": null,
@@ -6366,20 +6309,6 @@
     "kotasi_dolan_modeller": []
   },
   "kota_gunlugu": [
-    {
-      "toplam_sinir": 20,
-      "islenen": 1,
-      "bekleyen": 5,
-      "kota_bitti": false,
-      "kullanilan_modeller": {
-        "gemini-3-flash-preview": 1
-      },
-      "kotasi_dolan_modeller": [
-        "gemini-omni-1.2-flash",
-        "gemini-omni-flash-preview"
-      ],
-      "zaman_utc": "2026-11-23T15:29:22.064596+00:00"
-    },
     {
       "toplam_sinir": 20,
       "islenen": 6,
@@ -6742,9 +6671,18 @@
       "kullanilan_modeller": {},
       "kotasi_dolan_modeller": [],
       "zaman_utc": "2026-12-22T10:39:37.477907+00:00"
+    },
+    {
+      "toplam_sinir": 20,
+      "islenen": 0,
+      "bekleyen": 0,
+      "kota_bitti": false,
+      "kullanilan_modeller": {},
+      "kotasi_dolan_modeller": [],
+      "zaman_utc": "2026-12-22T15:22:06.174741+00:00"
     }
   ],
   "surum": "1.2",
-  "uretim_zamani_utc": "2026-12-22T10:39:37.477911+00:00",
+  "uretim_zamani_utc": "2026-12-22T15:22:06.174745+00:00",
   "denemeler": []
 }

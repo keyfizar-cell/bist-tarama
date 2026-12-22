@@ -1,6 +1,6 @@
 {
  "surum": "1.0",
- "uretim_zamani_utc": "2026-12-22T10:39:37.553500+00:00",
+ "uretim_zamani_utc": "2026-12-22T15:22:06.246835+00:00",
  "kisiler": {
   "Yaşar Erdinç": {
    "islenenler": [
@@ -883,6 +883,40 @@
      ],
      "konusmaci_dogrulandi": true,
      "yaklasik_tarih": "2017"
+    },
+    {
+     "video_id": "BVjEZ_ukvwM",
+     "baslik": "Dr. Yaşar Erdinç'in CnnTurk Parametre programında 2 Temmuz 2018 konuşması",
+     "kanal": "llazarus",
+     "yayin_tarihi": "2018-07-03T08:58:58Z",
+     "url": "https://www.youtube.com/watch?v=BVjEZ_ukvwM",
+     "sure_dk": 31.1,
+     "islenme_utc": "2026-12-22T15:23:25.010836+00:00",
+     "kaynak": "gemini:gemini-3.5-flash-lite",
+     "ilkeler": [
+      "Satis, net kar ve ozkaynagi her donem artan sirkete uzun vadeli ortak ol.",
+      "100 lira kaybetmenin verdigi acı, 100 lira kazanmanin verdigi mutlulugun iki katidir.",
+      "Daha once keske dedigin bir seyi tekrar yapmamak amaciyla biraz yukseldigi an kagit, hep karda olanlari satiyorlar, zararli olanlari tutuyorlar, bekliyorlar.",
+      "Kaybettigin an satmayi asla dusunmuyorsun.",
+      "Bak bu 9000 liraya kadar dusebilir, 1000 liraya ulasabilir zararin, yok hayir, bu 11000'e gidecek.",
+      "O asamada, yani 9000 liraya, bu hisse elindeki hisseler dusunebilir dediginde 9000 liraya kadar da bekliyor.",
+      "100 lira kaybetmekle 100 lira kazanmak arasinda buyuk bir fark vardir.",
+      "100 lira kaybetmenin verdigi aci, 100 lira kazanmanin verdigi mutlulugun iki kati siddetindedir.",
+      "O aciyi kimse realize etmek istemez, dolayisiyla zararlarin buyumesine yatirimcilar izin verir.",
+      "Amara kara izin vermezler, karlarinin buyumesine izin vermezler.",
+      "Daha once keske dedigin bir seyi tekrar yapmamak amaciyla biraz yukseldigi an kagit, hep karda olanlari satiyorlar, zararli olanlari tutuyorlar, bekliyorlar.",
+      "Daha once keske dedigin bir seyi tekrar yapmamak amaciyla biraz yukseldigi an kagit, hep karda olanlari satiyorlar, zararli olanlari tutuyorlar, bekliyorlar."
+     ],
+     "ozet": [
+      "Yatirimcilarin davranissal zaaflari ve psikolojik faktorleri piyasa hareketlerini ve yatirim kararlarini nasil etkiler?",
+      "Yanlis gorus birligi ve false consensus yatirimcilarin arastirma surecini ve sonrasindaki davranislarini nasil sekillendirir?",
+      "Prospekt teorisi ve kayiptan kacinma egilimi yatirimcilarin zarar ve kar durumlarindaki kararlarini nasil belirler?",
+      "Bilinmezlik ve belirsizlik durumlarinda ortaya cikan kognitif rezonans ve bilissel rahatsizlik yatirimcilari nasil etkiler?",
+      "Yatirimcilarin psikolojik tuzaklardan kacinarak rasyonel ve uzun vadeli yatirim stratejileri gelistirmesi mumkun mu?"
+     ],
+     "bahsedilen_hisseler": [],
+     "konusmaci_dogrulandi": true,
+     "yaklasik_tarih": "2018"
     }
    ],
    "hatali": {
@@ -1061,9 +1095,9 @@
     }
    ],
    "aday_guncelleme_utc": "2026-12-21T16:11:11.512397+00:00",
-   "kalan_aday": 4,
+   "kalan_aday": 3,
    "not": "Rahmetli; arşiv videoları (ders, seminer, röportaj). Yöntemleri öğrenilir; eski tarihli hisse görüşleri güncel tavsiye sayılmaz.",
-   "hata": "BVjEZ_ukvwM: RuntimeError: Gemini basarisiz: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in d"
+   "hata": null
   }
  },
  "hata": null
