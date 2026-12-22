@@ -1,6 +1,6 @@
 # BIST Portföy Otomasyonu — SİSTEM DURUMU (tek kaynak)
 
-> **Son güncelleme: 19.12.2026** · Bu dosya sistemin GÜNCEL hâlinin tek kaynağıdır.
+> **Son güncelleme: 22.12.2026** · Bu dosya sistemin GÜNCEL hâlinin tek kaynağıdır.
 > Claude Code oturumları ve zamanlanmış görevler işe başlamadan önce bunu okur.
 > Ham adres: `https://raw.githubusercontent.com/keyfizar-cell/bist-tarama/main/SISTEM_DURUMU.md`
 > Buradaki bilgi bir görev talimatındaki veya başka bir sohbetten gelen dosyadaki
@@ -16,7 +16,7 @@
    `raw.githubusercontent.com/.../main/<dosya>` adresinden çek, sürüm numarasını bu
    dosyadaki tabloyla karşılaştır. Yeni sürüm numarası buradakinden BÜYÜK olmalı.
 3. **Başka bir sohbetten gelen dosya eski bir sürüme dayanıyorsa birebir kopyalanmaz**;
-   yalnız yeni işlevi güncel dosyaya eklenir. Bölüm 6'daki KALDIRILANLAR geri getirilmez.
+   yalnız yeni işlevi güncel dosyaya eklenir. Bölüm 6.2'deki kullanılmayacaklar geri getirilmez.
 4. **Her değişiklikten sonra bu dosya aynı commit'te güncellenir**: Bölüm 3 sürüm tablosu
    ve Bölüm 8 değişiklik günlüğü (en yeni üstte).
 5. **Zamanlanmış görev talimatları repodadır: `gorevler/*.md`** (Aşama 1, 07.11.2026). Görevin
@@ -70,14 +70,11 @@ Ardından "Sosyal Nabız" ÇALIŞMAZ (borsa kapalı; cuma verisinin üzerine yaz
 |---|---|---|---|---|
 | `tms29_duzeltme.py` ("Adil Değer Geçmiş Bant" iş akışında 2. adım) | **v1.0** | haftalık Pazar + dispatch | `tms29.json` | İş Yatırım MaliTablo (XI_29): son 12 ay net kâr (3Z) ve ertelenmiş vergi (3IC) → düzeltilmiş kâr = net kâr − ertelenmiş vergi; bir yıl önceki aynı büyüklük; düzeltilmiş ROE; brüt ve FAVÖK (3DF+4B) marjının yıllık değişimi. Net parasal pozisyon şablonda ayrı satır olmadığı için çıkarılmaz. 7 günden eski kayıtlar yenilenir, 70 dk süre bütçesi; ~3 sn/şirket |
 | `faktor_skor.py` ("Adil Değer" iş akışında 2. adım) | **v1.2** | workflow_run (ana tarama) + dispatch | `faktor_skor.json`, `model_sepet.json` | Emir Bozkurt 5 faktör yönteminden uyarlama (Alpay 12.11.2026): Büyüme %40, Nakit %20, Değerleme %20, Borç %10, Momentum %10; metrikler yüzdelik (0–100), eksik = 0; banka/sigorta/aracı/GYO/gayrimenkul hariç (~506 şirket); ana liste PD ≥ 5 mlr TL. v1.1: `tms29.json` varsa düzeltilmiş (ertelenmiş vergiden arındırılmış) son 12 ay kârıyla F/K, ROE, net kâr büyümesi, nakit/kâr; büyümeye brüt ve FAVÖK marj değişimi eklendi. Net parasal pozisyon çıkarılamıyor (kısmi arındırma). Haftalık anlık görüntü → ~90 gün önceye göre sıra değişimi. Örnek model sepet: haftada bir, ana listeden 5 hisse, sektör başı ≤2, adil değerde 🔴 hariç, eşit ağırlık; tüm sepetlerin BIST100'e göre karnesi (XU100: Yahoo) |
-| `araclar/koc_karnesi.py` (aynı iş akışında, agirlik-testi.yml v1.1) | **v1.0** | haftalık Cumartesi 05:41 UTC + dispatch | `tufe.json` | `surum`, `kaynak`, `url`, `aylik{"YYYY-AA": aylık %}`, `yillik{"YYYY-AA": yıllık %}`, `son_ay`, `ilk_ay`, `guncelleme_utc`, `hata` |
-| `tufe_endeks.csv` | `yil, ay, endeks_x1e6, aylik_x10000, tahmin` (tamsayı; ilk ay endeksi 1.000.000; son açıklanan aydan sonra 3 tahmin ayı) |
-| `koc_karnesi.json` | Koç v2: koçun kendi karnesi — git geçmişindeki adil_deger.json `one_cikanlar` (K4) ve `adaylar` (⭐) listesine GİRİŞ günleri; 20/60 iş günü sonra BIST evreni eşit ağırlıklı ortalamasına göre fazla getiri ve isabet. İlk çalışma (19.12): K4 7 gözlem, isabet %29, ort. −6,9 puan; ⭐ 15 gözlem, isabet %53, +0,2 puan |
+| `araclar/koc_karnesi.py` (aynı iş akışında, agirlik-testi.yml v1.1) | **v1.0** | haftalık Cumartesi 05:41 UTC + dispatch | `koc_karnesi.json` | Koç v2: koçun kendi karnesi — git geçmişindeki adil_deger.json `one_cikanlar` (K4) ve `adaylar` (⭐) listesine GİRİŞ günleri; 20/60 iş günü sonra BIST evreni eşit ağırlıklı ortalamasına göre fazla getiri ve isabet. İlk çalışma (19.12): K4 7 gözlem, isabet %29, ort. −6,9 puan; ⭐ 15 gözlem, isabet %53, +0,2 puan |
 | `araclar/tufe_cek.py` + `tufe.yml` ("TUFE Guncelle") | **v1.1** | her gün 08:23 UTC + dispatch (yalnız değişince commit) | `tufe.json`, `tufe_endeks.csv` | TCMB "Enflasyon Verileri" TÜFE tablosu (aylık/yıllık %); okunamazsa eski seri korunur. Ayrıştırma borsapy (Apache-2.0) yönteminden uyarlandı, bağımlılık yok. v1.1: `tufe_endeks.csv` — tamsayı ay başı endeks + aylık oran + 3 ay tahmin (E-Tablo IMPORTDATA için). Kullananlar: `portfoy_hesapla.py --tufe` ve "Reel Getiri" sayfası |
 | `araclar/reel_getiri_apps_script.gs` | **v1.0 (yedek)** | yalnız formül sayfası bozulursa elle kurulur | portföy dosyasında "Reel Getiri" sayfası | 19.12.2026'dan asıl yol FORMÜL sayfasıdır: portföy dosyasında "Reel Getiri" + gizli "_TUFE" (IMPORTDATA `tufe_endeks.csv`); "Veri" açık alış lotları FILTER ile; Apps Script gerekmez, kendiliğinden güncellenir. Kural `portfoy_hesapla.reel()` ile aynı. Bu betik yedektir |
 | `piyasa_rejimi.py` (tarama.py içinden) | **v1.0** | tarama ile | `latest.json` → `rejim` | Koç v2: BIST genişliği — EMA50/SMA200 üstü oranı, 52H zirve/dibe yakın sayısı, RSI>70/<30 oranı, son 20 günün geçmişi; 🟢/🟡/🔴 etiketi (eşikler sınanmamış). Hata taramayı bozmaz |
-| `araclar/agirlik_testi.py` + `agirlik-testi.yml` ("Faktor Agirlik Testi") | **v1.0** | haftalık Cumartesi 05:41 UTC + dispatch | `koc_karnesi.json` | `surum`, `tarih`, `hata`, `ufuklar_is_gunu`, `anlik_gun`, `one_cikanlar`/`adaylar`{giris_sayisi, "20"/"60"{gozlem, isabet_yuzde, ort_fazla_puan, ortanca_fazla_puan, ort_getiri_yuzde}, son_girisler[{tarih, kod, fazla_20, fazla_60}]} |
-| `agirlik_testi.json` | 5 faktör ağırlıklarının geriye dönük testi: git geçmişindeki günlük faktör puanları + günlük kapanışlar → faktör sıra IC'leri ve 5 ağırlık setiyle sepet fazla getirisi (5 ve 10 işlem günü). Ağırlığı değiştirmez; karar kuralı ≥60 test günü, örtüşmeyen dönemlerin ≥%70'inde mevcudu yenme, IC farkı t≥2 |
+| `araclar/agirlik_testi.py` + `agirlik-testi.yml` ("Faktor Agirlik Testi") | **v1.0** | haftalık Cumartesi 05:41 UTC + dispatch | `agirlik_testi.json` | 5 faktör ağırlıklarının geriye dönük testi: git geçmişindeki günlük faktör puanları + günlük kapanışlar → faktör sıra IC'leri ve 5 ağırlık setiyle sepet fazla getirisi (5 ve 10 işlem günü). Ağırlığı değiştirmez; karar kuralı ≥60 test günü, örtüşmeyen dönemlerin ≥%70'inde mevcudu yenme, IC farkı t≥2 |
 | `degerleme_gecmis.py` + `degerleme-gecmis.yml` ("Adil Değer Geçmiş Bant") | **v1.1** | haftalık Pazar 06:17 UTC + dispatch; bitince "Adil Değer"i tetikler | `degerleme_gecmis.json` | BIST100 5 yıllık F/K ve PD/DD bandı: İş Yatırım MaliTablo (3Z net kâr, 2O özkaynak; XI_29 → UFRS) + HisseTekil yıl sonu PD. 2023+ TMS 29 nedeniyle eski yıllarla kıyas sınırlı; holdinglerde tarihsel PD/DD yöntemi olarak kullanılır |
 | `degerleme.py` + `degerleme_ayar.json` + `degerleme.yml` ("Adil Değer") | **v2.3** | workflow_run (ana tarama) + dispatch | `adil_deger.json`, `adil_deger.csv` | BIST100 adil değer, tamamen otomatik (Alpay kararı: manuel varsayım yok). Veri: TradingView tarama API (USD temel veriler; tüm BIST ~620 hisse eş grup için). Yöntemler sınıfa göre ağırlıklı: göreli F/K–PD/DD–FD/FAVÖK (eş grup %25/%50/%75 → kötümser/baz/iyimser), USD DCF (Damodaran Ke: ABD 10Y + β×(olgun prim + 1,5×TR eurotahvil spread'i); döngüsellerde zirve FCF %40 kırpılır), DDM, banka/sigortada ROE ayarlı PD/DD, ters DCF. Güven marjı betaya göre %15–30. ABD 10Y (Yahoo ^TNX) ve TR USD 10Y (Bondscovery) otomatik; okunamazsa ayar dosyası. Uyarılar: değer tuzağı, döngüsel zirve, veri az. Holding net varlık değeri 2. aşamada. **v1.5 (18.12.2026):** kalite/zarar/veri az uyarıları ⚠️ taşır → ⭐ olamaz, en fazla 🟡 ("⚠ uyarılı"); yeni ⚠️: yöntem tavana dayandı, senaryo bandı yok; tek yöntem tavanı 2,0; eş grupta piyasa değeri en küçük %20 hariç; ALARK/BRYAT holding; sektör etiketi Holding/Gayrimenkul; finansalda sektör FD/FAVÖK boş. **v2.0 (18.12.2026, kaynak araştırması):** yöntemler ağırlıklı geometrik ortalamayla birleşir (tek yöntem fiyatın 0,5–2 katı arasında sınırlı → potansiyel −%50…+%100); yeni yöntem ileri F/K (analist ileri yıl HBK; varsa F/K ağırlığını paylaşır); zarar eden şirkette PD/DD hedefi eş grubun bir alt dilimi; yöntemler 3 kattan fazla ayrışırsa ⚠️ çelişki; `guven_puani` (0–100) ve analist ortalama hedefi yalnız çapraz kontrol (modele girmez); olgun piyasa primi 4,17 (Damodaran Temmuz 2026); ters DCF alt sınırı −%50. Yeni CSV sütunları en sonda (betik başlık adıyla eşlediği için betik değişmeden çalışır). **v2.1 (18.12.2026, Yaşar Erdinç + Türk akademik literatürü):** `kalite_puani` (0–100) ve `kalite_olcutleri` — Erdinç/Graham ölçütlerinden 6'sı (ROE eş grup ortancası üstü, son 12 ay kâr, özkaynak pozitif, borç/özkaynak < 1 (finansal hariç), temettü dağıtıyor, satış büyümesi piyasa ortancası üstü); ucuz görünen ve puanı 50'nin altındaki hissede ⚠️ "Kalite süzgeci zayıf"; öne çıkanlar puanına ±10 kalite katkısı; `data/kap.json`'da bedelli sermaye artırımı bildirimi varsa bilgi notu (⚠'siz). Değerleme yöntemleri ve ağırlıklar değişmedi. **v2.1.1:** TradingView sorgusuna `total_equity_fq` ve `total_revenue_yoy_growth_ttm` eklendi (v2.1 canlıda kalite puanını 4 ölçütle hesaplıyordu). **v2.2 (19.12.2026, Alpay seçimi):** BIST100'e ek olarak BIST100 dışından son 30 gün ortalama günlük işlem tutarı (`average_volume_30d_calc` × kapanış) ≥ `ek_likidite_esik_mn_tl` (50 mn TL) olanlar ve izleme listesindeki (`data/latest.json` → `watchlist_durum`) hisseler değerlenir (18.12 verisiyle 118 + 4 = 122 ek, toplam ~222); her satırda `evren` ("BIST100" / "BIST100 dışı · likit" / "BIST100 dışı · izleme listesi"), CSV'de en son sütun. Ek hisseler tüm piyasa sorgusundan (TL) gelir, analist hedefi kendi kuruyla çevrilir; BIST100 satırları değişmedi. **v2.2.1:** BIST100 dışında adil değeri hesaplanamayan satırlar (altın/endeks fonları, sertifikalar, verisi olmayan yeni şirketler) listeye girmez (19.12: 13 satır → toplam 209). Yan etkiler: `faktor_skor` model sepeti 🔴 olan BIST100 dışı hisseleri de artık eler; `degerleme_gecmis` ek hisselerin 5 yıllık bandını ilk Pazar çalışmasında çeker. Sayfa betiği `araclar/adil_deger_apps_script.gs` **v1.9** ("Endeks" sütunu, başlık; v1.8: satırları kendisi sıralar, filtre tüm sütunları kapsar, ⚠ → en fazla 🟡); tabloya elle yapıştırılır · v2.3: tavana dayanan yöntem hariç baz değer (`adil_baz_tavan_haric`) |
 | `tv_tarayici.py` (TradingView tarayıcı istemcisi; tarama/degerleme/faktor_skor kullanır) | **v1.0** | — | — | stdlib `urllib`; `tradingview-screener` paketinin yerine (03.12.2026) |
@@ -90,14 +87,7 @@ Ardından "Sosyal Nabız" ÇALIŞMAZ (borsa kapalı; cuma verisinin üzerine yaz
 | `youtube_arsiv.py` + `arsiv_takip.json` | **v1.0** | "YouTube Emir Bozkurt Takip" 4. adım | `youtube_arsiv.json` | Koç okuma programı: yeni video beklenmeyen kişilerin (şu an Yaşar Erdinç) arşiv videoları tarihten bağımsız aranır (7 günde bir, ≤50 aday, 5–240 dk), çalışma başına 1 video Gemini ile işlenir → ilkeler/özet/hisseler/konuşmacı doğrulama; işlenenler kalıcı birikir, 2 kez hata veren atlanır |
 | `youtube_deney.py` | **v1.2** | her gün 07:13 UTC + dispatch ("YouTube Transkript Deneyi") | `youtube_deney.json` | Transkript sorunu çözülene kadar aynı videoda alternatif yolları dener: Gemini teşhis + 10 dk'lık parçalar, yt-dlp altyazı/ses (çerezsiz), Çin modelleri (Qwen DashScope, GLM Z.ai, SiliconFlow SenseVoice, Kimi; DeepSeek uygunluk kontrolü). Anahtarsız deney "anahtar_yok" yazılır, atlanmaz. 2 ayrı günde Türkçe ≥1.000 karakter → `cozum_adaylari`. Ana hattı değiştirmez |
 | `araclar/x_deney.py` | **v1.0** | yalnız dispatch ("X Ucretsiz Yol Deneyi") | `x_deney.json` | Hesapsız X yoklaması: oEmbed ✅ ve syndication tek tweet ✅ (URL biliniyorsa tam metin+görsel), profil akışı ❌ 429, Bluesky ❌ 403, Telegram t.me/s ✅ (15.11.2026) |
-| `youtube_kanallar.py` + `kanal_takip.json` | **v1.2** | aynı iş akışında 3. adım | `degerleme_gecmis.json` | `hisseler{KOD:{grup, yillar{YYYY:{fk, pddd}}, fk_bant, pddd_bant{min, ortanca, max, n}}}` |
-| `tms29.json` | `hisseler{KOD:{donem, net_kar_ttm, ertelenmis_vergi_ttm, duz_net_kar_ttm, duz_net_kar_buyume_yuzde, duz_roe_yuzde, brut_marj(_degisim_puan), favok_marj(_degisim_puan), guncelleme}}`, `kapsam`, `evren` |
-| `faktor_skor.json` | `tarih`, `ana_ilk20`, `kucuk_ilk10`, `faktor_liderleri`, `en_cok_yukselen/gerileyen`, `tum{KOD:{sira, toplam, buyume, nakit, degerleme, borc, momentum, ana_liste, sira_degisim}}`, `anliklar{tarih:{KOD:sıra}}` |
-| `model_sepet.json` | `sepetler[{hafta, tarih, xu100_giris, hisseler[{kod, giris, guncel, getiri_yuzde}], sepet_getiri_yuzde, xu100_getiri_yuzde, fark_puan}]`, `karne{sepet_sayisi, endeksi_gecen, ort_fark_puan}` |
-| `adil_deger.json` / `adil_deger.csv` | `hisseler[{kod, sektor, sinif, kapanis, adil_kotumser/baz/iyimser, inceleme_seviyesi, guven_marji_yuzde, potansiyel_yuzde, guven_puani, kalite_puani, kalite_olcutleri, analist_hedef, analist_fark_yuzde, analist_sayisi, fk_ileri, yontem_celiski_kat, duyarlilik_ke_±2, ters_dcf_buyume_yuzde, fk/pddd/fd_favok (+ _sektor), roe, borc_ozk, fcf_kar_donusum, temettu_verimi, beta, yontemler, sonraki_bilanco, durum, uyarilar}]`, `ayar`. CSV: sayılar ×100 TAMSAYI (`_x100` sütunları); Google Sheets "Adil Değer" sayfası IMPORTDATA ile okur — sütun sırası DEĞİŞTİRİLMEZ; JSON'da `tavanli_yontemler`, `adil_baz_tavan_haric`, `potansiyel_tavan_haric_yuzde` (v2.3; CSV değişmedi) |
-| `agirlik_testi.json` | `tarih`, `hata`, `setler`, `sonuc{"5","10": {test_gunu, ortusmeyen_donem, faktor_ic{f: ort_ic, isabet, t_ortusmeyen}, setler{ad: ort_ic, sepet_ort_fazla_getiri_puan, farkli_sepet_sayisi, mevcudu_yenme_orani_ortusmeyen, ic_farki_t_ortusmeyen}, karar}}` |
-| `youtube_kanallar.json` | 25 kanal (Finansal Özgürlük + 08.11.2026'da eklenen 26 kanaldan 24'ü; EKONOMİBİZ ve Burak Aktaş her gün yüklediği için `liste_disi`). Kanal kimliği Data API `forHandle` ile bir kez bulunur ve saklanır; liste RSS → Data API; shorts (<3 dk) ve canlı yayın elenir. **Bütçe:** çalışma başına TOPLAM ≤20 video (08.11.2026'da 10→20; gerçek kota `kota_gunlugu` ile ölçülüyor), kanallar arası sırayla (tur başına kanal başı 1, en yeni önce); işlenemeyenler `bekleyenler`'de başlık+link ile bekler. **Günlük yükleyen kuralı:** son 7 günde ≥5 uzun video yükleyen kanal `liste_disi` (işlenmez, bültene girmez); kalıcı çıkarılanlar `kanal_takip.json` → `liste_disi` dizisinde, hiç taranmaz; `zorla_takip: true` muaf. Tam transkript alınmaz (yalnız özet alanları) |
-| `youtube_kanallar.json` | Ek kanallar (şu an: Finansal Özgürlük @finansal_ozgurluk): kanal kimliği Data API `forHandle` ile bir kez bulunur ve saklanır; liste RSS → Data API; shorts (<3 dk) ve canlı yayın elenir; Gemini ile özet + ana mesaj + bahsedilen hisseler + konuşmacının kendi çekinceleri + içerik türü; kanal başı ≤2 yeni video/çalışma, 30 gün saklama |
+| `youtube_kanallar.py` + `kanal_takip.json` | **v1.2** | aynı iş akışında 3. adım | `youtube_kanallar.json` | 25 kanal (Finansal Özgürlük + 08.11.2026'da eklenen 26 kanaldan 24'ü; EKONOMİBİZ ve Burak Aktaş her gün yüklediği için `liste_disi`). Kanal kimliği Data API `forHandle` ile bir kez bulunur ve saklanır; liste RSS → Data API; shorts (<3 dk) ve canlı yayın elenir. **Bütçe:** çalışma başına TOPLAM ≤20 video (08.11.2026'da 10→20; gerçek kota `kota_gunlugu` ile ölçülüyor), kanallar arası sırayla (tur başına kanal başı 1, en yeni önce); işlenemeyenler `bekleyenler`'de başlık+link ile bekler. **Günlük yükleyen kuralı:** son 7 günde ≥5 uzun video yükleyen kanal `liste_disi` (işlenmez, bültene girmez); kalıcı çıkarılanlar `kanal_takip.json` → `liste_disi` dizisinde, hiç taranmaz; `zorla_takip: true` muaf. Tam transkript alınmaz (yalnız özet alanları) |
 | `sosyal_nabiz.py` + `sosyal-nabiz.yml` ("Sosyal Nabız") | **v1.3** | YouTube takibi bitince (workflow_run) + dispatch | `sosyal_nabiz.json` | Ücretsiz: (1) takip edilen + son 2 günün en çok yorum alan borsa videolarının yorumlarında BIST kodu sayımı (Data API ~130 birim/gün; kelime olan kodlar yalnız #/$/"hisse" ile); (2) Gemini + Google Search ile Reddit/Ekşi/forum taraması (ücretsiz katmanda arama kotası 0 → 429 beklenir; o zaman akşam bülteni Reddit/Ekşi'yi kendi WebSearch'üyle tarar; 2.5 modelleri yeni kullanıcıya kapalı; kaynaksız sonuç atılır); (3) ipucu işareti (hacim_orani ≥2 → 🔥) ve 5/20 işlem günü getiri karnesi. Kullanıcı adı saklanmaz |
 | `youtube-tarama.yml` ("YouTube Emir Bozkurt Takip") | v2.4 | workflow_run + dispatch + hafta sonu schedule (Ct/Pz 10:17 UTC) | — | Harici paket yok (yalnız standart kütüphane) |
 | `gorevler/*.md` (4 görev talimatı) + `gorevler/BASLATICILAR.md` | 1 | — | — | Zamanlanmış görevler her çalışmada `main`'den çeker |
@@ -136,6 +126,15 @@ Ardından "Sosyal Nabız" ÇALIŞMAZ (borsa kapalı; cuma verisinin üzerine yaz
 | `bulten_girdi.json` | `kaynak{tarih, kapanis_verisi}`, `emir_bozkurt{7a_watchlist, 7b_diger, yakin_adaylar}`, `sinyal_gecmisi{satirlar, ozet}`, `bist30`, `teknik_plan{KOD:{giris, stop, tp1, tp2, h52_konum_yuzde, rsi, macd, tv_sinyal}}`, `retail_radar`, `geri_alim{satirlar}` (kümülatif yalnız şirket beyanıysa dolu), `hata` |
 | `youtube_kanallar.json` | `kanallar{AD:{handle, channel_id, kanal_adi, not, aday_sayisi, son7_uzun_video, liste_disi, videolar[{baslik, yayin_tarihi, sure_dk, atlandi, ana_mesaj, ozet, bahsedilen_hisseler, konusmacinin_riskleri, icerik_turu, islendi_utc}], bekleyenler[], son_basarili_utc, hata}}`, `liste_disi[]`, `butce{toplam_sinir, islenen, bekleyen, kota_bitti}` |
 | `youtube_konuk.json` | `kisiler{AD:{not, aday_sayisi, videolar[{baslik, kanal, kisi_konusuyor, atlandi, ozet, bahsedilen_hisseler}], son_basarili_utc, hata}}` |
+| `tufe.json` | `surum`, `kaynak`, `url`, `aylik{"YYYY-AA": aylık %}`, `yillik{"YYYY-AA": yıllık %}`, `son_ay`, `ilk_ay`, `guncelleme_utc`, `hata` |
+| `tufe_endeks.csv` | `yil, ay, endeks_x1e6, aylik_x10000, tahmin` (tamsayı; ilk ay endeksi 1.000.000; son açıklanan aydan sonra 3 tahmin ayı) |
+| `koc_karnesi.json` | `surum`, `tarih`, `hata`, `ufuklar_is_gunu`, `anlik_gun`, `one_cikanlar`/`adaylar`{giris_sayisi, "20"/"60"{gozlem, isabet_yuzde, ort_fazla_puan, ortanca_fazla_puan, ort_getiri_yuzde}, son_girisler[{tarih, kod, fazla_20, fazla_60}]} |
+| `degerleme_gecmis.json` | `hisseler{KOD:{grup, yillar{YYYY:{fk, pddd}}, fk_bant, pddd_bant{min, ortanca, max, n}}}` |
+| `tms29.json` | `hisseler{KOD:{donem, net_kar_ttm, ertelenmis_vergi_ttm, duz_net_kar_ttm, duz_net_kar_buyume_yuzde, duz_roe_yuzde, brut_marj(_degisim_puan), favok_marj(_degisim_puan), guncelleme}}`, `kapsam`, `evren` |
+| `faktor_skor.json` | `tarih`, `ana_ilk20`, `kucuk_ilk10`, `faktor_liderleri`, `en_cok_yukselen/gerileyen`, `tum{KOD:{sira, toplam, buyume, nakit, degerleme, borc, momentum, ana_liste, sira_degisim}}`, `anliklar{tarih:{KOD:sıra}}` |
+| `model_sepet.json` | `sepetler[{hafta, tarih, xu100_giris, hisseler[{kod, giris, guncel, getiri_yuzde}], sepet_getiri_yuzde, xu100_getiri_yuzde, fark_puan}]`, `karne{sepet_sayisi, endeksi_gecen, ort_fark_puan}` |
+| `adil_deger.json` / `adil_deger.csv` | `hisseler[{kod, sektor, sinif, kapanis, adil_kotumser/baz/iyimser, inceleme_seviyesi, guven_marji_yuzde, potansiyel_yuzde, guven_puani, kalite_puani, kalite_olcutleri, analist_hedef, analist_fark_yuzde, analist_sayisi, fk_ileri, yontem_celiski_kat, duyarlilik_ke_±2, ters_dcf_buyume_yuzde, fk/pddd/fd_favok (+ _sektor), roe, borc_ozk, fcf_kar_donusum, temettu_verimi, beta, yontemler, sonraki_bilanco, durum, uyarilar}]`, `ayar`. CSV: sayılar ×100 TAMSAYI (`_x100` sütunları); Google Sheets "Adil Değer" sayfası IMPORTDATA ile okur — sütun sırası DEĞİŞTİRİLMEZ; JSON'da `tavanli_yontemler`, `adil_baz_tavan_haric`, `potansiyel_tavan_haric_yuzde` (v2.3; CSV değişmedi) |
+| `agirlik_testi.json` | `tarih`, `hata`, `setler`, `sonuc{"5","10": {test_gunu, ortusmeyen_donem, faktor_ic{f: ort_ic, isabet, t_ortusmeyen}, setler{ad: ort_ic, sepet_ort_fazla_getiri_puan, farkli_sepet_sayisi, mevcudu_yenme_orani_ortusmeyen, ic_farki_t_ortusmeyen}, karar}}` |
 
 ---
 
@@ -161,25 +160,19 @@ Talimat dosyaları: `gorevler/sabah_brifingi.md`, `gorevler/aksam_bulteni.md`, `
 | Sağlık Denetimi (GitHub Actions, görev değil) | `saglik.yml` | hafta içi 00:17 TR | — |
 
 **Bağlantılar (connector) — 06.11.2026 analizi:** Gerekli olanlar Gmail (hepsi), Google Drive
-(iki bülten), Claude Code Remote (akşam bülteni, Sağlık Nöbeti, Araştırma). Twelve Data 13.11.2026'da
-kaldırıldı (bağlı değildi; yerine `abd_fiyat.py` → `data/abd.json`). Descript, Splice, Canva, Superhuman Docs, Claude Docs hiçbir görevde kullanılmıyor;
+(iki bülten), Claude Code Remote (akşam bülteni, Sağlık Nöbeti, Araştırma).
 Bağlantılar yalnız claude.ai arayüzünden
 düzenlenebilir (araçla değil). Borsa MCP (saidsurucu) **sabah brifingine bağlı** ve orada birincil kaynak (08.12.2026 çalışmasında veri döndürdü;
 takvim, XU100, kripto, fon yedeği, TL borçlanma fonları). Diğer talimatlarda "ekliyse" yedeği olarak geçer.
 
 ---
 
-## 6. KALICI KARARLAR ve KALDIRILANLAR (geri getirme)
+## 6. KARARLAR — geçerli olanlar ve kullanılmayacaklar
 
-- **KALDIRILDI (03.12.2026):** `tradingview-screener` pip paketi — PyPI'dan ve GitHub'dan silindi (02.12 tarama kurulumda düştü). Yerine repodaki `tv_tarayici.py`; paketi iş akışlarına geri ekleme.
-- **KALDIRILDI (13.11.2026):** Twelve Data bağlayıcısı (bültenlerde bağlı değildi) → ABD verisi `data/abd.json`.
-- **KALDIRILDI (06.11.2026):** `youtube-transcript-api` ve Webshare/genel proxy ile transkript
-  yolu. GitHub Actions IP'lerinden her seferinde RequestBlocked/429 veriyordu. Transkript yalnız
-  Gemini ile alınır. `pip install youtube-transcript-api` ve `WEBSHARE_*`/`YT_PROXY_URL` env
-  satırları iş akışına geri eklenmez.
-- **SEÇİLMEDİ:** ücretli Residential proxy, YouTube çerezi (hesap ban riski).
-- **SEÇİLMEDİ (15.11.2026):** Panniantong/Agent-Reach (X/Reddit için kullanıcının Chrome oturum çerezlerini kopyalayan yerel tarayıcı sarmalayıcısı; X kanalı "deneysel"; GitHub Actions/bulut oturumunda çalışmaz; YouTube altyazısı yt-dlp → bulut IP engeli). Çerez yolu zaten SEÇİLMEDİ.
-- **SEÇİLMEDİ (14.11.2026):** Apify MCP (kullanıma göre ücretli; kurulmadı). Genel kural: ücretli araçlar Alpay onayı olmadan kurulmaz (CLAUDE.md).
+> Bu bölümdeki bir kararı değiştirmek Alpay'ın açık kararını ister. 6.2'dekiler geri getirilmez, yeniden önerilmez.
+
+### 6.1 Geçerli kararlar
+
 - **Tetik:** GitHub schedule cron yerine Cloudflare Worker + GitHub App (PAT emekli). Yeni tetik
   mimarisi önerilmez.
 - **Geri alım:** kümülatif lot/oran bültene yalnız `kumulatif_kaynak == "sirket_beyani"` ise
@@ -197,10 +190,6 @@ takvim, XU100, kripto, fon yedeği, TL borçlanma fonları). Diğer talimatlarda
   `araclar/gorev_kontrol.py` e-posta / Drive kimliği / pozisyon listesi görürse hata verir. Not: bu değerler
   07.11.2026 öğleden sonra birkaç saat talimat dosyalarında açık kaldı; git geçmişinde duruyor (geçmiş
   yeniden yazılmadı — Alpay kararı).
-- **Sosyal medya (07.11.2026):** X/Twitter kazınamaz; resmî X API ücretli (okunan gönderi başı ~$0,005), Grok `x_search`
-  ücretli (~$5/1.000 arama) → Alpay kararıyla ŞİMDİLİK YOK (istenirse `XAI_API_KEY` ile eklenebilir). Reddit girişsiz okuma
-  403, API onay istiyor → KULLANILMAZ; Reddit/Ekşi/forumlar Gemini + Google Search ile dolaylı taranır.
-- **Twelve Data:** KALDIRILDI (13.11.2026) — bültenlerde bağlı değildi. NVO ve SPY/QQQ/DIA artık `abd_fiyat.py` (Yahoo, GitHub Actions) → `data/abd.json`; geri getirme.
 - **Yatırım koçu (07.11.2026):** Akşam bülteninde "🧑‍🏫 KOÇ NOTLARI" (Piyasa Pusulası'ndan sonra). Profil Alpay'ın
   Drive'ındaki **"Yatırımcı Profili (Koç)"** Google Docs belgesindedir; repo açık olduğu için içeriği repoya, `data/`'ya,
   SISTEM_DURUMU'na YAZILMAZ. Görev belgeyi başlığıyla bulur. Öğrenme: Alpay bülten/brifing e-postasına "KOÇ: …" (veya "koç …") diye yanıt verir; SORU ise ertesi akşam "❓ Sorunun yanıtı" ile cevaplanır →
@@ -211,25 +200,44 @@ takvim, XU100, kripto, fon yedeği, TL borçlanma fonları). Diğer talimatlarda
   Koç ayrıca haftanın son iş günü kanıtlı en fazla 3 SİSTEM geliştirme önerisi yazar (K6, profil belgesi "8. ÖNERİ DEFTERİ"); Alpay onaylarsa Claude Code oturumunda uygulanır.
   Koç al/sat/miktar önerisi vermez; uyum, portföy bağlantısı, kör nokta, "kendine sor" türünde ≤4 kısa madde yazar.
 - **Sabah brifingi tasarruf yapısı (08.12.2026, Alpay):** mekanik kısım `araclar/sabah_hazirla.py`'de; e-posta doğrudan send_message çağrısında yazılır (ara HTML dosyası yok), öznitelik tabanlı kısa tablolar, ≤30 KB; WebSearch ≤10 / WebFetch ≤12; ayrı hisse araması yalnız tetikleyicili ilk 6; 7.5(c) ve 8(D) yalnız haftanın ilk iş günü, takvim ≤7 satır. Çalışmayan kaynaklar (deneme): kap.org.tr WebFetch, fintables akış, ekonomist KAP akışı, coingecko, Trading Economics takvim.
+- **Akşam bülteninden çıkarılanlar (12.11.2026, Alpay kararı):** Bölüm 6 (BIST 30 Günlük Görünüm), 8 (Radar Dışı Gündem), 8.5 (Sosyal & Yatırımcı Nabzı). "Sosyal Nabız" iş akışı veri toplamaya devam eder (ipucu karnesi birikir); daha doyurucu bir kaynak/yöntem bulunursa bölüm yeniden değerlendirilir. `bulten_hazirla.py`'nin `bist30`/`retail_radar` alanları da şimdilik kullanılmıyor.
+- **Konuk takibi sınırı:** çalışma başına kişi başı en fazla 2 yeni video işler (`konuk_takip.json` →
+  `calisma_basina_en_fazla_yeni_video`); kalanlar sonraki çalışmada işlenir.
 - Alpay manuel/tekrarlayan bakımdan hoşlanmaz → bakım yükünü azaltan çözüm önceliklidir.
+- **KeyfiZar / içerik kararları** (yayın düzeni, stil, ses, telif, X paylaşımı) özel `keyfizar-cell/icerik-uretim` deposunda `KARARLAR.md`'dedir; araç ret listesi orada `arac_kutuphanesi.md` Bölüm 2.
+
+### 6.2 Kullanılmayacaklar (KALDIRILDI / SEÇİLMEDİ)
+
+- **KALDIRILDI (03.12.2026):** `tradingview-screener` pip paketi — PyPI'dan ve GitHub'dan silindi (02.12 tarama kurulumda düştü). Yerine repodaki `tv_tarayici.py`; paketi iş akışlarına geri ekleme.
+- **KALDIRILDI (13.11.2026):** Twelve Data bağlayıcısı (bültenlerde bağlı değildi). NVO ve SPY/QQQ/DIA `abd_fiyat.py` (Yahoo) → `data/abd.json`; geri getirme.
+- **KALDIRILDI (06.11.2026):** `youtube-transcript-api` ve Webshare/genel proxy ile transkript
+  yolu. GitHub Actions IP'lerinden her seferinde RequestBlocked/429 veriyordu. Transkript yalnız
+  Gemini ile alınır. `pip install youtube-transcript-api` ve `WEBSHARE_*`/`YT_PROXY_URL` env
+  satırları iş akışına geri eklenmez.
+- **SEÇİLMEDİ:** ücretli Residential proxy, YouTube çerezi (hesap ban riski).
+- **SEÇİLMEDİ (15.11.2026):** Panniantong/Agent-Reach (X/Reddit için kullanıcının Chrome oturum çerezlerini kopyalayan yerel tarayıcı sarmalayıcısı; X kanalı "deneysel"; GitHub Actions/bulut oturumunda çalışmaz; YouTube altyazısı yt-dlp → bulut IP engeli). Çerez yolu zaten SEÇİLMEDİ.
+- **SEÇİLMEDİ (14.11.2026):** Apify MCP (kullanıma göre ücretli; kurulmadı). Genel kural: ücretli araçlar Alpay onayı olmadan kurulmaz (CLAUDE.md).
+- **Sosyal medya (07.11.2026):** X/Twitter kazınamaz; resmî X API ücretli (okunan gönderi başı ~$0,005), Grok `x_search`
+  ücretli (~$5/1.000 arama) → Alpay kararıyla ŞİMDİLİK YOK (istenirse `XAI_API_KEY` ile eklenebilir). Reddit girişsiz okuma
+  403, API onay istiyor → KULLANILMAZ; Reddit/Ekşi/forumlar Gemini + Google Search ile dolaylı taranır.
+- **SEÇİLMEDİ (29.11.2026):** görevlerden gereksiz bağlantıları kaldırmak — claude.ai görev ekranında seçenek yok, araçla da değişmiyor; araçlar gerektiğinde yüklendiği için etkisi küçük. Bir daha önerilmez.
 
 ---
 
 ## 7. AÇIK KONULAR
 
-1. ~~`YOUTUBE_API_KEY`~~ — 07.11.2026'da eklendi; konuk araması doğrulandı (Işık Ökte: 4 aday, 2'si işlendi).
-2. Konuk takibi çalışma başına kişi başı en fazla 2 yeni video işler (`konuk_takip.json` →
-   `calisma_basina_en_fazla_yeni_video`); kalanlar sonraki çalışmada işlenir.
-3. Geri alım belgesi okunamayan kodlar: VAKBN, GARAN, GUBRF, SAHOL (`detay_durum: satir_yok`).
-4. ~~Gereksiz bağlantıların görevlerden kaldırılması~~ — KAPANDI 29.11.2026: claude.ai görev düzenleme ekranında (Gelişmiş ayarlar → Bağdaştırıcılar) kaldırma seçeneği yok, araçla da değiştirilemiyor. Araçlar gerektiğinde yüklendiği için etkisi küçük; bir daha önerilmez.
-5. **Yatırım koçu** (07.11.2026 kuruldu): ilk gerçek akşam bülteninde "Koç Notları" ve profil okuma/güncelleme
-   adımlarının çalıştığı doğrulanacak.
-6. **Akşam bülteninden çıkarılanlar (12.11.2026, Alpay kararı):** Bölüm 6 (BIST 30 Günlük Görünüm), 8 (Radar Dışı Gündem), 8.5 (Sosyal & Yatırımcı Nabzı). "Sosyal Nabız" iş akışı veri toplamaya devam eder (ipucu karnesi birikir); daha doyurucu bir kaynak/yöntem bulunursa bölüm yeniden değerlendirilir. `bulten_hazirla.py`'nin `bist30`/`retail_radar` alanları da şimdilik kullanılmıyor.
+1. Geri alım belgesi okunamayan kodlar: VAKBN, GARAN, GUBRF, SAHOL (`detay_durum: satir_yok`).
 
-7. **X/Twitter (ücretsiz yol, 15.11.2026):** Alpay'dan takip edilecek X hesap listesi BEKLENİYOR (şu an yalnız @borsacoo → borsacoo.com aynası EK'te). Liste gelince her hesap için Telegram/web aynası aranır; bulunanlar için Actions'ta günlük okuma adımı kurulur. Ücretli X API / Grok onaysız eklenmez.
-8. **YouTube transkript deney hattı (`youtube_deney.py`):** kök neden çözüldü (26 sn tanıtım videosu → v2.6 süreye göre eşik; uzun videoda Gemini 30.768 krk ✅). Deney günlük çalışıyor (Gemini kotası harcar); GLM-4.6V-Flash 429 "yoğunluk" ile henüz sonuç vermedi; yt-dlp bulut IP engeli. Alpay isterse haftalığa indirilebilir ya da kapatılabilir.
-9. **Koç okuma programı — Yaşar Erdinç (14.11.2026):** `youtube_arsiv.py` günde 1 arşiv videosu (18 aday, ~3 hafta) + akşam K2.6 günde 1 yazı + Araştırma (I) ayın 3. haftası "kıyıda köşede" kaynaklar. Program bitince (kalan_aday=0) haftada bir hatırlatma moduna geçer.
-10. **Sağlık Nöbeti iki mod (03.12.2026):** 06:30 UTC SABAH MODU (brifing) + 21:30 UTC AKŞAM MODU (bülten); ilk sabah çalışmasının doğru modu seçtiği doğrulanacak.
+2. **Yatırım koçu** (07.11.2026 kuruldu): ilk gerçek akşam bülteninde "Koç Notları" ve profil okuma/güncelleme
+   adımlarının çalıştığı doğrulanacak.
+
+3. **X/Twitter (ücretsiz yol, 15.11.2026):** Alpay'dan takip edilecek X hesap listesi BEKLENİYOR (şu an yalnız @borsacoo → borsacoo.com aynası EK'te). Liste gelince her hesap için Telegram/web aynası aranır; bulunanlar için Actions'ta günlük okuma adımı kurulur. Ücretli X API / Grok onaysız eklenmez.
+
+4. **YouTube transkript deney hattı (`youtube_deney.py`):** kök neden çözüldü (26 sn tanıtım videosu → v2.6 süreye göre eşik; uzun videoda Gemini 30.768 krk ✅). Deney günlük çalışıyor (Gemini kotası harcar); GLM-4.6V-Flash 429 "yoğunluk" ile henüz sonuç vermedi; yt-dlp bulut IP engeli. Alpay isterse haftalığa indirilebilir ya da kapatılabilir.
+
+5. **Koç okuma programı — Yaşar Erdinç (14.11.2026):** `youtube_arsiv.py` günde 1 arşiv videosu (18 aday, ~3 hafta) + akşam K2.6 günde 1 yazı + Araştırma (I) ayın 3. haftası "kıyıda köşede" kaynaklar. Program bitince (kalan_aday=0) haftada bir hatırlatma moduna geçer.
+
+6. **Sağlık Nöbeti iki mod (03.12.2026):** 06:30 UTC SABAH MODU (brifing) + 21:30 UTC AKŞAM MODU (bülten); ilk sabah çalışmasının doğru modu seçtiği doğrulanacak.
 
 ---
 
@@ -239,6 +247,7 @@ takvim, XU100, kripto, fon yedeği, TL borçlanma fonları). Diğer talimatlarda
 
 | Tarih | Ne değişti | Kim |
 |---|---|---|
+| 22.12.2026 | **Karar düzeni** (Alpay isteği "kararları sakla, kullanmayacaklarımızı da sakla, gereksizden kurtul"): Bölüm 6 → 6.1 Geçerli kararlar / 6.2 Kullanılmayacaklar; §7'deki kapanan maddeler (1, 4) silindi, karar olanlar (akşam bülteninden çıkarılanlar, konuk sınırı, bağlantı kaldırma) 6'ya taşındı; Twelve Data üç yerde tekrarlanıyordu → tek madde. Bölüm 3 tablosuna birleştirmede karışan satırlar onarıldı (koc_karnesi/agirlik_testi/youtube_kanallar çıktı sütunları kaymıştı; veri dosyası satırları Bölüm 4'e taşındı, eski yinelenen youtube_kanallar satırı silindi). İçerik kararları özel `icerik-uretim/KARARLAR.md`'ye | Claude Code |
 | 21.12.2026 | **İçerik araç kütüphanesi** (Alpay isteği): `keyfizar-icerik` skill'ine "Araç seçimi" maddesi; özel `icerik-uretim`'de `arac_kutuphanesi.md` (iş → en uygun ücretsiz araç, alınmayanlar, sürüm takibi), `sablonlar/konusan-karakter` (rough.js + sesten ağız şekli, test), stil 113–115 (konuşan karakter, elle çizim, Manim). Yeni haftalık görev "İçerik araç kütüphanesi – haftalık tarama" (Perşembe 14:23, Sonnet): sürüm takibi + yeni ücretsiz araç taraması, lisans kontrolü. | Claude |
 | 19.12.2026 | **Reel Getiri formül sayfası** (Alpay isteği "kurulumu sen yap"): `tufe_cek.py` v1.1 → `data/tufe_endeks.csv`; portföy dosyasına "Reel Getiri" + gizli "_TUFE" sayfası E-Tablolar bağlayıcısıyla formül olarak kuruldu (Apps Script yapıştırmaya gerek yok) | Claude (Alpay isteği) |
 | 19.12.2026 | **Koç v2 — puanlayan koç** (Alpay onayı; 10 öğe): `piyasa_rejimi.py` v1.0 (latest.json `rejim`; bugün hisselerin %10'u 50G üstünde → 🔴), `araclar/koc_karnesi.py` v1.0 (agirlik-testi.yml v1.1'de haftalık; K4 seçimlerinin 20 günlük isabeti %29), `portfoy_hesapla.py` v1.2 (davranış karnesi, son işlemler, reel getiri), `bulten_olustur.py` v1.1 (Koç Paneli: günün ipucu + rejim + sağlık puanı + koç karnesi; Cuma karar masası; karar kartı; aylık karne + döngü termometresi). `aksam_bulteni.md` T8 + 1.5 + K7–K11 (karar günlüğü süreç/sonuç 2×2 puanı, koç öneri karnesi, aylık karne günü). Stres testi seçilmedi. **Reel getiri (Alpay isteği):** `araclar/tufe_cek.py` + `tufe.yml` (data/tufe.json), "Veri" açık lotlarından ilk alımdan bu yana reel getiri/kayıp — bülten 3. bölüm ve kripto tablosunda sütun, portföy dosyasında "Reel Getiri" sayfası (`reel_getiri_apps_script.gs`). Testler 204/204 | Claude (Alpay isteği) |
@@ -253,4 +262,3 @@ takvim, XU100, kripto, fon yedeği, TL borçlanma fonları). Diğer talimatlarda
 | 16.12.2026 | KeyfiZar haftalık parti v1.3: 7 short = 4 deyim/atasözü + 3 "Dergi Anketi" (her biri farklı yaş grubu; "90'lar 2000'ler Türkiyesi" nostaljisi + güncel/genç konular; özet sonunda gelecek hafta için 6 anket önerisi). `kalite_kontrol.py`: "Dergi Anketleri" listesinde açıklamada "Anlamı:" aranmaz (+ test) | Claude (Alpay isteği) |
 | 15.12.2026 | **Zamanlanmış görev hataları** (Alpay isteği): `sabah_brifingi.md` TL 2Y/10Y tahvil getirisi birincil Borsa MCP `get_bond_yields`, Trading Economics yalnız yedek ve bayatsa etiketli (15.12 brifingine 11.12 verisi gelmişti). Repo dışı: emeklilik takibi görevinin hafıza adımı (görevde olmayan araçlara dayanıyordu) görev metnindeki güncel konu listesine çevrildi. | Claude (Alpay isteği) |
 | 14.12.2026 | **Araştırma görevi hafta rotasyonu** (Alpay yaması `arastirma_rotasyon_v1.patch`): `veri_kaynagi_arastirma.md` gün koşulları (F/G/H/I) ayın hafta rotasyonuna çevrildi (N=1→G, 2→H, 3→I, 4→F, 5→ek araştırma yok); görev haftada bir Pazartesi çalıştığı için bu araştırmalar hiç sıraya gelmiyordu. Bölüm 7 madde 9 eşitlendi. | Claude (Alpay isteği) |
-| 08.12.2026 | **Kredi denetimi uygulaması** (Alpay onayı A+D): ölçüm — 07.12 akşam bülteni 94 tur / 18,9 M önbellek okuması / ≈9,5 $ liste karşılığı, 08.12 sabah 88 tur / ≈5,3 $; biten görev oturumuna saatler sonra dönmek tek başına 3–7 $ (1 saatlik önbellek silinir). (A) akşam başlatıcısı yalnız SISTEM_DURUMU Bölüm 6 okur; iki görevin EK bloklarında eskimiş birincil kaynaklar düzeltildi (CoinGecko → Borsa MCP; Trading Economics takvimi → Borsa MCP; ekonomist/fintables KAP akışı → haber sitesi WebSearch); akşam yedek listesi 23 pozisyona güncellendi; `BASLATICILAR.md` eşitlendi. (D) `youtube_tarama.py` v2.7: Gemini token kaydı. | Claude (Alpay onayı) |
