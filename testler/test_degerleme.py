@@ -353,7 +353,7 @@ class V21(unittest.TestCase):
         self.assertTrue(m.startswith("6/6"))
 
     def test_kalite_zayif_ve_finansalda_borc_yok(self):
-        r = sirket("Z", total_equity_fq=-5.0, net_income=-10.0, return_on_equity=-3.0, debt_to_equity=2.5,
+        r = sirket("Z", total_equity_fq=-5.0, net_income=-10.0, price_earnings_ttm=None, return_on_equity=-3.0, debt_to_equity=2.5,
                    dividends_yield_current=0.0, total_revenue_yoy_growth_ttm=5.0)
         p, m = d.kalite_erdinc(r, self.ROE_G, "sanayi", 30.0)
         self.assertEqual(p, 0)
@@ -409,7 +409,7 @@ class V21(unittest.TestCase):
 
     def test_csv_kalite_sonda(self):
         self.assertEqual(d.CSV_EK_SAYI[-1], "kalite_puani")
-        self.assertEqual(d.SURUM, "2.3")
+        self.assertEqual(d.SURUM, "2.3.1")
 
     def test_kalite_alanlari_sorguda(self):
         # v2.1.1: kalite ölçütlerinin kullandığı her alan TradingView sorgusunda olmalı
@@ -478,3 +478,31 @@ class V22(unittest.TestCase):
                      ebitda=None, return_on_equity=None, dividends_yield_current=None)
         s = d.degerle([dict(etf, kod="ETFB", name="ETFB")], evren() + [etf], AYAR, ek={"ETF": "BIST100 dışı · likit"})
         self.assertEqual([x["kod"] for x in s], ["ETFB"])
+
+
+class V231(unittest.TestCase):
+    """v2.3.1: zarar uyarısı ve kalite "kâr" ölçütü son 12 aya (TTM HBK / F/K) bakar; net_income son mali yıldır."""
+
+    def test_ttm_karli_sirasi(self):
+        self.assertTrue(d.ttm_karli({"earnings_per_share_diluted_ttm": 0.5, "net_income": -10.0}))
+        self.assertFalse(d.ttm_karli({"earnings_per_share_diluted_ttm": -0.1, "net_income": 10.0}))
+        self.assertTrue(d.ttm_karli({"price_earnings_ttm": 7.2, "net_income": -10.0}))
+        self.assertFalse(d.ttm_karli({"price_earnings_ttm": None, "net_income": -10.0}))
+        self.assertIsNone(d.ttm_karli({}))
+
+    def test_mali_yil_zarari_ttm_kar_uyari_yok(self):
+        # KRDMD 21.12: mali yıl zararı, son 12 ay kârlı (F/K 7,3) → "Son 12 ay zarar" uyarısı olmamalı
+        r = sirket("SAN2", net_income=-50.0, earnings_per_share_diluted_ttm=1.4)
+        s = d.degerle([r], evren(), AYAR)[0]
+        self.assertFalse(any("Son 12 ay zarar" in u for u in s["uyarilar"]))
+        self.assertIn("kâr ✓", s["kalite_olcutleri"])
+
+    def test_mali_yil_kari_ttm_zarar_uyari_var(self):
+        # DOAS 18.12: mali yıl kârlı, son 12 ay HBK negatif → uyarı olmalı
+        r = sirket("SAN2", price_earnings_ttm=None, earnings_per_share_diluted_ttm=-0.13)
+        s = d.degerle([r], evren(), AYAR)[0]
+        self.assertTrue(any("Son 12 ay zarar" in u for u in s["uyarilar"]))
+        self.assertIn("kâr ✗", s["kalite_olcutleri"])
+
+    def test_ttm_alani_sorguda(self):
+        self.assertIn("earnings_per_share_diluted_ttm", d.ALANLAR)

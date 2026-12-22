@@ -63,6 +63,11 @@ v2.2.1: BIST100 dışında adil değeri hesaplanamayan satırlar (altın/endeks 
   şirketler; 19.12 canlıda 13 satır "⚪ veri yok") listeden çıkarıldı; "evren.bist100_disi" gerçek satır sayısını yazar.
 v2.1.1: TradingView sorgusuna total_equity_fq ve total_revenue_yoy_growth_ttm eklendi (v2.1 canlı çalışmada
   bu iki alan sorgulanmadığı için kalite puanı 6 değil 4 ölçütle hesaplanıyordu).
+v2.3.1 (22.12.2026, KRDMD incelemesi): TradingView'ın "net_income" alanı son MALİ YIL kârıdır, F/K ise son 12 ay
+  (TTM). "Son 12 ay zarar" uyarısı ve kalite süzgecinin "kâr" ölçütü artık TTM hisse başı kârına
+  (earnings_per_share_diluted_ttm; yoksa F/K > 0; o da yoksa mali yıl kârı) bakar. 18.12 verisiyle 284 hissede
+  TTM zarar vardı; ALARK, KORDS, KRDMD gibi TTM'de kârlı hisseler yanlışlıkla "zarar" uyarısı alıyor, DOAS, EKGYO
+  gibi TTM'de zararda olanlar uyarı almıyordu. Değerleme yöntemleri ve ağırlıklar değişmedi.
 v2.3 (öneri 2026-H51-3, Alpay onayı 19.12.2026): "yöntem tavana dayandı" uyarısı olan hissede baz değer tavanlı
   yöntem(ler) hariç de hesaplanır: "adil_baz_tavan_haric", "potansiyel_tavan_haric_yuzde", "tavanli_yontemler"
   (JSON; uyarı metninde ve bültenin 7g tablosunda da görünür). Durum/aday kuralı değişmedi; CSV sütunları değişmedi.
@@ -82,7 +87,7 @@ import sys
 import traceback
 import urllib.request
 
-SURUM = "2.3"
+SURUM = "2.3.1"
 VERI = "data"
 JSON_YOL = os.path.join(VERI, "adil_deger.json")
 CSV_YOL = os.path.join(VERI, "adil_deger.csv")
@@ -102,6 +107,8 @@ ALANLAR = ["name", "description", "close", "sector", "industry", "market_cap_bas
            "recommendation_total",
            # v2.1.1: Erdinç/Graham kalite süzgecinin özkaynak ve büyüme ölçütleri
            "total_equity_fq", "total_revenue_yoy_growth_ttm",
+           # v2.3.1: son 12 ay (TTM) kâr/zarar ayrımı — "net_income" son mali yıldır
+           "earnings_per_share_diluted_ttm",
            # v2.2: BIST100 dışı likidite süzgeci (30 günlük ortalama hacim, adet)
            "average_volume_30d_calc"]
 
@@ -519,6 +526,19 @@ def ucuz_mu(d):
     return bool((d.get("baz") and d["baz"] > 1.15) or any(v >= 1.5 for v in carpan))
 
 
+def ttm_karli(r):
+    """v2.3.1: son 12 ay kârlı mı? Sıra: TTM hisse başı kâr → TTM F/K > 0 → son mali yıl net kârı; veri yoksa None.
+    (TradingView "net_income" son mali yıldır; F/K ve TTM HBK son 12 aydır.)"""
+    eps = r.get("earnings_per_share_diluted_ttm")
+    if eps is not None:
+        return eps > 0
+    pe = r.get("price_earnings_ttm")
+    if pe is not None and pe > 0:
+        return True
+    ni = r.get("net_income")
+    return None if ni is None else ni > 0
+
+
 def kalite_erdinc(r, roe_g, sinif, buyume_ortanca):
     """v2.1 Yaşar Erdinç / Graham kalite ölçütleri → (puan 0–100, metin) ya da (None, None).
     Veri olmayan ölçüt sayılmaz; en az 4 ölçüt yoksa puan üretilmez."""
@@ -526,9 +546,9 @@ def kalite_erdinc(r, roe_g, sinif, buyume_ortanca):
     roe = r.get("return_on_equity")
     if roe is not None and roe_g:
         olc.append(("ROE", roe >= roe_g["p50"]))
-    ni = r.get("net_income")
-    if ni is not None:
-        olc.append(("kâr", ni > 0))
+    kar = ttm_karli(r)
+    if kar is not None:
+        olc.append(("kâr", kar))
     oz = r.get("total_equity_fq")
     if oz is not None:
         olc.append(("özkaynak", oz > 0))
@@ -589,7 +609,7 @@ def uyarilar(r, d, tablo):
         u.append("DCF'de zirve nakit akışı %40 kırpıldı")
     if d.get("ters_dcf") is not None and d["ters_dcf"] >= 0.6:
         u.append("Fiyat yıllık %60'tan fazla büyüme varsayıyor (ters DCF)")
-    if ni is not None and ni <= 0:
+    if ttm_karli(r) is False:
         u.append("⚠️ Son 12 ay zarar: F/K kullanılamadı")
     if len(d.get("kullanilan") or []) <= 1:
         u.append("⚠️ Veri az: tek yöntemle hesaplandı, güven düşük")
