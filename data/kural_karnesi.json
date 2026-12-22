@@ -1,0 +1,33 @@
+{
+ "kurallar": {
+  "bozkurt": {
+   "sinyaller": [],
+   "kontroller": [],
+   "ozet": {
+    "toplam": 0,
+    "sonuclanan": 0,
+    "veri_yok": 0,
+    "ort_fazla": null,
+    "gecen": 0,
+    "guven": 18,
+    "hukum": "karar için erken",
+    "sonraki_kontrol": 30
+   }
+  },
+  "guc_kirilimi": {
+   "sinyaller": [],
+   "kontroller": [],
+   "ozet": {
+    "toplam": 0,
+    "sonuclanan": 0,
+    "veri_yok": 0,
+    "ort_fazla": null,
+    "gecen": 0,
+    "guven": 66,
+    "hukum": "karar için erken",
+    "sonraki_kontrol": 30
+   }
+  }
+ },
+ "son_gun": "2026-12-21"
+}
