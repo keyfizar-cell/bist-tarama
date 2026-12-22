@@ -228,16 +228,13 @@ takvim, XU100, kripto, fon yedeği, TL borçlanma fonları). Diğer talimatlarda
 
 1. Geri alım belgesi okunamayan kodlar: VAKBN, GARAN, GUBRF, SAHOL (`detay_durum: satir_yok`).
 
-2. **Yatırım koçu** (07.11.2026 kuruldu): ilk gerçek akşam bülteninde "Koç Notları" ve profil okuma/güncelleme
-   adımlarının çalıştığı doğrulanacak.
 
-3. **X/Twitter (ücretsiz yol, 15.11.2026):** Alpay'dan takip edilecek X hesap listesi BEKLENİYOR (şu an yalnız @borsacoo → borsacoo.com aynası EK'te). Liste gelince her hesap için Telegram/web aynası aranır; bulunanlar için Actions'ta günlük okuma adımı kurulur. Ücretli X API / Grok onaysız eklenmez.
+2. **X/Twitter (ücretsiz yol, 15.11.2026):** Alpay'dan takip edilecek X hesap listesi BEKLENİYOR (şu an yalnız @borsacoo → borsacoo.com aynası EK'te). Liste gelince her hesap için Telegram/web aynası aranır; bulunanlar için Actions'ta günlük okuma adımı kurulur. Ücretli X API / Grok onaysız eklenmez.
 
-4. **YouTube transkript deney hattı (`youtube_deney.py`):** kök neden çözüldü (26 sn tanıtım videosu → v2.6 süreye göre eşik; uzun videoda Gemini 30.768 krk ✅). Deney günlük çalışıyor (Gemini kotası harcar); GLM-4.6V-Flash 429 "yoğunluk" ile henüz sonuç vermedi; yt-dlp bulut IP engeli. Alpay isterse haftalığa indirilebilir ya da kapatılabilir.
+3. **YouTube transkript deney hattı (`youtube_deney.py`):** kök neden çözüldü (26 sn tanıtım videosu → v2.6 süreye göre eşik; uzun videoda Gemini 30.768 krk ✅). Deney günlük çalışıyor (Gemini kotası harcar); GLM-4.6V-Flash 429 "yoğunluk" ile henüz sonuç vermedi; yt-dlp bulut IP engeli. Alpay isterse haftalığa indirilebilir ya da kapatılabilir.
 
-5. **Koç okuma programı — Yaşar Erdinç (14.11.2026):** `youtube_arsiv.py` günde 1 arşiv videosu (18 aday, ~3 hafta) + akşam K2.6 günde 1 yazı + Araştırma (I) ayın 3. haftası "kıyıda köşede" kaynaklar. Program bitince (kalan_aday=0) haftada bir hatırlatma moduna geçer.
+4. **Koç okuma programı — Yaşar Erdinç (14.11.2026):** `youtube_arsiv.py` günde 1 arşiv videosu (18 aday, ~3 hafta) + akşam K2.6 günde 1 yazı + Araştırma (I) ayın 3. haftası "kıyıda köşede" kaynaklar. Program bitince (kalan_aday=0) haftada bir hatırlatma moduna geçer.
 
-6. **Sağlık Nöbeti iki mod (03.12.2026):** 06:30 UTC SABAH MODU (brifing) + 21:30 UTC AKŞAM MODU (bülten); ilk sabah çalışmasının doğru modu seçtiği doğrulanacak.
 
 ---
 
@@ -247,6 +244,7 @@ takvim, XU100, kripto, fon yedeği, TL borçlanma fonları). Diğer talimatlarda
 
 | Tarih | Ne değişti | Kim |
 |---|---|---|
+| 22.12.2026 | **Açık konu doğrulaması** (Alpay isteği "doğrula"): Yatırım koçu çalışıyor — 21.12 akşam bülteni çalışmasında profil Drive'da okunup yeni belge olarak yazıldı, iddialar sonuçlandırıldı (GESAN tutmadı, NVO belirsiz), karar günlüğü açıldı → §7'den çıktı. Sağlık Nöbeti SABAH MODU 22.12 06:33 UTC'de doğru modu seçti, brifingi buldu ve bitti → §7'den çıktı | Claude Code |
 | 22.12.2026 | **Karar düzeni** (Alpay isteği "kararları sakla, kullanmayacaklarımızı da sakla, gereksizden kurtul"): Bölüm 6 → 6.1 Geçerli kararlar / 6.2 Kullanılmayacaklar; §7'deki kapanan maddeler (1, 4) silindi, karar olanlar (akşam bülteninden çıkarılanlar, konuk sınırı, bağlantı kaldırma) 6'ya taşındı; Twelve Data üç yerde tekrarlanıyordu → tek madde. Bölüm 3 tablosuna birleştirmede karışan satırlar onarıldı (koc_karnesi/agirlik_testi/youtube_kanallar çıktı sütunları kaymıştı; veri dosyası satırları Bölüm 4'e taşındı, eski yinelenen youtube_kanallar satırı silindi). İçerik kararları özel `icerik-uretim/KARARLAR.md`'ye | Claude Code |
 | 21.12.2026 | **İçerik araç kütüphanesi** (Alpay isteği): `keyfizar-icerik` skill'ine "Araç seçimi" maddesi; özel `icerik-uretim`'de `arac_kutuphanesi.md` (iş → en uygun ücretsiz araç, alınmayanlar, sürüm takibi), `sablonlar/konusan-karakter` (rough.js + sesten ağız şekli, test), stil 113–115 (konuşan karakter, elle çizim, Manim). Yeni haftalık görev "İçerik araç kütüphanesi – haftalık tarama" (Perşembe 14:23, Sonnet): sürüm takibi + yeni ücretsiz araç taraması, lisans kontrolü. | Claude |
 | 19.12.2026 | **Reel Getiri formül sayfası** (Alpay isteği "kurulumu sen yap"): `tufe_cek.py` v1.1 → `data/tufe_endeks.csv`; portföy dosyasına "Reel Getiri" + gizli "_TUFE" sayfası E-Tablolar bağlayıcısıyla formül olarak kuruldu (Apps Script yapıştırmaya gerek yok) | Claude (Alpay isteği) |
@@ -261,4 +259,3 @@ takvim, XU100, kripto, fon yedeği, TL borçlanma fonları). Diğer talimatlarda
 | 17.12.2026 | KeyfiZar ↔ OmniFacts kanal ayrımı (Alpay isteği: iki kanalın shortları birbirinin kopyası gibiydi): Lemo-Opuscar kategorileri bölündü (KeyfiZar 9–43, 60–65, 70–74; gerisi OmniFacts), Dergi Anketleri Türkiye'ye özgü konu + yeni stil 112 "Optik Form Testi" (Revideo 0.11, MIT, `icerik-uretim/sablonlar/revideo-anket/`, bu ortamda denendi: 12 sn ≈ 6 sn render; telemetri `DISABLE_TELEMETRY=true` ile kapalı). Değerlendirilip alınmayanlar: OpenMontage (AGPL + ücretli anahtarlar), digitalsamba toolkit (bulut GPU faturalı), video-shotcraft (Remotion lisansı), Motion Canvas (Şub. 2025'ten beri sürüm yok) | Claude (Alpay isteği) |
 | 16.12.2026 | KeyfiZar haftalık parti v1.3: 7 short = 4 deyim/atasözü + 3 "Dergi Anketi" (her biri farklı yaş grubu; "90'lar 2000'ler Türkiyesi" nostaljisi + güncel/genç konular; özet sonunda gelecek hafta için 6 anket önerisi). `kalite_kontrol.py`: "Dergi Anketleri" listesinde açıklamada "Anlamı:" aranmaz (+ test) | Claude (Alpay isteği) |
 | 15.12.2026 | **Zamanlanmış görev hataları** (Alpay isteği): `sabah_brifingi.md` TL 2Y/10Y tahvil getirisi birincil Borsa MCP `get_bond_yields`, Trading Economics yalnız yedek ve bayatsa etiketli (15.12 brifingine 11.12 verisi gelmişti). Repo dışı: emeklilik takibi görevinin hafıza adımı (görevde olmayan araçlara dayanıyordu) görev metnindeki güncel konu listesine çevrildi. | Claude (Alpay isteği) |
-| 14.12.2026 | **Araştırma görevi hafta rotasyonu** (Alpay yaması `arastirma_rotasyon_v1.patch`): `veri_kaynagi_arastirma.md` gün koşulları (F/G/H/I) ayın hafta rotasyonuna çevrildi (N=1→G, 2→H, 3→I, 4→F, 5→ek araştırma yok); görev haftada bir Pazartesi çalıştığı için bu araştırmalar hiç sıraya gelmiyordu. Bölüm 7 madde 9 eşitlendi. | Claude (Alpay isteği) |
