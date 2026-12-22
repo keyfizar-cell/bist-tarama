@@ -26,7 +26,7 @@ KURALLAR = {
     "sabah_brifingi.md": {
         "min": 11000,
         "zorunlu": ["TATİL KONTROLÜ", "🌅 Sabah Portföy Brifingi", "mcp__Gmail__send_message", "YENİ GİRENLER",
-                    "{E_POSTA}", "Yatırım tavsiyesi değildir", "{PORTFOY_DOSYA_ID}"],
+                    "{E_POSTA}", "Yatırım tavsiyesi değildir", "{PORTFOY_DOSYA_ID}", "<!--BANT-->"],
         "ek_yasak": True,
     },
     "aksam_bulteni.md": {
@@ -36,7 +36,7 @@ KURALLAR = {
                     "Yatırım tavsiyesi değildir", "{PORTFOY_DOSYA_ID}", "7f · 📺",
                     "KOÇ NOTLARI", "Yatırımcı Profili (Koç)", "YATIRIMCILARDAN ÖĞREN", "7g · 📐", "adil_deger.json", "ÖNE ÇIKAN 3 HİSSE", "OKUNABİLİRLİK KURALLARI", "son 10", "ÖRNEK MODEL SEPET", "ÖNERİ DEFTERİ", "OKUMA PROGRAMI — YAŞAR ERDİNÇ", "youtube_arsiv.json", "KOÇ'UN PORTFÖY ÖNERİLERİ", "VİDEO DEĞERLENDİRME HAFIZASI", "8.1 SINANACAK İDDİALAR",
                     "KOÇ PANELİ", "GÜNÜN TEK İPUCU", "KARAR KARTI + KARAR GÜNLÜĞÜ", "9. KARAR GÜNLÜĞÜ", "9.1 KOÇ ÖNERİ KARNESİ",
-                    "HAFTALIK KARAR MASASI", "AYLIK KARNE GÜNÜ", "koc_karnesi.json", "KANIT MASASI", "kanit.json"],
+                    "HAFTALIK KARAR MASASI", "AYLIK KARNE GÜNÜ", "koc_karnesi.json", "KANIT MASASI", "kanit.json", "KURAL KARNESİ", "7h · 🚀"],
         "ek_yasak": True,
     },
     "saglik_nobeti.md": {
@@ -47,7 +47,7 @@ KURALLAR = {
     },
     "veri_kaynagi_arastirma.md": {
         "min": 18000,
-        "zorunlu": ["KULLANICI YETKİSİ", "İNCE BAŞLATICI", EK_BASLIK, "GÜVENLİK KURALLARI", "(G) ARACI KURUM TAVSİYE", "(H) \"AWESOME\" LİSTELERİNDEN", "(I) KOÇ OKUMA PROGRAMI — KIYIDA KÖŞEDE",
+        "zorunlu": ["KULLANICI YETKİSİ", "İNCE BAŞLATICI", EK_BASLIK, "GÜVENLİK KURALLARI", "(G) ARACI KURUM TAVSİYE", "(H) \"AWESOME\" LİSTELERİNDEN", "(J) KURAL LABORATUVARI", "(I) KOÇ OKUMA PROGRAMI — KIYIDA KÖŞEDE",
                     "{E_POSTA}", "KALDIRILANLAR"],
         "ek_yasak": False,
     },

@@ -1,6 +1,6 @@
 name: Kanit Motoru
 
-# v1.0 (2026-12-22): kanit_motoru.py -> data/kanit.json (17 teknik durumun 5 yillik BIST sinamasi + hisse basina
+# v1.0 (2026-12-22): kanit_motoru.py -> data/kanit.json (18 teknik durumun 5 yillik BIST sinamasi + hisse basina
 # olagan aralik). Ana tarama bitince + elle. Ana taramayi etkilemez.
 on:
   workflow_run:

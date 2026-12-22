@@ -119,6 +119,19 @@ class KanitTestleri(unittest.TestCase):
         k["hisseler"]["XDDDD"]["durum"] = ["iyi", "iyi2"]
         self.assertEqual(b.terazi("XDDDD", k, None, None)[2], 2)
 
+    def test_kural_karnesi(self):
+        k = _kanit()
+        d = dict(k["durumlar"]["bos"])
+        k["durumlar"].update(bozkurt=d, guc_kirilimi=dict(d, karar="orta ↑"))
+        z = {"sinyal": 0, "ort_fazla": None, "gecen": 0}
+        s = {"kod": "XAAAA", "sinyal": "2026-01-05", "gun": 0, "getiri": None, "fazla": None, "ort50_alti": False}
+        k.update(canli_ilk="2026-01-05", genislik50_yuzde=19.0, izleme={"bozkurt": {"liste": [], "son60": z, "canli": z},
+                 "guc_kirilimi": {"liste": [s], "son60": z, "canli": z}})
+        h = b.bolum7d_kural(k, self.PF)
+        for x in ("🟢 BUGÜN", "🔵", "belirgin avantaj görülmedi", "henüz sonuç yok", "deneme"):
+            self.assertIn(x, h)
+        self.assertEqual(b.bolum7d_kural(_kanit(), self.PF), "")   # eski sürüm dosyada bölüm yok
+
     def test_bayat_ve_eksik_dosya(self):
         self.assertIn("yansımamış", b.bolumKN(_kanit(), self.PF, self.AD, self.FS, "2026-01-06"))
         self.assertEqual(b.bolumKN(None, self.PF, None, None), "")

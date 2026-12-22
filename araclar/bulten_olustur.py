@@ -802,6 +802,41 @@ def bolumKN(kn, pf, ad, fs, veri_tarihi=None, tam=False):
     return "".join(o)
 
 
+def bolum7d_kural(kn, pf):
+    """7a/7b altı: iki kuralın yan yana karnesi + Güç Kırılımı (deneme) tablosu."""
+    iz = (kn or {}).get("izleme") or {}
+    if not iz.get("guc_kirilimi"):
+        return ""
+
+    def olcu(z):
+        return f'{z["sinyal"]} sinyal, {z["gecen"]} tanesi ortalamayı geçti, ort. {pct(z["ort_fazla"], 1).replace("%", "")} puan' if z.get("sinyal") else "henüz sonuç yok"
+
+    satir = []
+    for ad_, k in (("🐺 Bozkurt (dipten dönüş)", "bozkurt"), ("🚀 Güç kırılımı (deneme)", "guc_kirilimi")):
+        d, z = kn["durumlar"][k], (kn["durumlar"][k].get("20") or {})
+        satir.append([ad_, f'{d["karar"]}<br>{z.get("gozlem", 0)} sinyal, ort. {pct(z.get("ort_fazla"), 1).replace("%", "")} puan',
+                      olcu(iz[k]["son60"]), olcu(iz[k]["canli"])])
+    o = ['<h3 style="font-size:14px;color:#0f2b46;margin:14px 0 6px">⚖️ Kural karnesi: Bozkurt ve Güç Kırılımı</h3>',
+         tablo(["Kural", "5 yıl (20 gün sonra)", "Son 60 iş günü", f'Canlı ({tr_tarih(kn["canli_ilk"])} sonrası)'], satir,
+               "Puan = likit BIST hisselerinin ortalamasına göre fark. Bozkurt satırı kuralın çekirdeğidir (yalnız MACD dönüşü; en likit hisseler), bu yüzden 7c ile sayısı farklıdır. "
+               "Güç kırılımı geçmişe bakılarak seçildi; geçmiş sonucu iyimserdir, asıl hakem Canlı sütunudur."),
+         '<h3 style="font-size:14px;color:#0f2b46;margin:14px 0 6px">7h · 🚀 Güç Kırılımı (deneme)</h3>',
+         '<p style="margin:6px 0">Kural: 52 haftanın en yüksek kapanışı, 6 aylık getiride ilk %30, 50G &gt; 200G ve son 3 günde %5\'lik sıçrama yok (kovalamama şartı).</p>']
+    g = kn.get("genislik50_yuzde")
+    if sayi(g):
+        o.append(f'<p style="margin:6px 0"><b>Ortam:</b> likit hisselerin %{n(g, 0)}\'i 50 günlük ortalamanın üstünde. '
+                 + ("Kural geçmişte en iyi bu ortamda çalıştı." if g >= 60 else "Kuralın avantajı geçmişte %60 ve üstünde toplanmıştı; bu ortamda belirgin avantaj görülmedi.") + "</p>")
+    portfoy = {p.get("tarama_kodu", p["kod"]) for p in (pf or {}).get("pozisyonlar", [])}
+    liste = iz["guc_kirilimi"]["liste"]
+    satir = [[tr_tarih(s["sinyal"]), tv(s["kod"]) + (" 🔵" if s["kod"] in portfoy else ""),
+              "🟢 BUGÜN" if s["sinyal"] == kn["tarih"] else f'{s["gun"]} gün', pct(s["getiri"], 1) if sayi(s["getiri"]) else "—",
+              pct(s["fazla"], 1).replace("%", "") if sayi(s["fazla"]) else "—", "⚠️ 50G altına indi" if s["ort50_alti"] else "trend sürüyor"] for s in liste[:8]]
+    o.append(tablo(["Sinyal", "Kod", "Süre", "Getiri", "Ortalamaya göre puan", "Durum"], satir,
+                   "Getiri sinyalin ertesi günü kapanışından. ⚠️ = iki gündür 50 günlük ortalamanın altında: kırılım bozulmuş. 🔵 portföyde. Al/sat sinyali değildir; yatırım tavsiyesi değildir.")
+             if satir else '<p style="margin:6px 0">Son 60 iş gününde sinyal yok.</p>')
+    return "".join(o)
+
+
 def bolum(ad, icerik):
     return f"<!--BOLUM:{ad}-->{icerik}<!--/BOLUM:{ad}-->\n"
 
@@ -835,12 +870,10 @@ def main(argv=None):
              bolum("4", bolum4(pf, tp, abd, a.nvo_kapanis))]
     parca.append(bolum("7abc", bolum7abc(bg, pf, latest.get("hisse_sayisi", "—")) if bg.get("emir_bozkurt") else
                        '<p>Hazır hesap (bulten_girdi.json) yok — 7a/7b/7c görev talimatındaki ESKİ YÖNTEMLE yazılır.</p>'))
-    boz = ((kn or {}).get("durumlar") or {}).get("bozkurt")
-    if boz and (boz.get("20") or {}).get("ay"):
-        z = boz["20"]
-        parca[-1] = parca[-1].replace("<!--/BOLUM:7abc-->",
-            f'<p style="margin:6px 0;color:#555"><b>Bu kuralın 5 yıllık sınaması:</b> {boz["karar"]} — {z["gozlem"]} sinyalde 20 gün sonra ortalama '
-            f'{pct(z["ort_fazla"], 1).replace("%", "")} puan (likit BIST ortalamasına göre). Sinyali tek başına alım gerekçesi sayma.</p><!--/BOLUM:7abc-->')
+    try:
+        parca[-1] = parca[-1].replace("<!--/BOLUM:7abc-->", bolum7d_kural(kn, pf) + "<!--/BOLUM:7abc-->")
+    except Exception as e:  # noqa: BLE001 — kural karnesi ana tabloları bozmaz
+        print("UYARI kural karnesi:", e)
     ad = yukle(a.adil)
     parca.append(bolum("7g", bolum7g(ad, pf) if ad else '<p>Adil değer: bugün üretilmedi</p>'))
     parca.append(bolum("K4", bolumK4(ad) if ad else ""))

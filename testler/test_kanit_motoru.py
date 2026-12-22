@@ -58,6 +58,18 @@ class Testler(unittest.TestCase):
         A = k.duzelt(C, k.getiri(C))
         self.assertTrue(np.allclose(A, 50.0))
 
+    def test_izleme_ertesi_gunden_ve_karne(self):
+        G = np.zeros((12, 2)); G[6, 0] = .10; G[8, 0] = .05      # sinyal 5. gün; 6. gün sıçraması sayılmaz
+        M = np.zeros((12, 2), bool); M[5, 0] = M[11, 1] = True
+        A = np.ones((12, 2)); s50 = np.full((12, 2), 2.0)
+        gun = [f"2026-01-{i + 1:02d}" for i in range(12)]
+        x = k.izle(M, G, A, s50, np.ones((12, 2), bool), gun, ["AAA", "BBB"])
+        self.assertEqual([s["kod"] for s in x], ["BBB", "AAA"])
+        self.assertIsNone(x[0]["getiri"])                        # bugünkü sinyalin sonucu yok
+        self.assertEqual((x[1]["getiri"], x[1]["fazla"], x[1]["ort50_alti"]), (5.0, 2.5, True))
+        self.assertEqual(k.karne(x), {"sinyal": 1, "ort_fazla": 2.5, "gecen": 1})
+        self.assertEqual(k.karne(x, "2026-01-07")["sinyal"], 0)  # canlı karne eski sinyali almaz
+
     def test_yarim_mum(self):
         u = dt.timezone.utc
         self.assertEqual(k.yarim_gun(dt.datetime(2026, 1, 5, 12, 0, tzinfo=u)), "2026-01-05")

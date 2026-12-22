@@ -40,7 +40,7 @@ Genel kurallar:
 
 ═══ ADIM 0: VERİYİ TEK BASH ÇAĞRISIYLA HAZIRLA ═══
  a) Portföy: mcp__Google_Drive__download_file_content(fileId="{PORTFOY_DOSYA_ID}", exportMimeType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet") → dönen dosya yolunu /tmp/p.xlsx'e kopyala.
- b) TEK Bash çağrısında: veri dosyalarını çek (latest, kap, fon, abd, adil_deger, faktor_skor → /tmp/*.json), iki betiği çek (araclar/portfoy_hesapla.py, araclar/sabah_hazirla.py → /tmp), sonra:
+ b) TEK Bash çağrısında: veri dosyalarını çek (latest, kap, fon, abd, adil_deger, faktor_skor, kanit → /tmp/*.json; kanit.json'u OKUMA, yalnız betik kullanır), iki betiği çek (araclar/portfoy_hesapla.py, araclar/sabah_hazirla.py → /tmp), sonra:
     `python3 -I /tmp/portfoy_hesapla.py --xlsx /tmp/p.xlsx --latest /tmp/latest.json --cikti /tmp/ph.json && python3 -I /tmp/sabah_hazirla.py --ph /tmp/ph.json --dir /tmp`
  c) `/tmp/sabah_ozet.md` ve `/tmp/sabah_parcalar.html` dosyalarını Read ile oku. Başka keşif yok.
  • AÇIK POZİSYON = "Kar-Zarar" sayfasında "İlk Alım" DOLU satırlar (betik bunu uygular). Başlıktaki sayıları (X hisse, Y kripto, Z fon) özetteki "## PORTFÖY" satırından aynen al.
@@ -65,6 +65,7 @@ Genel kurallar:
 2) (🌍 Gece Ne Oldu — KALDIRILDI 07.12.2026. YAZMA; numaralar değişmez. Portföye dokunan somut gece hareketi (SPY −%2, Brent +%5, USD/TRY sıçraması) varsa yalnız "Bugün 3 Şey"de tek cümle.)
 3) 📅 BUGÜNÜN TAKVİMİ — EN ÇOK 7 SATIR: saat (TR) | olay | önem | portföy ilgisi. Öncelik: bugünkü yüksek önemli veriler, bu haftanın merkez bankası kararları (TCMB/Fed/ECB), portföy şirketlerinin genel kurul/temettü/bedelsiz/tedbir tarihleri. Düşük önemli ve portföy dışı olaylar yazılmaz (portföy dışı temettü/bedelsiz/halka arz en çok 1 özet satır). Boşsa "Bugün portföyü doğrudan ilgilendiren takvim olayı yok". Kaynaklar tablonun altında tek satır.
 4) 💼 PORTFÖY — BUGÜN İZLENECEKLER (kapanış/K-Z tablosu akşam bülteninde, burada TEKRARLANMAZ): yalnız somut izlenecek bir şeyi olan açık hisseler (en çok 6 satır) → Kod (TradingView linkli) | Ağırlık % | Bugün İzlenecek (tek somut cümle, rakamlı). Hiçbiri yoksa tek satır "Bugün portföy hisselerinde özel izlenecek yok".
+   🎚️ BUGÜNÜN OLAĞAN BANDI (Alpay isteği 22.12.2026): `<!--BANT-->` hazır tablosunu Bölüm 4'ün altına aynen koy (özet "bölümü yazma" diyorsa atla). "Bugün İzlenecek" cümlelerinde seviye gerekiyorsa bu bandı kullan ("<alt> TL altı olağan dışı"); kendin seviye uydurma. 🔴 durum taşıyan hisse varsa "Bugün 3 Şey"e aday yap.
 5) 📰 PORTFÖY — ÖNE ÇIKANLAR: önem sırasına göre, her pozisyon kendi başlığı (KOD — Tam Unvan); 4 parça kuralı. Sonda tek satır: "Kayda değer gelişme yok: …".
    Geri alım: detay AKŞAM bülteninde. Sabahta yalnız özet "YENİ pay geri alım" satırı doluysa tek satır (kod + saat + KAP linki).
 6) 🪙 KRİPTO: tablo → Kod | Fiyat $ | 24s % | 7g % | Maliyete Göre K/Z % | Not (varlığa ÖZGÜ haber; genel piyasa notu tablonun altında tek satır). K/Z = TL fiyat ÷ dosyadaki TL ortalama − 1.

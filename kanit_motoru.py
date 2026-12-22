@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-kanit_motoru.py  v1.0  (2026-12-22, Alpay isteği "bana daha çok ipucu ver, alım satım kararıma yardımcı ol")
+kanit_motoru.py  v1.1  (2026-12-22, Alpay isteği "bana daha çok ipucu ver, alım satım kararıma yardımcı ol")
 
 Soru: bültende görünen teknik durumlar BIST'te geçmişte gerçekten işe yaradı mı?
 Yahoo'dan 5 yıllık günlük fiyatla (tüm hisseler) her durumun SONRAKİ getirisi ölçülür -> data/kanit.json
@@ -12,7 +12,11 @@ Yöntem (sonuçlar görülmeden sabitlendi; sonuca bakıp değiştirme):
   - Aynı hissede aynı durum 20 iş günü içinde bir kez sayılır.
   - Gözlemler aylık kümelenir; t değeri ay ortalamalarından hesaplanır (aynı ayın sinyalleri bağımsız değildir).
   - KARAR yalnız 20 günlük ufukla: güçlü = |t|>=3, orta = |t|>=2; ikisinde de >=24 ay, >=150 gözlem ve
-    dönemin iki yarısında aynı işaret şart. Diğerleri "kanıt yok". (|t|>=3: 17 durum birden sınandığı için.)
+    dönemin iki yarısında aynı işaret şart. Diğerleri "kanıt yok". (|t|>=3: 18 durum birden sınandığı için.)
+v1.1 GÜÇ KIRILIMI (deneme): Bozkurt kuralına alternatif. 10 aday kural 2017-2023'te kıyaslandı, 20 günlük t'si en yüksek
+  olan (t=2,2) seçildi; 2024-2026 sınavında +2,3 puan ama t=1,8 -> KESİN DEĞİL, "deneme" etiketi kalkmaz. Asıl hakem CANLI
+  karnedir: yalnız CANLI_ILK tarihinden sonraki sinyaller. Kural ve tarih sonuca bakılarak DEĞİŞTİRİLMEZ; değişirse yeni
+  adla ve yeni tarihle başlar. "Genişlik >= %60 iken daha iyi" bulgusu sonradan görüldü (sınanmamış).
 Sınırlar: bugün işlem gören hisselerle sınanır (borsadan çıkanlar yok -> sonuçlar biraz iyimser); işlem maliyeti yok.
 Her durumda JSON yazar, exit(0). Portföy bilgisi KULLANMAZ. Yatırım tavsiyesi değildir.
 """
@@ -27,7 +31,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 
-SURUM = "1.0"
+SURUM = "1.1"
 CIKTI = os.path.join("data", "kanit.json")
 UFUKLAR = (5, 20, 60)
 KARAR_UFKU = 20
@@ -35,6 +39,9 @@ MIN_AY, MIN_GOZLEM = 24, 150
 LIKIT_TL = 20e6          # sınama evreni: 60 günlük ortanca işlem hacmi (bugünkü TL'ye göre değil, o günkü)
 KOPUK = 0.22             # günlük |getiri| bundan büyükse bölünme/veri hatası sayılır (fiyat sınırı %10-20)
 HAFTA = 52
+CANLI_ILK = "2026-12-22"     # canlı karne başlangıcı; değiştirme
+CANLI_KURAL = ("bozkurt", "guc_kirilimi")
+IZLEME_GUN = 60
 
 DURUMLAR = {
     "asiri_satim_trend_ustu": "RSI 30 altı, 200 günlük ortalamanın üstünde",
@@ -55,6 +62,7 @@ DURUMLAR = {
     "macd_al": "MACD sinyalini 0'ın üstünde yukarı kesti",
     # 7a/7b kuralının çekirdeği (tarama.py TAM_KURULUM; RSI/MACD uyumsuzluğu ve piyasa değeri süzgeci hariç)
     "bozkurt": "Emir Bozkurt kurulumu (aşırı satım + MACD dönüşü + hacim ≥2 kat)",
+    "guc_kirilimi": "Güç kırılımı (52 hafta zirvesi + 6 ayda ilk %30 + 50G>200G + son 3 günde +%5'lik gün yok)",
 }
 
 
@@ -164,6 +172,7 @@ def durumlar(C, V, G, evren):
     m6 = yuzdelik_sira(C / kay(C, 126) - 1, evren)
     b20, sd20 = pencere(C, 20, np.mean), pencere(C, 20, np.std)
     hac10 = V / kay(pencere(V, 10, np.mean), 1)
+    son3 = pencere(np.nan_to_num(G), 3, np.max)
     kes = lambda a, b: (a > b) & (kay(a, 1) <= kay(b, 1))  # noqa: E731
     with np.errstate(invalid="ignore"):
         return {
@@ -184,6 +193,7 @@ def durumlar(C, V, G, evren):
             "zayif_momentum": m6 <= 0.1,
             "macd_al": kes(hat, sin) & (hat > 0),
             "bozkurt": ((C <= b20 - 2 * sd20) | (r < 30)) & (hat > sin) & (hac10 >= 2),
+            "guc_kirilimi": (C >= zir) & (m6 >= 0.7) & (s50 > s200) & ~(son3 >= 0.05),
         }, {"rsi": r, "s50": s50, "s200": s200, "m6": m6}
 
 
@@ -254,6 +264,29 @@ def aralik_carpanlari(G, vol, C, L, evren, n=20):
             "kapsama_disi_yuzde": round(100 * float(((z2 >= q[0]) & (z2 <= q[1])).mean()), 1)}
 
 
+# ---------- canlı izleme ----------
+def izle(M, G, A, s50, evren, gunler, kodlar):
+    """Son IZLEME_GUN iş gününün sinyalleri: ertesi gün kapanışından bugüne getiri ve evrene göre fark (puan)."""
+    LG, son, out = np.nan_to_num(np.log1p(G)), len(gunler) - 1, []
+    ev = np.nan_to_num(np.nanmean(np.where(evren, np.expm1(LG), np.nan), axis=1))
+    for i, j in zip(*np.where(seyrelt(M & evren))):
+        if i < son - IZLEME_GUN:
+            continue
+        gun = int(son - i - 1)
+        r = float(np.expm1(LG[i + 2:, j].sum())) if gun > 0 else None
+        out.append({"kod": kodlar[j], "sinyal": gunler[i], "gun": max(gun, 0),
+                    "getiri": None if r is None else round(100 * r, 1),
+                    "fazla": None if r is None else round(100 * (r - float(np.prod(1 + ev[i + 2:]) - 1)), 1),
+                    "ort50_alti": bool(son > 0 and A[son, j] < s50[son, j] and A[son - 1, j] < s50[son - 1, j])})
+    return sorted(out, key=lambda x: x["sinyal"], reverse=True)
+
+
+def karne(liste, ilk=None):
+    """İzleme özeti; ilk verilirse yalnız o tarihten sonraki sinyaller."""
+    x = [s["fazla"] for s in liste if s["fazla"] is not None and (not ilk or s["sinyal"] >= ilk)]
+    return {"sinyal": len(x), "ort_fazla": round(sum(x) / len(x), 1) if x else None, "gecen": sum(v > 0 for v in x)}
+
+
 # ---------- ana ----------
 def hesapla(seriler):
     gunler, kodlar, C, H, L, V = matrisler(seriler)
@@ -277,8 +310,15 @@ def hesapla(seriler):
                 tablo[k][str(n)] = olc(seyrelt(M & evren), FE, FZ, ay)
         for k in tablo:
             tablo[k]["karar"] = karar(tablo[k][str(KARAR_UFKU)])
+        # aynı geçmişten SEÇİLDİĞİ için kendi 5 yıllık sonucu iyimserdir: "güçlü" etiketi alamaz
+        tablo["guc_kirilimi"]["karar"] = tablo["guc_kirilimi"]["karar"].replace("güçlü", "orta")
         vol = oynaklik(G)
         car = aralik_carpanlari(G, vol, A, L, evren)
+        z1 = np.where(evren, np.log1p(G) / kay(vol, 1), np.nan)
+        q1 = np.nanpercentile(z1, [10, 90])
+        izleme = {k: izle(D[k], G, A, g["s50"], evren, gunler, kodlar) for k in CANLI_KURAL}
+        ust = evren[-1] & ~np.isnan(g["s50"][-1])
+        genislik = round(100 * float((A[-1] > g["s50"][-1])[ust].mean()), 1) if ust.any() else None
         # haftalık getiriler (5 iş günlük, sondan geriye) — portföy bağımlılığı görev oturumunda hesaplanır
         LG = np.log1p(G)
         hisseler = {}
@@ -293,12 +333,15 @@ def hesapla(seriler):
                 "kapanis": round(float(C[son, j]), 2), "likit": bool(evren[son, j]),
                 "durum": [k for k in D if D[k][son, j]],
                 "aralik20": [round(100 * float(np.expm1(car[q] * v)), 1) for q in ("alt", "orta", "ust")],
+                "aralik1": [round(100 * float(np.expm1(q * vol[son, j])), 1) for q in q1],
                 "gurultu20": round(100 * float(np.expm1(car["gurultu"] * v)), 1),
                 "guc6ay": None if np.isnan(g["m6"][son, j]) else int(round(100 * g["m6"][son, j])),
                 "haftalik": [None if np.isnan(h).all() else int(round(1e3 * float(np.nansum(h)))) for h in haf],
             }
     return {"surum": SURUM, "tarih": gunler[-1], "ilk_gun": gunler[0], "hisse_sayisi": len(hisseler),
             "sinama_evreni_bugun": int(evren[-1].sum()), "aralik_carpan": {k: round(v, 3) for k, v in car.items()},
+            "genislik50_yuzde": genislik, "canli_ilk": CANLI_ILK,
+            "izleme": {k: {"liste": v, "son60": karne(v), "canli": karne(v, CANLI_ILK)} for k, v in izleme.items()},
             "taban": taban, "durumlar": tablo, "hisseler": hisseler,
             "not": "Fazla getiri = aynı gün likit BIST ortalamasına göre puan. Geçmiş geleceği garanti etmez; "
                    "borsadan çıkan hisseler ve işlem maliyeti yok. Yatırım tavsiyesi değildir."}
