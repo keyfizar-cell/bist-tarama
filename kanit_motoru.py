@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-kanit_motoru.py  v1.1  (2026-12-22, Alpay isteği "bana daha çok ipucu ver, alım satım kararıma yardımcı ol")
+kanit_motoru.py  v1.2  (2026-12-22, Alpay isteği "bana daha çok ipucu ver, alım satım kararıma yardımcı ol")
 
 Soru: bültende görünen teknik durumlar BIST'te geçmişte gerçekten işe yaradı mı?
 Yahoo'dan 5 yıllık günlük fiyatla (tüm hisseler) her durumun SONRAKİ getirisi ölçülür -> data/kanit.json
@@ -17,11 +17,16 @@ v1.1 GÜÇ KIRILIMI (deneme): Bozkurt kuralına alternatif. 10 aday kural 2017-2
   olan (t=2,2) seçildi; 2024-2026 sınavında +2,3 puan ama t=1,8 -> KESİN DEĞİL, "deneme" etiketi kalkmaz. Asıl hakem CANLI
   karnedir: yalnız CANLI_ILK tarihinden sonraki sinyaller. Kural ve tarih sonuca bakılarak DEĞİŞTİRİLMEZ; değişirse yeni
   adla ve yeni tarihle başlar. "Genişlik >= %60 iken daha iyi" bulgusu sonradan görüldü (sınanmamış).
+v1.2 CANLI DEFTER (data/kural_karnesi.json): sinyal yalnız çıktığı gün eklenir, sonradan eklenmez/silinmez; 20 günlük sonucu
+  dolunca dondurulur. Güven = P(gerçek avantaj > MALIYET), normal önsel: geçmiş sonucun YARISI (seçim yanlılığı payı).
+  Belirsizlik 20/karekök(n) puan (10 yıllık ay-blok örneklemesi). 30 sinyal karar için YETMEZ: avantaj varken eksi çıkma %31,
+  yokken +2 çıkma %31. Bu yüzden ELEME en erken 30, GÜVEN en erken 100 sonuçlanmış sinyalde. Eşikler değiştirilmez.
 Sınırlar: bugün işlem gören hisselerle sınanır (borsadan çıkanlar yok -> sonuçlar biraz iyimser); işlem maliyeti yok.
 Her durumda JSON yazar, exit(0). Portföy bilgisi KULLANMAZ. Yatırım tavsiyesi değildir.
 """
 import datetime as dt
 import json
+import math
 import os
 import sys
 import time
@@ -31,7 +36,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 
-SURUM = "1.1"
+SURUM = "1.2"
 CIKTI = os.path.join("data", "kanit.json")
 UFUKLAR = (5, 20, 60)
 KARAR_UFKU = 20
@@ -42,6 +47,11 @@ HAFTA = 52
 CANLI_ILK = "2026-12-22"     # canlı karne başlangıcı; değiştirme
 CANLI_KURAL = ("bozkurt", "guc_kirilimi")
 IZLEME_GUN = 60
+DEFTER = os.path.join("data", "kural_karnesi.json")
+KONTROLLER = (30, 60, 100, 200)
+ONSEL = {"guc_kirilimi": (0.9, 1.0), "bozkurt": (-0.4, 1.0)}     # geçmiş ortalamanın yarısı (puan), standart sapma
+SINYAL_SAPMA, MALIYET = 20.0, 0.5
+GUVEN_ESIK, ELEME_ESIK, GUVEN_MIN, ELEME_MIN = 85, 40, 100, 30
 
 DURUMLAR = {
     "asiri_satim_trend_ustu": "RSI 30 altı, 200 günlük ortalamanın üstünde",
@@ -281,14 +291,60 @@ def izle(M, G, A, s50, evren, gunler, kodlar):
     return sorted(out, key=lambda x: x["sinyal"], reverse=True)
 
 
-def karne(liste, ilk=None):
-    """İzleme özeti; ilk verilirse yalnız o tarihten sonraki sinyaller."""
-    x = [s["fazla"] for s in liste if s["fazla"] is not None and (not ilk or s["sinyal"] >= ilk)]
+def karne(liste):
+    x = [s["fazla"] for s in liste if s["fazla"] is not None]
     return {"sinyal": len(x), "ort_fazla": round(sum(x) / len(x), 1) if x else None, "gecen": sum(v > 0 for v in x)}
 
 
+def guven(kural, fazlalar):
+    """P(gerçek avantaj > maliyet), yüzde — önsel + canlı ortalama (normal-normal)."""
+    m0, s0 = ONSEL[kural]
+    n = len(fazlalar)
+    w0, w1 = 1 / s0 ** 2, n / SINYAL_SAPMA ** 2
+    ort = (w0 * m0 + w1 * (sum(fazlalar) / n if n else 0)) / (w0 + w1)
+    return round(50 * math.erfc((MALIYET - ort) * math.sqrt((w0 + w1) / 2)))
+
+
+def hukum(n, g):
+    if n >= GUVEN_MIN and g >= GUVEN_ESIK:
+        return "güvenilir"
+    if n >= ELEME_MIN and g <= ELEME_ESIK:
+        return "elendi"
+    return "karar için erken"
+
+
+def defter_isle(defter, M, F, FE, gunler, kodlar):
+    """Defteri günceller: son işlenen günden sonraki sinyalleri ekler, 20 günü dolanı dondurur, kontrol noktasını yazar."""
+    yer, sut, son = {g: i for i, g in enumerate(gunler)}, {k: j for j, k in enumerate(kodlar)}, defter.get("son_gun") or ""
+    piyasa = np.nanmean(FE, axis=1)
+    for kural, S in M.items():
+        d = defter.setdefault("kurallar", {}).setdefault(kural, {"sinyaller": [], "kontroller": []})
+        for i, j in zip(*np.where(S)):
+            if gunler[i] >= CANLI_ILK and gunler[i] > son:
+                d["sinyaller"].append({"kod": kodlar[j], "sinyal": gunler[i], "fazla20": None})
+        for s in d["sinyaller"]:
+            i, j = yer.get(s["sinyal"]), sut.get(s["kod"])
+            if s["fazla20"] is None and not s.get("veri_yok") and i is not None and len(gunler) > i + KARAR_UFKU + 1:
+                x = float(F[i, j] - piyasa[i]) if j is not None else float("nan")
+                if x == x:
+                    s["fazla20"] = round(100 * x, 2)
+                elif len(gunler) > i + KARAR_UFKU + 11:       # 10 gün daha beklendi: işlem durdu/borsadan çıktı
+                    s["veri_yok"] = True
+        x = [s["fazla20"] for s in d["sinyaller"] if s["fazla20"] is not None]
+        g = guven(kural, x)
+        d["ozet"] = {"toplam": len(d["sinyaller"]), "sonuclanan": len(x), "veri_yok": sum(bool(s.get("veri_yok")) for s in d["sinyaller"]),
+                     "ort_fazla": round(sum(x) / len(x), 1) if x else None, "gecen": sum(v > 0 for v in x),
+                     "guven": g, "hukum": hukum(len(x), g),
+                     "sonraki_kontrol": next((k for k in KONTROLLER if k > len(x)), None)}
+        gecilen = [k for k in KONTROLLER if k <= len(x) and k not in {y["esik"] for y in d["kontroller"]}]
+        if gecilen:
+            d["kontroller"].append(dict(d["ozet"], esik=gecilen[-1], tarih=gunler[-1]))
+    defter["son_gun"] = max(son, gunler[-1])
+    return defter
+
+
 # ---------- ana ----------
-def hesapla(seriler):
+def hesapla(seriler, defter=None):
     gunler, kodlar, C, H, L, V = matrisler(seriler)
     with warnings.catch_warnings(), np.errstate(all="ignore"):
         warnings.simplefilter("ignore")
@@ -313,6 +369,9 @@ def hesapla(seriler):
         # aynı geçmişten SEÇİLDİĞİ için kendi 5 yıllık sonucu iyimserdir: "güçlü" etiketi alamaz
         tablo["guc_kirilimi"]["karar"] = tablo["guc_kirilimi"]["karar"].replace("güçlü", "orta")
         vol = oynaklik(G)
+        F20 = ileri(G, KARAR_UFKU)
+        defter = defter_isle(defter if defter is not None else {}, {k: seyrelt(D[k] & evren) for k in CANLI_KURAL},
+                             F20, np.where(evren, F20, np.nan), gunler, kodlar)
         car = aralik_carpanlari(G, vol, A, L, evren)
         z1 = np.where(evren, np.log1p(G) / kay(vol, 1), np.nan)
         q1 = np.nanpercentile(z1, [10, 90])
@@ -341,7 +400,8 @@ def hesapla(seriler):
     return {"surum": SURUM, "tarih": gunler[-1], "ilk_gun": gunler[0], "hisse_sayisi": len(hisseler),
             "sinama_evreni_bugun": int(evren[-1].sum()), "aralik_carpan": {k: round(v, 3) for k, v in car.items()},
             "genislik50_yuzde": genislik, "canli_ilk": CANLI_ILK,
-            "izleme": {k: {"liste": v, "son60": karne(v), "canli": karne(v, CANLI_ILK)} for k, v in izleme.items()},
+            "izleme": {k: {"liste": v, "son60": karne(v)} for k, v in izleme.items()},
+            "canli": {k: dict(v["ozet"], kontroller=v["kontroller"]) for k, v in defter["kurallar"].items()},
             "taban": taban, "durumlar": tablo, "hisseler": hisseler,
             "not": "Fazla getiri = aynı gün likit BIST ortalamasına göre puan. Geçmiş geleceği garanti etmez; "
                    "borsadan çıkan hisseler ve işlem maliyeti yok. Yatırım tavsiyesi değildir."}
@@ -356,7 +416,14 @@ def main():
             seriler = {k: s for k, s in zip(kodlar, p.map(lambda k: yahoo(k + ".IS"), kodlar)) if s}
         if len(seriler) < 0.6 * len(kodlar):
             raise RuntimeError(f"Yahoo yalnız {len(seriler)}/{len(kodlar)} hisse verdi")
-        sonuc = dict(hesapla(seriler), hata=None)
+        defter = {}
+        if os.path.exists(DEFTER):                      # bozuksa hata ver: canlı kaydın üstüne ASLA boş defter yazma
+            with open(DEFTER, encoding="utf-8") as f:
+                defter = json.load(f)
+        sonuc = dict(hesapla(seriler, defter), hata=None)
+        with open(DEFTER + ".yeni", "w", encoding="utf-8") as f:
+            json.dump(defter, f, ensure_ascii=False, indent=1)
+        os.replace(DEFTER + ".yeni", DEFTER)
     except Exception as e:  # noqa: BLE001 — ana hattı bozma; önceki dosyayı koru, hatayı işaretle
         try:
             with open(CIKTI, encoding="utf-8") as f:
