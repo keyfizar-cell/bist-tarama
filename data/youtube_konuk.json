@@ -3,8 +3,8 @@
     "Işık Ökte": {
       "ad": "Işık Ökte",
       "not": "Not: Nisan 2026'da açıklanan Borsa İstanbul manipülasyon iddianamesinde şüpheliler arasında yer alıyor; iddianamede medya yorumlarıyla hisse yönlendirdiği iddia ediliyor (iddia, mahkeme kararı değil). Bahsettiği hisseler ihtiyatla değerlendirilmeli.",
-      "hata": "gemini: RuntimeError: Gemini basarisiz: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again late",
-      "son_basarili_utc": "2026-12-20T15:43:03.737575+00:00",
+      "hata": null,
+      "son_basarili_utc": "2026-12-22T10:39:32.558523+00:00",
       "videolar": [
         {
           "video_id": "jRkkt002XIY",
@@ -137,6 +137,72 @@
           "islendi_utc": "2026-12-20T15:43:03.737554+00:00"
         },
         {
+          "video_id": "gWxNvrkzo_c",
+          "baslik": "Borsa İstanbul 2026'da Neden Beklentileri Karşılayamadı? Işık Ökte'den Çarpıcı Analiz! #borsa",
+          "kanal": "Para Gündem",
+          "yayin_tarihi": "2026-12-20T10:00:31Z",
+          "url": "https://www.youtube.com/watch?v=gWxNvrkzo_c",
+          "canli": false,
+          "sure_dk": 14.2,
+          "kisi_konusuyor": true,
+          "transkript": "Sunucu: İyi ki geldin, hoş geldin. Bu görüntüyü seninle değerlendireceğiz. BIST 100 endeksinde %1,11'lik yükseliş var. 11.012 puan seviyesi son görülen seviye. Kurda %0,23 yukarı yönlü hareket, 51 TL 41 kuruş dolar. Euro/Dolar'a baktığımızda %0,10 aşağıda. Ons altın %1,37 aşağı yönlü hareket gösteriyor. Ons gümüş %2,1 aşağı yönlü hareket gösteriyor. S&P vadeli kanatta sınırlı aşağı yönlü hareket gösterirken DAX'ta da %0,56'lık bir yükseliş var. Brent petrol %1'e yakın değer kaybı yaşıyor ama 89 dolar seviyesinin hemen altında konumlanmış durumda. Piyasa işte böyle. Hazır borsadaki alımları konuşuyorken peki sektörel anlamda tablo nasıl bakalım. %1,12 artıda bankacılık endeksi %0,54 primli, sınai endeksi %1 yukarı yönlü hareket gösteriyor, ulaştırma %2 yukarı yönlü hareket var, holdingde bugün yükseliş görüyoruz, teknolojide de %1,59 artı bir fiyatlamadan bahsedebiliriz. İnanılmaz bir yıl oldu bu sene. Henüz bitmiş değil ama ilk etapta bu seneki baskının, bu seneki görüntünün sebeplerini konuşarak başlayalım. Tekrar ifade edelim endeks 11 bin puan seviyesini an itibarıyla aştı. Fiyatlamalar 11 bin puan seviyesinin üzerinde. Peki ama bu yıl Borsa İstanbul neden istediğini alamadı? Işık Ökte: Şimdi Uğur ilk önce şöyle başlayacağım. Bu yıl Borsa İstanbul için şu ifadeyi kullanabilirim; gerçekten inanılmaz fiyatlamaların aynı anda görüldüğü bir yıl oldu. Şimdi bizim borsamızın iki tane ana endeksi var Uğur. Bir tanesi BIST 100, bir tanesi de BIST 30 hepimizin bildiği gibi. BIST 30 endeksinin yıl başında da öyleydi, yıl sonunda da artık 10 işlem günü kaldı kapatmamıza yılı. Tüpraş, Aselsan ve Bimaş. BIST 30 endeksinin Uğur şu anda bu üç ana hissemiz %40'ı oldu. %40, üç hisse. Yani Bimaş, Aselsan ve Tüpraş hisseleri %40. Ben dün gece bu yayın için çıkardım, dolar bazlı bu üç hissenin 2026 yılı getirilerini sayıyorum. Tüpraş dolar bazlı %58 yukarıda, bunların içine temettü dahildir. Aselsan ve Bimaş da %25 yukarıda. Yani bu üç hissemiz bu kadar tarihi bir performans gösterirken gelişen ülkelerin sadece %7 yukarıda olduğu ve gelişen ülkelerin de aslında %7 yukarıda olmasının iki tane nedeni var; bir Kore'ye gelen alımlar, Kore bu sene %47 yukarıda, ikincisi de Taiwan Semiconductor'a gelen alımlar, Tayvan da bu sene %39 yukarıda. Bu iki ülkeyi dışarı çıkar, gelişen ülkeler bu sene gerçekten hani hiçbir şey yapmadı hatta satıldı, Çin %22 aşağıda. Şimdi bizim üç tane ana hissemiz böyleyken, sürekli para girişi, her satışın para girişiyle desteklendiği üç hisseden bahsediyorum bir ortamda Borsa İstanbul niye bu sene 25 tane gelişen ülke arasında en kötü dördüncü performansa sahip ülke oldu? Neden Borsa İstanbul yatırımcısı bu sene bu kadar ağladı? Bunun iki tane ana nedeni var. Bir, bizim endeksimizde çok majör ağırlıklı yine yer tutan beş tane hisse senedi. Bu sene sürekli satıldılar. Her alış bu beş hisse senedinde satış fırsatı olarak değerlendirildi. Hisseleri sayıyorum kötüden iyiye; İş Bankası, Akbank, Yapı Kredi, Sabancı Holding ve Turkcell. Bu beş hisse bizim ana hisselerimiz bunlar, üç tanesi banka, bir tanesi telekomünikasyon, bir tanesi holding. Gelişen ülkelerin pozitif kapattığı bir sene bu hisselerimiz dolar bazlı %32 en kötüsü İş Bankası, en iyisi de dolar bazlı %25 kayıpla seneyi bitiriyor Turkcell. Şimdi sen üç tane hisseyi söylüyorum Bimaş, Aselsan her satışın alışla karşılandığı, bu kadar kötü bir ortamda bile kurumsal yatırımcının bu üç hisseden vazgeçmediği bir ortamda bu beş tane ana hissemiz sürekli çakıldı. Birinci neden bu. İkinci neden de ne yazık ki Uğur yaşadığımız Eylül'deki insanlar buna fon krizi diyor, bence çok yanlış bir isim bu. Bu bir fon krizi filan değil. Sunucu: Nedir bu? Işık Ökte: Lütfen hani insanlara artık Uğur bazı gerçeklere şey yapalım, bu bir fon krizi filan değil. Bu bir hisse senedi manipülasyonu, hisse senedi dolandırıcılığı. Bunun ismini gerçekten artık ben hani bir mücadele veriyorum, bunu bir fon krizi filan değil bu bir dolandırıcılık, bu bir manipülasyon. Onun yarattığı milyonlarca mağdur var ve en büyük mağdur da Borsa İstanbul yatırımcısı. Şimdi bu krizden sonra Uğur bizim BIST tüm endeksimiz, özellikle yüz dışı XTUMY dediğimiz endeksle dolar bazlı %60'a yakın bir satış yedik biz. Dolar bazlı %60'a yakın bir satış. Bugün baktığımızda neden bizim bütün endeksimizdeki her 100 hisseden 90 tanesi yatırımcısına bu sene para kaybettirdi? Neden her iki hisseden biri yatırımcısına dolar bazlı %50 üzeri para kaybettirdi bu sene? Bu dolandırıcılık ve manipülasyon olayının ana neden olduğunu çok rahatlıkla görüyoruz. Onun için ben burada başlarken 2026'ya sen çok güzel bir soru sordun. Abi bizim Aselsan'ımız, Bimaş'ımız, Tüpraş'ımız var, sürekli alım gördüler ve şu anda VİOP 30 kontratının %40'ı oldu bu üç hisse. Öte tarafta da İş Bankası, Yapı Kredi, SAHOL, Turkcell ve şey Akbank bu beş hisse çakıldıkça çakıldı ve BIST tüm endeksindeki hisseler tamamen alıcısız hale geldi. Şimdi biz bunlara 2027'de nasıl bir çare bulacağız Uğur? Biz insanların kafalarındaki sorgulamayı, insanların derken bireysel yatırımcılardan bahsediyorum burada çünkü artık Uğur ne yazık ki ben kurumsal yatırımcı tarafında güvenimi kaybetmiş bir ortamdayım. Gerçekten kurumsal yatırımcı tarafında güvenimi kaybetmiş bir ortamdayım çünkü faiz öyle bir yerde ki faizden para çıkmıyor, faiz dışı para da şu anda Türk insanının altını çok hani düştükten sonra değil mi altın %40 dolar bazlı düştükten sonra Türk insanı buraları alım seviyeleri olarak görüyor ve altın almaya devam ediyor. Onun için ben kurumsal yatırımcı tarafında şu şekilde güvenimi kaybettim; serbest fonlara SPK'nın getirdiği uygulamalar, hisse senedi yatırımcılarını bir şekilde ha tabii daha yeni yasa taslağı hazırlanacak Sayın Şimşek onun üzerinde çok durdu değil mi, çok durdu haklı olarak durdu. O ortamı değiştirir mi bilmiyoruz, bilmiyoruz ama o yasa taslağının içinde neler olacağını üç aşağı beş yukarı haberleri çıktı. Şimdi bu ortamda biz yerli kurumsal yatırımcıdan pek bir şey bekleyemiyorsak o zaman ya yerli bireysel yatırımcı ya da yabancı kaldı. 2027'de benim gerçekten umudum olan bu tarafta yabancı. Bak yabancının şu şekilde umudum var, yine aynı hikayelerle gelecek demiyorum yani TCMB'nin faiz indirim döngüsü hikayesi, CDS'imizin bir zamanlar 240'lara inme hikayesi filan şu anda biz onları kaybettik. Ama biz abi yeni bir hikaye yazabiliriz şu anda. Ucuzluk hikayesi değil abi, son zamanlarda insanlar Uğur onun üzerine çok yazılar yazıyorlar. Sunucu: Şimdi siz rakamları verdiniz, ucuzluksa ucuzluk ama görüntü de ortada. Işık Ökte: Bak şimdi ucuzluksa lütfen hani bunun üzerine yazı kaleme alan çok değerli kardeşlerim var. Türk piyasası 2008 Lehman miladından beri zaten %45 ile %65 EM ülkelerine yani EEM dediğimiz EM endeksine iskontolu işlem görmüştür. Onun için siz şu anda Bloomberg'de çıkmış olan yazı işte 3,5 FK çok ucuz filan evet ama e abi biz 2013'te ucuz değil miydik? Biz 2018 Rahip Brunson krizi sonrası ucuz değil miydik? 2021'de ucuz değil miydik? O oradan bir şey gelmeyecek. Ama yabancı yatırımcı nezdinde Uğur şu anda başka bir hikaye var. Yani pozisyonlanmanın sıfıra yakın olduğu, yani insanların böyle EM'e baktıkları zaman bir dakika ya bu ülkede yapay zeka, borsada yapay zeka endeksi yok değil mi abi bizim Borsa İstanbul'da yapay zeka endeksi yok. Aselsan dışı doğru düzgün teknoloji üreten şirketimiz yok. Sunucu: Verelim Aselsan'ı. Işık Ökte: Yok, Aselsan bu sene dolar bazlı %25 yukarıda. E abi şu andaki konjonktürden şeyden yani dünya makro konjonktüründen Tüpraş majör bir şekilde etkilendi, tarihinde görmediği bir bilanço açıkladı. E abi o trade de artık yani hafif hafif bitti olabilir. Şimdi abi yeni bir trade nereden başlayabilir? Bence Trump tarafından başlayabilir. Trump'ın Uğur bu son Cumhuriyetçilerin ağır yenilgisi sonrası şu anda partiyi bir arada tutmak ve kendi sürekli düşen reytinglerini tekrardan yukarı döndürmek için majör bir harekete ihtiyacı var. Bak bir anda Zelenski ile Putin arasına girip 2500 kişilik tutsak devir anlaşmasına gitti. Sonra Putin'le konuştu, belirli günlerde ateşkes hala konuşuluyor. Şeyle konuşacak şimdi İsrail'in yeni lideriyle konuşacak filan. Bir şey yapmak zorunda. Amerika'daki enflasyon ortamı iyi değil Uğur, iyiye de gitmiyor oradaki yani parametreler. E şimdi dolar Brent petrol fiyatını düşürmek zorunda olan ama doların değerini dünyada bir türlü ne yapsa düşüremeyen bir Trump karşımızda. Demek ki bu makro bir şeye yol açacak. Dünyada biz 2027'de İsrail-İran savaşında ve Rusya-Ukrayna savaşında bence Türkiye lehine iyileşmeler göreceğiz. E zaten buraya baktığımızda bizim iki tane önemli ticaret partnerimizin tekrar sahaya konabileceği, ben onun için yabancının tekrar bir radarına girebilecek bir Borsa İstanbul görüyorum ama bu bizim yaptığımız iyiliklerden değil. Yani SPK tebliğinin şeyini a çok iyi tebliğ açıkladınız bravo harika filan diye bir anda buraya BlackRock'lar, Allianz Capital'lar, GMC'ler bir daha buraya ha bunun için gelmez. Ne için gelir? Makro gelişmeler Türkiye lehine oluyor, emtia fiyatları aşağı ya da abi ne için gelir? MSCI'dan beklediğimiz evet Türkiye EM ülkeleri içinde 25 EM ülkesi içinde yerini almaya devam edecektir açıklamasıyla gelir.",
+          "transkript_kesildi": false,
+          "ozet": [
+            "BIST 30 endeksinin %40'ını oluşturan Tüpraş, Aselsan ve Bim'in dolar bazlı yüksek getirilerine rağmen genel endeksin zayıf kaldığını belirtiyor.",
+            "Endeksteki ağırlığı yüksek olan İş Bankası, Akbank, Yapı Kredi, Sabancı Holding ve Turkcell hisselerindeki sürekli satış baskısının piyasayı aşağı çektiğini savunuyor.",
+            "Eylül ayında yaşanan piyasa sarsıntısını 'fon krizi' değil, bir 'hisse senedi manipülasyonu ve dolandırıcılığı' olarak nitelendiriyor.",
+            "Kurumsal yatırımcı tarafında güven kaybı yaşandığını, yerli yatırımcının yüksek faiz ve dolar bazında ucuzlayan altına yöneldiğini ifade ediyor.",
+            "Türkiye piyasasının 2008'den beri gelişen ülkelere göre %45-65 iskontolu olduğunu, sadece 'ucuzluk' temasının yabancı çekmek için yeterli olmadığını söylüyor.",
+            "Tüpraş'ın tarihi bilançolar açıkladığı dönemin sonuna gelinmiş olabileceğini, Aselsan'ın ise teknoloji üretiminde öne çıkan tek majör şirket olduğunu belirtiyor.",
+            "2027 yılı için umudun yabancı yatırımcıda olduğunu ve bu ilginin Türkiye'nin iç dinamiklerinden ziyade küresel makro gelişmelerden kaynaklanacağını öngörüyor.",
+            "Trump'ın enflasyonu düşürmek için Brent petrol fiyatlarını aşağı çekme isteğinin ve bölgesel savaşlardaki olası iyileşmelerin Türkiye lehine olacağını düşünüyor."
+          ],
+          "bahsedilen_hisseler": [
+            {
+              "kod": "TUPRS",
+              "ne_dedi": "Dolar bazlı %58 getiri sağladı ancak tarihi bilanço döneminin yarattığı trade fırsatının sonuna gelinmiş olabilir."
+            },
+            {
+              "kod": "ASELS",
+              "ne_dedi": "Dolar bazlı %25 yukarıda seyrediyor ve Borsa İstanbul'da doğru düzgün teknoloji üreten tek majör şirket konumunda."
+            },
+            {
+              "kod": "BIMAS",
+              "ne_dedi": "Dolar bazlı %25 getiri ile endeksi ayakta tutan üç ana hisseden biri olarak öne çıkıyor."
+            },
+            {
+              "kod": "ISCTR",
+              "ne_dedi": "Dolar bazlı %32 kayıpla bu yıl en kötü performans gösteren ve piyasayı baskılayan ana hisselerden biri oldu."
+            },
+            {
+              "kod": "AKBNK",
+              "ne_dedi": "Yıl boyunca her yükselişin satış fırsatı olarak değerlendirildiği, endeksi aşağı çeken banka hisseleri arasında yer alıyor."
+            },
+            {
+              "kod": "YKBNK",
+              "ne_dedi": "Endekste yüksek ağırlığı olmasına rağmen sürekli satış baskısı yiyerek yatırımcısını üzen hisselerden biri."
+            },
+            {
+              "kod": "SAHOL",
+              "ne_dedi": "Dolar bazlı ciddi kayıplar yaşayarak bu yıl endeksin gerisinde kalan majör holding hissesi."
+            },
+            {
+              "kod": "TCELL",
+              "ne_dedi": "Dolar bazlı %25 kayıpla seneyi kapatmaya hazırlanan, sürekli satış yiyen ana endeks hisselerinden biri."
+            },
+            {
+              "kod": "ALTIN",
+              "ne_dedi": "Dolar bazlı %40 düştükten sonra yerli yatırımcı tarafından güçlü bir alım seviyesi olarak görülüyor."
+            },
+            {
+              "kod": "BRENT",
+              "ne_dedi": "Trump'ın ABD enflasyonunu düşürmek amacıyla fiyatını aşağı çekmek için müdahale edeceği bir emtia."
+            }
+          ],
+          "transkript_kaynagi": "gemini:gemini-3-flash-preview",
+          "islendi_utc": "2026-12-22T10:39:32.558505+00:00"
+        },
+        {
           "video_id": "NEgfzJeMo14",
           "baslik": "Işık Ökte'den Altın Yorumu! #shorts",
           "kanal": "CNBC-e",
@@ -232,21 +298,15 @@
           "islendi_utc": "2026-12-10T15:24:56.382654+00:00"
         }
       ],
-      "son_arama_utc": "2026-12-21T15:35:27.987886+00:00",
+      "son_arama_utc": "2026-12-22T10:39:32.558542+00:00",
       "aday_sayisi": 3
     }
   },
   "hata": null,
   "surum": "1.0",
-  "uretim_zamani_utc": "2026-12-21T15:35:27.987894+00:00",
+  "uretim_zamani_utc": "2026-12-22T10:39:32.558550+00:00",
   "denemeler": [
     "Gemini gemini-3.8-flash hata: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "Gemini gemini-3-flash-preview hata: TimeoutError: The read operation timed out",
-    "Gemini gemini-flash-latest hata: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "Gemini gemini-omni-flash-preview gunluk kota doldu; siradaki model denenecek",
-    "Gemini gemini-omni-1.2-flash gunluk kota doldu; siradaki model denenecek",
-    "Gemini gemini-flash-lite-latest hata: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "Gemini gemini-3.5-flash-lite hata: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "Işık Ökte / gWxNvrkzo_c Gemini hatasi: gemini: RuntimeError: Gemini basarisiz: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again late"
+    "Gemini gemini-3-flash-preview: 9160 karakter, bitis=STOP"
   ]
 }
