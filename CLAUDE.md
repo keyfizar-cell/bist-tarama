@@ -15,13 +15,14 @@ değil; daha az okuyarak, daha az tekrar ederek ve daha kısa yazarak sağlanır
 - Her değişiklikte `SISTEM_DURUMU.md` aynı commit'te güncellenir: sürüm tablosu ve günlüğün en üstüne bir satır.
   Günlükte son 15 kayıt durur; fazlası `arsiv/DEGISIKLIK_GUNLUGU.md`'nin tablosunun başına taşınır.
 - Dışarıdan gelen dosya eski sürüme dayanıyorsa birebir kopyalanmaz; güncel dosyaya birleştirilir.
-  KALDIRILANLAR geri getirilmez (ör. youtube-transcript-api / proxy yolu).
+  Kullanılmayacaklar geri getirilmez (ör. youtube-transcript-api / proxy yolu). Yeni karar → SISTEM_DURUMU 6.1, ret → 6.2;
+  KeyfiZar içerik kararları → icerik-uretim `KARARLAR.md`.
 - Betikler ana taramayı bozmaz, her durumda JSON yazar, `exit(0)` ile biter. `data/`'yı bot üretir, elle değiştirilmez.
 - Görev davranışı `gorevler/*.md`'de değişir; sonra `python araclar/gorev_kontrol.py` geçmeli. Başlatıcıya veya
   EK bloğuna dokunmadan hemen önce görev yeniden okunur.
 - Python değişikliğinden sonra `python -m unittest discover -s testler` geçmeli. Test atlanmaz, silinmez, gevşetilmez.
 - **Repo herkese açık:** portföy verisi, e-posta, Drive kimliği ve kişisel bilgi repoya, `data/`'ya, testlere ve
-  Actions'a yazılmaz; yer tutucu kullanılır (SISTEM_DURUMU Bölüm 6). Gizli anahtar sohbete yazılmaz.
+  Actions'a yazılmaz; yer tutucu kullanılır (SISTEM_DURUMU Bölüm 6.1). Gizli anahtar sohbete yazılmaz.
 - Git: dal `ccr-…` üzerinde çalışılır → PR → squash-merge. `icerik-uretim` doğrudan `main`'e gider.
 - Bilgi doğrulanmadan yazılmaz: tarih, rakam, alıntı ve kaynak kontrol edilir. Tahmin "doğrulanmadı" diye işaretlenir.
 
