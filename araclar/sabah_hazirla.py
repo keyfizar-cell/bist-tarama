@@ -304,7 +304,7 @@ def main(argv=None):
                        yuz(f.get("getiri_1a")), yuz(kz), "%%%s" % trs(p.get("pay_yuzde"), 2)])
         ht.append("<!--FONLAR-->")
         ht.append(tablo(["Kod", "Son NAV", "NAV Tarihi", "Günlük", "1 Ay", "Maliyete K/Z", "Ağırlık"], fr,
-                        "fon.json (TEFAS, tefasmak). K/Z = NAV ÷ ortalama maliyet − 1. Bayat/hatalı fon → Borsa MCP get_fund_data."))
+                        "fon.json (TEFAS, tefasmak). K/Z = NAV ÷ ortalama maliyet − 1. Bayat/hatalı fon → veri yok."))
         oz.append("## 7 Fonlar: %d satır → <!--FONLAR--> parçası hazır" % len(fr))
     except Exception as e:
         oz.append("Fon tablosu hata: %s" % e)
@@ -325,10 +325,9 @@ def main(argv=None):
                              "%s (%s)" % (trs(f.get("son_fiyat"), 4), str(f.get("fiyat_tarih"))[8:10] + "." + str(f.get("fiyat_tarih"))[5:7]),
                              yuz(f.get("getiri_1a")), yuz(f.get("getiri_1y")), trs((f.get("buyukluk_tl") or 0) / 1e6, 0),
                              trs(f.get("yatirimci_sayi"), 0), ic, ERISIM.get(k, "TEFAS (teyit edilmedi)")])
-            rows.append(["<!--TL_ILK5-->", "Borsa MCP screen_funds(category='Borçlanma Araçları', sort_by='return_1y') ilk 5 satırı buraya", "", "", "", "", "", "", "", ""])
             ht.append(tablo(["Kod", "Fon", "Tür", "Fiyat", "1 Ay", "1 Yıl", "Büyüklük mn TL", "Yatırımcı", "İçerik (ilk 3)", "Alınabilir mi"],
                             rows, "🔺 en yüksek 1Y (eurobond) · 🏦 en büyük (eurobond). Eurobond fonları TL fiyatlıdır; getiri USD/TRY etkisini içerir. Haftalık tablo (ilk iş günü)."))
-            oz.append("## 7.5(c) HAFTALIK TAM TABLO bugün → <!--TAHVIL_FON--> hazır; <!--TL_ILK5--> satırını MCP ile doldur")
+            oz.append("## 7.5(c) HAFTALIK TAM TABLO bugün → <!--TAHVIL_FON--> hazır")
         else:
             if eb_ok:
                 eny = max(eb_ok, key=lambda x: x[1]["getiri_1y"])
@@ -343,7 +342,7 @@ def main(argv=None):
         oz.append("7.5(c) hata: %s" % e)
 
     # kripto & NVO girdileri (fiyatı model çeker)
-    oz.append("\n## KRİPTO (fiyat: Borsa MCP coinbase AVAX-USD/XRP-USD ohlc, BtcTurk *TRY ticker; FLOKI: Paribu sayfası)")
+    oz.append("\n## KRİPTO (fiyat: Paribu sayfaları — avax, xrp, usdt, floki)")
     for p in poz:
         if p.get("tur") == "Kripto":
             oz.append("- %s: ortalama %s TL, maliyet %s TL, ağırlık %s → K/Z = TL fiyat ÷ ortalama − 1" % (
