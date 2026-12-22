@@ -108,7 +108,6 @@ Ardından "Sosyal Nabız" ÇALIŞMAZ (borsa kapalı; cuma verisinin üzerine yaz
 | `GOOGLE_API_KEY` | tanımlı (AI Studio `AQ.` anahtarı) | Gemini (her iki YouTube betiği) |
 | `YOUTUBE_API_KEY` | tanımlı (07.11.2026; Google Cloud "My First Project", yalnız YouTube Data API v3 ile kısıtlı) | YouTube Data API (konuk araması + Emir RSS yedeği) |
 | `GEMINI_MODEL` | opsiyonel | model zorlamak için |
-| `WEBSHARE_PROXY_USERNAME/PASSWORD` | tanımlı ama **kullanılmıyor** — silinebilir | — |
 
 ---
 
@@ -158,10 +157,9 @@ Talimat dosyaları: `gorevler/sabah_brifingi.md`, `gorevler/aksam_bulteni.md`, `
 | Kişisel mevzuat takibi | `trig_01ViftHgWGMhvyaibYSmEcW2` | Pazartesi 20:47 TR | Sonnet (repoya yazmaz) |
 | Sağlık Denetimi (GitHub Actions, görev değil) | `saglik.yml` | hafta içi 00:17 TR | — |
 
-**Bağlantılar (connector) — 06.11.2026 analizi:** Gerekli olanlar Gmail (hepsi), Google Drive
-(iki bülten), Claude Code Remote (akşam bülteni, Sağlık Nöbeti, Araştırma).
-Bağlantılar yalnız claude.ai arayüzünden
-düzenlenebilir (araçla değil). Borsa MCP (saidsurucu) **22.12.2026'da KALDIRILDI** (Bölüm 6.2). Twelve Data, Descript, Splice, Canva, Superhuman Docs bağlayıcıları hâlâ bülten görevlerine bağlı (22.12.2026 `get_trigger`), kullanılmıyor; yalnız claude.ai arayüzünden çıkarılır.
+**Bağlantılar (connector):** Gerekli olanlar Gmail (hepsi), Google Drive (iki bülten), Claude Code Remote
+(akşam bülteni, Sağlık Nöbeti, Araştırma). Bağlantılar yalnız claude.ai arayüzünden
+düzenlenebilir (araçla değil). Twelve Data, Descript, Splice, Canva, Superhuman Docs hâlâ bülten görevlerine bağlı ama kullanılmıyor (22.12.2026); kaldırma önerilmez (6.2).
 
 ---
 
@@ -198,10 +196,14 @@ düzenlenebilir (araçla değil). Borsa MCP (saidsurucu) **22.12.2026'da KALDIRI
   Koç ayrıca haftanın son iş günü kanıtlı en fazla 3 SİSTEM geliştirme önerisi yazar (K6, profil belgesi "8. ÖNERİ DEFTERİ"); Alpay onaylarsa Claude Code oturumunda uygulanır.
   Koç al/sat/miktar önerisi vermez; uyum, portföy bağlantısı, kör nokta, "kendine sor" türünde ≤4 kısa madde yazar.
 - **Sabah brifingi tasarruf yapısı (08.12.2026, Alpay):** mekanik kısım `araclar/sabah_hazirla.py`'de; e-posta doğrudan send_message çağrısında yazılır (ara HTML dosyası yok), öznitelik tabanlı kısa tablolar, ≤30 KB; WebSearch ≤10 / WebFetch ≤12; ayrı hisse araması yalnız tetikleyicili ilk 6; 7.5(c) ve 8(D) yalnız haftanın ilk iş günü, takvim ≤7 satır. Çalışmayan kaynaklar (deneme): kap.org.tr WebFetch, fintables akış, ekonomist KAP akışı, coingecko, Trading Economics takvim.
-- **Akşam bülteninden çıkarılanlar (12.11.2026, Alpay kararı):** Bölüm 6 (BIST 30 Günlük Görünüm), 8 (Radar Dışı Gündem), 8.5 (Sosyal & Yatırımcı Nabzı). "Sosyal Nabız" iş akışı veri toplamaya devam eder (ipucu karnesi birikir); daha doyurucu bir kaynak/yöntem bulunursa bölüm yeniden değerlendirilir. `bulten_hazirla.py`'nin `bist30`/`retail_radar` alanları da şimdilik kullanılmıyor.
+- **Bültenlerden çıkarılan bölümler (Alpay kararları; numaralar korunur, geri getirilmez):** AKŞAM 6 (BIST 30 Günlük Görünüm), 8 (Radar Dışı Gündem), 8.5 (Sosyal & Yatırımcı Nabzı) — 12.11.2026; AKŞAM 9 (Genel Piyasa Notu) — 07.12.2026; SABAH 2 (Gece Ne Oldu) — 07.12.2026, gece verisi yalnız portföye dokunan somut hareketse "Bugün 3 Şey"de tek cümle. "Sosyal Nabız" iş akışı veri toplamaya devam eder (ipucu karnesi birikir); daha doyurucu bir kaynak/yöntem bulunursa bölüm yeniden değerlendirilir. `bulten_hazirla.py`'nin `bist30`/`retail_radar` alanları da şimdilik kullanılmıyor.
+- **Sabah Bölüm 8 · Aracı kurum listeleri (07.12.2026):** en çok 3 tablo + 1 durum satırı — (A) bugün değişenler (giren/çıkan/hedef/tavsiye, son 3 iş günü, ≤12 satır), (B) portföy hissesi başına tek satır kurum görüşü, (C) tek satır kaynak durumu, (D) yalnız yeni liste yayımlanınca en iyi 10 AL. Bir hisse iki tabloda tekrar etmez.
+- **Video değerlendirme (07.12.2026):** akşam 7f(B) her videoya "🧑‍🏫 Koç: ✅/➖/⚠️/❌ — gerekçe" yazar; anlamsız/saçma olan açıkça ❌ işaretlenir. Hafıza Koç profilinde: "8. KANAL KARNESİ" (kanal başına 1 satır, ≤40) ve "8.1 SINANACAK İDDİALAR" (≤20; [açık]/[tuttu]/[tutmadı]/[belirsiz]).
+- **Adil değer (11.11.2026):** tamamen otomatik, manuel varsayım girilmez.
+- **Kredi (08.12.2026 ölçümü):** biten görev oturumuna saatler sonra dönülmez (önbellek silinir, tek dönüş 3–7 $); gereken iş yeni oturumda yapılır.
 - **Konuk takibi sınırı:** çalışma başına kişi başı en fazla 2 yeni video işler (`konuk_takip.json` →
   `calisma_basina_en_fazla_yeni_video`); kalanlar sonraki çalışmada işlenir.
-- Alpay manuel/tekrarlayan bakımdan hoşlanmaz → bakım yükünü azaltan çözüm önceliklidir.
+- Alpay manuel/tekrarlayan bakımdan hoşlanmaz → bakım yükünü azaltan çözüm önceliklidir (ör. `PORTFOY_KODLARI` Secret'ı 20.11.2026'da bu yüzden iptal; portföy kodları elle listelenmez).
 - **KeyfiZar / içerik kararları** (yayın düzeni, stil, ses, telif, X paylaşımı) özel `keyfizar-cell/icerik-uretim` deposunda `KARARLAR.md`'dedir; araç ret listesi orada `arac_kutuphanesi.md` Bölüm 2.
 
 ### 6.2 Kullanılmayacaklar (KALDIRILDI / SEÇİLMEDİ)
@@ -214,6 +216,8 @@ düzenlenebilir (araçla değil). Borsa MCP (saidsurucu) **22.12.2026'da KALDIRI
   yolu. GitHub Actions IP'lerinden her seferinde RequestBlocked/429 veriyordu. Transkript yalnız
   Gemini ile alınır. `pip install youtube-transcript-api` ve `WEBSHARE_*`/`YT_PROXY_URL` env
   satırları iş akışına geri eklenmez.
+- **Kullanılmayan secret'lar:** `WEBSHARE_PROXY_USERNAME/PASSWORD`, `PORTFOY_KODLARI`, `GDRIVE_SA_JSON` ve deney anahtarları (yukarıda) — GitHub'dan silinebilir, iş akışına geri eklenmez.
+- **ÇALIŞMIYOR (12.11.2026):** TEFAS ve fonlarca Google Apps Script'ten okunamaz; tablo fon fiyatını GitHub `fon.json`'dan, altını Mynet'ten alır.
 - **SEÇİLMEDİ:** ücretli Residential proxy, YouTube çerezi (hesap ban riski).
 - **SEÇİLMEDİ (15.11.2026):** Panniantong/Agent-Reach (X/Reddit için kullanıcının Chrome oturum çerezlerini kopyalayan yerel tarayıcı sarmalayıcısı; X kanalı "deneysel"; GitHub Actions/bulut oturumunda çalışmaz; YouTube altyazısı yt-dlp → bulut IP engeli). Çerez yolu zaten SEÇİLMEDİ.
 - **SEÇİLMEDİ (14.11.2026):** Apify MCP (kullanıma göre ücretli; kurulmadı). Genel kural: ücretli araçlar Alpay onayı olmadan kurulmaz (CLAUDE.md).
@@ -227,13 +231,9 @@ düzenlenebilir (araçla değil). Borsa MCP (saidsurucu) **22.12.2026'da KALDIRI
 ## 7. AÇIK KONULAR
 
 1. Geri alım belgesi okunamayan kodlar: VAKBN, GARAN, GUBRF, SAHOL (`detay_durum: satir_yok`).
-
-
 2. **X/Twitter (ücretsiz yol, 15.11.2026):** Alpay'dan takip edilecek X hesap listesi BEKLENİYOR (şu an yalnız @borsacoo → borsacoo.com aynası EK'te). Liste gelince her hesap için Telegram/web aynası aranır; bulunanlar için Actions'ta günlük okuma adımı kurulur. Ücretli X API / Grok onaysız eklenmez.
 
-3. **YouTube transkript deney hattı:** KAPANDI (22.12.2026) — çalışan yol (Gemini 10 dk parçalar) `youtube_tarama.py` v2.8'e taşındı, deney kaldırıldı (Bölüm 6.2).
-
-4. **Koç okuma programı — Yaşar Erdinç (14.11.2026):** `youtube_arsiv.py` günde 1 arşiv videosu (18 aday, ~3 hafta) + akşam K2.6 günde 1 yazı + Araştırma (I) ayın 3. haftası "kıyıda köşede" kaynaklar. Program bitince (kalan_aday=0) haftada bir hatırlatma moduna geçer.
+3. **Koç okuma programı — Yaşar Erdinç (14.11.2026):** `youtube_arsiv.py` günde 1 arşiv videosu (18 aday, ~3 hafta) + akşam K2.6 günde 1 yazı + Araştırma (I) ayın 3. haftası "kıyıda köşede" kaynaklar. Program bitince (kalan_aday=0) haftada bir hatırlatma moduna geçer.
 
 
 ---
@@ -244,6 +244,7 @@ düzenlenebilir (araçla değil). Borsa MCP (saidsurucu) **22.12.2026'da KALDIRI
 
 | Tarih | Ne değişti | Kim |
 |---|---|---|
+| 22.12.2026 | **Karar hafızası tamamlandı** (Alpay isteği "kararları sakla, kullanmayacaklarımızı da sakla, gereksizden kurtul"): 6.1'e günlükte kalmış kararlar eklendi (07.12 sabah 2 ve akşam 9 kaldırması tek "çıkarılan bölümler" maddesinde, sabah 8 aracı kurum yapısı, video değerlendirme hafızası, adil değer manuel varsayım yok, kredi/oturuma dönme, PORTFOY_KODLARI iptali); 6.2'ye kullanılmayan secret'lar ve TEFAS/Apps Script engeli; Bölüm 3'ten WEBSHARE satırı, §7'den kapanan deney maddesi, §5'ten yinelenen bağlantı notu çıktı | Claude Code |
 | 22.12.2026 | **Transkript deneyi kaldırıldı, parçalı Gemini ana hatta** (Alpay kararı "deneyi kaldır ve taşı"): `youtube_tarama.py` v2.8 — `gemini_transkript` hata verir ya da eşik altında kalırsa `gemini_parcali` (10 dk parçalar, her parça için ilk çalışan model, 503 kota sayılmaz, 429'da model bırakılır, parça alınamazsa durur + `transkript_kesildi`). Kaynak etiketi `gemini:<model> (N parca x 10 dk)`. `youtube_deney.py`, `youtube-deney.yml`, `test_youtube_deney.py` (8 test, kaldırılan koda ait; parça planı testi taşındı) silindi; 4 yeni test (ofset/503, parça durması, ana hat bağlantısı). `veri_kaynagi_arastirma.md` 3b kapatıldı | Claude Code |
 | 22.12.2026 | **Borsa MCP kaldırıldı** (Alpay isteği "çalışmıyorsa kaldıralım"): `sabah_brifingi.md` madde 8/1/5/7.5(a,c)/11, `aksam_bulteni.md` T6 ve kripto satırı, `BASLATICILAR.md` sabah madde 5, iki görevin başlatıcısı (`update_trigger`: TASARRUF 5 ve EK bloğunda fon/takvim/kripto satırları) ve `sabah_hazirla.py` v1.1 (TL_ILK5 satırı ve MCP metinleri). CoinGecko akşam talimatından da çıkarıldı (sabahta zaten "çalışmayan"). Tarama: Actions'ta 2 haftada kalıcı hata yok (22.12 Sağlık Denetimi, Gemini 503 geçici); kullanılmayan bağlayıcılar (Twelve Data vb.) görevlerde bağlı → arayüzden çıkarılmalı | Claude Code |
 | 22.12.2026 | **Doğrulama (önceki kaydın açıkları)** (Alpay isteği "bunları dene"): (1) 18.12 akşam bülteni (16:14 UTC gönderim, Gmail'de Çöp'te) KRDMD'yi 36,41 / 38,44 / 58,15 TL, inceleme 32,67 verdi = v2.0 ara dosyası (76f463b) birebir → kök neden doğrulandı. (2) Borsa MCP: 18.12 bülteninde 503, 21–22.12 `CONNECT_TIMEOUT`, 22.12 bu oturumda `get_quote` 60 sn zaman aşımı; saidsurucu/borsa-mcp son commit 24.09.2026, Aralık'ta kesinti issue'su yok (tek güncellenen #16 spec uyumluluğu) ama barındırılan uç doğrudan yoklandı (ortama `borsa.surucu.dev` izni eklendi, Alpay onayı): `POST /mcp initialize` → 1. deneme 40 sn zaman aşımı, 2. deneme `503 no available server` → **sunucu tarafında kesinti** (yük dengeleyicinin arkasında çalışan sunucu yok); bizim yapılandırmamızla ilgili değil, yedekler devrede. (3) Paribu yedeği çalışıyor: 18.12 bülteni MCP yokken kripto ve USD/TRY'yi Paribu (AVAX için Paratic) sayfalarından aldı | Claude Code |
@@ -258,4 +259,3 @@ düzenlenebilir (araçla değil). Borsa MCP (saidsurucu) **22.12.2026'da KALDIRI
 | 19.12.2026 | **Adil Değer v2.2 + sayfa betiği v1.9** (Alpay sorusu "BIST 100 dışındakileri eklemek fayda sağlar mı", seçimi: likit olanlar + izleme listesi): 18.12 verisiyle BIST100 dışı 548 hissenin ortalama güven puanı 54 (BIST100: 65), 517'si ⚠️ uyarılı, yalnız 18'inde analist hedefi; yeni 🟢 adayların çoğu sığ (ör. günlük ~4 mn TL işlem). Bu yüzden yalnız 30 günlük ortalama günlük işlemi ≥ 50 mn TL olanlar (118) ve izleme listesindeki EUPWR, GENIL, GESAN, KTLEV eklendi; `evren` etiketi + CSV son sütunu, betikte "Endeks" sütunu. Aynı veriyle BIST100 satırları birebir aynı; ek 122 hissede 🟢1 / 🟡29 / ⚪39 / 🔴53, yeni ⭐ FONET. | Claude (Alpay isteği) |
 | 18.12.2026 | **Adil Değer v2.1.1:** v2.1'in ilk canlı çalışmasında kalite puanı 6 yerine 4 ölçütle hesaplandı (özkaynak ve satış büyümesi alanları TradingView sorgusunda yoktu; yerel sınama ham veride bu alanlar bulunduğu için fark edilmedi). İki alan sorguya eklendi, sorguda alan bulunduğunu denetleyen test eklendi. | Claude |
 | 18.12.2026 | **Adil Değer v2.1** (Alpay isteği: Yaşar Erdinç'i ve Türk ekonomistlerin makalelerini araştırıp modele ekle): `data/youtube_arsiv.json`'daki 18 Erdinç videosunun ilkeleri, Terzi 2016 (Graham ölçütleri BIST'te 2005–2014, kriz hariç BIST100'ü geçti), Gülcan & Sakınç 2025 ve Karadeniz & İskenderoğlu 2024 (Piotroski F-skor BIST'te getiriyle pozitif), Yalçın 2024 (sektör içi düşük F/K, FD/FAVÖK, PD/DD portföyleri), Küdük & Kandır 2025 (bedelli duyurusu sonrası negatif anormal getiri) incelendi. Kendi verimizle sınama (648 hisse, 21.09→18.12 fiyatları; bugünkü bilanço verisi kullanıldığı için zayıf kanıt): kalite puanı ile 3 aylık getiri sıra korelasyonu 0,13, BIST100'de 0,24; altı ölçütün hepsi doğru yönde. Eklenenler: kalite puanı + ⚠️ kalite süzgeci + öne çıkanlarda kalite katkısı + KAP bedelli notu. Elenenler: şirketin kendi 5 yıllık F/K bandını yöntem yapmak (2022 F/K'ları TMS 29 öncesi nominal kârla, 2024'ün ortalama 1,7'de 1'i → bant karışık; bilgi notu olarak kalıyor), Graham "piyasanın 5 yıllık F/K ortalamasının %40 altı" (aynı TMS 29 kırılması; göreli çarpan yöntemi bu işi yapıyor), TradingView temettü dağıtım oranı (BIST100'de ortanca 0, güvenilmez → temettü verimi kullanıldı). 18.12 verisiyle durum dağılımı ve ⭐ (FROTO, VAKBN) değişmedi; yeni ⚠️ uyarı bugün hiçbir hissede tetiklenmedi (ucuz ve kalitesiz 4 hissede mevcut "Değer tuzağı" uyarısı zaten var). | Claude (Alpay isteği) |
-| 18.12.2026 | **Adil Değer v2.0** (Alpay isteği: kaynakları araştırıp modeli geliştir): Damodaran (2026 primleri, gerekçeli PD/DD, para birimi tutarlılığı), Liu-Nissim-Thomas 2002 (ileri kazanç çarpanı), Cheng-McNamara 2000, Yee 2004 (tahmin birleştirme), Türk aracı kurum holding NAD iskontoları incelendi. Değişiklikler: geometrik birleştirme (simetrik 0,5–2 sınırı), ileri F/K yöntemi, zarar edende alt dilim PD/DD, ⚠️ yöntem çelişkisi, güven puanı, analist hedefi çapraz kontrolü, olgun prim 4,17, ters DCF −%50. BIST verisinde PD/DD–ROE kesitsel ilişkisi zayıf çıktı (sıra korelasyonu ≈0,05) → ROE regresyonu eklenmedi; TMS 29 düzeltmesi kısmi (yalnız ertelenmiş vergi) olduğu için F/K'ya uygulanmadı; holding NAD sonraki adım. Aynı 18.12 verisiyle: ⭐ FROTO, VAKBN (değişmedi); %99+ potansiyeldeki (tavana dayanan) hisse 7 → 4; en düşük potansiyel −%88 → −%50; dağılım 🟡57/⚪22/🔴19/🟢2 → 🟡49/⚪27/🔴22/🟢2. Betik değişmedi. | Claude |
