@@ -1,6 +1,6 @@
 {
  "surum": "1.0",
- "uretim_zamani_utc": "2026-12-23T15:21:40.152956+00:00",
+ "uretim_zamani_utc": "2026-12-23T15:38:29.830844+00:00",
  "kaynak": {
   "tarih": "2026-12-23",
   "uretim_zamani_utc": "2026-12-23T15:21:15+00:00",
@@ -9182,14 +9182,14 @@
  ],
  "geri_alim": {
   "var": true,
-  "uretim_zamani_utc": "2026-12-22T15:22:11.808632+00:00",
+  "uretim_zamani_utc": "2026-12-23T15:21:49.196191+00:00",
   "satirlar": [
    {
     "kod": "AAGYO",
     "bist30": false,
-    "toplam_bildirim": 30,
+    "toplam_bildirim": 31,
     "islem_bildirim_sayisi": 0,
-    "son_bildirim_tarih": "2026-12-21",
+    "son_bildirim_tarih": "2026-12-22",
     "kumulatif_lot": null,
     "sermaye_orani_yuzde": null,
     "kumulatif_etiket": null,
@@ -9220,12 +9220,12 @@
    {
     "kod": "AHGAZ",
     "bist30": false,
-    "toplam_bildirim": 62,
-    "islem_bildirim_sayisi": 56,
-    "son_bildirim_tarih": "2026-12-21",
-    "kumulatif_lot": 96266270.0,
-    "sermaye_orani_yuzde": 0.72053,
-    "kumulatif_etiket": "2026-12-21 itibarıyla, şirket beyanı (KAP)",
+    "toplam_bildirim": 63,
+    "islem_bildirim_sayisi": 57,
+    "son_bildirim_tarih": "2026-12-22",
+    "kumulatif_lot": 96336270.0,
+    "sermaye_orani_yuzde": 0.72322,
+    "kumulatif_etiket": "2026-12-22 itibarıyla, şirket beyanı (KAP)",
     "kumulatif_yazilmaz_neden": null
    },
    {
@@ -9264,9 +9264,9 @@
    {
     "kod": "AKSGY",
     "bist30": false,
-    "toplam_bildirim": 10,
+    "toplam_bildirim": 11,
     "islem_bildirim_sayisi": 0,
-    "son_bildirim_tarih": "2026-12-08",
+    "son_bildirim_tarih": "2026-12-22",
     "kumulatif_lot": null,
     "sermaye_orani_yuzde": null,
     "kumulatif_etiket": null,
@@ -9308,9 +9308,9 @@
    {
     "kod": "ARDYZ",
     "bist30": false,
-    "toplam_bildirim": 25,
+    "toplam_bildirim": 26,
     "islem_bildirim_sayisi": 10,
-    "son_bildirim_tarih": "2026-12-21",
+    "son_bildirim_tarih": "2026-12-23",
     "kumulatif_lot": null,
     "sermaye_orani_yuzde": null,
     "kumulatif_etiket": null,
@@ -9330,13 +9330,13 @@
    {
     "kod": "ARSAN",
     "bist30": false,
-    "toplam_bildirim": 20,
+    "toplam_bildirim": 21,
     "islem_bildirim_sayisi": 0,
-    "son_bildirim_tarih": "2026-12-21",
-    "kumulatif_lot": 140895285.608,
-    "sermaye_orani_yuzde": 1.60535,
-    "kumulatif_etiket": "2026-12-21 itibarıyla, şirket beyanı (KAP)",
-    "kumulatif_yazilmaz_neden": null
+    "son_bildirim_tarih": "2026-12-22",
+    "kumulatif_lot": null,
+    "sermaye_orani_yuzde": null,
+    "kumulatif_etiket": null,
+    "kumulatif_yazilmaz_neden": "kaynak=tablo_program (yalnız sirket_beyani yazılır)"
    },
    {
     "kod": "ASGYO",
@@ -9407,9 +9407,9 @@
    {
     "kod": "AYES",
     "bist30": false,
-    "toplam_bildirim": 17,
-    "islem_bildirim_sayisi": 16,
-    "son_bildirim_tarih": "2026-12-17",
+    "toplam_bildirim": 18,
+    "islem_bildirim_sayisi": 17,
+    "son_bildirim_tarih": "2026-12-22",
     "kumulatif_lot": null,
     "sermaye_orani_yuzde": null,
     "kumulatif_etiket": null,
@@ -9429,9 +9429,9 @@
    {
     "kod": "BAHKM",
     "bist30": false,
-    "toplam_bildirim": 22,
+    "toplam_bildirim": 23,
     "islem_bildirim_sayisi": 0,
-    "son_bildirim_tarih": "2026-12-22",
+    "son_bildirim_tarih": "2026-12-23",
     "kumulatif_lot": null,
     "sermaye_orani_yuzde": null,
     "kumulatif_etiket": null,
@@ -9539,9 +9539,9 @@
    {
     "kod": "BNTAS",
     "bist30": false,
-    "toplam_bildirim": 24,
+    "toplam_bildirim": 25,
     "islem_bildirim_sayisi": 0,
-    "son_bildirim_tarih": "2026-12-22",
+    "son_bildirim_tarih": "2026-12-23",
     "kumulatif_lot": null,
     "sermaye_orani_yuzde": null,
     "kumulatif_etiket": null,
@@ -9600,7 +9600,7 @@
     "kumulatif_lot": null,
     "sermaye_orani_yuzde": null,
     "kumulatif_etiket": null,
-    "kumulatif_yazilmaz_neden": "kaynak=tablo_program (yalnız sirket_beyani yazılır)"
+    "kumulatif_yazilmaz_neden": "kaynak=yok (yalnız sirket_beyani yazılır)"
    },
    {
     "kod": "CATES",
@@ -9608,10 +9608,10 @@
     "toplam_bildirim": 11,
     "islem_bildirim_sayisi": 11,
     "son_bildirim_tarih": "2026-11-24",
-    "kumulatif_lot": 1051355.0,
-    "sermaye_orani_yuzde": 0.64,
-    "kumulatif_etiket": "2026-11-24 itibarıyla, şirket beyanı (KAP)",
-    "kumulatif_yazilmaz_neden": null
+    "kumulatif_lot": null,
+    "sermaye_orani_yuzde": null,
+    "kumulatif_etiket": null,
+    "kumulatif_yazilmaz_neden": "kaynak=sirket_beyani_eski (yalnız sirket_beyani yazılır)"
    },
    {
     "kod": "CGCAM",
@@ -9638,7 +9638,7 @@
    {
     "kod": "CVKMD",
     "bist30": false,
-    "toplam_bildirim": 12,
+    "toplam_bildirim": 13,
     "islem_bildirim_sayisi": 0,
     "son_bildirim_tarih": "2026-12-22",
     "kumulatif_lot": null,
@@ -9649,9 +9649,9 @@
    {
     "kod": "DAGI",
     "bist30": false,
-    "toplam_bildirim": 58,
+    "toplam_bildirim": 59,
     "islem_bildirim_sayisi": 0,
-    "son_bildirim_tarih": "2026-12-21",
+    "son_bildirim_tarih": "2026-12-22",
     "kumulatif_lot": null,
     "sermaye_orani_yuzde": null,
     "kumulatif_etiket": null,
@@ -9693,9 +9693,9 @@
    {
     "kod": "DGATE",
     "bist30": false,
-    "toplam_bildirim": 8,
+    "toplam_bildirim": 9,
     "islem_bildirim_sayisi": 0,
-    "son_bildirim_tarih": "2026-12-22",
+    "son_bildirim_tarih": "2026-12-23",
     "kumulatif_lot": null,
     "sermaye_orani_yuzde": null,
     "kumulatif_etiket": null,
@@ -9715,9 +9715,9 @@
    {
     "kod": "DOFER",
     "bist30": false,
-    "toplam_bildirim": 23,
+    "toplam_bildirim": 24,
     "islem_bildirim_sayisi": 0,
-    "son_bildirim_tarih": "2026-12-21",
+    "son_bildirim_tarih": "2026-12-22",
     "kumulatif_lot": null,
     "sermaye_orani_yuzde": null,
     "kumulatif_etiket": null,
@@ -9759,9 +9759,9 @@
    {
     "kod": "EGEGY",
     "bist30": false,
-    "toplam_bildirim": 24,
+    "toplam_bildirim": 25,
     "islem_bildirim_sayisi": 0,
-    "son_bildirim_tarih": "2026-12-03",
+    "son_bildirim_tarih": "2026-12-22",
     "kumulatif_lot": null,
     "sermaye_orani_yuzde": null,
     "kumulatif_etiket": null,
@@ -9814,9 +9814,9 @@
    {
     "kod": "EKIM",
     "bist30": false,
-    "toplam_bildirim": 52,
+    "toplam_bildirim": 53,
     "islem_bildirim_sayisi": 0,
-    "son_bildirim_tarih": "2026-12-18",
+    "son_bildirim_tarih": "2026-12-22",
     "kumulatif_lot": null,
     "sermaye_orani_yuzde": null,
     "kumulatif_etiket": null,
@@ -9847,12 +9847,12 @@
    {
     "kod": "ENERY",
     "bist30": false,
-    "toplam_bildirim": 56,
-    "islem_bildirim_sayisi": 50,
-    "son_bildirim_tarih": "2026-12-21",
-    "kumulatif_lot": 440233954.0,
-    "sermaye_orani_yuzde": 0.79593,
-    "kumulatif_etiket": "2026-12-21 itibarıyla, şirket beyanı (KAP)",
+    "toplam_bildirim": 57,
+    "islem_bildirim_sayisi": 51,
+    "son_bildirim_tarih": "2026-12-22",
+    "kumulatif_lot": 440258954.0,
+    "sermaye_orani_yuzde": 0.7962,
+    "kumulatif_etiket": "2026-12-22 itibarıyla, şirket beyanı (KAP)",
     "kumulatif_yazilmaz_neden": null
    },
    {
@@ -9865,6 +9865,17 @@
     "sermaye_orani_yuzde": null,
     "kumulatif_etiket": null,
     "kumulatif_yazilmaz_neden": "kaynak=tablo_program (yalnız sirket_beyani yazılır)"
+   },
+   {
+    "kod": "ESCAR",
+    "bist30": false,
+    "toplam_bildirim": 1,
+    "islem_bildirim_sayisi": 1,
+    "son_bildirim_tarih": "2026-12-22",
+    "kumulatif_lot": 16645115.0,
+    "sermaye_orani_yuzde": 0.04,
+    "kumulatif_etiket": "2026-12-22 itibarıyla, şirket beyanı (KAP)",
+    "kumulatif_yazilmaz_neden": null
    },
    {
     "kod": "ETILR",
@@ -9913,9 +9924,9 @@
    {
     "kod": "FADE",
     "bist30": false,
-    "toplam_bildirim": 14,
+    "toplam_bildirim": 15,
     "islem_bildirim_sayisi": 0,
-    "son_bildirim_tarih": "2026-11-02",
+    "son_bildirim_tarih": "2026-12-22",
     "kumulatif_lot": null,
     "sermaye_orani_yuzde": null,
     "kumulatif_etiket": null,
@@ -9946,12 +9957,12 @@
    {
     "kod": "GEDIK",
     "bist30": false,
-    "toplam_bildirim": 50,
-    "islem_bildirim_sayisi": 49,
-    "son_bildirim_tarih": "2026-12-22",
-    "kumulatif_lot": 108432730.386,
-    "sermaye_orani_yuzde": 1.70267,
-    "kumulatif_etiket": "2026-12-22 itibarıyla, şirket beyanı (KAP)",
+    "toplam_bildirim": 51,
+    "islem_bildirim_sayisi": 50,
+    "son_bildirim_tarih": "2026-12-23",
+    "kumulatif_lot": 109032696.386,
+    "sermaye_orani_yuzde": 1.73268,
+    "kumulatif_etiket": "2026-12-23 itibarıyla, şirket beyanı (KAP)",
     "kumulatif_yazilmaz_neden": null
    },
    {
@@ -10012,9 +10023,9 @@
    {
     "kod": "GLYHO",
     "bist30": false,
-    "toplam_bildirim": 23,
-    "islem_bildirim_sayisi": 23,
-    "son_bildirim_tarih": "2026-12-18",
+    "toplam_bildirim": 24,
+    "islem_bildirim_sayisi": 24,
+    "son_bildirim_tarih": "2026-12-22",
     "kumulatif_lot": null,
     "sermaye_orani_yuzde": null,
     "kumulatif_etiket": null,
@@ -10078,9 +10089,9 @@
    {
     "kod": "GUBRF",
     "bist30": true,
-    "toplam_bildirim": 16,
+    "toplam_bildirim": 17,
     "islem_bildirim_sayisi": 0,
-    "son_bildirim_tarih": "2026-12-16",
+    "son_bildirim_tarih": "2026-12-22",
     "kumulatif_lot": null,
     "sermaye_orani_yuzde": null,
     "kumulatif_etiket": null,
@@ -10131,6 +10142,39 @@
     "kumulatif_yazilmaz_neden": "kaynak=yok (yalnız sirket_beyani yazılır)"
    },
    {
+    "kod": "ISATR",
+    "bist30": false,
+    "toplam_bildirim": 1,
+    "islem_bildirim_sayisi": 0,
+    "son_bildirim_tarih": "2026-12-22",
+    "kumulatif_lot": null,
+    "sermaye_orani_yuzde": null,
+    "kumulatif_etiket": null,
+    "kumulatif_yazilmaz_neden": "kaynak=yok (yalnız sirket_beyani yazılır)"
+   },
+   {
+    "kod": "ISBTR",
+    "bist30": false,
+    "toplam_bildirim": 1,
+    "islem_bildirim_sayisi": 0,
+    "son_bildirim_tarih": "2026-12-22",
+    "kumulatif_lot": null,
+    "sermaye_orani_yuzde": null,
+    "kumulatif_etiket": null,
+    "kumulatif_yazilmaz_neden": "kaynak=yok (yalnız sirket_beyani yazılır)"
+   },
+   {
+    "kod": "ISCTR",
+    "bist30": true,
+    "toplam_bildirim": 1,
+    "islem_bildirim_sayisi": 0,
+    "son_bildirim_tarih": "2026-12-22",
+    "kumulatif_lot": null,
+    "sermaye_orani_yuzde": null,
+    "kumulatif_etiket": null,
+    "kumulatif_yazilmaz_neden": "kaynak=yok (yalnız sirket_beyani yazılır)"
+   },
+   {
     "kod": "ISKPL",
     "bist30": false,
     "toplam_bildirim": 6,
@@ -10140,6 +10184,17 @@
     "sermaye_orani_yuzde": null,
     "kumulatif_etiket": null,
     "kumulatif_yazilmaz_neden": "kaynak=tablo_program (yalnız sirket_beyani yazılır)"
+   },
+   {
+    "kod": "ISKUR",
+    "bist30": false,
+    "toplam_bildirim": 1,
+    "islem_bildirim_sayisi": 0,
+    "son_bildirim_tarih": "2026-12-22",
+    "kumulatif_lot": null,
+    "sermaye_orani_yuzde": null,
+    "kumulatif_etiket": null,
+    "kumulatif_yazilmaz_neden": "kaynak=yok (yalnız sirket_beyani yazılır)"
    },
    {
     "kod": "ISVEA",
@@ -10194,7 +10249,7 @@
     "kumulatif_lot": null,
     "sermaye_orani_yuzde": null,
     "kumulatif_etiket": null,
-    "kumulatif_yazilmaz_neden": "kaynak=tablo_program (yalnız sirket_beyani yazılır)"
+    "kumulatif_yazilmaz_neden": "kaynak=yok (yalnız sirket_beyani yazılır)"
    },
    {
     "kod": "KARCL",
@@ -10265,9 +10320,9 @@
    {
     "kod": "KLYPV",
     "bist30": false,
-    "toplam_bildirim": 32,
+    "toplam_bildirim": 33,
     "islem_bildirim_sayisi": 0,
-    "son_bildirim_tarih": "2026-12-21",
+    "son_bildirim_tarih": "2026-12-22",
     "kumulatif_lot": null,
     "sermaye_orani_yuzde": null,
     "kumulatif_etiket": null,
@@ -10276,9 +10331,9 @@
    {
     "kod": "KOCMT",
     "bist30": false,
-    "toplam_bildirim": 20,
-    "islem_bildirim_sayisi": 19,
-    "son_bildirim_tarih": "2026-12-22",
+    "toplam_bildirim": 21,
+    "islem_bildirim_sayisi": 20,
+    "son_bildirim_tarih": "2026-12-23",
     "kumulatif_lot": null,
     "sermaye_orani_yuzde": null,
     "kumulatif_etiket": null,
@@ -10298,9 +10353,9 @@
    {
     "kod": "KPEKS",
     "bist30": false,
-    "toplam_bildirim": 29,
+    "toplam_bildirim": 30,
     "islem_bildirim_sayisi": 0,
-    "son_bildirim_tarih": "2026-12-17",
+    "son_bildirim_tarih": "2026-12-22",
     "kumulatif_lot": null,
     "sermaye_orani_yuzde": null,
     "kumulatif_etiket": null,
@@ -10364,9 +10419,9 @@
    {
     "kod": "KRVGD",
     "bist30": false,
-    "toplam_bildirim": 31,
-    "islem_bildirim_sayisi": 26,
-    "son_bildirim_tarih": "2026-12-18",
+    "toplam_bildirim": 32,
+    "islem_bildirim_sayisi": 27,
+    "son_bildirim_tarih": "2026-12-22",
     "kumulatif_lot": null,
     "sermaye_orani_yuzde": null,
     "kumulatif_etiket": null,
@@ -10386,12 +10441,12 @@
    {
     "kod": "KZGYO",
     "bist30": false,
-    "toplam_bildirim": 34,
-    "islem_bildirim_sayisi": 33,
-    "son_bildirim_tarih": "2026-12-21",
-    "kumulatif_lot": 5071737.0,
-    "sermaye_orani_yuzde": 2.53587,
-    "kumulatif_etiket": "2026-12-21 itibarıyla, şirket beyanı (KAP)",
+    "toplam_bildirim": 35,
+    "islem_bildirim_sayisi": 34,
+    "son_bildirim_tarih": "2026-12-22",
+    "kumulatif_lot": 5091875.0,
+    "sermaye_orani_yuzde": 2.54594,
+    "kumulatif_etiket": "2026-12-22 itibarıyla, şirket beyanı (KAP)",
     "kumulatif_yazilmaz_neden": null
    },
    {
@@ -10408,9 +10463,9 @@
    {
     "kod": "LKMNH",
     "bist30": false,
-    "toplam_bildirim": 26,
+    "toplam_bildirim": 27,
     "islem_bildirim_sayisi": 0,
-    "son_bildirim_tarih": "2026-11-30",
+    "son_bildirim_tarih": "2026-12-22",
     "kumulatif_lot": null,
     "sermaye_orani_yuzde": null,
     "kumulatif_etiket": null,
@@ -10463,12 +10518,12 @@
    {
     "kod": "MARBL",
     "bist30": false,
-    "toplam_bildirim": 6,
-    "islem_bildirim_sayisi": 5,
-    "son_bildirim_tarih": "2026-11-25",
-    "kumulatif_lot": 218668.0,
-    "sermaye_orani_yuzde": 0.09565,
-    "kumulatif_etiket": "2026-11-25 itibarıyla, şirket beyanı (KAP)",
+    "toplam_bildirim": 7,
+    "islem_bildirim_sayisi": 6,
+    "son_bildirim_tarih": "2026-12-22",
+    "kumulatif_lot": 368668.0,
+    "sermaye_orani_yuzde": 0.16127,
+    "kumulatif_etiket": "2026-12-22 itibarıyla, şirket beyanı (KAP)",
     "kumulatif_yazilmaz_neden": null
    },
    {
@@ -10485,9 +10540,9 @@
    {
     "kod": "MAVI",
     "bist30": false,
-    "toplam_bildirim": 41,
-    "islem_bildirim_sayisi": 40,
-    "son_bildirim_tarih": "2026-12-21",
+    "toplam_bildirim": 42,
+    "islem_bildirim_sayisi": 41,
+    "son_bildirim_tarih": "2026-12-22",
     "kumulatif_lot": null,
     "sermaye_orani_yuzde": null,
     "kumulatif_etiket": null,
@@ -10496,9 +10551,9 @@
    {
     "kod": "MCARD",
     "bist30": false,
-    "toplam_bildirim": 26,
+    "toplam_bildirim": 27,
     "islem_bildirim_sayisi": 0,
-    "son_bildirim_tarih": "2026-12-21",
+    "son_bildirim_tarih": "2026-12-22",
     "kumulatif_lot": null,
     "sermaye_orani_yuzde": null,
     "kumulatif_etiket": null,
@@ -10529,9 +10584,9 @@
    {
     "kod": "MERKO",
     "bist30": false,
-    "toplam_bildirim": 20,
+    "toplam_bildirim": 21,
     "islem_bildirim_sayisi": 0,
-    "son_bildirim_tarih": "2026-12-21",
+    "son_bildirim_tarih": "2026-12-22",
     "kumulatif_lot": null,
     "sermaye_orani_yuzde": null,
     "kumulatif_etiket": null,
@@ -10540,9 +10595,9 @@
    {
     "kod": "METEN",
     "bist30": false,
-    "toplam_bildirim": 44,
+    "toplam_bildirim": 45,
     "islem_bildirim_sayisi": 0,
-    "son_bildirim_tarih": "2026-12-21",
+    "son_bildirim_tarih": "2026-12-22",
     "kumulatif_lot": null,
     "sermaye_orani_yuzde": null,
     "kumulatif_etiket": null,
@@ -10727,23 +10782,23 @@
    {
     "kod": "OYLUM",
     "bist30": false,
-    "toplam_bildirim": 33,
+    "toplam_bildirim": 34,
     "islem_bildirim_sayisi": 0,
-    "son_bildirim_tarih": "2026-12-22",
-    "kumulatif_lot": 6206702.0,
-    "sermaye_orani_yuzde": 7.302,
-    "kumulatif_etiket": "2026-12-22 itibarıyla, şirket beyanı (KAP)",
+    "son_bildirim_tarih": "2026-12-23",
+    "kumulatif_lot": 6356000.0,
+    "sermaye_orani_yuzde": 7.4776,
+    "kumulatif_etiket": "2026-12-23 itibarıyla, şirket beyanı (KAP)",
     "kumulatif_yazilmaz_neden": null
    },
    {
     "kod": "OZGYO",
     "bist30": false,
-    "toplam_bildirim": 15,
-    "islem_bildirim_sayisi": 15,
-    "son_bildirim_tarih": "2026-12-17",
-    "kumulatif_lot": 15260605.0,
-    "sermaye_orani_yuzde": 1.53,
-    "kumulatif_etiket": "2026-12-17 itibarıyla, şirket beyanı (KAP)",
+    "toplam_bildirim": 16,
+    "islem_bildirim_sayisi": 16,
+    "son_bildirim_tarih": "2026-12-22",
+    "kumulatif_lot": 16260605.0,
+    "sermaye_orani_yuzde": 1.63,
+    "kumulatif_etiket": "2026-12-22 itibarıyla, şirket beyanı (KAP)",
     "kumulatif_yazilmaz_neden": null
    },
    {
@@ -10793,9 +10848,9 @@
    {
     "kod": "PCILT",
     "bist30": false,
-    "toplam_bildirim": 66,
-    "islem_bildirim_sayisi": 65,
-    "son_bildirim_tarih": "2026-12-21",
+    "toplam_bildirim": 67,
+    "islem_bildirim_sayisi": 66,
+    "son_bildirim_tarih": "2026-12-22",
     "kumulatif_lot": null,
     "sermaye_orani_yuzde": null,
     "kumulatif_etiket": null,
@@ -10804,12 +10859,12 @@
    {
     "kod": "PGSUS",
     "bist30": true,
-    "toplam_bildirim": 5,
+    "toplam_bildirim": 6,
     "islem_bildirim_sayisi": 0,
-    "son_bildirim_tarih": "2026-12-07",
-    "kumulatif_lot": 450004.0,
-    "sermaye_orani_yuzde": 0.09,
-    "kumulatif_etiket": "2026-12-07 itibarıyla, şirket beyanı (KAP)",
+    "son_bildirim_tarih": "2026-12-22",
+    "kumulatif_lot": 500004.0,
+    "sermaye_orani_yuzde": 0.1,
+    "kumulatif_etiket": "2026-12-22 itibarıyla, şirket beyanı (KAP)",
     "kumulatif_yazilmaz_neden": null
    },
    {
@@ -10826,9 +10881,9 @@
    {
     "kod": "QUICK",
     "bist30": false,
-    "toplam_bildirim": 10,
+    "toplam_bildirim": 11,
     "islem_bildirim_sayisi": 0,
-    "son_bildirim_tarih": "2026-12-08",
+    "son_bildirim_tarih": "2026-12-22",
     "kumulatif_lot": null,
     "sermaye_orani_yuzde": null,
     "kumulatif_etiket": null,
@@ -10881,9 +10936,9 @@
    {
     "kod": "SANKO",
     "bist30": false,
-    "toplam_bildirim": 38,
-    "islem_bildirim_sayisi": 37,
-    "son_bildirim_tarih": "2026-12-22",
+    "toplam_bildirim": 39,
+    "islem_bildirim_sayisi": 38,
+    "son_bildirim_tarih": "2026-12-23",
     "kumulatif_lot": null,
     "sermaye_orani_yuzde": null,
     "kumulatif_etiket": null,
@@ -10947,9 +11002,9 @@
    {
     "kod": "SOKE",
     "bist30": false,
-    "toplam_bildirim": 39,
-    "islem_bildirim_sayisi": 38,
-    "son_bildirim_tarih": "2026-12-21",
+    "toplam_bildirim": 40,
+    "islem_bildirim_sayisi": 39,
+    "son_bildirim_tarih": "2026-12-22",
     "kumulatif_lot": null,
     "sermaye_orani_yuzde": null,
     "kumulatif_etiket": null,
@@ -10986,7 +11041,7 @@
     "kumulatif_lot": null,
     "sermaye_orani_yuzde": null,
     "kumulatif_etiket": null,
-    "kumulatif_yazilmaz_neden": "kaynak=tablo_program (yalnız sirket_beyani yazılır)"
+    "kumulatif_yazilmaz_neden": "kaynak=yok (yalnız sirket_beyani yazılır)"
    },
    {
     "kod": "TABGD",
@@ -10997,7 +11052,7 @@
     "kumulatif_lot": null,
     "sermaye_orani_yuzde": null,
     "kumulatif_etiket": null,
-    "kumulatif_yazilmaz_neden": "kaynak=tablo_program (yalnız sirket_beyani yazılır)"
+    "kumulatif_yazilmaz_neden": "kaynak=yok (yalnız sirket_beyani yazılır)"
    },
    {
     "kod": "TATEN",
@@ -11066,6 +11121,17 @@
     "kumulatif_yazilmaz_neden": "kaynak=tablo_program (yalnız sirket_beyani yazılır)"
    },
    {
+    "kod": "TIB",
+    "bist30": false,
+    "toplam_bildirim": 1,
+    "islem_bildirim_sayisi": 0,
+    "son_bildirim_tarih": "2026-12-22",
+    "kumulatif_lot": null,
+    "sermaye_orani_yuzde": null,
+    "kumulatif_etiket": null,
+    "kumulatif_yazilmaz_neden": "kaynak=yok (yalnız sirket_beyani yazılır)"
+   },
+   {
     "kod": "TKNKA",
     "bist30": false,
     "toplam_bildirim": 13,
@@ -11101,9 +11167,9 @@
    {
     "kod": "TTKOM",
     "bist30": false,
-    "toplam_bildirim": 10,
+    "toplam_bildirim": 11,
     "islem_bildirim_sayisi": 0,
-    "son_bildirim_tarih": "2026-12-21",
+    "son_bildirim_tarih": "2026-12-22",
     "kumulatif_lot": null,
     "sermaye_orani_yuzde": null,
     "kumulatif_etiket": null,
@@ -11112,9 +11178,9 @@
    {
     "kod": "TUKAS",
     "bist30": false,
-    "toplam_bildirim": 38,
+    "toplam_bildirim": 39,
     "islem_bildirim_sayisi": 0,
-    "son_bildirim_tarih": "2026-12-21",
+    "son_bildirim_tarih": "2026-12-23",
     "kumulatif_lot": null,
     "sermaye_orani_yuzde": null,
     "kumulatif_etiket": null,
@@ -11134,12 +11200,12 @@
    {
     "kod": "TURSG",
     "bist30": false,
-    "toplam_bildirim": 11,
+    "toplam_bildirim": 12,
     "islem_bildirim_sayisi": 0,
-    "son_bildirim_tarih": "2026-12-16",
-    "kumulatif_lot": 262114228.0,
-    "sermaye_orani_yuzde": 1.31058,
-    "kumulatif_etiket": "2026-12-16 itibarıyla, şirket beyanı (KAP)",
+    "son_bildirim_tarih": "2026-12-22",
+    "kumulatif_lot": 293114228.0,
+    "sermaye_orani_yuzde": 1.46559,
+    "kumulatif_etiket": "2026-12-22 itibarıyla, şirket beyanı (KAP)",
     "kumulatif_yazilmaz_neden": null
    },
    {
@@ -11156,9 +11222,9 @@
    {
     "kod": "ULUFA",
     "bist30": false,
-    "toplam_bildirim": 12,
+    "toplam_bildirim": 13,
     "islem_bildirim_sayisi": 0,
-    "son_bildirim_tarih": "2026-12-22",
+    "son_bildirim_tarih": "2026-12-23",
     "kumulatif_lot": null,
     "sermaye_orani_yuzde": null,
     "kumulatif_etiket": null,
@@ -11167,9 +11233,9 @@
    {
     "kod": "ULUUN",
     "bist30": false,
-    "toplam_bildirim": 48,
-    "islem_bildirim_sayisi": 47,
-    "son_bildirim_tarih": "2026-12-21",
+    "toplam_bildirim": 49,
+    "islem_bildirim_sayisi": 48,
+    "son_bildirim_tarih": "2026-12-22",
     "kumulatif_lot": null,
     "sermaye_orani_yuzde": null,
     "kumulatif_etiket": null,
@@ -11211,9 +11277,9 @@
    {
     "kod": "YYLGD",
     "bist30": false,
-    "toplam_bildirim": 25,
+    "toplam_bildirim": 27,
     "islem_bildirim_sayisi": 0,
-    "son_bildirim_tarih": "2026-12-19",
+    "son_bildirim_tarih": "2026-12-23",
     "kumulatif_lot": null,
     "sermaye_orani_yuzde": null,
     "kumulatif_etiket": null,
@@ -11222,9 +11288,9 @@
    {
     "kod": "ZERGY",
     "bist30": false,
-    "toplam_bildirim": 12,
+    "toplam_bildirim": 13,
     "islem_bildirim_sayisi": 0,
-    "son_bildirim_tarih": "2026-12-21",
+    "son_bildirim_tarih": "2026-12-22",
     "kumulatif_lot": null,
     "sermaye_orani_yuzde": null,
     "kumulatif_etiket": null,
