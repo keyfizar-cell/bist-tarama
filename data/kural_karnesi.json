@@ -6,11 +6,16 @@
      "kod": "ODINE",
      "sinyal": "2026-12-22",
      "fazla20": null
+    },
+    {
+     "kod": "REEDR",
+     "sinyal": "2026-12-23",
+     "fazla20": null
     }
    ],
    "kontroller": [],
    "ozet": {
-    "toplam": 1,
+    "toplam": 2,
     "sonuclanan": 0,
     "veri_yok": 0,
     "ort_fazla": null,
@@ -35,5 +40,5 @@
    }
   }
  },
- "son_gun": "2026-12-22"
+ "son_gun": "2026-12-23"
 }
