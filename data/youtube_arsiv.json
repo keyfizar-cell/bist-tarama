@@ -1,6 +1,6 @@
 {
  "surum": "1.0",
- "uretim_zamani_utc": "2026-12-22T15:22:06.246835+00:00",
+ "uretim_zamani_utc": "2026-12-23T15:25:15.063067+00:00",
  "kisiler": {
   "Yaşar Erdinç": {
    "islenenler": [
@@ -917,6 +917,45 @@
      "bahsedilen_hisseler": [],
      "konusmaci_dogrulandi": true,
      "yaklasik_tarih": "2018"
+    },
+    {
+     "video_id": "sna34JWPclc",
+     "baslik": "Borsa İçin KAMU SPOTU",
+     "kanal": "Mehmet Akif ÖZEN",
+     "yayin_tarihi": "2018-12-22T20:19:36Z",
+     "url": "https://www.youtube.com/watch?v=sna34JWPclc",
+     "sure_dk": 12.6,
+     "islenme_utc": "2026-12-23T15:25:36.381713+00:00",
+     "kaynak": "gemini:gemini-3-flash-preview",
+     "ilkeler": [
+      "Kriz dönemlerinde dahi zarar etmeyen ve sürekli kâr eden şirketler seçilmelidir.",
+      "Kâr eden şirketler öz varlıklarını her yıl artırarak yatırımcıya değer katar.",
+      "Elde ettiği kârın en az %40-50'sini yatırımcısına temettü olarak dağıtan şirketler tercih edilmelidir.",
+      "Yatırımcı, başkalarından gelen tüyolarla veya duyumlarla hisse senedi almamalıdır.",
+      "İhtiyaç duyulmayan bir parayla, her ay ve her fiyattan düzenli olarak hisse senedi biriktirilmelidir.",
+      "Düzgün yönetimi olan, temettü veren veya sürekli büyüyen şirketlere yatırım yapılmalıdır.",
+      "Borsa bir kumar yeri değil, doğru şirkete ortak olma yeridir.",
+      "Yatırımcı, gelecekte de sürekli kâr edebilecek şirketleri bulmaya odaklanmalıdır."
+     ],
+     "ozet": [
+      "Borsa İstanbul'un tarihsel gelişimi ve yatırımcıların psikolojik yaklaşımları ele alınmıştır.",
+      "2000-2012 yılları arasında endeksin üzerinde getiri sağlayan şirketlerin temel özellikleri incelenmiştir.",
+      "Küçük yatırımcıların spekülatörler tarafından mağdur edilmemesi için bilinçli yatırım yapması gerektiği vurgulanmıştır.",
+      "Uzun vadeli hisse senedi biriktirmenin ve temettü almanın finansal özgürlükteki rolü tartışılmıştır.",
+      "Türkiye'deki yatırımcı sayısının artırılmasının ekonomik istikrar için önemi belirtilmiştir."
+     ],
+     "bahsedilen_hisseler": [
+      {
+       "kod": "MIGROS",
+       "ne_dedi": "Nasrullah Ayan, bir arkadaşının halka arzdan aldığı az miktarda hisse ile uzun vadede büyük bir servet kazandığını anlatmıştır."
+      },
+      {
+       "kod": "BIMEKS",
+       "ne_dedi": "Program esnasında borsa bandında fiyat bilgisi geçmektedir."
+      }
+     ],
+     "konusmaci_dogrulandi": true,
+     "yaklasik_tarih": "2013"
     }
    ],
    "hatali": {
@@ -1095,7 +1134,7 @@
     }
    ],
    "aday_guncelleme_utc": "2026-12-21T16:11:11.512397+00:00",
-   "kalan_aday": 3,
+   "kalan_aday": 2,
    "not": "Rahmetli; arşiv videoları (ders, seminer, röportaj). Yöntemleri öğrenilir; eski tarihli hisse görüşleri güncel tavsiye sayılmaz.",
    "hata": null
   }
