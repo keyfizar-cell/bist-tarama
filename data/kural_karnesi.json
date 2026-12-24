@@ -26,10 +26,16 @@
    }
   },
   "guc_kirilimi": {
-   "sinyaller": [],
+   "sinyaller": [
+    {
+     "kod": "AHGAZ",
+     "sinyal": "2026-12-24",
+     "fazla20": null
+    }
+   ],
    "kontroller": [],
    "ozet": {
-    "toplam": 0,
+    "toplam": 1,
     "sonuclanan": 0,
     "veri_yok": 0,
     "ort_fazla": null,
@@ -40,5 +46,5 @@
    }
   }
  },
- "son_gun": "2026-12-23"
+ "son_gun": "2026-12-24"
 }
