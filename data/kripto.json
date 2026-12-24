@@ -1,0 +1,45 @@
+{
+ "surum": "1.0",
+ "uretim_zamani_utc": "2026-12-24T20:02:43.861369+00:00",
+ "usdt_try": 51.246,
+ "fiyatlar": {
+  "AVAX": {
+   "tl": 301.1,
+   "usd": 5.87558,
+   "gun24_yuzde": 1.68,
+   "hafta_yuzde": -0.11,
+   "kaynak": "BTCTurk",
+   "zaman_utc": "2026-12-24T20:02:43.861369+00:00",
+   "bayat": false
+  },
+  "XRP": {
+   "tl": 40.762,
+   "usd": 0.795418,
+   "gun24_yuzde": 2.86,
+   "hafta_yuzde": 4.79,
+   "kaynak": "BTCTurk",
+   "zaman_utc": "2026-12-24T20:02:43.861369+00:00",
+   "bayat": false
+  },
+  "FLOKI": {
+   "tl": 0.00078,
+   "usd": 1.52207e-05,
+   "gun24_yuzde": -0.47,
+   "hafta_yuzde": -0.2,
+   "kaynak": "BTCTurk",
+   "zaman_utc": "2026-12-24T20:02:43.861369+00:00",
+   "bayat": false
+  },
+  "BTC": {
+   "tl": 2473590.0,
+   "usd": 48268.9,
+   "gun24_yuzde": 2.06,
+   "hafta_yuzde": 8.34,
+   "kaynak": "BTCTurk",
+   "zaman_utc": "2026-12-24T20:02:43.861369+00:00",
+   "bayat": false
+  }
+ },
+ "eksik": [],
+ "hata": null
+}
