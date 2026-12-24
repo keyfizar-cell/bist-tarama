@@ -33,13 +33,15 @@ Kurallar:
         tutma süresi, gerçekleşen/kâğıt kâr-zarar oranları (Odean PGR/PLR yaklaşığı), aynı gün al-sat, işlem sıklığı),
         son_islemler (son 7 gün; karar günlüğü için), reel (--tufe verilirse Veri sayfasındaki açık lotlardan, her lot kendi
         alım tarihinden: reel getiri % ve enflasyona göre kazanç/kayıp TL; bülten 3. bölüm sütunu ve aylık karne).
+  v1.3 (24.12.2026, Alpay teyidi): kripto ortalama maliyetleri TL'dir → pozisyona "ortalama_birimi": "TL" yazılır;
+        DB - VEri'de olmayan pozisyonun (AVAX) dosyadaki K/Z'si de hesaplanır (kz_tl_dosya, kz_yuzde_dosya).
 """
 import argparse
 import datetime as dt
 import json
 import sys
 
-SURUM = "1.2"
+SURUM = "1.3"
 KOD_ESLEME = {"ALTIN.S1": "ALTIN"}  # dosyadaki kod → tarama (latest.json) kodu
 YENI_POZISYON_GUN = 7
 
@@ -363,8 +365,12 @@ def hesapla(wb, bugun, latest=None, kodlar_7c=None, tufe=None, mevduat_yillik=No
                          and x["islem"] == "Alış" and sayi(x.get("n")))
             d = {"ortalama": yuv(ort, 6), "maliyet_tl": yuv(maliyet), "pay_yuzde": None,
                  "guncel_tl_dosya": yuv(guncel) if guncel else None,
+                 "kz_tl_dosya": yuv(guncel - maliyet) if guncel and maliyet else None,
+                 "kz_yuzde_dosya": yuv(100.0 * (guncel / maliyet - 1)) if guncel and maliyet else None,
                  "kaynak": "işlem defteri (DB - VEri'de yok)"}
             uyarilar.append("%s: DB - VEri sayfasında yok; ortalama/maliyet işlem defterinden hesaplandı" % kod)
+        if p["tur"] == "Kripto":
+            d["ortalama_birimi"] = "TL"
         h = fiyat.get(KOD_ESLEME.get(kod, kod))
         bugunku = None
         d["tarama_kodu"] = KOD_ESLEME.get(kod, kod)

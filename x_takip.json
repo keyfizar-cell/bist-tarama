@@ -1,0 +1,132 @@
+{
+ "_aciklama": "Alpay'ın X takip listesi (24.12.2026). X'in kendi akışı hesapsız okunamıyor; yalnız ücretsiz aynası olanlar okunur (x_ayna.py). Ayna bulununca o hesabın 'telegram' alanına herkese açık kanal adını yaz; kod değişmez. Aynı kişi olduğu doğrulanmadan alan doldurulmaz.",
+ "gun_penceresi": 3,
+ "hesaplar": [
+  {
+   "x": "Cy_bist",
+   "ad": "Çağkan Yapıcı",
+   "telegram": "Cy_bist",
+   "durum": "izleniyor; YouTube kanalı @cybist kanal_takip.json'da"
+  },
+  {
+   "x": "emirbozkurt",
+   "ad": "Emir Bozkurt",
+   "telegram": "",
+   "durum": "YouTube videoları zaten izleniyor (youtube_tarama.py, bülten 7d)"
+  },
+  {
+   "x": "alpertungaakkus",
+   "ad": "Alper Tunga Akkuş",
+   "telegram": "",
+   "durum": "aday: yatirimx.com.tr editör sayfası (aynı kişi olduğu ve güncelliği doğrulanmadı)"
+  },
+  {
+   "x": "finanssohbet1",
+   "ad": "",
+   "telegram": "",
+   "durum": "ücretsiz okunan kaynak bulunamadı (24.12.2026)"
+  },
+  {
+   "x": "derinhisse",
+   "ad": "",
+   "telegram": "",
+   "durum": "ücretsiz okunan kaynak bulunamadı (24.12.2026); aynı adlı YouTube kanalı 1 yıldır sessiz"
+  },
+  {
+   "x": "rotasizborsaci",
+   "ad": "Rotasız Borsacı",
+   "telegram": "",
+   "durum": "ücretsiz okunan kaynak bulunamadı (24.12.2026); Telegram kanalı 2023'ten beri sessiz"
+  },
+  {
+   "x": "TripleNetInvest",
+   "ad": "",
+   "telegram": "",
+   "durum": "ücretsiz okunan kaynak bulunamadı (24.12.2026)"
+  },
+  {
+   "x": "kanara_26",
+   "ad": "",
+   "telegram": "",
+   "durum": "ücretsiz okunan kaynak bulunamadı (24.12.2026)"
+  },
+  {
+   "x": "burrytracker",
+   "ad": "Burry Tracker",
+   "telegram": "",
+   "durum": "ücretsiz okunan kaynak bulunamadı (24.12.2026); Telegram ve YouTube kanalları yıllardır sessiz"
+  },
+  {
+   "x": "Oglenrakisi1",
+   "ad": "",
+   "telegram": "",
+   "durum": "ücretsiz okunan kaynak bulunamadı (24.12.2026)"
+  },
+  {
+   "x": "pasalperen",
+   "ad": "Alperen Paşa Çıtanak",
+   "telegram": "",
+   "durum": "ücretsiz okunan kaynak bulunamadı (24.12.2026)"
+  },
+  {
+   "x": "hissetopluyorum",
+   "ad": "",
+   "telegram": "",
+   "durum": "ücretsiz okunan kaynak bulunamadı (24.12.2026); aynı adlı Telegram kanalı 09.08.2026'dan beri sessiz, aynı kişi olduğu doğrulanmadı"
+  },
+  {
+   "x": "Alhanmna",
+   "ad": "",
+   "telegram": "",
+   "durum": "ücretsiz okunan kaynak bulunamadı (24.12.2026); aynı adlı Telegram kanalı 17.08.2026'dan beri sessiz, aynı kişi olduğu doğrulanmadı"
+  },
+  {
+   "x": "Doktorlarfinans",
+   "ad": "",
+   "telegram": "",
+   "durum": "ücretsiz okunan kaynak bulunamadı (24.12.2026)"
+  },
+  {
+   "x": "aifinancelabs",
+   "ad": "",
+   "telegram": "",
+   "durum": "ücretsiz okunan kaynak bulunamadı (24.12.2026); aynı adlı YouTube kanalında video yok"
+  },
+  {
+   "x": "__selim",
+   "ad": "",
+   "telegram": "",
+   "durum": "ücretsiz okunan kaynak bulunamadı (24.12.2026)"
+  },
+  {
+   "x": "The_Tansu_",
+   "ad": "",
+   "telegram": "",
+   "durum": "ücretsiz okunan kaynak bulunamadı (24.12.2026)"
+  },
+  {
+   "x": "mrarslanoglu",
+   "ad": "",
+   "telegram": "",
+   "durum": "ücretsiz okunan kaynak bulunamadı (24.12.2026)"
+  },
+  {
+   "x": "Shanevjv",
+   "ad": "",
+   "telegram": "",
+   "durum": "ücretsiz okunan kaynak bulunamadı (24.12.2026)"
+  },
+  {
+   "x": "ali_cufadar",
+   "ad": "",
+   "telegram": "",
+   "durum": "ücretsiz okunan kaynak bulunamadı (24.12.2026)"
+  },
+  {
+   "x": "yseminaksoy",
+   "ad": "Yasemin Aksoy",
+   "telegram": "",
+   "durum": "ücretsiz okunan kaynak bulunamadı (24.12.2026); Telegram kanalı 2022'den beri sessiz"
+  }
+ ]
+}

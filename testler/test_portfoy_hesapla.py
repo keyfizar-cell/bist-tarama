@@ -82,6 +82,17 @@ class PortfoyHesapla(unittest.TestCase):
         self.assertEqual(poz["COIN"]["ortalama"], 30.0)
         self.assertTrue(any("COIN" in u for u in self.s["uyarilar"]))
 
+    def test_kripto_maliyeti_tl_ve_defterden_kz(self):
+        # v1.3: DB - VEri'de olmayan kriptonun K/Z'si defterdeki TL maliyet ve güncel toplamdan
+        ws = self.wb["Veri"]
+        satir = next(r for r in ws.iter_rows(min_row=2) if r[5].value == "COIN")
+        satir[13].value = 4300.0
+        coin = next(x for x in p.hesapla(self.wb, dt.date(2026, 11, 7))["pozisyonlar"] if x["kod"] == "COIN")
+        self.assertEqual(coin["ortalama_birimi"], "TL")
+        self.assertEqual(coin["kz_tl_dosya"], 4000.0)
+        self.assertEqual(coin["kz_yuzde_dosya"], 1333.33)
+        self.assertNotIn("ortalama_birimi", next(x for x in self.s["pozisyonlar"] if x["kod"] == "KARMA"))
+
     def test_gunici_realize_kar_O_sutunu_kullanilmaz(self):
         k = self.s["kar_7c"]["GUNICI"]["kapali"]
         self.assertEqual(k["realize_tl"], 500.0)
