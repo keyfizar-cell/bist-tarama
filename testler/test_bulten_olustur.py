@@ -136,6 +136,18 @@ class KanitTestleri(unittest.TestCase):
             self.assertIn(x, h)
         self.assertEqual(b.bolum7d_kural(_kanit(), self.PF), "")   # eski sürüm dosyada bölüm yok
 
+    def test_k4_karsi_gorus_veriden(self):
+        kn = {"hisseler": {"AAA": {"durum": ["yeni_dip"]}}, "durumlar": {"yeni_dip": {"ad": "52 haftanın dibi", "karar": "güçlü ↓"}}}
+        x = {"kod": "AAA", "kapanis": 10.0, "adil_kotumser": 9.0, "adil_baz": 20.0, "adil_iyimser": 25.0, "kalite_olcutleri": "3/5: ROE ✓, temettü ✗, büyüme ✗"}
+        ad = {"one_cikanlar": [x], "hisseler": [{"kod": "AAA", "analist_hedef": 12.0, "guven_puani": 40}]}
+        v = b.karsi_veri(x, ad, kn, {})
+        self.assertEqual(len(v), 3)
+        self.assertEqual(v[:2], ["52 haftanın dibi", "kalite süzgecinde kalan: temettü, büyüme"])
+        h = b.bolumK4(ad, kn, {})
+        self.assertIn("<!--KARSI:AAA-->", h)
+        self.assertIn("<!--KOC:AAA-->", h)
+        self.assertIn("belirgin zayıflık görünmüyor", b.bolumK4({"one_cikanlar": [dict(x, kalite_olcutleri="", adil_kotumser=11.0)]}))
+
     def test_bayat_ve_eksik_dosya(self):
         self.assertIn("yansımamış", b.bolumKN(_kanit(), self.PF, self.AD, self.FS, "2026-01-06"))
         self.assertEqual(b.bolumKN(None, self.PF, None, None), "")
