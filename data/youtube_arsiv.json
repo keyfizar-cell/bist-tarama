@@ -1,6 +1,6 @@
 {
  "surum": "1.0",
- "uretim_zamani_utc": "2026-12-23T15:25:15.063067+00:00",
+ "uretim_zamani_utc": "2026-12-24T15:30:26.279784+00:00",
  "kisiler": {
   "Yaşar Erdinç": {
    "islenenler": [
@@ -956,6 +956,62 @@
      ],
      "konusmaci_dogrulandi": true,
      "yaklasik_tarih": "2013"
+    },
+    {
+     "video_id": "ObsQDDIwSxY",
+     "baslik": "Fiyatı 1 tl ve kuruş olan hisselerden uzak durun -Yaşar Erdinç",
+     "kanal": "Genç Borsacı",
+     "yayin_tarihi": "2021-04-07T17:36:12Z",
+     "url": "https://www.youtube.com/watch?v=ObsQDDIwSxY",
+     "sure_dk": 8.2,
+     "islenme_utc": "2026-12-24T15:30:52.421358+00:00",
+     "kaynak": "gemini:gemini-3-flash-preview",
+     "ilkeler": [
+      "1 TL'nin altındaki hisse fiyatı olan şirketlerin öz kaynakları genellikle çok zayıftır ve bu şirketlerden uzak durulmalıdır.",
+      "Şirketler kâr ekleyerek öz varlıklarını büyütmelidir; öz varlığını artıramayan şirketler risklidir.",
+      "Defter değeri, öz kaynağın sermayeye bölünmesiyle hesaplanır ve şirketin değerini anlamada kritiktir.",
+      "Kendine hayrı olmayan, sürekli zarar eden şirketin yatırımcısına da hayrı olmaz.",
+      "Hisse senedi seçerken geçmiş yıllardaki satış ve karlılık performanslarını grafikler üzerinden analiz edin.",
+      "Gayrimenkul Yatırım Ortaklıkları (GYO) değerlendirilirken diğer şirketlerden farklı kriterler kullanılmalıdır."
+     ],
+     "ozet": [
+      "1 TL altındaki hisselerin neden riskli olduğu ve sermaye artırımı yapamadıkları açıklanmaktadır.",
+      "Şirketlerin öz kaynaklarının erimesi ile hisse fiyatlarının düşüşü arasındaki doğrudan ilişki vurgulanmaktadır.",
+      "Zarar eden şirketlerin yatırımcıyı nasıl zarara uğrattığı somut borsa verileriyle gösterilmektedir.",
+      "Yatırımcıların sadece fiyata değil, şirketin kâr etme potansiyeline bakması gerektiği öğütlenmektedir."
+     ],
+     "bahsedilen_hisseler": [
+      {
+       "kod": "AKPAZ",
+       "ne_dedi": "Satışları ve kârı düşen, 40 milyon zarar açıklayan ve fiyatı 1 TL'den 15 kuruşa inen bir şirket örneği olarak incelendi."
+      },
+      {
+       "kod": "KERVN",
+       "ne_dedi": "Endeks yükselirken fiyatı 1 TL'den 26 kuruşa düşen ve sürekli zarar eden bir şirket olarak gösterildi."
+      },
+      {
+       "kod": "BIRKO",
+       "ne_dedi": "Öz kaynakları 119 milyondan 85 milyona gerileyen ve sürekli zarar açıklayan bir örnek olarak analiz edildi."
+      },
+      {
+       "kod": "EGCYH",
+       "ne_dedi": "1 TL altındaki hisseler listesinde 16 kuruşluk fiyatıyla örnek olarak gösterildi."
+      },
+      {
+       "kod": "DMSAS",
+       "ne_dedi": "1 TL altındaki hisseler listesinde 22 kuruşluk fiyatıyla adı geçti."
+      },
+      {
+       "kod": "BMEKS",
+       "ne_dedi": "1 TL altındaki hisseler listesinde 26 kuruşluk fiyatıyla adı geçti."
+      },
+      {
+       "kod": "SELGD",
+       "ne_dedi": "1 TL altındaki hisseler listesinde 35 kuruşluk fiyatıyla adı geçti."
+      }
+     ],
+     "konusmaci_dogrulandi": true,
+     "yaklasik_tarih": "2015"
     }
    ],
    "hatali": {
@@ -1134,7 +1190,7 @@
     }
    ],
    "aday_guncelleme_utc": "2026-12-21T16:11:11.512397+00:00",
-   "kalan_aday": 2,
+   "kalan_aday": 1,
    "not": "Rahmetli; arşiv videoları (ders, seminer, röportaj). Yöntemleri öğrenilir; eski tarihli hisse görüşleri güncel tavsiye sayılmaz.",
    "hata": null
   }
