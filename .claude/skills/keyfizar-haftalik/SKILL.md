@@ -96,7 +96,7 @@ görevi bitir (sentetik/ücretli ses kullanma).
 
 ### (e) Üretim — dikey 1080x1920
 Stil seçimi (haftalık parti istisnası, CLAUDE.md):
-- **Stil havuzu (kanal ayrımı, 17.12.2026):** yalnız KeyfiZar stilleri: 1–8, Lemo **9–43, 60–65, 70–74**, 108–112. Lemo 44–59, 66–69, 75–107 OmniFacts'indir, kullanılmaz.
+- **Stil havuzu (kanal ayrımı, 17.12.2026):** yalnız KeyfiZar stilleri: 1–8, Lemo **9–43, 60–65, 70–74**, 108–114, 116–118. Lemo 44–59, 66–69, 75–107 OmniFacts'indir, kullanılmaz.
 - 4 deyimde 4 farklı stil, 3 ankette stil 112 (3 farklı palet); son 2 haftada (`stiller.md` ✅ tarihleri ve `yuklenenler.json` zamanları) kullanılanlar
   tercih edilmez; ✦ stiller asla. İçeriğe uyan, bu ortamda üretilebilir stil seç.
 - Hızlı yol: cinematic-film motoru (`look`: wall/slate/charcoal/paper/studio/blueprint/night + özel renk) ya da
@@ -104,6 +104,12 @@ Stil seçimi (haftalık parti istisnası, CLAUDE.md):
   bu motorlarla görünümü uyarlanarak ya da lemo-opuscar klonlanarak (`git clone --depth 1`, depoya kopyalanmaz)
   yapılabilir; `icerik-uretim/sablonlar/` altındaki hazır şablonlar (golge-oyunu, casus-jenerigi, tek-cizgi,
   kazima-edit) varsa onları kullan.
+
+**Kadraj kuralı (24.12.2026):** görüntü en geç 3 sn'de bir değişir (yeni açı, yer ya da özne; yazının değişmesi
+sayılmaz) ve ilk 1,5 sn'de olay görünür. Yalnız yazıya dayalı tema seçilmez: karakter ya da küçük bir hikâye olur.
+Haftada en az 2 short 116 (derinlikli fotoğraf), 117 (3B karakter) ya da 118 (harita) ile yapılır; motor herkese açık
+OmniFacts deposunda: `git clone --depth 1 https://github.com/alpayaydemir-ui/SonyBraviaVH1 /tmp/omni && bash /tmp/omni/tools/sahne/kur.sh`,
+kullanım `/tmp/omni/tools/sahne/README.md`. 720x1280 üretip `--buyut 1080x1920` ile büyüt.
 
 **Verimlilik (Alpay kararı 24.11.2026 — kullanım limiti; aşağıdaki akıştan ÖNCE gelir):**
 - Önce 7 videonun senaryosunu bitir, sonra **tek seslendirme süreci** başlat: tüm videoların tüm take'lerini sırayla
@@ -161,6 +167,8 @@ siyah (imza hariç) ve ≥ 3 sn donmuş görüntü yok · kenar 8 px bantlarınd
 (saniyede ~1 kare; çerçeve çizgileri ve kamera geçişi sayılmaz) · son 2 sn imza (kararma + ortada koyu kutu) ·
 `meta.json` alanları/uzunlukları/19:00+03:00/son etiket `KeyfiZar`/marka yazımı · başlık, açıklama, yorum ve
 etiketlerde sansürsüz küfür yok. Çıktı satır satır ✓/✗ + JSON; çıkış kodu 0 = hepsi ✓, 1 = ✗ var, 2 = girdi hatası.
+- **Kadraj denetimi:** `python3 /tmp/omni/tools/sahne/kadraj_say.py video.mp4`. ZAYIF çıkan videoya bir kez çekim eklenir;
+  yine ZAYIF ise yayımlanır ve özete gerekçesi yazılır (ölçü kabadır).
 - **Betik ✓ verdiyse kareye bakılmaz.** ✗ verdiyse yalnız o video için **tek bir temas kartına** bak
   (tek tek kare açma), sorunu düzelt, betiği yeniden çalıştır:
   `ffmpeg -v error -i video.mp4 -vf "fps=1/3,scale=270:-1,tile=6x2" -frames:v 1 /tmp/kz/<ad>_kart.jpg`
