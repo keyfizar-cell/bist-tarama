@@ -91,7 +91,7 @@ def denetle(bugun):
                               ("youtube_emir", "uretim_zamani_utc", False), ("youtube_konuk", "uretim_zamani_utc", False),
                               ("youtube_kanallar", "uretim_zamani_utc", False), ("sosyal_nabiz", "uretim_zamani_utc", False),
                               ("adil_deger", "uretim_zamani_utc", False), ("faktor_skor", "tarih", False),
-                              ("abd", "uretim_zamani_utc", False)]:
+                              ("abd", "uretim_zamani_utc", False), ("kanit", "tarih", False)]:
         v = oku(ad)
         if v is None:
             if zorunlu:
@@ -103,7 +103,7 @@ def denetle(bugun):
         z = tarih(v.get(alan))
         if z and is_gunu_farki(z, bugun) >= 2:
             s.append(f"YAN DOSYA BAYAT: {ad}.json (son: {v.get(alan)})")
-        if v.get("hata") and ad in ("adil_deger", "faktor_skor", "bulten_girdi"):
+        if v.get("hata") and ad in ("adil_deger", "faktor_skor", "bulten_girdi", "kanit"):
             s.append(f"YAN DOSYA HATALI: {ad}.json — {str(v.get('hata'))[:80]}")
     fon = oku("fon")
     if isinstance(fon, dict) and (fon.get("hata_sayisi") or 0) > (fon.get("basari_sayisi") or 0):

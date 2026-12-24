@@ -1,0 +1,50 @@
+{
+ "kurallar": {
+  "bozkurt": {
+   "sinyaller": [
+    {
+     "kod": "ODINE",
+     "sinyal": "2026-12-22",
+     "fazla20": null
+    },
+    {
+     "kod": "REEDR",
+     "sinyal": "2026-12-23",
+     "fazla20": null
+    }
+   ],
+   "kontroller": [],
+   "ozet": {
+    "toplam": 2,
+    "sonuclanan": 0,
+    "veri_yok": 0,
+    "ort_fazla": null,
+    "gecen": 0,
+    "guven": 18,
+    "hukum": "karar için erken",
+    "sonraki_kontrol": 30
+   }
+  },
+  "guc_kirilimi": {
+   "sinyaller": [
+    {
+     "kod": "AHGAZ",
+     "sinyal": "2026-12-24",
+     "fazla20": null
+    }
+   ],
+   "kontroller": [],
+   "ozet": {
+    "toplam": 1,
+    "sonuclanan": 0,
+    "veri_yok": 0,
+    "ort_fazla": null,
+    "gecen": 0,
+    "guven": 66,
+    "hukum": "karar için erken",
+    "sonraki_kontrol": 30
+   }
+  }
+ },
+ "son_gun": "2026-12-24"
+}

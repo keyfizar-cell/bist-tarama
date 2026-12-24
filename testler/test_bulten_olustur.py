@@ -77,5 +77,69 @@ class Testler(unittest.TestCase):
             self.assertIn("Adil değer: bugün üretilmedi", metin)
 
 
+def _kanit():
+    def d(ad, karar, f):
+        return {"ad": ad, "karar": karar, "20": {"gozlem": 200, "ay": 40, "ort_fazla": f, "gecti_yuzde": 45.0}}
+    def h(durum, haf, likit=True):
+        return {"kapanis": 1, "likit": likit, "durum": durum, "guc6ay": 95, "aralik20": [-10.0, 0, 12.0], "gurultu20": -5.0, "haftalik": haf}
+    a = [(-1) ** i * 10 for i in range(40)]
+    c = [10 if i % 4 < 2 else -10 for i in range(40)]
+    return {"tarih": "2026-01-05", "taban": {"20": {"gecti_yuzde": 42.0}},
+            "durumlar": {"iyi": d("İyi durum", "güçlü ↑", 2.0), "kotu": d("Kötü durum", "güçlü ↓", -3.0), "bos": d("Boş durum", "kanıt yok", .1)},
+            "hisseler": {"XAAAA": h(["kotu", "bos"], a), "XBBBB": h([], a), "XCCCC": h([], c), "XDDDD": h(["iyi"], c), "XEEEE": h(["iyi", "kotu"], c),
+                         "XFFFF": h(["iyi"], c, likit=False)}}
+
+
+class KanitTestleri(unittest.TestCase):
+    PF = {"pozisyonlar": [{"kod": k, "tur": "Hisse", "guncel_tl_dosya": 100.0} for k in ("XAAAA", "XBBBB", "XCCCC")]}
+    AD = {"hisseler": [{"kod": "XAAAA", "durum": "🔴 pahalı"}] + [{"kod": k, "durum": "🟢 ucuz"} for k in ("XDDDD", "XEEEE", "XFFFF")]}
+    FS = {"tum": {"XDDDD": {"sira": 1}, "XEEEE": {"sira": 2}, "XFFFF": {"sira": 1}, **{f"Z{i}": {"sira": i + 3} for i in range(6)}}}
+
+    def test_bagimsiz_bahis(self):
+        g = b.bagimlilik(self.PF, _kanit())
+        # AAAA ve BBBB birebir aynı, CCCC ilişkisiz: DR² = 1 / (4/9 + 1/9) = 1,8
+        self.assertAlmostEqual(g["bahis"], 1.8, places=6)
+        self.assertEqual(g["cift"][0][1:], ("XAAAA", "XBBBB"))
+        self.assertAlmostEqual(sum(g["risk"].values()), 1.0)
+
+    def test_terazi_ve_radar(self):
+        h = b.bolumKN(_kanit(), self.PF, self.AD, self.FS, "2026-01-05")
+        self.assertIn("🔴 aleyhte ağır", h)
+        radar = h.split("inceleme listesi")[1]
+        self.assertIn("XDDDD", radar)
+        self.assertNotIn("XEEEE", radar)      # aleyhte kanıt varsa girmez
+        self.assertNotIn("XFFFF", radar)      # likit değilse girmez
+        self.assertNotIn("Boş durum", h)      # günlük görünümde yalnız kanıtlı durumlar
+        self.assertIn("Boş durum", b.bolumKN(_kanit(), self.PF, self.AD, self.FS, "2026-01-05", tam=True))
+        self.assertIn("yatırım tavsiyesi değildir", h)
+
+    def test_ayni_yondeki_kanit_iki_kez_sayilmaz(self):
+        k = _kanit()
+        k["durumlar"]["iyi2"] = dict(k["durumlar"]["iyi"], karar="orta ↑")
+        k["hisseler"]["XDDDD"]["durum"] = ["iyi", "iyi2"]
+        self.assertEqual(b.terazi("XDDDD", k, None, None)[2], 2)
+
+    def test_kural_karnesi(self):
+        k = _kanit()
+        d = dict(k["durumlar"]["bos"])
+        k["durumlar"].update(bozkurt=d, guc_kirilimi=dict(d, karar="orta ↑"))
+        z = {"sinyal": 0, "ort_fazla": None, "gecen": 0}
+        s = {"kod": "XAAAA", "sinyal": "2026-01-05", "gun": 0, "getiri": None, "fazla": None, "ort50_alti": False}
+        k.update(canli_ilk="2026-01-05", genislik50_yuzde=19.0, izleme={"bozkurt": {"liste": [], "son60": z},
+                 "guc_kirilimi": {"liste": [s], "son60": z}})
+        c = {"toplam": 40, "sonuclanan": 31, "veri_yok": 1, "ort_fazla": -9.0, "gecen": 9, "guven": 30, "hukum": "elendi", "sonraki_kontrol": 60}
+        k["canli"] = {"guc_kirilimi": dict(c, kontroller=[dict(c, esik=30, tarih="2026-01-05")])}
+        self.assertIn("30 canlı sinyal sonuçlandı → elendi", b.kontrol_bildirimi(k, "2026-01-08"))
+        self.assertEqual(b.kontrol_bildirimi(k, "2026-02-08"), "")
+        h = b.bolum7d_kural(k, self.PF)
+        for x in ("🟢 BUGÜN", "🔵", "belirgin avantaj görülmedi", "henüz sonuç yok", "31 sonuçlandı, 8 bekliyor", "deneme"):
+            self.assertIn(x, h)
+        self.assertEqual(b.bolum7d_kural(_kanit(), self.PF), "")   # eski sürüm dosyada bölüm yok
+
+    def test_bayat_ve_eksik_dosya(self):
+        self.assertIn("yansımamış", b.bolumKN(_kanit(), self.PF, self.AD, self.FS, "2026-01-06"))
+        self.assertEqual(b.bolumKN(None, self.PF, None, None), "")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -77,6 +77,20 @@ class Testler(unittest.TestCase):
         self.assertIn("PORTFÖY OKUNAMADI", o)
         self.assertIn("haftanın ilk iş günü: EVET", o)
 
+    def test_olagan_bant(self):
+        for tarih, var in (("2026-12-07", True), ("2026-12-04", False)):     # bayat kanıt dosyası bant üretmez
+            with tempfile.TemporaryDirectory() as d:
+                yaz(d, "latest.json", {"tarih": "2026-12-07", "tum_hisseler": [{"kod": "AAA", "kapanis": 100.0}]})
+                yaz(d, "kanit.json", {"tarih": tarih, "durumlar": {"x": {"ad": "Kötü durum", "karar": "güçlü ↓"}, "y": {"ad": "Boş", "karar": "kanıt yok"}},
+                                      "hisseler": {"AAA": {"aralik1": [-2.0, 3.0], "durum": ["x", "y"]}}})
+                yaz(d, "ph.json", {"pozisyonlar": [{"kod": "AAA", "tur": "Hisse", "pay_yuzde": 5, "ortalama": 90}]})
+                with redirect_stdout(io.StringIO()):
+                    sh.main(["--ph", d + "/ph.json", "--dir", d, "--bugun", "2026-12-08", "--ozet", d + "/o.md", "--html", d + "/h.html"])
+                h = metin(d + "/h.html")
+                self.assertEqual("98,00 – 103,00" in h, var)
+                self.assertEqual("🔴 Kötü durum" in h, var)
+                self.assertNotIn("Boş", h)
+
 
 if __name__ == "__main__":
     unittest.main()

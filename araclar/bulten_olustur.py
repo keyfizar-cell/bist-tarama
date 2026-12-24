@@ -596,7 +596,7 @@ def karar_karti(kod, th, ad, fs, pf, rejim):
             "olay": {"bilanco": a.get("sonraki_bilanco"), "temettu": a.get("sonraki_temettu")}}
 
 
-def bolumKK(kodlar, th, ad, fs, pf, rejim):
+def bolumKK(kodlar, th, ad, fs, pf, rejim, kn=None):
     o = []
     for kod in kodlar:
         k = karar_karti(kod, th, ad, fs, pf, rejim)
@@ -604,6 +604,11 @@ def bolumKK(kodlar, th, ad, fs, pf, rejim):
                  f'<b>{k["mekanik"] if k["mekanik"] is not None else "veri yok"}/100</b> · süreç puanı <!--SUREC:{kod}-->/100 · '
                  f'<b>toplam <!--TOPLAM:{kod}-->/100</b>')
         o.append(tablo(["Boyut", "Puan", "Dayanak"], [[KART_AD[x], str(k["alt"].get(x, "veri yok")), k["gerekce"].get(x, "veri yok")] for x in KART_AG]))
+        h = ((kn or {}).get("hisseler") or {}).get(kod)
+        if h:
+            o.append('<p style="margin:4px 0"><b>Geçmiş kanıt (puana girmez):</b> '
+                     + ("; ".join(_kanit_cumle(kn, x) for x in h["durum"]) or "bugün sınanmış bir durum yok")
+                     + f'. 20 günlük olağan aralık {pct(h["aralik20"][0], 0)} … {pct(h["aralik20"][2], 0)}, olağan geri çekilme {pct(h["gurultu20"], 0)}.</p>')
         o.append(f"<!--KART:{kod}--></div>")
     return "".join(o)
 
@@ -669,6 +674,195 @@ def bolumAY(pf, latest, ad):
     return "".join(o)
 
 
+# ── Kanıt Masası (kanit_motoru.py → data/kanit.json; portföyle birleştirme yalnız burada, yerelde) ──
+KANIT_IKON = {"güçlü ↑": "🟢🟢", "orta ↑": "🟢", "güçlü ↓": "🔴🔴", "orta ↓": "🔴"}
+
+
+def _kanit_cumle(kn, ad_):
+    """Bir durumun 20 günlük geçmiş sonucu, tek satır."""
+    d = kn["durumlar"][ad_]
+    z, t = d.get("20") or {}, ((kn.get("taban") or {}).get("20") or {}).get("gecti_yuzde")
+    if d["karar"] not in KANIT_IKON:
+        return f'⚪ {html.escape(d["ad"])}: {d["karar"]}'
+    return (f'{KANIT_IKON[d["karar"]]} {html.escape(d["ad"])}: 20 günde ortalama {pct(z["ort_fazla"], 1).replace("%", "")} puan, '
+            f'%{n(z["gecti_yuzde"], 0)} ortalamayı geçti (sıradan hisse %{n(t, 0)})')
+
+
+def terazi(kod, kn, ad, fs):
+    """(lehte, aleyhte, puan). Kanıt satırları ölçülmüştür; adil değer/faktör henüz sınanmadı (*).
+    Puan: kanıt her yönde yalnız EN GÜÇLÜSÜYLE sayılır (güçlü 2, orta 1; zirve ile momentum aynı şeyi iki kez saymasın), * ±1."""
+    h = kn["hisseler"].get(kod) or {}
+    art, eks, guc = [], [], {"↑": 0, "↓": 0}
+    for x in h.get("durum", []):
+        k = kn["durumlar"][x]
+        if k["karar"] in KANIT_IKON:
+            yon = k["karar"][-1]
+            (art if yon == "↑" else eks).append(k["ad"])
+            guc[yon] = max(guc[yon], 2 if k["karar"].startswith("güçlü") else 1)
+    a = {x["kod"]: x for x in (ad or {}).get("hisseler", [])}.get(kod) or {}
+    if str(a.get("durum") or "")[:1] in ("🟢", "⭐"):
+        art.append("adil değer ucuz*")
+    elif str(a.get("durum") or "").startswith("🔴"):
+        eks.append("adil değer pahalı*")
+    tum = (fs or {}).get("tum") or {}
+    sira = (tum.get(kod) or {}).get("sira")
+    if sira and tum:
+        if sira <= len(tum) / 4:
+            art.append(f"5 faktörde ilk çeyrek* ({sira}.)")
+        elif sira > 3 * len(tum) / 4:
+            eks.append(f"5 faktörde son çeyrek* ({sira}.)")
+    yildiz = sum("*" in x for x in art) - sum("*" in x for x in eks)
+    return art, eks, guc["↑"] - guc["↓"] + yildiz
+
+
+def bagimlilik(pf, kn):
+    """BIST hisselerinin haftalık getirilerinden: kaç bağımsız bahis, risk payları, birlikte oynayan çiftler."""
+    w = {}
+    for kod, (p, x) in _agirliklar(pf).items():
+        k = p.get("tarama_kodu", kod)
+        if p.get("tur") == "Hisse" and len([1 for r in (kn["hisseler"].get(k) or {}).get("haftalik", []) if r is not None]) >= 26:
+            w[k] = w.get(k, 0) + x
+    if len(w) < 3:
+        return None
+    top = sum(w.values())
+    w = {k: v / top for k, v in w.items()}
+    R = {k: kn["hisseler"][k]["haftalik"] for k in w}
+
+    def kov(a, b):
+        c = [(x, y) for x, y in zip(R[a], R[b]) if x is not None and y is not None]
+        if len(c) < 26:
+            return 0.0
+        ma, mb = sum(x for x, _ in c) / len(c), sum(y for _, y in c) / len(c)
+        return sum((x - ma) * (y - mb) for x, y in c) / (len(c) - 1)
+
+    K = {(a, b): kov(a, b) for a in w for b in w}
+    sd = {k: K[k, k] ** .5 for k in w}
+    var = sum(w[a] * w[b] * K[a, b] for a in w for b in w)
+    if var <= 0 or not all(sd.values()):
+        return None
+    pay = {a: w[a] * sum(w[b] * K[a, b] for b in w) / var for a in w}
+    kod = sorted(w)
+    cift = sorted(((K[a, b] / sd[a] / sd[b], a, b) for i, a in enumerate(kod) for b in kod[i + 1:]), reverse=True)
+    return {"hisse": len(w), "bahis": sum(w[k] * sd[k] for k in w) ** 2 / var, "agirlik": w, "risk": pay, "cift": cift}
+
+
+def bolumKN(kn, pf, ad, fs, veri_tarihi=None, tam=False):
+    if not kn or not kn.get("hisseler"):
+        return ""
+    o = []
+    if veri_tarihi and kn.get("tarih") != veri_tarihi:
+        o.append(f'<p style="margin:6px 0;color:#c0392b">Kanıt dosyası {tr_tarih(kn["tarih"])} tarihli; bugünün durumu yansımamış olabilir.</p>')
+    portfoy = list(dict.fromkeys(p.get("tarama_kodu", p["kod"]) for p in pf.get("pozisyonlar", []) if p.get("tur") == "Hisse"))
+    satir = []
+    for k in portfoy:
+        h = kn["hisseler"].get(k)
+        if not h:
+            continue
+        art, eks, fark = terazi(k, kn, ad, fs)
+        satir.append((fark, [tv(k), "🟢 lehte ağır" if fark >= 2 else ("🔴 aleyhte ağır" if fark <= -2 else "🟡 karışık / nötr"),
+                             "<br>".join(["＋ " + html.escape(x) for x in art] + ["－ " + html.escape(x) for x in eks]) or "—",
+                             f'{h["guc6ay"]}/100' if sayi(h.get("guc6ay")) else "—",
+                             f'{pct(h["aralik20"][0], 0)} … {pct(h["aralik20"][2], 0)}', pct(h["gurultu20"], 0)]))
+    if satir:
+        satir.sort(key=lambda x: x[0])
+        o.append(tablo(["Kod", "Terazi", "Gerekçe", "6 ay güç", "20 günlük olağan aralık", "Olağan geri çekilme"], [r for _, r in satir],
+                       "Terazi: güçlü kanıt 2, orta kanıt 1, * işaretliler 1 puan; fark ≥2 ise ağır. Al/sat sinyali değildir. * henüz geçmişle sınanmadı. "
+                       "6 ay güç: likit hisseler içinde getiri sırası (100 = en güçlü). Olağan aralık: her 10 dönemin 8'inde fiyat bu bantta kaldı. "
+                       "Olağan geri çekilme: 20 günde görülen en derin düşüşün ortancası; vazgeçme çizgin bundan yakınsa yarı ihtimalle sıradan dalgalanma tetikler."))
+    b = bagimlilik(pf, kn)
+    if b:
+        asan = sorted(((b["risk"][k] - b["agirlik"][k], k) for k in b["agirlik"]), reverse=True)[:2]
+        cift = [f'{tv(x)}–{tv(y)} ({n(r, 2)})' for r, x, y in b["cift"][:3] if r >= 0.6]
+        o.append(f'<p style="margin:6px 0"><b>Gerçekte kaç ayrı bahis?</b> {b["hisse"]} BIST hissen, birlikte oynadıkları için '
+                 f'<b>{n(b["bahis"], 1)} bağımsız bahis</b> gibi davranıyor. Riski ağırlığından fazla olan: '
+                 + ", ".join(f'{tv(k)} (ağırlık %{n(100 * b["agirlik"][k], 0)}, risk %{n(100 * b["risk"][k], 0)})' for f_, k in asan if f_ > 0.01)
+                 + (". Neredeyse aynı bahis: " + ", ".join(cift) if cift else "")
+                 + '. <span style="font-size:11px;color:#666">(yalnız BIST hisseleri, son 1 yıl haftalık)</span></p>')
+    # portföy dışı radar: ölçülmüş lehte kanıt var, aleyhte hiçbir gerekçe yok
+    aday = []
+    for k, h in kn["hisseler"].items():
+        if k in portfoy or not h.get("likit"):
+            continue
+        art, eks, puan = terazi(k, kn, ad, fs)
+        if not eks and puan >= 2 and any("*" not in x for x in art):
+            aday.append((-puan, -(h.get("guc6ay") or 0), k, art, h))
+    if aday:
+        o.append('<p style="margin:8px 0 2px"><b>🔭 Portföy dışı inceleme listesi</b> (ölçülmüş lehte kanıt var, aleyhte gerekçe yok)</p><ul style="margin:2px 0">'
+                 + "".join(f'<li>{tv(k)}: {html.escape(", ".join(art))} · olağan aralık {pct(h["aralik20"][0], 0)} … {pct(h["aralik20"][2], 0)}</li>'
+                           for _, _, k, art, h in sorted(aday, key=lambda x: x[:3])[:5]) + "</ul>")
+    else:
+        o.append('<p style="margin:6px 0">🔭 Portföy dışında bugün bütün ölçütleri karşılayan hisse yok.</p>')
+    bugun = {x for k in portfoy for x in (kn["hisseler"].get(k) or {}).get("durum", [])}
+    goster = [k for k in kn["durumlar"] if tam or (k in bugun and kn["durumlar"][k]["karar"] in KANIT_IKON)]
+    if goster:
+        o.append(f'<p style="margin:8px 0 2px"><b>{"Bütün durumların 5 yıllık karnesi" if tam else "Bugün portföyünde görülen durumların 5 yıllık karnesi"}</b></p>'
+                 '<ul style="margin:2px 0">' + "".join(f"<li>{_kanit_cumle(kn, k)}</li>" for k in goster) + "</ul>")
+    o.append('<div style="font-size:11px;color:#666;margin:4px 0 10px">Puan = aynı gün likit BIST hisselerinin ortalamasına göre fark; alım ertesi gün kapanıştan varsayılır. '
+             "🟢🟢/🔴🔴 güçlü, 🟢/🔴 orta kanıt. İşlem maliyeti ve borsadan çıkan hisseler yok. Geçmiş geleceği garanti etmez; yatırım tavsiyesi değildir.</div>")
+    return "".join(o)
+
+
+def bolum7d_kural(kn, pf):
+    """7a/7b altı: iki kuralın yan yana karnesi + Güç Kırılımı (deneme) tablosu."""
+    iz = (kn or {}).get("izleme") or {}
+    if not iz.get("guc_kirilimi"):
+        return ""
+
+    def olcu(z):
+        return f'{z["sinyal"]} sinyal, {z["gecen"]} tanesi ortalamayı geçti, ort. {pct(z["ort_fazla"], 1).replace("%", "")} puan' if z.get("sinyal") else "henüz sonuç yok"
+
+    def canli(k):
+        c = (kn.get("canli") or {}).get(k)
+        if not c:
+            return "veri yok"
+        return (f'<b>{c["hukum"]}</b> · güven %{c["guven"]}<br>{c["sonuclanan"]} sonuçlandı, {c["toplam"] - c["sonuclanan"] - c["veri_yok"]} bekliyor'
+                + (f'; {c["gecen"]} tanesi geçti, ort. {pct(c["ort_fazla"], 1).replace("%", "")} puan' if c["sonuclanan"] else "")
+                + (f'<br>sonraki kontrol: {c["sonraki_kontrol"]} sonuç' if c.get("sonraki_kontrol") else ""))
+
+    satir = []
+    for ad_, k in (("🐺 Bozkurt (dipten dönüş)", "bozkurt"), ("🚀 Güç kırılımı (deneme)", "guc_kirilimi")):
+        d, z = kn["durumlar"][k], (kn["durumlar"][k].get("20") or {})
+        satir.append([ad_, f'{d["karar"]}<br>{z.get("gozlem", 0)} sinyal, ort. {pct(z.get("ort_fazla"), 1).replace("%", "")} puan',
+                      olcu(iz[k]["son60"]), canli(k)])
+    o = ['<h3 style="font-size:14px;color:#0f2b46;margin:14px 0 6px">⚖️ Kural karnesi: Bozkurt ve Güç Kırılımı</h3>',
+         tablo(["Kural", "5 yıl (20 gün sonra)", "Son 60 iş günü", f'Canlı ({tr_tarih(kn["canli_ilk"])} sonrası)'], satir,
+               "Puan = likit BIST hisselerinin ortalamasına göre fark. Bozkurt satırı kuralın çekirdeğidir (yalnız MACD dönüşü; en likit hisseler), bu yüzden 7c ile sayısı farklıdır. "
+               "Güç kırılımı geçmişe bakılarak seçildi; geçmiş sonucu iyimserdir, asıl hakem Canlı sütunudur. "
+               "Güven = kuralın maliyetten sonra gerçekten avantajlı olma olasılığı (geçmişin yarısı + canlı sonuç). Eleme en erken 30, güvenilir hükmü en erken 100 sonuçla verilir."),
+         '<h3 style="font-size:14px;color:#0f2b46;margin:14px 0 6px">7h · 🚀 Güç Kırılımı (deneme)</h3>',
+         '<p style="margin:6px 0">Kural: 52 haftanın en yüksek kapanışı, 6 aylık getiride ilk %30, 50G &gt; 200G ve son 3 günde %5\'lik sıçrama yok (kovalamama şartı).</p>']
+    g = kn.get("genislik50_yuzde")
+    if sayi(g):
+        o.append(f'<p style="margin:6px 0"><b>Ortam:</b> likit hisselerin %{n(g, 0)}\'i 50 günlük ortalamanın üstünde. '
+                 + ("Kural geçmişte en iyi bu ortamda çalıştı." if g >= 60 else "Kuralın avantajı geçmişte %60 ve üstünde toplanmıştı; bu ortamda belirgin avantaj görülmedi.") + "</p>")
+    o.append('<p style="margin:6px 0;font-size:12px;color:#555"><b>Zayıf yanları (10 yıllık stres sınaması, 22.12.2026):</b> kazanç az sayıda büyük yükselişten gelir '
+             '(en iyi %5 çıkarılınca avantaj eksiye döner); 5 gün geç girişte yarıya iner; en likit 100 hissede zayıftır (+0,8 puan).</p>')
+    portfoy = {p.get("tarama_kodu", p["kod"]) for p in (pf or {}).get("pozisyonlar", [])}
+    liste = iz["guc_kirilimi"]["liste"]
+    satir = [[tr_tarih(s["sinyal"]), tv(s["kod"]) + (" 🔵" if s["kod"] in portfoy else ""),
+              "🟢 BUGÜN" if s["sinyal"] == kn["tarih"] else f'{s["gun"]} gün', pct(s["getiri"], 1) if sayi(s["getiri"]) else "—",
+              pct(s["fazla"], 1).replace("%", "") if sayi(s["fazla"]) else "—", "⚠️ 50G altına indi" if s["ort50_alti"] else ("trend sürüyor" if s["gun"] < 5 else "trend sürüyor; yeni giriş için geç")] for s in liste[:8]]
+    o.append(tablo(["Sinyal", "Kod", "Süre", "Getiri", "Ortalamaya göre puan", "Durum"], satir,
+                   "Getiri sinyalin ertesi günü kapanışından. ⚠️ = iki gündür 50 günlük ortalamanın altında: kırılım bozulmuş. 🔵 portföyde. Al/sat sinyali değildir; yatırım tavsiyesi değildir.")
+             if satir else '<p style="margin:6px 0">Son 60 iş gününde sinyal yok.</p>')
+    return "".join(o)
+
+
+def kontrol_bildirimi(kn, bugun):
+    """Canlı karne bir kontrol noktasını son 7 günde geçtiyse Koç Paneli'nin başına bildirim."""
+    import datetime as _dt
+    ad_ = {"bozkurt": "Bozkurt kuralı", "guc_kirilimi": "Güç Kırılımı"}
+    o = []
+    for k, c in ((kn or {}).get("canli") or {}).items():
+        for y in (c.get("kontroller") or [])[-1:]:
+            if bugun and 0 <= (_dt.date.fromisoformat(bugun) - _dt.date.fromisoformat(y["tarih"])).days <= 7:
+                o.append(f'<div style="border:2px solid #b7791f;padding:8px 10px;margin:8px 0"><b>🔔 {ad_.get(k, k)}: {y["esik"]} canlı sinyal sonuçlandı → {y["hukum"]}</b><br>'
+                         f'{y["gecen"]}/{y["sonuclanan"]} tanesi ortalamayı geçti, ort. {pct(y["ort_fazla"], 1).replace("%", "")} puan, güven %{y["guven"]}. '
+                         + {"güvenilir": "Kural canlıda da avantajını korudu; karar masasında dikkate alınabilir.", "elendi": "Kural canlıda avantaj göstermedi; bırakılması önerilir."}
+                         .get(y["hukum"], "Sonuç henüz iki yöne de kesin değil; izleme sürüyor.") + "</div>")
+    return "".join(o)
+
+
 def bolum(ad, icerik):
     return f"<!--BOLUM:{ad}-->{icerik}<!--/BOLUM:{ad}-->\n"
 
@@ -682,6 +876,7 @@ def main(argv=None):
     ap.add_argument("--usdtry", type=float)
     ap.add_argument("--tam-k5", action="store_true", help="haftanın ilk iş günü tam gösterim")
     ap.add_argument("--koc-karnesi", help="data/koc_karnesi.json")
+    ap.add_argument("--kanit", help="data/kanit.json (kanit_motoru.py)")
     ap.add_argument("--karar-masasi", action="store_true", help="haftanın son iş günü: karar masası + sağlık ayrıntısı")
     ap.add_argument("--karar-karti", help="virgülle kodlar (Alpay'ın 'KOÇ: karar KOD' yanıtları)")
     ap.add_argument("--aylik", action="store_true", help="aylık karne günü: reel getiri, davranış, termometre")
@@ -696,10 +891,15 @@ def main(argv=None):
     th = {h["kod"]: h for h in latest.get("tum_hisseler", [])}
     tp = bg.get("teknik_plan") or {}
     abd, kap = yukle(a.abd), yukle(a.kap)
+    kn = yukle(a.kanit)
     parca = [bolum("3", bolum3(pf, th, tp, kap, abd, a.nvo_kapanis, a.nvo_onceki, a.usdtry)),
              bolum("4", bolum4(pf, tp, abd, a.nvo_kapanis))]
     parca.append(bolum("7abc", bolum7abc(bg, pf, latest.get("hisse_sayisi", "—")) if bg.get("emir_bozkurt") else
                        '<p>Hazır hesap (bulten_girdi.json) yok — 7a/7b/7c görev talimatındaki ESKİ YÖNTEMLE yazılır.</p>'))
+    try:
+        parca[-1] = parca[-1].replace("<!--/BOLUM:7abc-->", bolum7d_kural(kn, pf) + "<!--/BOLUM:7abc-->")
+    except Exception as e:  # noqa: BLE001 — kural karnesi ana tabloları bozmaz
+        print("UYARI kural karnesi:", e)
     ad = yukle(a.adil)
     parca.append(bolum("7g", bolum7g(ad, pf) if ad else '<p>Adil değer: bugün üretilmedi</p>'))
     parca.append(bolum("K4", bolumK4(ad) if ad else ""))
@@ -711,11 +911,20 @@ def main(argv=None):
         saglik = saglik_puani(pf, th, ad)
     except Exception as e:  # noqa: BLE001 — panel ana tabloları bozmaz
         print("UYARI sağlık puanı:", e)
-    parca.append(bolum("KP", bolumKP(rejim, saglik, yukle(a.koc_karnesi), a.karar_masasi)))
+    bildirim = ""
+    try:
+        bildirim = kontrol_bildirimi(kn, latest.get("tarih"))
+    except Exception as e:  # noqa: BLE001
+        print("UYARI kontrol bildirimi:", e)
+    parca.append(bolum("KP", bildirim + bolumKP(rejim, saglik, yukle(a.koc_karnesi), a.karar_masasi)))
     if a.karar_masasi:
         parca.append(bolum("KM", bolumKM(pf, th, ad, a.bugun)))
     if a.karar_karti:
-        parca.append(bolum("KK", bolumKK([k.strip().upper() for k in a.karar_karti.split(",") if k.strip()], th, ad, fs, pf, rejim)))
+        parca.append(bolum("KK", bolumKK([k.strip().upper() for k in a.karar_karti.split(",") if k.strip()], th, ad, fs, pf, rejim, kn)))
+    try:
+        parca.append(bolum("KN", bolumKN(kn, pf, ad, fs, latest.get("tarih"), a.karar_masasi)))
+    except Exception as e:  # noqa: BLE001 — kanıt bölümü ana tabloları bozmaz
+        print("UYARI kanıt masası:", e)
     if a.aylik:
         parca.append(bolum("AY", bolumAY(pf, latest, ad)))
     metin = "".join(parca)

@@ -8,21 +8,22 @@ değil; daha az okuyarak, daha az tekrar ederek ve daha kısa yazarak sağlanır
 - Değişiklikten önce `SISTEM_DURUMU.md` Bölüm 1–7'yi oku: `sed -n '1,/^## 8/p' SISTEM_DURUMU.md`.
   Bölüm 8 (günlük) yalnız ilgili kayıt aranırken `grep` ile okunur. Eski kayıtlar
   `arsiv/DEGISIKLIK_GUNLUGU.md`'dedir; yalnız geçmiş araştırılırken açılır.
-- İş KeyfiZar videosuysa önce `keyfizar-icerik` skill'i yüklenir. Diğer işlerde video kuralları okunmaz.
+- **Bu depo yalnız borsa işidir** (Alpay kararı 24.12.2026). Video işi (KeyfiZar) özel `icerik-uretim` deposunda, OmniFacts kendi
+  deposunda yapılır; buraya video becerisi, betiği ya da testi konmaz.
 - Bir iş = bir oturum. Konu değişince yeni oturum açılması önerilir; bağlam şişerse `/compact`.
 
 ## 2. Değişmez kurallar (tasarruf bunları asla kısmaz)
 - Her değişiklikte `SISTEM_DURUMU.md` aynı commit'te güncellenir: sürüm tablosu ve günlüğün en üstüne bir satır.
   Günlükte son 15 kayıt durur; fazlası `arsiv/DEGISIKLIK_GUNLUGU.md`'nin tablosunun başına taşınır.
 - Dışarıdan gelen dosya eski sürüme dayanıyorsa birebir kopyalanmaz; güncel dosyaya birleştirilir.
-  KALDIRILANLAR geri getirilmez (ör. youtube-transcript-api / proxy yolu).
+  Kullanılmayacaklar geri getirilmez (ör. youtube-transcript-api / proxy yolu). Yeni karar → SISTEM_DURUMU 6.1, ret → 6.2.
 - Betikler ana taramayı bozmaz, her durumda JSON yazar, `exit(0)` ile biter. `data/`'yı bot üretir, elle değiştirilmez.
 - Görev davranışı `gorevler/*.md`'de değişir; sonra `python araclar/gorev_kontrol.py` geçmeli. Başlatıcıya veya
   EK bloğuna dokunmadan hemen önce görev yeniden okunur.
 - Python değişikliğinden sonra `python -m unittest discover -s testler` geçmeli. Test atlanmaz, silinmez, gevşetilmez.
 - **Repo herkese açık:** portföy verisi, e-posta, Drive kimliği ve kişisel bilgi repoya, `data/`'ya, testlere ve
-  Actions'a yazılmaz; yer tutucu kullanılır (SISTEM_DURUMU Bölüm 6). Gizli anahtar sohbete yazılmaz.
-- Git: dal `ccr-…` üzerinde çalışılır → PR → squash-merge. `icerik-uretim` doğrudan `main`'e gider.
+  Actions'a yazılmaz; yer tutucu kullanılır (SISTEM_DURUMU Bölüm 6.1). Gizli anahtar sohbete yazılmaz.
+- Git: dal `ccr-…` üzerinde çalışılır → PR → squash-merge.
 - Bilgi doğrulanmadan yazılmaz: tarih, rakam, alıntı ve kaynak kontrol edilir. Tahmin "doğrulanmadı" diye işaretlenir.
 
 ## 3. Tasarruf kuralları
@@ -42,8 +43,7 @@ değil; daha az okuyarak, daha az tekrar ederek ve daha kısa yazarak sağlanır
   Satır satır Monitor kurulmaz, ara olaylar için mesaj yazılmaz, `sleep` ile yoklama yapılmaz.
 
 **Tekrarı koda taşı**
-- Her seferinde elle yapılan adım betiğe dönüşür. Örnekler: `araclar/saglik.py`, `bulten_hazirla.py` hazır hesapları,
-  `icerik-uretim/araclar/bitir.py`, `kalite_kontrol.py`.
+- Her seferinde elle yapılan adım betiğe dönüşür. Örnekler: `araclar/saglik.py`, `bulten_hazirla.py` hazır hesapları.
 - Zamanlanmış görev, Actions'ın hesapladığını yeniden hesaplamaz; hazır JSON'u okur.
 
 **Model seçimi (zamanlanmış görevler)**
@@ -73,7 +73,6 @@ Türkçe kelimelerden ihtiyaç anlaşılıyorsa uygun skill **sormadan** kullan�
 | sadeleştir | `simplify` |
 | mutabakat, bilanço, sapma analizi | `finance:*` |
 | her X dakikada bir (oturum içi) | `loop` |
-| KeyfiZar video, short, film, içerik | önce `keyfizar-icerik`, sonra `cinematic-film` / Opuscar / HyperFrames |
 | fikri geliştir | `idea-refine` |
 | spec yaz | `spec-driven-development` |
 | planla | `planning-and-task-breakdown` |
@@ -88,7 +87,7 @@ Türkçe kelimelerden ihtiyaç anlaşılıyorsa uygun skill **sormadan** kullan�
 
 Repo kuralları (SISTEM_DURUMU, exit(0), Türkçe, kişisel veri yasağı) bu skill'lerin genel önerilerinden önce gelir.
 
-- **Ponytail (20.11.2026):** `.claude/skills/ponytail*` (MIT, `LICENSE-ponytail`). Bu repoda ve `icerik-uretim`de her
+- **Ponytail (20.11.2026):** `.claude/skills/ponytail*` (MIT, `LICENSE-ponytail`). Bu repoda her
   kodlama işinde varsayılan açıktır (full):
   - önce mevcut kod, stdlib ya da kurulu paket kullanılır;
   - en küçük çalışan değişiklik yapılır;
@@ -104,8 +103,7 @@ Repo kuralları (SISTEM_DURUMU, exit(0), Türkçe, kişisel veri yasağı) bu sk
 - **Yeni skill eklenince (24.11.2026):** Sormadan şunlar yapılır:
   - Türkçe tetik bu tabloya ya da skill açıklamasına eklenir;
   - lisans veya KAYNAK notu konur;
-  - SISTEM_DURUMU güncellenir;
-  - içerikle ilgiliyse `icerik-uretim/sablonlar/` ve `stiller.md` güncellenir.
+  - SISTEM_DURUMU güncellenir.
 
 ## 5. Ücretli araçlar (Alpay kararı 14.11.2026)
 Ücretli ya da kullanıma göre faturalanan (ücretsiz kredisi olsa bile) hiçbir servis, bağlayıcı, API, model veya

@@ -22,7 +22,7 @@ import json
 import os
 import sys
 
-SURUM = "1.0"
+SURUM = "1.2"
 TATIL = {"2026-10-29", "2027-01-01", "2027-03-10", "2027-03-11", "2027-03-12", "2027-04-23",
          "2027-05-17", "2027-05-18", "2027-05-19", "2027-07-15", "2027-08-30", "2027-10-29"}
 EUROBOND = ["DBH", "FPE", "GPA", "YBE", "FUB", "AKE", "IPV", "TPL"]
@@ -237,6 +237,32 @@ def main(argv=None):
         if neden:
             aday.append((k, w or 0, neden))
 
+    # bugünün olağan bandı (data/kanit.json, akşam üretilir)
+    try:
+        kn = oku(os.path.join(d, "kanit.json")) or {}
+        ht.append("<!--BANT-->")
+        if kn.get("tarih") == latest.get("tarih") and kn.get("hisseler"):
+            br = []
+            for k in tur["Hisse"]:
+                k2 = k if k in kn["hisseler"] else k.split(".")[0]
+                h, c = kn["hisseler"].get(k2), (C.get(k2) or {}).get("kapanis")
+                if not h or not sayi(c) or not h.get("aralik1"):
+                    continue
+                al, us = h["aralik1"]
+                isaret = [("🟢 " if "↑" in kn["durumlar"][x]["karar"] else "🔴 ") + kn["durumlar"][x]["ad"]
+                          for x in h.get("durum", []) if kn["durumlar"][x]["karar"][-1:] in "↑↓"]
+                br.append((us - al, [tv(k), trs(c), "%s – %s" % (trs(c * (1 + al / 100)), trs(c * (1 + us / 100))),
+                                     "%s / %s" % (yuz(al, 1), yuz(us, 1)), "<br>".join(isaret) or "—"]))
+            br.sort(key=lambda x: -x[0])
+            ht.append(tablo(["Kod", "Dünkü kapanış", "Bugünün olağan bandı (TL)", "Bant %", "Geçmiş kanıtı olan durum"], [x for _, x in br],
+                            "10 günün 8'inde kapanış bu bantta kalır; bandın İÇİNDEKİ hareket sıradan dalgalanmadır, dışına taşarsa haber/KAP ara. "
+                            "🟢/🔴 = durumun 5 yıllık BIST sonucu (20 gün). Al/sat sinyali değildir."))
+            oz.append("\n## 4 Olağan bant: %d satır → <!--BANT--> parçası hazır" % len(br))
+        else:
+            oz.append("\n## 4 Olağan bant: kanit.json yok/bayat (%s) → bölümü yazma" % kn.get("tarih"))
+    except Exception as e:
+        oz.append("Olağan bant hata: %s" % e)
+
     # portföy KAP
     kapj = oku(os.path.join(d, "kap.json")) or {}
     KK = kapj.get("kodlar", {}) if isinstance(kapj.get("kodlar"), dict) else {}
@@ -304,7 +330,7 @@ def main(argv=None):
                        yuz(f.get("getiri_1a")), yuz(kz), "%%%s" % trs(p.get("pay_yuzde"), 2)])
         ht.append("<!--FONLAR-->")
         ht.append(tablo(["Kod", "Son NAV", "NAV Tarihi", "Günlük", "1 Ay", "Maliyete K/Z", "Ağırlık"], fr,
-                        "fon.json (TEFAS, tefasmak). K/Z = NAV ÷ ortalama maliyet − 1. Bayat/hatalı fon → Borsa MCP get_fund_data."))
+                        "fon.json (TEFAS, tefasmak). K/Z = NAV ÷ ortalama maliyet − 1. Bayat/hatalı fon → veri yok."))
         oz.append("## 7 Fonlar: %d satır → <!--FONLAR--> parçası hazır" % len(fr))
     except Exception as e:
         oz.append("Fon tablosu hata: %s" % e)
@@ -325,10 +351,9 @@ def main(argv=None):
                              "%s (%s)" % (trs(f.get("son_fiyat"), 4), str(f.get("fiyat_tarih"))[8:10] + "." + str(f.get("fiyat_tarih"))[5:7]),
                              yuz(f.get("getiri_1a")), yuz(f.get("getiri_1y")), trs((f.get("buyukluk_tl") or 0) / 1e6, 0),
                              trs(f.get("yatirimci_sayi"), 0), ic, ERISIM.get(k, "TEFAS (teyit edilmedi)")])
-            rows.append(["<!--TL_ILK5-->", "Borsa MCP screen_funds(category='Borçlanma Araçları', sort_by='return_1y') ilk 5 satırı buraya", "", "", "", "", "", "", "", ""])
             ht.append(tablo(["Kod", "Fon", "Tür", "Fiyat", "1 Ay", "1 Yıl", "Büyüklük mn TL", "Yatırımcı", "İçerik (ilk 3)", "Alınabilir mi"],
                             rows, "🔺 en yüksek 1Y (eurobond) · 🏦 en büyük (eurobond). Eurobond fonları TL fiyatlıdır; getiri USD/TRY etkisini içerir. Haftalık tablo (ilk iş günü)."))
-            oz.append("## 7.5(c) HAFTALIK TAM TABLO bugün → <!--TAHVIL_FON--> hazır; <!--TL_ILK5--> satırını MCP ile doldur")
+            oz.append("## 7.5(c) HAFTALIK TAM TABLO bugün → <!--TAHVIL_FON--> hazır")
         else:
             if eb_ok:
                 eny = max(eb_ok, key=lambda x: x[1]["getiri_1y"])
@@ -343,7 +368,7 @@ def main(argv=None):
         oz.append("7.5(c) hata: %s" % e)
 
     # kripto & NVO girdileri (fiyatı model çeker)
-    oz.append("\n## KRİPTO (fiyat: Borsa MCP coinbase AVAX-USD/XRP-USD ohlc, BtcTurk *TRY ticker; FLOKI: Paribu sayfası)")
+    oz.append("\n## KRİPTO (fiyat: Paribu sayfaları — avax, xrp, usdt, floki)")
     for p in poz:
         if p.get("tur") == "Kripto":
             oz.append("- %s: ortalama %s TL, maliyet %s TL, ağırlık %s → K/Z = TL fiyat ÷ ortalama − 1" % (
