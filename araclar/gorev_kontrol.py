@@ -48,6 +48,7 @@ KURALLAR = {
     "veri_kaynagi_arastirma.md": {
         "min": 18000,
         "zorunlu": ["KULLANICI YETKİSİ", "İNCE BAŞLATICI", EK_BASLIK, "GÜVENLİK KURALLARI", "(G) ARACI KURUM TAVSİYE", "(H) \"AWESOME\" LİSTELERİNDEN", "(J) KURAL LABORATUVARI", "(I) KOÇ OKUMA PROGRAMI — KIYIDA KÖŞEDE",
+                    "(I-2) DİĞER TANINMIŞ YATIRIMCILAR",
                     "{E_POSTA}", "KALDIRILANLAR"],
         "ek_yasak": False,
     },
