@@ -231,6 +231,7 @@ düzenlenebilir (araçla değil). Twelve Data, Descript, Splice, Canva, Superhum
   ücretli (~$5/1.000 arama) → Alpay kararıyla ŞİMDİLİK YOK (istenirse `XAI_API_KEY` ile eklenebilir). Reddit girişsiz okuma
   403, API onay istiyor → KULLANILMAZ; Reddit/Ekşi/forumlar Gemini + Google Search ile dolaylı taranır.
 - **SEÇİLMEDİ (19.12.2026):** Koç v2 önerilerinden "stres testi" (portföyün kriz senaryolarında sınanması) — Alpay seçmedi; yeniden önerilmez.
+- **SINANDI, ELENDİ (25.12.2026): arch (GARCH) ile 20 günlük aralık** — 25 tarih, 5.389 gözlem (BIST likit evreni, kurallar sonuç görülmeden yazıldı): GARCH(1,1)-t'nin tahmin kaybı mevcut üssel oynaklıktan %1,2 YÜKSEK (t=3,0), dönemin iki yarısında da; kapsaması %76,5 (mevcut %78,6). GJR-GARCH aynı. `kanit_motoru.py` hesabı değişmedi; yeniden önerilmez.
 - **SEÇİLMEDİ (29.11.2026):** görevlerden gereksiz bağlantıları kaldırmak — claude.ai görev ekranında seçenek yok, araçla da değişmiyor; araçlar gerektiğinde yüklendiği için etkisi küçük. Bir daha önerilmez.
 
 ---
