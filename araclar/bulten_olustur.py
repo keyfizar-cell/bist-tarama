@@ -16,7 +16,7 @@ Kullanım (görevde):
       [--nvo-kapanis 40.91 --nvo-onceki 41.23] [--usdtry 51.01] [--tam-k5] --cikti /tmp/tablolar.html
 Çıktı: bölüm işaretli HTML parçaları (<!--BOLUM:3--> … <!--/BOLUM:3-->), sonda boyut özeti stdout'ta.
 Bölümler: 3 (özet tablo + toplam satırı), 4 (teknik plan), 7abc (Emir Bozkurt 7a/7b/7c), 7g (adil değer),
-K4 (öne çıkan 3 hisse; koç cümlesi için <!--KOC:KOD--> yer tutucusu), K5 (faktör/sepet; --tam-k5 ile tam gösterim).
+K4 (öne çıkan 3 hisse; koç cümlesi için <!--KOC:KOD-->, karşı görüş için <!--KARSI:KOD--> yer tutucusu), K5 (faktör/sepet; --tam-k5 ile tam gösterim).
 v1.1 (Koç v2, Alpay onayı 19.12.2026): KP (koç paneli: günün ipucu yer tutucusu <!--IPUCU-->, piyasa rejimi,
 portföy sağlık puanı, koçun kendi karnesi — her gün), KM (haftalık karar masası, --karar-masasi; plan yer tutucusu
 <!--PLAN:KOD-->), KK (karar kartı mekanik puanları, --karar-karti KOD[,KOD]), AY (aylık karne: reel getiri, davranış,
@@ -315,14 +315,34 @@ def bolum7g(ad, pf):
 
 
 # ── K4 / K5 ──
-def bolumK4(ad):
+def karsi_veri(x, ad, kn, fs):
+    """Öne çıkan hissenin elimizdeki verideki zayıf yanları (en çok 3): karşı görüş uydurma değil ölçülmüş şeyle başlar."""
+    kod, o = x["kod"], []
+    d = next((h for h in ad.get("hisseler") or [] if h.get("kod") == kod), {})
+    if kn:
+        o += [a.replace("*", " (sınanmamış ölçü)") for a in terazi(kod, kn, ad, fs)[1]]
+    kalan = [p.split("✗")[0].strip() for p in (x.get("kalite_olcutleri") or "").split(":")[-1].split(",") if "✗" in p]
+    if kalan:
+        o.append("kalite süzgecinde kalan: " + ", ".join(kalan))
+    if sayi(x.get("adil_kotumser")) and sayi(x.get("kapanis")) and x["adil_kotumser"] <= x["kapanis"]:
+        o.append(f'kötümser değer ({n(x["adil_kotumser"])}) fiyatın altında')
+    if sayi(d.get("analist_hedef")) and sayi(x.get("adil_baz")) and d["analist_hedef"] < 0.85 * x["adil_baz"]:
+        o.append(f'analist hedefi ({n(d["analist_hedef"])}) modelden düşük')
+    if sayi(d.get("guven_puani")) and d["guven_puani"] < 60:
+        o.append(f'model güveni düşük ({n(d["guven_puani"], 0)}/100)')
+    return o[:3]
+
+
+def bolumK4(ad, kn=None, fs=None):
     o = []
     for x in (ad.get("one_cikanlar") or [])[:3]:
         o.append(f'<div style="margin:8px 0"><b>{tv(x["kod"])}</b> · {html.escape(str(x.get("sektor")))} · {"⭐" if x.get("aday") else "🟢"} · '
                  f'{n(x.get("kapanis"))} → baz {n(x.get("adil_baz"))} ({pct(x.get("potansiyel_yuzde"), 1)}) · bant {n(x.get("adil_kotumser"))}–{n(x.get("adil_iyimser"))}'
                  + "<ul>" + "".join(f"<li>{html.escape(a)}</li>" for a in (x.get("one_cikan_alanlar") or [])[:3]) + "</ul>"
                  + (f'<div style="font-size:12px">Dikkat: {html.escape(x["uyarilar"][0])}</div>' if x.get("uyarilar") else "")
-                 + f'<div style="font-size:12px">Koç: <!--KOC:{x["kod"]}--></div></div>')
+                 + f'<div style="font-size:12px">Koç: <!--KOC:{x["kod"]}--></div>'
+                 + f'<div style="font-size:12px"><b>Karşı görüş:</b> <!--KARSI:{x["kod"]}--> <span style="color:#666">Veride: '
+                 + (html.escape("; ".join(karsi_veri(x, ad, kn, fs))) or "belirgin zayıflık görünmüyor") + "</span></div></div>")
     return "".join(o)
 
 
@@ -902,7 +922,7 @@ def main(argv=None):
         print("UYARI kural karnesi:", e)
     ad = yukle(a.adil)
     parca.append(bolum("7g", bolum7g(ad, pf) if ad else '<p>Adil değer: bugün üretilmedi</p>'))
-    parca.append(bolum("K4", bolumK4(ad) if ad else ""))
+    parca.append(bolum("K4", bolumK4(ad, kn, fs) if ad else ""))
     fs, ms = yukle(a.faktor), yukle(a.sepet)
     parca.append(bolum("K5", bolumK5(fs, ms, pf, a.tam_k5) if fs and ms else ""))
     rejim = latest.get("rejim")
