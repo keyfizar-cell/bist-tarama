@@ -1,12 +1,12 @@
 ---
 name: keyfizar-haftalik
-description: KeyfiZar YouTube kanalı için haftalık short partisi. Her Pazar bulut görevi 7 short üretir: 4 deyim/atasözü + 3 "Dergi Anketi" (90'lar 2000'ler Türkiyesi nostaljisi ve güncel/genç konular; her biri farklı yaş grubuna) (senaryo, XTTS sesi, dikey 1080x1920 film, 3 marka katmanı, kalite kontrolü, meta.json), her birini ertesi günden başlayarak günde bir 19:00'a zamanlar, özel icerik-uretim deposuna gönderir ve Türkçe özet yazar. Stili Claude seçer (haftalık parti istisnası). "haftalık short partisi", "bu haftanın shortlarını üret", "7 short hazırla", "anket short", "dergi anketi", "90'lar 2000'ler Türkiyesi" gibi isteklerde kullanılır.
+description: KeyfiZar YouTube kanalı için haftalık short partisi. Her Cumartesi bulut görevi 7 short üretir: 4 deyim/atasözü + 3 "Dergi Anketi" (90'lar 2000'ler Türkiyesi nostaljisi ve güncel/genç konular; her biri farklı yaş grubuna) (senaryo, XTTS sesi, dikey 1080x1920 film, 3 marka katmanı, kalite kontrolü, meta.json), her birini ertesi günden başlayarak günde bir 19:00'a zamanlar, özel icerik-uretim deposuna gönderir ve Türkçe özet yazar. Stili Claude seçer (haftalık parti istisnası). "haftalık short partisi", "bu haftanın shortlarını üret", "7 short hazırla", "anket short", "dergi anketi", "90'lar 2000'ler Türkiyesi" gibi isteklerde kullanılır.
 ---
 
 # KeyfiZar haftalık short partisi
 
 Bu beceri bir bulut görevinin (Claude Code bulut, ortam `bist-tarama`, kaynaklar: `keyfizar-cell/bist-tarama` +
-`keyfizar-cell/icerik-uretim`) her Pazar adım adım izlediği talimattır. Elle tek video istendiğinde KULLANILMAZ
+`keyfizar-cell/icerik-uretim`) her Cumartesi adım adım izlediği talimattır. Elle tek video istendiğinde KULLANILMAZ
 (o zaman eski kural: numaralı stil listesi + Alpay seçer).
 
 **Önce oku:** `bist-tarama/CLAUDE.md` ve `bist-tarama/.claude/skills/keyfizar-icerik/SKILL.md` (marka, ses, küfür, stil, ücretli araç kuralları — bu belgedeki her şeyden önce
@@ -32,6 +32,11 @@ Kurulum (tümü ücretsiz): `pip install "torch==2.8.0" "torchaudio==2.8.0" --in
 (torch ≥ 2.9 coqui-tts için ayrıca torchcodec ister) + `pip install coqui-tts "transformers<5" faster-whisper six skia-python numpy pillow
 soundfile scipy` (coqui-tts transformers 5.x ile sentezde `get_seq_length` hatası verir; 4.57.x çalışıyor); ilk XTTS çağrısı modeli (~1,8 GB) indirir; ffmpeg yoksa `apt-get install -y ffmpeg`. `python3 .claude/skills/cinematic-film/scripts/check_setup.py` çalıştır.
 Anketler için ayrıca `icerik-uretim/sablonlar/revideo-anket/README.md` "Kurulum" (npm + 3 yazı tipi, ~10 sn; Revideo telemetrisi `DISABLE_TELEMETRY=true` ile kapalı).
+
+### (a2) Haftalık analizi oku (24.12.2026)
+`icerik-uretim/istatistik/rapor.md` (her Cuma yenilenir): medyanı yüksek konu ve görüntü ailesine ağırlık ver, en düşüğü
+azalt; özette tek cümleyle hangi veriye dayandığını yaz. En az 3 videosu olmayan gruptan sonuç çıkarma. Kesin kurallar
+(4 + 3 karışımı, stil havuzu, marka, argo sınırı, doğrulama) rapordan önce gelir. Dosya yoksa atla, partiyi durdurma.
 
 ### (b) 4 deyim / atasözü seç
 Haftalık karışım (Alpay kararı 16.12.2026): **4 deyim/atasözü + 3 Dergi Anketi = 7 short.** Anket bulunamaz ya da
@@ -184,7 +189,7 @@ Klasör: `icerik-uretim/videolar/<sıradaki 3 haneli no>-<kısa-ad>/` → `video
 - `tur: "short"`, `baslik` (≤ 92 karakter, emoji serbest, `#shorts`'u yükleyici ekler), `aciklama` (kanca + söz +
   "Anlamı:" + varsa köken + soru 👇 + "KeyfiZar'ı takip et." + hashtag'ler + "Seslendirme yapay zekâ ile üretilmiştir."),
   `etiketler` (8–10, sonuncusu `KeyfiZar`), `kategori` (`egitim` ya da `eglence`), `gizlilik: "public"`,
-  `yapay_icerik: true`, `oynatma_listesi: "Deyimler ve Halk Sözleri"`, `yorum` (izleyiciye soru, emoji).
+  `yapay_icerik: true`, `stil` (stiller.md numarası, ör. `"117"`; analiz bununla karşılaştırır), `oynatma_listesi: "Deyimler ve Halk Sözleri"`, `yorum` (izleyiciye soru, emoji).
 - **Anket short'u farkları:** `oynatma_listesi: "Dergi Anketleri"` (yükleyici listeyi yoksa kendisi açar; kalite
   betiği bu listede "Anlamı:" aramaz), `kategori: "eglence"`, `aciklama` = kanca + "Soru:" satırı + seçenekler
   (A/B/C…) + "Cevabını yorumlara yaz 👇" + "KeyfiZar'ı takip et." + hashtag'ler (#90lar #2000ler #nostalji #anket…)
