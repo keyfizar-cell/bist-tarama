@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-araclar/portfoy_hesapla.py  v1.2  (2026-12-19; v1.1: 2026-12-08; v1.0: 2026-11-07)  — Aşama 2 (portföy)
+araclar/portfoy_hesapla.py  v1.4  (2026-12-25; v1.2: 2026-12-19; v1.1: 2026-12-08; v1.0: 2026-11-07)  — Aşama 2 (portföy)
 
 "Alpay - Porfoy Takip" tablosunun xlsx dışa aktarımından portföy hesaplarını yapar.
 GİZLİLİK: Bu repo herkese açıktır. Betik YALNIZ zamanlanmış görevin kendi oturumunda,
@@ -35,15 +35,20 @@ Kurallar:
         alım tarihinden: reel getiri % ve enflasyona göre kazanç/kayıp TL; bülten 3. bölüm sütunu ve aylık karne).
   v1.3 (24.12.2026, Alpay teyidi): kripto ortalama maliyetleri TL'dir → pozisyona "ortalama_birimi": "TL" yazılır;
         DB - VEri'de olmayan pozisyonun (AVAX) dosyadaki K/Z'si de hesaplanır (kz_tl_dosya, kz_yuzde_dosya).
+  v1.4 (25.12.2026, Alpay onayı "önerilerini yap"): deger_gunlugu — "Değer Günlüğü" sayfasına yazılacak TEK satır
+        (--kripto verilirse). Açık lotlar adet x taze fiyat: BIST kapanışı --latest'ten, kripto --kripto'dan, fon ve yabancı
+        hisse dosyadan. Net yatırılan = Σ J (alış − satış, birikimli); iki satırın farkı o aradaki para girişidir, böylece
+        alım/satım getiri sayılmaz. Aynı gün yeniden çalışırsa aynı satırın üstüne yazılır. Taze fiyat yoksa satır verilmez.
 """
 import argparse
 import datetime as dt
 import json
 import sys
 
-SURUM = "1.3"
+SURUM = "1.4"
 KOD_ESLEME = {"ALTIN.S1": "ALTIN"}  # dosyadaki kod → tarama (latest.json) kodu
 YENI_POZISYON_GUN = 7
+GUNLUK_SAYFA, GUNLUK_ILK_SATIR = "Değer Günlüğü", 8   # A..I ham değer (kod yazar); J..N sayfadaki formüller
 
 
 def sayi(x):
@@ -159,18 +164,20 @@ def aktif_portfoy(wb):
         if "Toplam" in v and "Kripto" in v and basliklar is None:
             basliklar = [x for x in v]
             continue
-        if basliklar and isinstance(v[0], str) and v[0].strip() in ("TL Maliyet", "Aktif TL"):
-            ad = "maliyet_tl" if v[0].strip() == "TL Maliyet" else "aktif_tl"
+        if basliklar and isinstance(v[0], str) and v[0].strip() in ("TL Maliyet", "Aktif TL", "Aktif $"):
+            ad = {"TL Maliyet": "maliyet_tl", "Aktif TL": "aktif_tl", "Aktif $": "aktif_usd"}[v[0].strip()]
             if ad in sonuc:
                 continue
             sayilar = [x for x in v[1:] if sayi(x)]
             if len(sayilar) == len(basliklar):
                 sonuc[ad] = {str(b): yuv(x) for b, x in zip(basliklar, sayilar)}
-        if len(sonuc) == 2:
+        if len(sonuc) == 3:
             break
     if not sonuc:
         return None
     m, a = (sonuc.get("maliyet_tl") or {}).get("Toplam"), (sonuc.get("aktif_tl") or {}).get("Toplam")
+    usd = (sonuc.pop("aktif_usd", None) or {}).get("Toplam")
+    sonuc["usdtry"] = yuv(a / usd, 4) if sayi(a) and sayi(usd) and usd else None
     sonuc["kz_tl"] = yuv(a - m) if sayi(a) and sayi(m) else None
     sonuc["kz_yuzde"] = yuv(100.0 * (a - m) / m) if sayi(a) and sayi(m) and m else None
     return sonuc
@@ -349,7 +356,52 @@ def reel(satirlar, pozisyonlar, tufe, bugun, mevduat_yillik=None):
                     "Mevduat brüt ve sabit oran varsayımıyla yaklaşıktır.")}
 
 
-def hesapla(wb, bugun, latest=None, kodlar_7c=None, tufe=None, mevduat_yillik=None):
+def deger_gunlugu(wb, satirlar, bugun, latest, kripto):
+    """"Değer Günlüğü" sayfasının bugünkü satırı: {"aralik", "degerler"} ya da {"neden"} (satır yazılmaz)."""
+    if GUNLUK_SAYFA not in wb.sheetnames:
+        return {"neden": "sayfa yok"}
+    if (latest or {}).get("tarih") != bugun.isoformat():
+        return {"neden": "bugünün kapanış verisi yok (tatil ya da gecikme)"}
+    bist = {h["kod"]: h.get("kapanis") for h in latest.get("tum_hisseler", [])}
+    fiyatlar = (kripto or {}).get("fiyatlar") or {}
+    toplam, maliyet = {"Hisse": 0.0, "Kripto": 0.0, "Diğer": 0.0}, 0.0
+    for x in satirlar:
+        if x["sonuc"] != "Açık" or x["islem"] != "Alış":
+            continue
+        fiyat = None
+        if x["tur"] == "Kripto":
+            k = fiyatlar.get(x["kod"]) or {}
+            fiyat = k.get("tl")
+            if not sayi(fiyat) or k.get("bayat"):
+                return {"neden": "%s için taze kripto fiyatı yok" % x["kod"]}
+        elif x["tur"] == "Hisse":
+            fiyat = bist.get(KOD_ESLEME.get(x["kod"], x["kod"]))
+        deger = x["adet"] * fiyat if sayi(fiyat) and sayi(x["adet"]) else x["n"]
+        if not sayi(deger):
+            return {"neden": "%s için değer okunamadı" % x["kod"]}
+        toplam[x["tur"] if x["tur"] in toplam else "Diğer"] += deger
+        maliyet += x["j"] if sayi(x["j"]) else 0
+    ap = aktif_portfoy(wb) or {}
+    kur = ap.get("usdtry")
+    xu = ((latest.get("endeks") or {}).get("XU100") or {}).get("kapanis")
+    if not sayi(xu) or not sum(toplam.values()):
+        return {"neden": "BIST100 ya da portföy değeri yok"}
+    satir, son = GUNLUK_ILK_SATIR, None
+    for i, r in enumerate(wb[GUNLUK_SAYFA].iter_rows(min_row=GUNLUK_ILK_SATIR, max_col=1, values_only=True), GUNLUK_ILK_SATIR):
+        t = tarih(r[0])
+        if t is None:
+            continue
+        satir, son = (i if t == bugun else i + 1), t
+    if son and son > bugun:
+        return {"neden": "günlükte daha yeni bir satır var (%s)" % son}
+    seri = (bugun - dt.date(1899, 12, 30)).days          # E-Tablo tarih sayısı: yerel tarih biçiminden etkilenmez
+    return {"aralik": "'%s'!A%d:I%d" % (GUNLUK_SAYFA, satir, satir),
+            "degerler": [[seri, yuv(sum(toplam.values())), yuv(maliyet),
+                          yuv(sum(x["j"] for x in satirlar if sayi(x["j"]))), xu, yuv(kur, 4) if kur else "",
+                          yuv(toplam["Hisse"]), yuv(toplam["Kripto"]), yuv(toplam["Diğer"])]]}
+
+
+def hesapla(wb, bugun, latest=None, kodlar_7c=None, tufe=None, mevduat_yillik=None, kripto=None):
     acik = acik_pozisyonlar(wb, bugun)
     db = db_veri(wb)
     satirlar = defter(wb)
@@ -401,6 +453,11 @@ def hesapla(wb, bugun, latest=None, kodlar_7c=None, tufe=None, mevduat_yillik=No
             sonuc["reel"] = reel(satirlar, pozisyonlar, tufe, bugun, mevduat_yillik)
     except Exception as e:  # noqa: BLE001 — ek ölçüler ana hesabı bozmaz
         uyarilar.append("davranış/reel hesabı: %s" % str(e)[:120])
+    if kripto:
+        try:
+            sonuc["deger_gunlugu"] = deger_gunlugu(wb, satirlar, bugun, latest, kripto)
+        except Exception as e:  # noqa: BLE001 — günlük satırı ana hesabı bozmaz
+            sonuc["deger_gunlugu"] = {"neden": str(e)[:120]}
     if kodlar_7c:
         sonuc["kar_7c"] = {k: kod_kar(satirlar, k) for k in kodlar_7c}
         hatali = [k for k, v in sonuc["kar_7c"].items() if v.get("kapali") and not v["kapali"]["mantik_denetimi_gecti"]]
@@ -417,6 +474,7 @@ def main(argv=None):
     ap.add_argument("--kodlar", help="virgülle ayrılmış ek kodlar (7c için)")
     ap.add_argument("--bugun", help="YYYY-AA-GG (varsayılan: bugün)")
     ap.add_argument("--tufe", help='data/tufe.json ya da {"YYYY-AA": aylık %} (reel getiri)')
+    ap.add_argument("--kripto", help='data/kripto.json ("Değer Günlüğü" satırı için)')
     ap.add_argument("--mevduat-yillik", type=float, help="brüt yıllık mevduat faizi %% (isteğe bağlı)")
     ap.add_argument("--cikti", required=True, help="yerel çıktı yolu (ör. /tmp/portfoy_hesap.json)")
     a = ap.parse_args(argv)
@@ -435,7 +493,8 @@ def main(argv=None):
     tufe = json.load(open(a.tufe, encoding="utf-8")) if a.tufe else None
     if isinstance(tufe, dict) and "aylik" in tufe:      # data/tufe.json biçimi
         tufe = tufe["aylik"]
-    sonuc = hesapla(wb, bugun, latest, sorted(set(kodlar)) or None, tufe, a.mevduat_yillik)
+    kripto = json.load(open(a.kripto, encoding="utf-8")) if a.kripto else None
+    sonuc = hesapla(wb, bugun, latest, sorted(set(kodlar)) or None, tufe, a.mevduat_yillik, kripto)
     with open(a.cikti, "w", encoding="utf-8") as f:
         json.dump(sonuc, f, ensure_ascii=False, indent=1, default=str)
     print("YAZILDI:", a.cikti, "| açık pozisyon:", sonuc["acik_pozisyon_sayisi"], sonuc["tur_sayilari"],

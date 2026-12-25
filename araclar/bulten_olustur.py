@@ -880,6 +880,12 @@ def kontrol_bildirimi(kn, bugun):
                          f'{y["gecen"]}/{y["sonuclanan"]} tanesi ortalamayı geçti, ort. {pct(y["ort_fazla"], 1).replace("%", "")} puan, güven %{y["guven"]}. '
                          + {"güvenilir": "Kural canlıda da avantajını korudu; karar masasında dikkate alınabilir.", "elendi": "Kural canlıda avantaj göstermedi; bırakılması önerilir."}
                          .get(y["hukum"], "Sonuç henüz iki yöne de kesin değil; izleme sürüyor.") + "</div>")
+    y = (kn or {}).get("model_izleme")                # Chronos-2 sessiz izlemesi: yalnız 26/52/78. sonuçta görünür
+    if y and bugun and 0 <= (_dt.date.fromisoformat(bugun) - _dt.date.fromisoformat(y["tarih"])).days <= 7:
+        o.append(f'<div style="border:2px solid #b7791f;padding:8px 10px;margin:8px 0"><b>🔔 Chronos-2 izlemesi: {y["esik"]} haftalık tahmin sonuçlandı → {y["hukum"]}</b><br>'
+                 f'Sıra korelasyonu {pct(y["ic"], 3).replace("%", "")}, en zayıf bulduğu %20 ortalamaya göre {pct(y["alt20"], 1).replace("%", "")} puan. '
+                 + {"aday": "\"Uzak dur\" uyarısı olarak bültene alınsın mı? Karar Alpay'ın.", "bırak": "Avantaj göstermedi; izlemenin silinmesi önerilir."}
+                 .get(y["hukum"], "Karar için erken; izleme sürüyor.") + "</div>")
     return "".join(o)
 
 
