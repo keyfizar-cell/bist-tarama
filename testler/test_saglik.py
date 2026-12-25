@@ -36,12 +36,16 @@ class Denetim(unittest.TestCase):
         self.kur(self.taze())
         self.assertEqual(saglik.denetle(D(2026, 11, 24)), [])
 
-    def test_model_izleme_haftalik(self):
+    def test_haftalik_dosyalar(self):
+        for ad in ("model_izleme", "depo_radari"):
+            self.haftalik(ad)
+
+    def haftalik(self, ad):
         for mi, beklenen in (({"uretim_zamani_utc": "2026-11-21T06:30:00+00:00", "hata": None}, 0),
                              ({"uretim_zamani_utc": "2026-11-07T06:30:00+00:00", "hata": None}, 1),
                              ({"uretim_zamani_utc": "2026-11-21T06:30:00+00:00", "hata": "RuntimeError"}, 1)):
-            self.kur(dict(self.taze(), model_izleme=mi))
-            self.assertEqual(sum("model_izleme" in x for x in saglik.denetle(D(2026, 11, 24))), beklenen)
+            self.kur(dict(self.taze(), **{ad: mi}))
+            self.assertEqual(sum(ad in x for x in saglik.denetle(D(2026, 11, 24))), beklenen)
 
     def test_bayat_tarama_ve_yan_dosya(self):
         v = self.taze("2026-11-19")
