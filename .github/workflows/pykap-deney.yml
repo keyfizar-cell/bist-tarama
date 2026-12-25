@@ -1,0 +1,19 @@
+name: pykap deneyi
+on:
+  push:
+    branches: ["ccr-pykap-deney"]
+permissions:
+  contents: read
+jobs:
+  sina:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet "kap-client==1.2.0" pdfplumber python-docx "pykap @ git+https://github.com/cemsinano/pykap@61a643c"
+      - run: python deney/pykap_sina.py
