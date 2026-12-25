@@ -1,5 +1,5 @@
 {
-  "uretim_zamani_utc": "2026-12-24T15:24:29.627287+00:00",
+  "uretim_zamani_utc": "2026-12-25T15:21:53.888794+00:00",
   "kanal": "Emir Bozkurt | Stratejik Yatirim",
   "channel_id": "UChiWzAwOe7J67dd5PmmUnnA",
   "video_liste_kaynagi": "rss_kanal",
@@ -115,7 +115,7 @@
     ]
   },
   "transkript_var": true,
-  "son_basarili_utc": "2026-12-24T15:24:29.627308+00:00",
+  "son_basarili_utc": "2026-12-25T15:21:53.888813+00:00",
   "son_videolar": [
     {
       "baslik": "Goldman Sachs Yanıldı mı? 2027 İçin Önerdiği Çip Hisseleri Düştü!",
@@ -161,15 +161,7 @@
   "hata": null,
   "surum": "2.7",
   "denemeler": [
-    "Gemini gemini-3.8-flash hata: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "Gemini gemini-3-flash-preview: 19459 karakter, bitis=STOP"
+    "Ayni video icin transkript zaten var; yeniden cekilmedi."
   ],
-  "gemini_kullanim": {
-    "gemini-3-flash-preview": {
-      "istek": 1,
-      "giris": 40881,
-      "cikti": 6920,
-      "dusunce": 6965
-    }
-  }
+  "gemini_kullanim": {}
 }

@@ -1,6 +1,6 @@
 {
  "surum": "1.0",
- "uretim_zamani_utc": "2026-12-24T15:30:26.279784+00:00",
+ "uretim_zamani_utc": "2026-12-25T15:29:59.850079+00:00",
  "kisiler": {
   "Yaşar Erdinç": {
    "islenenler": [
@@ -1012,6 +1012,33 @@
      ],
      "konusmaci_dogrulandi": true,
      "yaklasik_tarih": "2015"
+    },
+    {
+     "video_id": "t3zKii4TIbc",
+     "baslik": "Yaşar Erdinç - İleri Düzey Teknik Analiz Eğitimi",
+     "kanal": "Borfin",
+     "yayin_tarihi": "2012-10-12T08:12:31Z",
+     "url": "https://www.youtube.com/watch?v=t3zKii4TIbc",
+     "sure_dk": 8.1,
+     "islenme_utc": "2026-12-25T15:30:20.436074+00:00",
+     "kaynak": "gemini:gemini-3-flash-preview",
+     "ilkeler": [
+      "Teknik analizde trendleri, göstergeleri ve formasyonları doğru şekilde çizmeyi ve yorumlamayı öğrenin.",
+      "Matriks programı aracılığıyla kendi özel göstergelerinizi (Indicator Builder) oluşturun.",
+      "Explorer özelliğini kullanarak yüzlerce hisse arasından belirli teknik kriterlere uyanları hızlıca filtreleyin.",
+      "System Tester ile al-sat stratejilerinizin geçmiş veriler üzerindeki başarısını test ederek formülleştirin.",
+      "Mum grafiklerindeki özel formasyonları otomatik olarak bulacak formüller geliştirin.",
+      "Teknik analiz eğitimini bir aya yayarak, temelden başlayıp uzmanlık seviyesine kadar sindirerek ilerleyin."
+     ],
+     "ozet": [
+      "Yaşar Erdinç, ileri düzey teknik analiz eğitiminin kapsamını ve katılımcılara neler kazandıracağını açıklıyor.",
+      "Eğitimde Matriks ve Metastock gibi profesyonel yazılımların etkin kullanımı üzerinde duruluyor.",
+      "Katılımcılara yazarın kitabı ve eğitim materyalleri dijital dosya olarak ücretsiz sağlanıyor.",
+      "Görsel analizlerin ötesine geçilerek, formül yazımı ve sistem testleri ile profesyonel bir yaklaşım hedefleniyor."
+     ],
+     "bahsedilen_hisseler": [],
+     "konusmaci_dogrulandi": true,
+     "yaklasik_tarih": ""
     }
    ],
    "hatali": {
@@ -1190,7 +1217,7 @@
     }
    ],
    "aday_guncelleme_utc": "2026-12-21T16:11:11.512397+00:00",
-   "kalan_aday": 1,
+   "kalan_aday": 0,
    "not": "Rahmetli; arşiv videoları (ders, seminer, röportaj). Yöntemleri öğrenilir; eski tarihli hisse görüşleri güncel tavsiye sayılmaz.",
    "hata": null
   }
