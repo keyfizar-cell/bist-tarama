@@ -13,7 +13,7 @@ import sys
 import time
 import urllib.request
 
-SURUM = "1.0"
+SURUM = "1.1"
 OUT_PATH = os.path.join("data", "abd.json")
 AYAR_PATH = "abd_semboller.json"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
@@ -114,6 +114,32 @@ def cek(sembol):
     raise RuntimeError(son_hata)
 
 
+TV_BORSA = {"NVO": "NYSE", "SPY": "AMEX", "QQQ": "NASDAQ", "DIA": "AMEX"}
+
+
+def cek_tv(sembol):
+    """Yedek kaynak (öneri 2026-H49-2): Yahoo üç denemede de vermezse TradingView tarayıcısı."""
+    govde = {"symbols": {"tickers": ["%s:%s" % (b, sembol) for b in ([TV_BORSA[sembol]] if sembol in TV_BORSA else ["NYSE", "NASDAQ", "AMEX"])]},
+             "columns": ["close", "change", "RSI", "MACD.macd", "MACD.signal", "price_52_week_high", "price_52_week_low", "currency", "description"]}
+    req = urllib.request.Request("https://scanner.tradingview.com/america/scan", json.dumps(govde).encode(),
+                                 {"User-Agent": UA, "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return ozet_tv(sembol, json.loads(r.read().decode("utf-8")))
+
+
+def ozet_tv(sembol, d):
+    son, deg, r14, m, s, zir, dip, para, ad = d["data"][0]["d"]
+    if not son:
+        raise ValueError("bos veri")
+    yuv = lambda x, n=2: round(x, n) if x is not None else None  # noqa: E731
+    return {"sembol": sembol, "ad": ad, "para": para, "son": yuv(son),
+            "onceki_kapanis": yuv(son / (1 + deg / 100)) if deg is not None else None, "gunluk_yuzde": yuv(deg),
+            "son_mum_tarihi": None, "h52_zirve": yuv(zir), "h52_dip": yuv(dip),
+            "zirveye_uzaklik_yuzde": yuv((son / zir - 1) * 100, 1) if zir else None, "rsi14": yuv(r14, 1),
+            "macd": {"macd": yuv(m, 3), "sinyal": yuv(s, 3), "histogram": yuv(m - s, 3), "yon": "pozitif" if m > s else "negatif"}
+            if m is not None and s is not None else None, "piyasa_durumu": "", "kaynak": "TradingView"}
+
+
 def semboller():
     try:
         with open(AYAR_PATH, encoding="utf-8") as f:
@@ -132,7 +158,11 @@ def main():
     veriler, hatalar = {}, {}
     for s in semboller():
         try:
-            v = cek(s)
+            try:
+                v = cek(s)
+            except Exception as e:
+                hatalar[s] = "Yahoo: %s (TradingView yedeği kullanıldı)" % str(e)[:120]
+                v = cek_tv(s)
             v["guncelleme_utc"] = simdi
             veriler[s] = v
         except Exception as e:

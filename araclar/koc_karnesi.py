@@ -52,7 +52,8 @@ def anliklar_git(yol="data/adil_deger.json"):
         out[t] = {"one_cikanlar": [x.get("kod") for x in d.get("one_cikanlar") or [] if x.get("kod")],
                   "adaylar": [a if isinstance(a, str) else a.get("kod") for a in d.get("adaylar") or []],
                   "potansiyel": {x["kod"]: x["potansiyel_yuzde"] for x in d.get("hisseler") or []
-                                 if x.get("adil_baz") and x.get("potansiyel_yuzde") is not None}}
+                                 if x.get("adil_baz") and x.get("potansiyel_yuzde") is not None
+                                 and "düşük likidite" not in (x.get("evren") or "")}}
     return out
 
 

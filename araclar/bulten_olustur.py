@@ -97,7 +97,18 @@ def sicaklik(g, konum, kap_var):
     return "⚪"
 
 
-def bolum3(pf, th, tp, kap, abd, nvo_kap, nvo_onc, usdtry):
+def aktif_tedbir(td):
+    """{kod: "⛔ tedbir (→ gg.aa)"} — yalnız süren borsa tedbirleri (data/tedbir.json)."""
+    out = {}
+    for k, v in ((td or {}).get("kodlar") or {}).items():
+        a = [x for x in v if x.get("aktif")]
+        if a:
+            b = max((x["bitis"] for x in a if x.get("bitis")), default=None)
+            out[k] = f'<a href="{html.escape(a[0]["url"])}">⛔ borsa tedbiri</a>' + (f" ({tr_tarih(b)}'e kadar)" if b else " (bitişi okunamadı)")
+    return out
+
+
+def bolum3(pf, th, tp, kap, abd, nvo_kap, nvo_onc, usdtry, tedbir=None):
     satir, sirali = [], []
     rl = pf.get("reel") or {}
     rk = rl.get("kodlar") or {}
@@ -130,6 +141,8 @@ def bolum3(pf, th, tp, kap, abd, nvo_kap, nvo_onc, usdtry):
                 notlar.append(f"hacim ×{n(h['hacim_orani'])}")
         if bugun_kap:
             notlar.insert(0, "KAP: " + html.escape(str(bugun_kap[0].get("ozet") or bugun_kap[0].get("konu") or ""))[:70])
+        if tedbir and (tedbir.get(p.get("tarama_kodu") or kod)):
+            notlar.insert(0, tedbir[p.get("tarama_kodu") or kod])
         if p.get("yeni_pozisyon"):
             notlar.insert(0, "🆕 yeni pozisyon")
         s = sicaklik(g, konum, bool(bugun_kap))
@@ -140,7 +153,7 @@ def bolum3(pf, th, tp, kap, abd, nvo_kap, nvo_onc, usdtry):
     satir = [r for _, _, r in sorted(sirali, key=lambda x: (x[0], x[1]))]
     o = tablo(["Sıc.", "Kod", "Kapanış", "Günlük %", "Ağırlık %", "Ort. Maliyet", "Maliyete Göre K/Z %"]
               + (["Reel (ilk alımdan)"] if rk else []) + ["Katalizör"], satir,
-              "Kapanış: GitHub taraması (BIST) · NVO: ABD kapanışı, K/Z TL bazında USD/TRY ile. Ağırlık %: dosyanın \"DB - VEri\" payı. "
+              "Kapanış: GitHub taraması (BIST) · NVO: ABD kapanışı, K/Z TL bazında USD/TRY ile. Ağırlık %: tüm açık pozisyonların (hisse, kripto, fon) güncel değeri içindeki pay. "
               + (f"Reel: Veri sayfasındaki açık lotlar, her lot kendi alım tarihinden aynı dönemin TÜFE'sine göre (TÜFE son ay {rl.get('tufe_son_ay')}"
                  + (f", sonraki {rl['tahmini_ay']} ay son oranla tahmini" if rl.get("tahmini_ay") else "") + "); TL = enflasyona göre kazanç/kayıp. "
                  if rk else "")
@@ -216,7 +229,8 @@ def bolum4(pf, tp, abd, nvo_kap):
 
 
 # ── Bölüm 7a/7b/7c ──
-def bolum7abc(bg, pf, hisse_sayisi):
+def bolum7abc(bg, pf, hisse_sayisi, tedbir=None):
+    tedbir = tedbir or {}
     eb = bg.get("emir_bozkurt") or {}
     o = []
     toplam = eb.get("toplam_sinyal", 0)
@@ -226,7 +240,7 @@ def bolum7abc(bg, pf, hisse_sayisi):
     def sinyal_tablosu(liste, temel):
         satir = []
         for s in liste:
-            satir.append([tv(s["kod"]), html.escape(str(s.get("temel") or temel)),
+            satir.append([tv(s["kod"]) + ("<br>" + tedbir[s["kod"]] if s["kod"] in tedbir else ""), html.escape(str(s.get("temel") or temel)),
                           f'{n(s.get("kapanis"))}<br>{pct(s.get("gunluk_yuzde"))}',
                           f'RSI {n(s.get("rsi"), 1)}<br>BB alt {n(s.get("bb_alt"))}',
                           f'{n(s.get("hacim_orani"))}×<br>≈ {n(s.get("hacim_mn_tl"), 1)} mn TL/gün',
@@ -264,7 +278,7 @@ def bolum7abc(bg, pf, hisse_sayisi):
             kp, kt = pct(kk["acik"].get("kz_yuzde_dosya")) + "<br>açık", pct(kk["acik"].get("anlik_kz_tl_dosya")).replace("%", "") + " TL"
         else:
             kp, kt = "işlem yok", "—"
-        satir.append([tr_tarih(r["ilk_sinyal"]), tv(r["kod"]) + mavi, html.escape(r.get("grup") or "—"), n(r.get("sinyal_gunu_kapanis")),
+        satir.append([tr_tarih(r["ilk_sinyal"]), tv(r["kod"]) + mavi + ("<br>" + tedbir[r["kod"]] if r["kod"] in tedbir else ""), html.escape(r.get("grup") or "—"), n(r.get("sinyal_gunu_kapanis")),
                       n(r.get("bugun_kapanis")), pct(r.get("sinyalden_bu_yana_yuzde")), kp, kt,
                       f'≈ {n(r.get("hacim_ort10_mn_tl"), 1)} mn TL<br>({n(r.get("hacim_ort10_mn_lot"))} mn lot)', str(r.get("sinyal_sayisi", "—")),
                       "🟢 SİNYAL" if r.get("bugun_sinyal") else "izleniyor"])
@@ -277,7 +291,10 @@ def bolum7abc(bg, pf, hisse_sayisi):
         eniyi = oz.get("en_iyi") or {}
         en_eski = tr_tarih(min(r["ilk_sinyal"] for r in satirlar)) if satirlar else "—"
         o.append(f'<p style="margin:6px 0"><b>Özet:</b> {oz.get("toplam")} sinyal · {oz.get("pozitif")} pozitif / {oz.get("negatif")} negatif · '
-                 f'ortalama getiri {pct(oz.get("ortalama_getiri_yuzde"))}. En iyi: {eniyi.get("kod", "—")} '
+                 f'ortalama getiri {pct(oz.get("ortalama_getiri_yuzde"))}'
+                 + (f', ortanca {pct(oz["ortanca_getiri_yuzde"])}; aynı günlerde alınan ortalama BIST hissesine göre {pct(oz["ort_fark_puan"], 1).replace("%", "")} puan, '
+                    f'{oz["piyasayi_gecen"]}/{oz["karsilastirilan"]} sinyal piyasayı geçti' if sayi(oz.get("ort_fark_puan")) else "")
+                 + f'. En iyi: {eniyi.get("kod", "—")} '
                  f'({tr_tarih(eniyi["ilk_sinyal"]) if eniyi.get("ilk_sinyal") else "—"} → {pct(eniyi.get("getiri_yuzde"))}). '
                  f'Geçmiş {en_eski}\'den itibaren GitHub tarihli tarama dosyalarından aynı filtreyle yeniden kuruldu. '
                  f'(tabloda son 10; toplam {oz.get("toplam")} sinyal)</p>')
@@ -904,6 +921,7 @@ def main(argv=None):
     ap.add_argument("--tam-k5", action="store_true", help="haftanın ilk iş günü tam gösterim")
     ap.add_argument("--koc-karnesi", help="data/koc_karnesi.json")
     ap.add_argument("--kanit", help="data/kanit.json (kanit_motoru.py)")
+    ap.add_argument("--tedbir", help="data/tedbir.json (kap_tarama.py)")
     ap.add_argument("--karar-masasi", action="store_true", help="haftanın son iş günü: karar masası + sağlık ayrıntısı")
     ap.add_argument("--karar-karti", help="virgülle kodlar (Alpay'ın 'KOÇ: karar KOD' yanıtları)")
     ap.add_argument("--aylik", action="store_true", help="aylık karne günü: reel getiri, davranış, termometre")
@@ -918,10 +936,10 @@ def main(argv=None):
     th = {h["kod"]: h for h in latest.get("tum_hisseler", [])}
     tp = bg.get("teknik_plan") or {}
     abd, kap = yukle(a.abd), yukle(a.kap)
-    kn = yukle(a.kanit)
-    parca = [bolum("3", bolum3(pf, th, tp, kap, abd, a.nvo_kapanis, a.nvo_onceki, a.usdtry)),
+    kn, td = yukle(a.kanit), aktif_tedbir(yukle(a.tedbir))
+    parca = [bolum("3", bolum3(pf, th, tp, kap, abd, a.nvo_kapanis, a.nvo_onceki, a.usdtry, td)),
              bolum("4", bolum4(pf, tp, abd, a.nvo_kapanis))]
-    parca.append(bolum("7abc", bolum7abc(bg, pf, latest.get("hisse_sayisi", "—")) if bg.get("emir_bozkurt") else
+    parca.append(bolum("7abc", bolum7abc(bg, pf, latest.get("hisse_sayisi", "—"), td) if bg.get("emir_bozkurt") else
                        '<p>Hazır hesap (bulten_girdi.json) yok — 7a/7b/7c görev talimatındaki ESKİ YÖNTEMLE yazılır.</p>'))
     try:
         parca[-1] = parca[-1].replace("<!--/BOLUM:7abc-->", bolum7d_kural(kn, pf) + "<!--/BOLUM:7abc-->")

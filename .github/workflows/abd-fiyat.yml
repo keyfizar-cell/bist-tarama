@@ -6,8 +6,13 @@ name: ABD Fiyatlari
 #        18:37 TR (15:37 UTC; aksam bulteninden once, ABD seansi acik — "piyasa_durumu" alaninda gorunur).
 on:
   workflow_dispatch:
+  # v1.2 (2026-12-26): GitHub zamanlayicisi 5-7 saat gec calisiyordu (04:07 yerine 11:15, 15:37 yerine 20:50 UTC);
+  # aksam bulteni bir onceki gunun fiyatini okuyordu. Asil tetik artik ana tarama (18:20 TR, Cloudflare).
+  workflow_run:
+    workflows: ["BIST Emir Bozkurt Taraması"]
+    types: [completed]
   schedule:
-    - cron: "7 4 * * 1-5"
+    - cron: "23 22 * * 1-5"   # ABD kapanisindan sonra; gecikse de sabah brifingine (05:00 UTC) yetisir
     - cron: "37 15 * * 1-5"
 
 permissions:

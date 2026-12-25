@@ -87,7 +87,7 @@ import sys
 import traceback
 import urllib.request
 
-SURUM = "2.3.1"
+SURUM = "2.4"
 VERI = "data"
 JSON_YOL = os.path.join(VERI, "adil_deger.json")
 CSV_YOL = os.path.join(VERI, "adil_deger.csv")
@@ -791,7 +791,10 @@ def gunluk_islem_tl(r):
     return v * c if v and c and v > 0 and c > 0 else None
 
 
-def ek_evren(tum, bist100_kodlar, esik_tl, izleme=()):
+DUSUK_LIKIT = "BIST100 dışı · düşük likidite"
+
+
+def ek_evren(tum, bist100_kodlar, esik_tl, izleme=(), alt_esik_tl=None):
     """v2.2: BIST100 dışında değerlenecek hisseler → {kod: evren etiketi}. İzleme listesi likiditeden bağımsız girer."""
     out = {}
     for r in tum:
@@ -802,6 +805,8 @@ def ek_evren(tum, bist100_kodlar, esik_tl, izleme=()):
             out[k] = "BIST100 dışı · izleme listesi"
         elif (gunluk_islem_tl(r) or 0) >= esik_tl:
             out[k] = "BIST100 dışı · likit"
+        elif alt_esik_tl and (gunluk_islem_tl(r) or 0) >= alt_esik_tl:
+            out[k] = DUSUK_LIKIT
     return out
 
 
@@ -885,6 +890,9 @@ def degerle(bist100, tum, ayar, gecmis=None, bedelli=None, ek=None):
         if (bedelli or {}).get(r["kod"]):
             uy.append("KAP: bedelli sermaye artırımı bildirimi (%s); bu duyurulardan sonra getiri ortalamada negatif"
                       % bedelli[r["kod"]])
+        if evren == DUSUK_LIKIT:      # öneri 2026-H46-2: bilgi için değerlenir; ⚠️ olduğu için ⭐ aday / öne çıkan olamaz
+            uy.append("⚠️ Düşük likidite (günlük işlem < %d mn TL): fiyat az işlemle oynar, model güveni düşük"
+                      % (ayar.get("ek_likidite_esik_mn_tl") or 50))
         satirlar[-1]["guven_puani"] = guven_puani(d, satirlar[-1]["es_grup"], satirlar[-1]["uyarilar"])
         satirlar[-1]["durum"] = durum(kap, baz, inceleme, tl(d["iyimser"]),
                                       any("⚠" in u for u in satirlar[-1]["uyarilar"]))
@@ -912,7 +920,7 @@ def csv_yaz(satirlar, yol=CSV_YOL):
         w = csv.writer(f, lineterminator="\n")
         w.writerow(CSV_METIN[:5] + [c + "_x100" for c in CSV_SAYI] + CSV_METIN[5:] + [c + "_x100" for c in CSV_EK_SAYI] + CSV_SON_METIN)
         for s in satirlar:
-            if s.get("hata"):
+            if s.get("hata") or s.get("evren") == DUSUK_LIKIT:   # tablo sayfası büyümesin; bu satırlar yalnız JSON'da
                 continue
             sayilar = ["" if s.get(c) is None else str(int(round(s[c] * 100))) for c in CSV_SAYI]
             metin2 = [s.get("durum") or "", s.get("yontemler") or "", s.get("sonraki_bilanco") or "",
@@ -947,7 +955,8 @@ def main():
         except Exception:
             gecmis = {}
         esik = float(ayar.get("ek_likidite_esik_mn_tl") or 50.0) * 1e6
-        ek = ek_evren(tum, {r["kod"] for r in bist100}, esik, izleme_listesi())
+        ek = ek_evren(tum, {r["kod"] for r in bist100}, esik, izleme_listesi(),
+                      float(ayar.get("dusuk_likidite_esik_mn_tl") or 0) * 1e6)
         satirlar = degerle(bist100, tum, ayar, gecmis, bedelli_bildirimleri(), ek)
         cikti.update({"ayar": ayar, "evren": {"bist100": len(bist100), "es_grup_evreni": len(tum),
                                               "bist100_disi": sum(1 for x in satirlar if x.get("evren") != "BIST100"),
@@ -955,7 +964,7 @@ def main():
                                               "likidite_esigi_mn_tl": esik / 1e6},
                       "hisseler": satirlar, "adaylar": [x["kod"] for x in satirlar if x.get("aday")],
                       "one_cikanlar": one_cikanlar(satirlar),
-                      "degisimler": degisimler(satirlar, eski_hisseler)})
+                      "degisimler": degisimler([x for x in satirlar if x.get("evren") != DUSUK_LIKIT], eski_hisseler)})
         csv_yaz(satirlar)
         print("YAZILDI:", JSON_YOL, CSV_YOL, len(satirlar), "hisse")
     except Exception:

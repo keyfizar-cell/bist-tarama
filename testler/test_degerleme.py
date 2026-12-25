@@ -5,6 +5,7 @@ import os
 import sys
 import tempfile
 import unittest
+import unittest.mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import degerleme as d  # noqa: E402
@@ -199,6 +200,24 @@ class AdayVeDegisim(unittest.TestCase):
         dd = {x["kod"]: x for x in d.degisimler(yeni, eski)}
         self.assertEqual(set(dd), {"A", "C"})  # B değişmedi, D'nin öncesi yok
         self.assertTrue(dd["A"]["yeni_aday"])
+
+
+class DusukLikidite(unittest.TestCase):
+    def test_etiket_ve_csv_disinda(self):
+        import csv
+        import os
+        import tempfile
+        import degerleme as d
+        with unittest.mock.patch.object(d, "gunluk_islem_tl", lambda r: r["tl"]):
+            tum = [{"kod": k, "close": 1.0, "tl": t} for k, t in (("AAA", 60e6), ("BBB", 10e6), ("CCC", 1e6))]
+            e = d.ek_evren(tum, set(), 50e6, (), 5e6)
+            self.assertEqual(e, {"AAA": "BIST100 dışı · likit", "BBB": d.DUSUK_LIKIT})
+            self.assertNotIn("BBB", d.ek_evren(tum, set(), 50e6))          # alt eşik verilmezse eski davranış
+        with tempfile.TemporaryDirectory() as k:
+            y = os.path.join(k, "a.csv")
+            d.csv_yaz([{"kod": "AAA", "evren": e["AAA"]}, {"kod": "BBB", "evren": e["BBB"]}], y)
+            with open(y, encoding="utf-8") as f:
+                self.assertEqual([r[0] for r in csv.reader(f)][1:], ["AAA"])
 
 
 if __name__ == "__main__":

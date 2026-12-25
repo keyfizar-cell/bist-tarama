@@ -88,5 +88,64 @@ class TestHtmlYedek(unittest.TestCase):
                 mock.patch.object(kt, "_pdf_coz", side_effect=ValueError), mock.patch.object(kt, "_docx_coz", side_effect=ValueError):
             self.assertEqual(kt._detay_getir(1), ("", None))
 
+
+class TestSorguSiniri(unittest.TestCase):
+    def test_sinira_dayanan_aralik_bolunur(self):
+        d = kt.date
+        def post(b, s):                                  # gun basina 900 satir; KAP en yeni 2000'i verir
+            n = (s - b).days + 1
+            return [(b + kt.timedelta(days=k)).isoformat() for k in range(n) for _ in range(900)][-2000:]
+        notlar = []
+        rows = kt._kap_sorgu(post, d(2026, 1, 1), d(2026, 1, 7), notlar)
+        self.assertEqual(len(rows), 6300)
+        self.assertEqual(rows.count("2026-01-01"), 900)
+        self.assertEqual(notlar, [])
+        kt._kap_sorgu(lambda b, s: [0] * 2000, d(2026, 1, 1), d(2026, 1, 1), notlar)
+        self.assertEqual(len(notlar), 1)                 # tek gun bolunemez: sessiz kalmaz
+
+
+class TestKarPayi(unittest.TestCase):
+    def test_tutar_ve_tarih(self):
+        m = ("A Grubu, İşlem Görmüyor, TREXXXX00019 Peşin 9,0000000 900 15 7,6500000 765\n"
+             "B Grubu, İşlem Görüyor, XXXXX, TREXXXX00027 Peşin 1,2500000 125 15 1,0625000 106,25\n"
+             "Peşin 21.12.2026 28.12.2026 30.12.2026 29.12.2026")
+        self.assertEqual(kt._kar_payi_coz(m), "brüt 1,25 TL/pay (net 1,0625) · hak kullanım 28.12.2026")
+
+    def test_odenmeyecek_ve_okunamayan(self):
+        self.assertEqual(kt._kar_payi_coz("Nakit Kar Payı Ödeme Şekli Ödenmeyecek"), "nakit kâr payı ödenmeyecek")
+        self.assertIsNone(kt._kar_payi_coz("Yönetim kurulu toplandı."))
+
+
+class TestTedbir(unittest.TestCase):
+    def test_secim_kod_ve_bitis(self):
+        r = {"subject": "Duyuru", "summary": "Volatilite Bazlı Tedbir Sistemi", "relatedStocks": "AAAAA.E, BBBBB.E", "stockCodes": "XBORS"}
+        self.assertTrue(kt._tedbir_mi(r))
+        self.assertFalse(kt._tedbir_mi({"summary": "Şirket aleyhine ihtiyati tedbir kararı"}))
+        self.assertFalse(kt._tedbir_mi({"summary": "Pay geri alımı"}))
+        self.assertEqual(kt._tedbir_kodlari(r, {"AAAAA", "CCCCC"}), ["AAAAA"])
+        m = "AAAAA.E payları 28/12/2026 işlemlerinden 27/01/2027 (seans sonuna) kadar; 01.01.2030 sayılı"
+        self.assertEqual(kt._tedbir_bitis(m, "2026-12-25"), "2027-01-27")
+        self.assertIsNone(kt._tedbir_bitis("25.12.2026 tarihli duyuru", "2026-12-25"))
+
+    def test_dosya_ve_aktiflik(self):
+        import tempfile
+        eski = os.getcwd()
+        with tempfile.TemporaryDirectory() as d:
+            os.chdir(d)
+            try:
+                rows = [{"disclosureIndex": 2, "publishDate": "24.12.2026 18:00:00", "summary": "tedbir", "relatedStocks": "AAAAA"},
+                        {"disclosureIndex": 1, "publishDate": "26.11.2026 18:00:00", "summary": "tedbir", "relatedStocks": "BBBBB"}]
+                metin = {2: "27/01/2027 kadar", 1: "10/12/2026 kadar"}
+                with mock.patch.object(kt, "_detay_getir", lambda no, http=None: (metin[no], "html")), mock.patch.object(kt.time, "sleep"):
+                    kt._tedbir_yaz(rows, {"AAAAA", "BBBBB"}, kt.date(2026, 12, 25))
+                with open(kt.TEDBIR_CIKTI, encoding="utf-8") as f:
+                    j = json.load(f)
+            finally:
+                os.chdir(eski)
+        self.assertIsNone(j["hata"])
+        self.assertTrue(j["kodlar"]["AAAAA"][0]["aktif"])
+        self.assertFalse(j["kodlar"]["BBBBB"][0]["aktif"])
+
+
 if __name__ == "__main__":
     unittest.main()

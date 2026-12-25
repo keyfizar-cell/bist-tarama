@@ -75,7 +75,10 @@ class PortfoyHesapla(unittest.TestCase):
     def test_bugunku_kz_ortalamadan(self):
         poz = {x["kod"]: x for x in self.s["pozisyonlar"]}
         self.assertEqual(poz["KARMA"]["bugun"]["maliyete_gore_kz_yuzde"], 20.0)
-        self.assertEqual(poz["KARMA"]["pay_yuzde"], 60.0)
+        self.assertEqual(poz["KARMA"]["pay_yuzde_dosya"], 60.0)
+        # H46-1: listede olmayan COIN de paydada → 900 / (900 + 550 + 300)
+        self.assertEqual(poz["KARMA"]["pay_yuzde"], 51.43)
+        self.assertAlmostEqual(sum(x["pay_yuzde"] for x in poz.values()), 100.0, places=1)
 
     def test_db_de_olmayan_defterden(self):
         poz = {x["kod"]: x for x in self.s["pozisyonlar"]}
@@ -92,6 +95,20 @@ class PortfoyHesapla(unittest.TestCase):
         self.assertEqual(coin["kz_tl_dosya"], 4000.0)
         self.assertEqual(coin["kz_yuzde_dosya"], 1333.33)
         self.assertNotIn("ortalama_birimi", next(x for x in self.s["pozisyonlar"] if x["kod"] == "KARMA"))
+
+    def test_kripto_fiyat_hatasinda_yedek(self):
+        ws = self.wb["Veri"]
+        r = next(r for r in ws.iter_rows(min_row=2) if r[5].value == "COIN")
+        eski = r[13].value
+        adet = r[7].value
+        r[13].value = 0
+        try:
+            for bayat, beklenen in ((False, adet * 50.0), (True, None)):
+                kr = {"fiyatlar": {"COIN": {"tl": 50.0, "bayat": bayat}}}
+                coin = next(x for x in p.hesapla(self.wb, dt.date(2026, 11, 7), kripto=kr)["pozisyonlar"] if x["kod"] == "COIN")
+                self.assertEqual(coin.get("guncel_tl_dosya"), beklenen)
+        finally:
+            r[13].value = eski
 
     def test_gunici_realize_kar_O_sutunu_kullanilmaz(self):
         k = self.s["kar_7c"]["GUNICI"]["kapali"]
