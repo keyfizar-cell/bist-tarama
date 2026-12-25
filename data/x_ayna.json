@@ -1,13 +1,20 @@
 {
  "surum": "1.0",
- "uretim_zamani_utc": "2026-12-24T19:02:00.965740+00:00",
+ "uretim_zamani_utc": "2026-12-25T15:30:47.711444+00:00",
  "hesaplar": {
   "Cy_bist": {
    "ad": "Çağkan Yapıcı",
    "kaynak": "https://t.me/Cy_bist",
-   "yazilar": [],
+   "yazilar": [
+    {
+     "zaman": "2026-12-25T07:25:59+00:00",
+     "metin": "https://x.com/Cy_bist/status/2136362732844876204?SJ=mwFdApsIM2967INog_I&s=19",
+     "url": "https://t.me/Cy_bist/278",
+     "hisseler": []
+    }
+   ],
    "hata": null,
-   "son_yazi": "2026-12-19T19:05:13+00:00"
+   "son_yazi": "2026-12-25T07:25:59+00:00"
   }
  },
  "hata": null
