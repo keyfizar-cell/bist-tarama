@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-koc_karnesi.py  v1.0  (2026-12-19, Koç v2 — Alpay onayı "Koçun kendi karnesi")
+koc_karnesi.py  v1.1  (2026-12-19, Koç v2 — Alpay onayı "Koçun kendi karnesi")
 
 Koçun öne çıkardığı hisselerin sonradan ne yaptığını ölçer; koç kendi isabetini bununla söyler.
   - Girdi: git geçmişindeki her günün data/adil_deger.json'u (gün başına son sürüm): one_cikanlar[] (K4, koçun
@@ -11,6 +11,11 @@ Koçun öne çıkardığı hisselerin sonradan ne yaptığını ölçer; koç ke
   - Ölçü: H işlem günü (20 ve 60) sonraki getiri − aynı dönemde BIST evreninin eşit ağırlıklı ortalama getirisi
     (fazla getiri, puan). İsabet = fazla getirisi pozitif olan gözlem oranı.
   - Koçun e-postadaki K3.5 önerileri burada ölçülmez (kişisel veri; profil belgesinde "9.1 KOÇ ÖNERİ KARNESİ").
+v1.1 (25.12.2026, öneri 2026-H52-3): (1) aynı hisse 20 iş günü içinde listeye yeniden girerse YENİ gözlem sayılmaz (v1.0'da 7
+  "gözlem" yalnız 3 hisseydi); (2) "siralama": her gün değerlenen tüm hisselerde adil değer potansiyeli ile sonraki 20 günlük
+  getirinin sıra ilişkisi (IC), yanında momentum; (3) "golge": aynı ⭐ adaylardan yalnız 5 faktör momentumu ≥ 50 olanların
+  potansiyele göre ilk 3'ü — bültendeki seçimi DEĞİŞTİRMEZ, yan yana ölçülür. Kural 25.12.2026'da sabitlendi; hüküm yalnız
+  bu tarihten sonra listeye girenlerle ("canli") ve en az KARAR_GOZLEM gözlemle verilir.
 Sınır: işlem maliyeti yok; sermaye işlemi düzeltmesi yok (|günlük| ≥ %15 olan hisse-gün o gözlemi dışarıda bırakır).
 Kullanım: python araclar/koc_karnesi.py [--json data/koc_karnesi.json]. Her durumda JSON yazar, exit(0).
 """
@@ -23,11 +28,14 @@ import sys
 import traceback
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from agirlik_testi import git  # noqa: E402
+from agirlik_testi import git, spearman  # noqa: E402
 
-SURUM = "1.0"
+SURUM = "1.1"
 UFUKLAR = (20, 60)
 SON_SATIR = 12
+TEKRAR_GUN = 20
+GOLGE_MOMENTUM = 50
+CANLI_ILK, KARAR_GOZLEM = "2026-12-25", 20
 
 
 def anliklar_git(yol="data/adil_deger.json"):
@@ -42,7 +50,65 @@ def anliklar_git(yol="data/adil_deger.json"):
         if not t or d.get("hata"):
             continue
         out[t] = {"one_cikanlar": [x.get("kod") for x in d.get("one_cikanlar") or [] if x.get("kod")],
-                  "adaylar": [a if isinstance(a, str) else a.get("kod") for a in d.get("adaylar") or []]}
+                  "adaylar": [a if isinstance(a, str) else a.get("kod") for a in d.get("adaylar") or []],
+                  "potansiyel": {x["kod"]: x["potansiyel_yuzde"] for x in d.get("hisseler") or []
+                                 if x.get("adil_baz") and x.get("potansiyel_yuzde") is not None}}
+    return out
+
+
+def momentum_git(yol="data/faktor_skor.json"):
+    """{tarih: {kod: momentum puanı}}"""
+    out = {}
+    for h in reversed(git("log", "--format=%H", "--", yol).split()):
+        try:
+            d = json.loads(git("show", "%s:%s" % (h, yol)))
+            out[d["tarih"][:10]] = {k: v["momentum"] for k, v in d["tum"].items() if v.get("momentum") is not None}
+        except Exception:
+            continue
+    return out
+
+
+def golge_ekle(anlik, mom):
+    for t, a in anlik.items():
+        m, p = mom.get(t) or {}, a.get("potansiyel") or {}
+        a["golge"] = sorted((k for k in a["adaylar"] if (m.get(k) or 0) >= GOLGE_MOMENTUM and k in p), key=lambda k: -p[k])[:3]
+
+
+def tekil(gir, gunler):
+    """Aynı kodun son SAYILAN girişinden TEKRAR_GUN iş günü geçmeden gelen girişlerini atar."""
+    son, out = {}, []
+    for t, k in gir:
+        if k in son and sum(son[k] < g <= t for g in gunler) < TEKRAR_GUN:
+            continue
+        son[k] = t
+        out.append((t, k))
+    return out
+
+
+def siralama(anlik, mom, fy, ufuk=20):
+    """Günlük sıra ilişkisi: potansiyel ve momentum → sonraki 'ufuk' günün getirisi (değerlenen tüm hisseler)."""
+    gunler, ic = sorted(fy), {"potansiyel": [], "momentum": []}
+    for t in sorted(anlik):
+        if t not in fy:
+            continue
+        p, m = anlik[t].get("potansiyel") or {}, mom.get(t) or {}
+        g = {k: r[0] for k in p if (r := getiri(fy, gunler, t, k, ufuk))}
+        if len(g) < 40:
+            continue
+        for ad, v in (("potansiyel", p), ("momentum", m)):
+            ks = [k for k in g if v.get(k) is not None]
+            x = spearman([v[k] for k in ks], [g[k] for k in ks])
+            if x is not None:
+                ic[ad].append(x)
+    n = len(ic["potansiyel"])
+    out = {"ufuk": ufuk, "gun": n, "bagimsiz_donem": round(n / ufuk, 1),
+           "ic": {a: round(statistics.mean(v), 3) if v else None for a, v in ic.items()}}
+    o = out["ic"]["potansiyel"]
+    if o is not None:
+        yon = "ters çalıştı (ucuz görünenler geride kaldı)" if o <= -0.05 else ("işe yaradı" if o >= 0.05 else "ayırt edici olmadı")
+        out["hukum"] = "Ucuzluk sıralaması bu dönemde %s: ilişki %+.2f; momentum %s. %s bağımsız dönem var%s." % (
+            yon, o, "%+.2f" % out["ic"]["momentum"] if out["ic"]["momentum"] is not None else "veri yok",
+            ("%.1f" % (n / ufuk)).replace(".", ","), ", hüküm için erken" if n / ufuk < 6 else "")
     return out
 
 
@@ -104,8 +170,8 @@ def ozet(gozlemler):
 def karne(anlik, fy):
     gunler = sorted(fy)
     sonuc = {}
-    for alan in ("one_cikanlar", "adaylar"):
-        gir = girisler(anlik, alan)
+    for alan in ("one_cikanlar", "adaylar", "golge"):
+        gir = tekil(girisler(anlik, alan), gunler)
         blok = {"giris_sayisi": len(gir)}
         for u in UFUKLAR:
             gz = []
@@ -114,6 +180,8 @@ def karne(anlik, fy):
                 if r:
                     gz.append({"tarih": t, "kod": k, "getiri_yuzde": round(r[0], 2), "fazla_puan": round(r[0] - r[1], 2)})
             blok[str(u)] = ozet(gz)
+            if u == 20:
+                blok["canli"] = ozet([x for x in gz if x["tarih"] >= CANLI_ILK])
         son = []
         for t, k in gir[-SON_SATIR:]:
             s = {"tarih": t, "kod": k}
@@ -123,6 +191,10 @@ def karne(anlik, fy):
             son.append(s)
         blok["son_girisler"] = son
         sonuc[alan] = blok
+    a, b = sonuc["one_cikanlar"]["canli"], sonuc["golge"]["canli"]
+    if min(a["gozlem"], b["gozlem"]) >= KARAR_GOZLEM:
+        fark = round(b["ort_fazla_puan"] - a["ort_fazla_puan"], 1)
+        sonuc["golge_hukum"] = {"fark_puan": fark, "oneri": "gölge seçime geçmeyi Alpay'a öner" if fark >= 2 else "seçim aynı kalsın"}
     return sonuc
 
 
@@ -136,16 +208,20 @@ def main():
     try:
         an = anliklar_git()
         cikti["anlik_gun"] = len(an)
-        cikti.update(karne(an, fiyatlar()))
+        mom, fy = momentum_git(), fiyatlar()
+        golge_ekle(an, mom)
+        cikti.update(karne(an, fy))
+        cikti["siralama"] = siralama(an, mom, fy)
     except Exception:
         traceback.print_exc()
         cikti["hata"] = traceback.format_exc().strip().splitlines()[-1][:300]
     os.makedirs(os.path.dirname(a.json) or ".", exist_ok=True)
     with open(a.json, "w", encoding="utf-8") as f:
         json.dump(cikti, f, ensure_ascii=False, indent=1)
-    for alan in ("one_cikanlar", "adaylar"):
+    for alan in ("one_cikanlar", "adaylar", "golge"):
         b = cikti.get(alan) or {}
         print(alan, "giriş", b.get("giris_sayisi"), "| 20g", b.get("20"), "| 60g", b.get("60"))
+    print(cikti.get("siralama"), cikti.get("golge_hukum"))
 
 
 if __name__ == "__main__":

@@ -43,6 +43,22 @@ class KocKarnesi(unittest.TestCase):
               "2026-01-03": {"one_cikanlar": ["B"]}, "2026-01-04": {"one_cikanlar": ["A"]}}
         self.assertEqual(kk.girisler(an, "one_cikanlar"), [("2026-01-01", "A"), ("2026-01-02", "B"), ("2026-01-04", "A")])
 
+    def test_tekil_ayni_hisseyi_tekrar_saymaz(self):
+        g = ["G%02d" % i for i in range(40)]
+        self.assertEqual(kk.tekil([("G00", "A"), ("G05", "A"), ("G05", "B"), ("G20", "A")], g), [("G00", "A"), ("G05", "B"), ("G20", "A")])
+
+    def test_golge_ve_siralama(self):
+        kod = ["K%02d" % i for i in range(45)]
+        an = {"G00": {"adaylar": ["K01", "K02", "K40"], "one_cikanlar": [], "potansiyel": {k: i for i, k in enumerate(kod)}}}
+        mom = {"G00": {k: 100 - 2 * i for i, k in enumerate(kod)}}
+        kk.golge_ekle(an, mom)
+        self.assertEqual(an["G00"]["golge"], ["K02", "K01"])            # K40 momentumu zayıf; sıra potansiyelden
+        fy = {"G%02d" % t: {k: (100.0 - (i if t else 0), 0) for i, k in enumerate(kod)} for t in range(21)}
+        s = kk.siralama(an, mom, fy)
+        self.assertEqual((s["ic"]["potansiyel"], s["ic"]["momentum"]), (-1.0, 1.0))
+        self.assertIn("ters çalıştı", s["hukum"])
+        self.assertIn("erken", s["hukum"])
+
     def test_fazla_getiri_ve_sermaye_islemi(self):
         gunler = ["2026-01-%02d" % i for i in range(1, 6)]
         fy = {g: {"A": (10.0 * (1 + 0.1 * i), 1.0), "B": (10.0, 0.0)} for i, g in enumerate(gunler)}

@@ -499,13 +499,14 @@ def bolumKP(rejim, saglik, kk, tam=False):
                 o.append("<ul>" + "".join(f"<li>{x}</li>" for x in saglik["bulgular"]) + "</ul>")
     if kk and not kk.get("hata"):
         p = []
-        for alan, ad_ in (("one_cikanlar", "öne çıkan 3"), ("adaylar", "⭐ adaylar")):
+        for alan, ad_ in (("one_cikanlar", "öne çıkan 3"), ("golge", "gölge: yalnız momentumu güçlü ⭐"), ("adaylar", "⭐ adaylar")):
             z = (kk.get(alan) or {}).get("20") or {}
             if z.get("gozlem"):
                 p.append(f'{ad_}: {z["gozlem"]} gözlemde isabet %{n(z["isabet_yuzde"], 0)}, evrene göre ort. {"+" if z["ort_fazla_puan"] > 0 else ""}{n(z["ort_fazla_puan"], 1)} puan')
         if p:
             o.append(f'<p style="margin:6px 0"><b>Koçun karnesi (20 iş günü):</b> ' + " · ".join(p)
-                     + f' <span style="font-size:11px;color:#666">({kk.get("tarih")})</span></p>')
+                     + f' <span style="font-size:11px;color:#666">({kk.get("tarih")}; hisse başına 20 iş gününde bir gözlem)</span>'
+                     + (f'<br><span style="font-size:12px;color:#555">{html.escape(kk["siralama"]["hukum"])}</span>' if (kk.get("siralama") or {}).get("hukum") else "") + "</p>")
     return "".join(o)
 
 
@@ -926,10 +927,9 @@ def main(argv=None):
         parca[-1] = parca[-1].replace("<!--/BOLUM:7abc-->", bolum7d_kural(kn, pf) + "<!--/BOLUM:7abc-->")
     except Exception as e:  # noqa: BLE001 — kural karnesi ana tabloları bozmaz
         print("UYARI kural karnesi:", e)
-    ad = yukle(a.adil)
+    ad, fs, ms = yukle(a.adil), yukle(a.faktor), yukle(a.sepet)
     parca.append(bolum("7g", bolum7g(ad, pf) if ad else '<p>Adil değer: bugün üretilmedi</p>'))
     parca.append(bolum("K4", bolumK4(ad, kn, fs) if ad else ""))
-    fs, ms = yukle(a.faktor), yukle(a.sepet)
     parca.append(bolum("K5", bolumK5(fs, ms, pf, a.tam_k5) if fs and ms else ""))
     rejim = latest.get("rejim")
     saglik = None
