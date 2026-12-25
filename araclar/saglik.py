@@ -105,6 +105,15 @@ def denetle(bugun):
             s.append(f"YAN DOSYA BAYAT: {ad}.json (son: {v.get(alan)})")
         if v.get("hata") and ad in ("adil_deger", "faktor_skor", "bulten_girdi", "kanit"):
             s.append(f"YAN DOSYA HATALI: {ad}.json — {str(v.get('hata'))[:80]}")
+    mi = oku("model_izleme")                          # haftalık (Cumartesi); yoksa arıza değil
+    if mi == "BOZUK":
+        s.append("YAN DOSYA BOZUK: model_izleme.json")
+    elif mi:
+        z = tarih(mi.get("uretim_zamani_utc"))
+        if z and is_gunu_farki(z, bugun) >= 7:
+            s.append(f"YAN DOSYA BAYAT: model_izleme.json (son: {mi['uretim_zamani_utc']})")
+        if mi.get("hata"):
+            s.append(f"YAN DOSYA HATALI: model_izleme.json — {str(mi['hata'])[:80]}")
     fon = oku("fon")
     if isinstance(fon, dict) and (fon.get("hata_sayisi") or 0) > (fon.get("basari_sayisi") or 0):
         s.append(f"YAN DOSYA HATALI: fon.json ({fon.get('hata_sayisi')} hata / {fon.get('basari_sayisi')} başarı)")

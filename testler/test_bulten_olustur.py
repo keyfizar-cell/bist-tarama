@@ -131,6 +131,10 @@ class KanitTestleri(unittest.TestCase):
         k["canli"] = {"guc_kirilimi": dict(c, kontroller=[dict(c, esik=30, tarih="2026-01-05")])}
         self.assertIn("30 canlı sinyal sonuçlandı → elendi", b.kontrol_bildirimi(k, "2026-01-08"))
         self.assertEqual(b.kontrol_bildirimi(k, "2026-02-08"), "")
+        m = {"model_izleme": {"esik": 52, "tarih": "2026-01-07", "hukum": "aday", "ic": 0.051, "alt20": -1.4}}
+        self.assertIn("52 haftalık tahmin sonuçlandı → aday", b.kontrol_bildirimi(m, "2026-01-08"))
+        self.assertIn("Karar Alpay'ın", b.kontrol_bildirimi(m, "2026-01-08"))
+        self.assertEqual(b.kontrol_bildirimi(m, "2026-02-08") + b.kontrol_bildirimi({"model_izleme": None}, "2026-01-08"), "")
         h = b.bolum7d_kural(k, self.PF)
         for x in ("🟢 BUGÜN", "🔵", "belirgin avantaj görülmedi", "henüz sonuç yok", "31 sonuçlandı, 8 bekliyor", "deneme"):
             self.assertIn(x, h)

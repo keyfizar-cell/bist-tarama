@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-kanit_motoru.py  v1.2  (2026-12-22, Alpay isteği "bana daha çok ipucu ver, alım satım kararıma yardımcı ol")
+kanit_motoru.py  v1.3  (2026-12-25; v1.0-1.2: 2026-12-22, Alpay isteği "bana daha çok ipucu ver, alım satım kararıma yardımcı ol")
 
 Soru: bültende görünen teknik durumlar BIST'te geçmişte gerçekten işe yaradı mı?
 Yahoo'dan 5 yıllık günlük fiyatla (tüm hisseler) her durumun SONRAKİ getirisi ölçülür -> data/kanit.json
@@ -21,6 +21,8 @@ v1.2 CANLI DEFTER (data/kural_karnesi.json): sinyal yalnız çıktığı gün ek
   dolunca dondurulur. Güven = P(gerçek avantaj > MALIYET), normal önsel: geçmiş sonucun YARISI (seçim yanlılığı payı).
   Belirsizlik 20/karekök(n) puan (10 yıllık ay-blok örneklemesi). 30 sinyal karar için YETMEZ: avantaj varken eksi çıkma %31,
   yokken +2 çıkma %31. Bu yüzden ELEME en erken 30, GÜVEN en erken 100 sonuçlanmış sinyalde. Eşikler değiştirilmez.
+v1.3 data/model_izleme.json'daki son kontrol noktası (Chronos-2 sessiz izlemesi) kanit.json "model_izleme" alanına geçer;
+  bülten yalnız karar haftasında tek kutu gösterir.
 Sınırlar: bugün işlem gören hisselerle sınanır (borsadan çıkanlar yok -> sonuçlar biraz iyimser); işlem maliyeti yok.
 Her durumda JSON yazar, exit(0). Portföy bilgisi KULLANMAZ. Yatırım tavsiyesi değildir.
 """
@@ -36,7 +38,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 
-SURUM = "1.2"
+SURUM = "1.3"
 CIKTI = os.path.join("data", "kanit.json")
 UFUKLAR = (5, 20, 60)
 KARAR_UFKU = 20
@@ -407,6 +409,15 @@ def hesapla(seriler, defter=None):
                    "borsadan çıkan hisseler ve işlem maliyeti yok. Yatırım tavsiyesi değildir."}
 
 
+def model_kontrolu(yol=os.path.join("data", "model_izleme.json")):
+    """Sessiz model izlemesinin son kontrol noktası (yoksa None)."""
+    try:
+        with open(yol, encoding="utf-8") as f:
+            return (json.load(f).get("kontroller") or [None])[-1]
+    except Exception:  # noqa: BLE001 — dosya henüz yoksa ya da bozuksa bülteni etkilemez
+        return None
+
+
 def main():
     sonuc = {"surum": SURUM, "hata": None}
     try:
@@ -420,7 +431,7 @@ def main():
         if os.path.exists(DEFTER):                      # bozuksa hata ver: canlı kaydın üstüne ASLA boş defter yazma
             with open(DEFTER, encoding="utf-8") as f:
                 defter = json.load(f)
-        sonuc = dict(hesapla(seriler, defter), hata=None)
+        sonuc = dict(hesapla(seriler, defter), hata=None, model_izleme=model_kontrolu())
         with open(DEFTER + ".yeni", "w", encoding="utf-8") as f:
             json.dump(defter, f, ensure_ascii=False, indent=1)
         os.replace(DEFTER + ".yeni", DEFTER)

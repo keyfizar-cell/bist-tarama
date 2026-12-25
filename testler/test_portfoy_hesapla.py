@@ -167,3 +167,59 @@ class KocV2Portfoy(unittest.TestCase):
         self.assertEqual(r["dislanan"]["YENI"], "güncel değer yok")  # taramada yok, N boş
         self.assertEqual(r["ozet"]["pozisyon"], len(r["pozisyonlar"]))
         self.assertIsNotNone(r["ozet"]["mevduat_yuzde"])
+
+
+@unittest.skipIf(openpyxl is None, "openpyxl yok")
+class DegerGunlugu(unittest.TestCase):
+    """v1.4: "Değer Günlüğü" satırı (kurgusal veri)."""
+    BUGUN = dt.date(2026, 11, 6)
+
+    def setUp(self):
+        self.wb = sahte_kitap()
+        ws = self.wb["Veri"]
+        for r in ws.iter_rows(min_row=2):
+            r[13].value = {"KARMA": 900.0, "YENI": 550.0, "COIN": 9999.0}.get(r[5].value)      # dosyadaki (bayat) değerler
+        d = self.wb.create_sheet("DashBoard")
+        d.append([None, "Fon", "Hisse", "Kripto", "Toplam"])
+        d.append(["Aktif TL", 0, 1450, 9999, 11449])
+        d.append(["Aktif $", 0, 29, 199.98, 228.98])
+        self.g = self.wb.create_sheet("Değer Günlüğü")
+        self.latest = {"tarih": "2026-11-06", "endeks": {"XU100": {"kapanis": 11000.5}},
+                       "tum_hisseler": [{"kod": "KARMA", "kapanis": 12.0, "gunluk_yuzde": 1.5}]}
+        self.kripto = {"fiyatlar": {"COIN": {"tl": 40.0, "bayat": False}}}
+
+    def satir(self, bugun=None):
+        return p.hesapla(self.wb, bugun or self.BUGUN, self.latest, kripto=self.kripto)["deger_gunlugu"]
+
+    def test_taze_fiyat_net_yatirilan_ve_ilk_satir(self):
+        s = self.satir()
+        self.assertEqual(s["aralik"], "'Değer Günlüğü'!A8:I8")
+        tarih, deger, maliyet, net, xu, kur, hisse, kripto, diger = s["degerler"][0]
+        self.assertEqual(D(1899, 12, 30) + dt.timedelta(days=tarih), D(2026, 11, 6))
+        self.assertEqual((hisse, kripto, diger), (1200.0 + 550.0, 400.0, 0.0))     # KARMA taramadan, YENI dosyadan, COIN canlı
+        self.assertEqual(deger, 2150.0)
+        self.assertEqual(maliyet, 1800.0)
+        self.assertEqual(net, 4000 - 4500 + 1000 - 1100 + 1000 + 500 + 300 + 500 + 520)
+        self.assertEqual((xu, kur), (11000.5, 50.0))
+
+    def test_ayni_gun_ustune_yeni_gun_alta_eski_gune_yazilmaz(self):
+        self.g["A8"], self.g["A9"] = D(2026, 11, 5), D(2026, 11, 6)
+        self.assertEqual(self.satir()["aralik"], "'Değer Günlüğü'!A9:I9")
+        self.g["A9"] = None
+        self.assertEqual(self.satir()["aralik"], "'Değer Günlüğü'!A9:I9")
+        self.g["A9"] = D(2026, 11, 9)
+        self.assertIn("daha yeni", self.satir()["neden"])
+
+    def test_taze_veri_yoksa_satir_yok(self):
+        self.latest["tarih"] = "2026-11-05"
+        self.assertIn("kapanış", self.satir()["neden"])
+        self.latest["tarih"] = "2026-11-06"
+        self.kripto["fiyatlar"]["COIN"]["bayat"] = True
+        self.assertIn("COIN", self.satir()["neden"])
+        self.kripto["fiyatlar"] = {}
+        self.assertIn("COIN", self.satir()["neden"])
+        del self.wb["Değer Günlüğü"]
+        self.assertEqual(self.satir()["neden"], "sayfa yok")
+
+    def test_kripto_verilmezse_alan_yok(self):
+        self.assertNotIn("deger_gunlugu", p.hesapla(self.wb, self.BUGUN, self.latest))

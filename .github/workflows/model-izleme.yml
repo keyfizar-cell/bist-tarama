@@ -1,0 +1,63 @@
+name: Model Izleme
+
+# v1.0 (2026-12-25, Alpay onayi): araclar/model_izleme.py -> data/model_izleme.json (Chronos-2 tahminlerinin sessiz canli
+# izlemesi; bultene girmez). Haftalik + elle. Model agirligi sabit surum ve sha256 ile iner; degisirse is durur.
+on:
+  schedule:
+    - cron: "23 6 * * 6"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: model-izleme
+  cancel-in-progress: false
+
+jobs:
+  izle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      MODEL_DIZINI: /tmp/chronos-2
+      HF_HUB_OFFLINE: "1"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Python kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Bagimliliklar (CPU)
+        run: |
+          pip install --quiet "torch==2.8.0" --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet "chronos-forecasting==3.0.0" "transformers==5.27.1" "accelerate==1.16.0" "numpy==2.3.5"
+      - name: Modeli indir ve dogrula
+        run: |
+          mkdir -p "$MODEL_DIZINI" && cd "$MODEL_DIZINI"
+          K=https://huggingface.co/amazon/chronos-2/resolve/95a9710e2596287d08352589f42634fa5abdf0a7
+          for f in config.json model.safetensors; do curl -sSfL --retry 4 --max-time 600 -o "$f" "$K/$f"; done
+          sha256sum -c <<'SHA'
+          ef1143bfdc9c0376d9a056eefca46cb4b1ec3d0ffacd541ff56feb40fb708031  config.json
+          ddcda3c7508bf2528087723e98a20707cc04b7f370ae275a9fd88078ddba4f42  model.safetensors
+          SHA
+      - name: Tahmin ve sonuc
+        run: python araclar/model_izleme.py
+      - name: Ciktiyi commit et
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/model_izleme.json || true
+          if git diff --cached --quiet; then
+            echo "Degisiklik yok."
+            exit 0
+          fi
+          git commit -m "model izleme guncelle [skip ci]" || true
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main || true
+            if git push origin HEAD:main; then echo "Push basarili."; exit 0; fi
+            sleep $((i * 3))
+          done
+          echo "push 5 denemede basarisiz"; exit 1
