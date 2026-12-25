@@ -1,6 +1,6 @@
 {
  "surum": "1.1",
- "guncelleme": "2026-12-24",
+ "guncelleme": "2026-12-25",
  "sepetler": [
   {
    "hafta": "2026-H46",
@@ -14,8 +14,8 @@
      "skor": 89.6,
      "sira": 1,
      "agirlik_yuzde": 20.0,
-     "guncel": 348.25,
-     "getiri_yuzde": -1.76
+     "guncel": 345.25,
+     "getiri_yuzde": -2.61
     },
     {
      "kod": "ARDYZ",
@@ -24,8 +24,8 @@
      "skor": 77.9,
      "sira": 4,
      "agirlik_yuzde": 20.0,
-     "guncel": 45.82,
-     "getiri_yuzde": -14.19
+     "guncel": 48.76,
+     "getiri_yuzde": -8.69
     },
     {
      "kod": "NTGAZ",
@@ -34,8 +34,8 @@
      "skor": 76.6,
      "sira": 6,
      "agirlik_yuzde": 20.0,
-     "guncel": 7.88,
-     "getiri_yuzde": -5.4
+     "guncel": 8.08,
+     "getiri_yuzde": -3.0
     },
     {
      "kod": "ATATP",
@@ -44,8 +44,8 @@
      "skor": 76.1,
      "sira": 7,
      "agirlik_yuzde": 20.0,
-     "guncel": 181.1,
-     "getiri_yuzde": -10.83
+     "guncel": 181.9,
+     "getiri_yuzde": -10.44
     },
     {
      "kod": "AHGAZ",
@@ -54,13 +54,13 @@
      "skor": 76.0,
      "sira": 8,
      "agirlik_yuzde": 20.0,
-     "guncel": 49.32,
-     "getiri_yuzde": 8.4
+     "guncel": 50.0,
+     "getiri_yuzde": 9.89
     }
    ],
-   "sepet_getiri_yuzde": -4.76,
-   "xu100_getiri_yuzde": -6.15,
-   "fark_puan": 1.39
+   "sepet_getiri_yuzde": -2.97,
+   "xu100_getiri_yuzde": -6.33,
+   "fark_puan": 3.36
   },
   {
    "hafta": "2026-H47",
@@ -74,8 +74,8 @@
      "skor": 86.3,
      "sira": 1,
      "agirlik_yuzde": 20.0,
-     "guncel": 67.8,
-     "getiri_yuzde": -14.61
+     "guncel": 67.6,
+     "getiri_yuzde": -14.86
     },
     {
      "kod": "TUPRS",
@@ -84,8 +84,8 @@
      "skor": 86.2,
      "sira": 2,
      "agirlik_yuzde": 20.0,
-     "guncel": 348.25,
-     "getiri_yuzde": -2.18
+     "guncel": 345.25,
+     "getiri_yuzde": -3.02
     },
     {
      "kod": "TRMET",
@@ -94,8 +94,8 @@
      "skor": 77.4,
      "sira": 3,
      "agirlik_yuzde": 20.0,
-     "guncel": 99.75,
-     "getiri_yuzde": -13.41
+     "guncel": 99.8,
+     "getiri_yuzde": -13.37
     },
     {
      "kod": "ARDYZ",
@@ -104,8 +104,8 @@
      "skor": 75.2,
      "sira": 9,
      "agirlik_yuzde": 20.0,
-     "guncel": 45.82,
-     "getiri_yuzde": -13.06
+     "guncel": 48.76,
+     "getiri_yuzde": -7.48
     },
     {
      "kod": "BASGZ",
@@ -114,13 +114,13 @@
      "skor": 75.1,
      "sira": 10,
      "agirlik_yuzde": 20.0,
-     "guncel": 33.86,
-     "getiri_yuzde": -9.08
+     "guncel": 33.74,
+     "getiri_yuzde": -9.4
     }
    ],
-   "sepet_getiri_yuzde": -10.47,
-   "xu100_getiri_yuzde": -6.31,
-   "fark_puan": -4.16
+   "sepet_getiri_yuzde": -9.63,
+   "xu100_getiri_yuzde": -6.49,
+   "fark_puan": -3.14
   },
   {
    "hafta": "2026-H48",
@@ -134,8 +134,8 @@
      "skor": 86.2,
      "sira": 1,
      "agirlik_yuzde": 20.0,
-     "guncel": 348.25,
-     "getiri_yuzde": 7.48
+     "guncel": 345.25,
+     "getiri_yuzde": 6.56
     },
     {
      "kod": "TRENJ",
@@ -144,8 +144,8 @@
      "skor": 85.5,
      "sira": 2,
      "agirlik_yuzde": 20.0,
-     "guncel": 67.8,
-     "getiri_yuzde": -6.22
+     "guncel": 67.6,
+     "getiri_yuzde": -6.5
     },
     {
      "kod": "TRMET",
@@ -154,8 +154,8 @@
      "skor": 77.2,
      "sira": 3,
      "agirlik_yuzde": 20.0,
-     "guncel": 99.75,
-     "getiri_yuzde": -6.51
+     "guncel": 99.8,
+     "getiri_yuzde": -6.47
     },
     {
      "kod": "AHGAZ",
@@ -164,8 +164,8 @@
      "skor": 76.5,
      "sira": 5,
      "agirlik_yuzde": 20.0,
-     "guncel": 49.32,
-     "getiri_yuzde": 16.76
+     "guncel": 50.0,
+     "getiri_yuzde": 18.37
     },
     {
      "kod": "ARDYZ",
@@ -174,13 +174,13 @@
      "skor": 76.0,
      "sira": 7,
      "agirlik_yuzde": 20.0,
-     "guncel": 45.82,
-     "getiri_yuzde": -5.72
+     "guncel": 48.76,
+     "getiri_yuzde": 0.33
     }
    ],
-   "sepet_getiri_yuzde": 1.16,
-   "xu100_getiri_yuzde": -0.09,
-   "fark_puan": 1.25
+   "sepet_getiri_yuzde": 2.46,
+   "xu100_getiri_yuzde": -0.28,
+   "fark_puan": 2.74
   },
   {
    "hafta": "2026-H49",
@@ -194,8 +194,8 @@
      "skor": 85.9,
      "sira": 1,
      "agirlik_yuzde": 20.0,
-     "guncel": 348.25,
-     "getiri_yuzde": 4.89
+     "guncel": 345.25,
+     "getiri_yuzde": 3.99
     },
     {
      "kod": "TRENJ",
@@ -204,8 +204,8 @@
      "skor": 85.1,
      "sira": 2,
      "agirlik_yuzde": 20.0,
-     "guncel": 67.8,
-     "getiri_yuzde": -1.95
+     "guncel": 67.6,
+     "getiri_yuzde": -2.24
     },
     {
      "kod": "AHGAZ",
@@ -214,8 +214,8 @@
      "skor": 76.8,
      "sira": 4,
      "agirlik_yuzde": 20.0,
-     "guncel": 49.32,
-     "getiri_yuzde": 14.06
+     "guncel": 50.0,
+     "getiri_yuzde": 15.63
     },
     {
      "kod": "TRMET",
@@ -224,8 +224,8 @@
      "skor": 76.7,
      "sira": 5,
      "agirlik_yuzde": 20.0,
-     "guncel": 99.75,
-     "getiri_yuzde": -1.63
+     "guncel": 99.8,
+     "getiri_yuzde": -1.58
     },
     {
      "kod": "ARDYZ",
@@ -234,13 +234,13 @@
      "skor": 74.8,
      "sira": 10,
      "agirlik_yuzde": 20.0,
-     "guncel": 45.82,
-     "getiri_yuzde": 3.9
+     "guncel": 48.76,
+     "getiri_yuzde": 10.57
     }
    ],
-   "sepet_getiri_yuzde": 3.85,
-   "xu100_getiri_yuzde": 1.37,
-   "fark_puan": 2.48
+   "sepet_getiri_yuzde": 5.27,
+   "xu100_getiri_yuzde": 1.18,
+   "fark_puan": 4.09
   },
   {
    "hafta": "2026-H50",
@@ -254,8 +254,8 @@
      "skor": 85.4,
      "sira": 1,
      "agirlik_yuzde": 20.0,
-     "guncel": 348.25,
-     "getiri_yuzde": 4.74
+     "guncel": 345.25,
+     "getiri_yuzde": 3.83
     },
     {
      "kod": "TRENJ",
@@ -264,8 +264,8 @@
      "skor": 85.0,
      "sira": 2,
      "agirlik_yuzde": 20.0,
-     "guncel": 67.8,
-     "getiri_yuzde": -5.77
+     "guncel": 67.6,
+     "getiri_yuzde": -6.05
     },
     {
      "kod": "TRMET",
@@ -274,8 +274,8 @@
      "skor": 76.3,
      "sira": 3,
      "agirlik_yuzde": 20.0,
-     "guncel": 99.75,
-     "getiri_yuzde": -4.18
+     "guncel": 99.8,
+     "getiri_yuzde": -4.13
     },
     {
      "kod": "AHGAZ",
@@ -284,8 +284,8 @@
      "skor": 76.0,
      "sira": 6,
      "agirlik_yuzde": 20.0,
-     "guncel": 49.32,
-     "getiri_yuzde": 7.31
+     "guncel": 50.0,
+     "getiri_yuzde": 8.79
     },
     {
      "kod": "ARDYZ",
@@ -294,13 +294,13 @@
      "skor": 75.0,
      "sira": 10,
      "agirlik_yuzde": 20.0,
-     "guncel": 45.82,
-     "getiri_yuzde": 15.01
+     "guncel": 48.76,
+     "getiri_yuzde": 22.39
     }
    ],
-   "sepet_getiri_yuzde": 3.42,
-   "xu100_getiri_yuzde": 3.76,
-   "fark_puan": -0.34
+   "sepet_getiri_yuzde": 4.97,
+   "xu100_getiri_yuzde": 3.56,
+   "fark_puan": 1.41
   },
   {
    "hafta": "2026-H51",
@@ -314,8 +314,8 @@
      "skor": 85.2,
      "sira": 1,
      "agirlik_yuzde": 20.0,
-     "guncel": 348.25,
-     "getiri_yuzde": 7.73
+     "guncel": 345.25,
+     "getiri_yuzde": 6.81
     },
     {
      "kod": "TRENJ",
@@ -324,8 +324,8 @@
      "skor": 84.5,
      "sira": 2,
      "agirlik_yuzde": 20.0,
-     "guncel": 67.8,
-     "getiri_yuzde": -2.24
+     "guncel": 67.6,
+     "getiri_yuzde": -2.52
     },
     {
      "kod": "TRMET",
@@ -334,8 +334,8 @@
      "skor": 76.1,
      "sira": 5,
      "agirlik_yuzde": 20.0,
-     "guncel": 99.75,
-     "getiri_yuzde": -1.24
+     "guncel": 99.8,
+     "getiri_yuzde": -1.19
     },
     {
      "kod": "AHGAZ",
@@ -344,8 +344,8 @@
      "skor": 76.0,
      "sira": 7,
      "agirlik_yuzde": 20.0,
-     "guncel": 49.32,
-     "getiri_yuzde": 3.18
+     "guncel": 50.0,
+     "getiri_yuzde": 4.6
     },
     {
      "kod": "ARDYZ",
@@ -354,13 +354,13 @@
      "skor": 75.7,
      "sira": 9,
      "agirlik_yuzde": 20.0,
-     "guncel": 45.82,
-     "getiri_yuzde": 2.46
+     "guncel": 48.76,
+     "getiri_yuzde": 9.03
     }
    ],
-   "sepet_getiri_yuzde": 1.98,
-   "xu100_getiri_yuzde": 1.89,
-   "fark_puan": 0.09
+   "sepet_getiri_yuzde": 3.35,
+   "xu100_getiri_yuzde": 1.7,
+   "fark_puan": 1.65
   },
   {
    "hafta": "2026-H52",
@@ -374,8 +374,8 @@
      "skor": 84.8,
      "sira": 1,
      "agirlik_yuzde": 20.0,
-     "guncel": 348.25,
-     "getiri_yuzde": -0.78
+     "guncel": 345.25,
+     "getiri_yuzde": -1.64
     },
     {
      "kod": "TRENJ",
@@ -384,8 +384,8 @@
      "skor": 83.7,
      "sira": 2,
      "agirlik_yuzde": 20.0,
-     "guncel": 67.8,
-     "getiri_yuzde": -1.95
+     "guncel": 67.6,
+     "getiri_yuzde": -2.24
     },
     {
      "kod": "ARDYZ",
@@ -394,8 +394,8 @@
      "skor": 76.2,
      "sira": 4,
      "agirlik_yuzde": 20.0,
-     "guncel": 45.82,
-     "getiri_yuzde": -3.74
+     "guncel": 48.76,
+     "getiri_yuzde": 2.44
     },
     {
      "kod": "AHGAZ",
@@ -404,8 +404,8 @@
      "skor": 76.1,
      "sira": 7,
      "agirlik_yuzde": 20.0,
-     "guncel": 49.32,
-     "getiri_yuzde": 5.75
+     "guncel": 50.0,
+     "getiri_yuzde": 7.2
     },
     {
      "kod": "TRMET",
@@ -414,19 +414,19 @@
      "skor": 75.6,
      "sira": 9,
      "agirlik_yuzde": 20.0,
-     "guncel": 99.75,
-     "getiri_yuzde": -0.15
+     "guncel": 99.8,
+     "getiri_yuzde": -0.1
     }
    ],
-   "sepet_getiri_yuzde": -0.17,
-   "xu100_getiri_yuzde": -0.03,
-   "fark_puan": -0.14
+   "sepet_getiri_yuzde": 1.13,
+   "xu100_getiri_yuzde": -0.22,
+   "fark_puan": 1.35
   }
  ],
  "karne": {
   "sepet_sayisi": 7,
-  "endeksi_gecen": 4,
-  "ort_fark_puan": 0.08
+  "endeksi_gecen": 6,
+  "ort_fark_puan": 1.64
  },
  "not": "Örnek model sepet — eğitim/izleme amaçlı kâğıt portföy; yatırım tavsiyesi değildir."
 }
