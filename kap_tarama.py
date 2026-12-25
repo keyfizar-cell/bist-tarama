@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-KAP bildirim toplayıcı — keyfizar-cell/bist-tarama  (v3.6)
+KAP bildirim toplayıcı — keyfizar-cell/bist-tarama  (v3.7)
 
+v3.7 (2026-12-25): PDF indirilemezse (24.12'de 31 şirket: hız sınırı, "urllib 429") aynı bildirim KAP'ın ekranda gösterdiği
+  gövdeden okunur (attachment-detail, JSON içinde HTML; Word'den önce). Fikir pykap'tan (MIT, cemsinano/pykap); kitaplık
+  kurulmadı. Sınama 25.12: okunabilen 40 belgede lot ve tutar birebir aynı; indirilemeyen 31 belgenin 31'i geldi, işlem
+  tablosu olan 23'ün 22'sinden lot çıktı. PDF çalıştığı sürece sonuç değişmez.
 v3.6 (2026-12-07): geri alım OKUNABİLİRLİĞİ (07.12 ölçümü: 180 şirketin 58'i ok, 41 satir_yok,
   81 indirilemedi). (1) satır deseni: 5. sayı (önceden elde tutulan) ARTIK İSTEĞE BAĞLI ve fiyat
   tamsayı olabilir (GARAN/Ak tarzı "GARAN, TRAGARAN91N1 02.12.2026 187.500 0,00446 139,96 -"
@@ -73,6 +77,7 @@ import time
 import traceback
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
+from html.parser import HTMLParser
 
 # ───────────────────────── AYARLAR (düzenlenebilir) ─────────────────────────
 # Portföy kodları repoda tutulmaz (repo herkese açık). Çıktılar piyasa genelidir; portföy süzmesi görevde.
@@ -112,6 +117,7 @@ GERI_ALIM_ANAHTAR = ("geri al",)
 BASE_KAP = "https://www.kap.org.tr"
 PDF_URL = BASE_KAP + "/tr/api/BildirimPdf/{}"
 WORD_URL = BASE_KAP + "/tr/api/notification/export/word/{}"
+HTML_URL = BASE_KAP + "/tr/api/notification/attachment-detail/{}"   # v3.7: bildirimin ekrandaki gövdesi
 BELGE_BASLIK = {
     "User-Agent": ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
                    "(KHTML, like Gecko) Chrome/123.0 Safari/537.36"),
@@ -487,16 +493,44 @@ def _docx_coz(data: bytes):
     return tablolar, "\n".join(metin)
 
 
+class _HtmlMetin(HTMLParser):
+    """HTML -> düz metin: her metin bir kez; hücreler boşlukla, tablo satırları satır sonuyla ayrılır."""
+    def __init__(self):
+        super().__init__()
+        self.parca, self.atla = [], 0
+
+    def handle_starttag(self, tag, attrs):
+        self.atla += tag in ("script", "style")
+        self.parca.append("\n" if tag in ("tr", "table") else " ")
+
+    def handle_endtag(self, tag):
+        self.atla -= tag in ("script", "style") and self.atla > 0
+        self.parca.append("\n" if tag in ("tr", "table") else " ")
+
+    def handle_data(self, data):
+        if not self.atla:
+            self.parca.append(re.sub(r"\s+", " ", data))
+
+
+def _html_coz(data: bytes):
+    """attachment-detail yanıtı -> (None, metin)."""
+    p = _HtmlMetin()
+    p.feed("".join(x for x in (json.loads(data)[0].get("disclosureBody") or []) if isinstance(x, str)))
+    p.close()
+    satirlar = (re.sub(r" +", " ", s).strip() for s in "".join(p.parca).split("\n"))
+    return None, "\n".join(s for s in satirlar if s)
+
+
 def _detay_getir(index, http=None) -> tuple:
-    """index için KAP belgesini (PDF/Word) indirip DÜZ METNİNİ döndürür.
+    """index için KAP belgesini (PDF, olmazsa HTML gövde, olmazsa Word) indirip DÜZ METNİNİ döndürür.
     Ayrıştırma çağırana aittir (_buyback_detay_parse).
     -> (metin_str, kaynak_str | None)."""
     if index is None:
         return "", None
-    sira = {"pdf_sonra_word": ("pdf", "word"), "pdf": ("pdf",), "word": ("word",)}.get(
-        DETAY_FORMAT, ("pdf", "word"))
+    sira = {"pdf_sonra_word": ("pdf", "html", "word"), "pdf": ("pdf",), "word": ("word",)}.get(
+        DETAY_FORMAT, ("pdf", "html", "word"))
     for fmt in sira:
-        url = (PDF_URL if fmt == "pdf" else WORD_URL).format(index)
+        url = {"pdf": PDF_URL, "html": HTML_URL, "word": WORD_URL}[fmt].format(index)
         try:
             data = _belge_indir(url, http)
             if not data or len(data) < 200:   # v3.6: geçici hata/429 için tek yeniden deneme
@@ -507,7 +541,7 @@ def _detay_getir(index, http=None) -> tuple:
         if not data or len(data) < 200:
             continue
         try:
-            _tbl, metin = (_pdf_coz(data) if fmt == "pdf" else _docx_coz(data))
+            _tbl, metin = {"pdf": _pdf_coz, "html": _html_coz, "word": _docx_coz}[fmt](data)
         except Exception:
             metin = ""
         if metin:
@@ -658,7 +692,7 @@ def _ga_fazi() -> None:
         cikti["detay_denendi"] = True
         basari = 0
         cekilen = 0
-        kaynak_say: dict = {"pdf": 0, "word": 0}
+        kaynak_say: dict = {"pdf": 0, "html": 0, "word": 0}
         ornek_kaydedildi = False
         basarisiz_kaydedildi = [False]  # ilk başarısız kapsam-içi belge tanısı
         try:
