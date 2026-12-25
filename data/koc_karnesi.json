@@ -1,26 +1,35 @@
 {
- "surum": "1.0",
- "tarih": "2026-12-19",
+ "surum": "1.1",
+ "tarih": "2026-12-25",
  "hata": null,
  "ufuklar_is_gunu": [
   20,
   60
  ],
  "not": "Gözlem = hissenin listeye girdiği gün. Fazla getiri = hisse − BIST evreni eşit ağırlıklı ortalama. Geçmiş isabet geleceği garanti etmez; yatırım tavsiyesi değildir.",
- "anlik_gun": 33,
+ "anlik_gun": 39,
  "one_cikanlar": {
-  "giris_sayisi": 13,
+  "giris_sayisi": 7,
   "20": {
-   "gozlem": 7,
-   "isabet_yuzde": 28.6,
-   "ort_fazla_puan": -6.92,
-   "ortanca_fazla_puan": -9.51,
-   "ort_getiri_yuzde": -18.98
+   "gozlem": 4,
+   "isabet_yuzde": 25.0,
+   "ort_fazla_puan": -6.5,
+   "ortanca_fazla_puan": -9.35,
+   "ort_getiri_yuzde": -17.53
+  },
+  "canli": {
+   "gozlem": 0
   },
   "60": {
    "gozlem": 0
   },
   "son_girisler": [
+   {
+    "tarih": "2026-11-11",
+    "kod": "ALBRK",
+    "fazla_20": -9.19,
+    "fazla_60": null
+   },
    {
     "tarih": "2026-11-11",
     "kod": "MAVI",
@@ -40,48 +49,6 @@
     "fazla_60": null
    },
    {
-    "tarih": "2026-11-16",
-    "kod": "MAVI",
-    "fazla_20": -13.65,
-    "fazla_60": null
-   },
-   {
-    "tarih": "2026-11-17",
-    "kod": "MGROS",
-    "fazla_20": 2.17,
-    "fazla_60": null
-   },
-   {
-    "tarih": "2026-11-18",
-    "kod": "MAVI",
-    "fazla_20": -10.99,
-    "fazla_60": null
-   },
-   {
-    "tarih": "2026-11-25",
-    "kod": "MGROS",
-    "fazla_20": null,
-    "fazla_60": null
-   },
-   {
-    "tarih": "2026-12-04",
-    "kod": "TSKB",
-    "fazla_20": null,
-    "fazla_60": null
-   },
-   {
-    "tarih": "2026-12-07",
-    "kod": "MGROS",
-    "fazla_20": null,
-    "fazla_60": null
-   },
-   {
-    "tarih": "2026-12-09",
-    "kod": "ALBRK",
-    "fazla_20": null,
-    "fazla_60": null
-   },
-   {
     "tarih": "2026-12-18",
     "kod": "FROTO",
     "fazla_20": null,
@@ -92,22 +59,61 @@
     "kod": "VAKBN",
     "fazla_20": null,
     "fazla_60": null
+   },
+   {
+    "tarih": "2026-12-20",
+    "kod": "FONET",
+    "fazla_20": null,
+    "fazla_60": null
    }
   ]
  },
  "adaylar": {
-  "giris_sayisi": 22,
+  "giris_sayisi": 17,
   "20": {
-   "gozlem": 15,
-   "isabet_yuzde": 53.3,
-   "ort_fazla_puan": 0.2,
-   "ortanca_fazla_puan": 0.95,
-   "ort_getiri_yuzde": -10.81
+   "gozlem": 13,
+   "isabet_yuzde": 46.2,
+   "ort_fazla_puan": -0.99,
+   "ortanca_fazla_puan": -2.11,
+   "ort_getiri_yuzde": -11.61
+  },
+  "canli": {
+   "gozlem": 0
   },
   "60": {
    "gozlem": 0
   },
   "son_girisler": [
+   {
+    "tarih": "2026-11-11",
+    "kod": "MAVI",
+    "fazla_20": -10.15,
+    "fazla_60": null
+   },
+   {
+    "tarih": "2026-11-11",
+    "kod": "MGROS",
+    "fazla_20": -5.3,
+    "fazla_60": null
+   },
+   {
+    "tarih": "2026-11-11",
+    "kod": "THYAO",
+    "fazla_20": 10.04,
+    "fazla_60": null
+   },
+   {
+    "tarih": "2026-11-11",
+    "kod": "TRENJ",
+    "fazla_20": 3.83,
+    "fazla_60": null
+   },
+   {
+    "tarih": "2026-11-11",
+    "kod": "TRMET",
+    "fazla_20": 5.64,
+    "fazla_60": null
+   },
    {
     "tarih": "2026-11-11",
     "kod": "TSKB",
@@ -122,38 +128,8 @@
    },
    {
     "tarih": "2026-11-17",
-    "kod": "ANSGR",
-    "fazla_20": 10.63,
-    "fazla_60": null
-   },
-   {
-    "tarih": "2026-11-17",
     "kod": "TABGD",
     "fazla_20": 4.32,
-    "fazla_60": null
-   },
-   {
-    "tarih": "2026-11-18",
-    "kod": "TRMET",
-    "fazla_20": 5.21,
-    "fazla_60": null
-   },
-   {
-    "tarih": "2026-11-24",
-    "kod": "TABGD",
-    "fazla_20": null,
-    "fazla_60": null
-   },
-   {
-    "tarih": "2026-11-26",
-    "kod": "ANSGR",
-    "fazla_20": null,
-    "fazla_60": null
-   },
-   {
-    "tarih": "2026-11-30",
-    "kod": "ANSGR",
-    "fazla_20": null,
     "fazla_60": null
    },
    {
@@ -169,17 +145,81 @@
     "fazla_60": null
    },
    {
-    "tarih": "2026-12-08",
-    "kod": "ENJSA",
-    "fazla_20": null,
-    "fazla_60": null
-   },
-   {
     "tarih": "2026-12-15",
     "kod": "TRMET",
     "fazla_20": null,
     "fazla_60": null
+   },
+   {
+    "tarih": "2026-12-20",
+    "kod": "FONET",
+    "fazla_20": null,
+    "fazla_60": null
    }
   ]
+ },
+ "golge": {
+  "giris_sayisi": 6,
+  "20": {
+   "gozlem": 4,
+   "isabet_yuzde": 50.0,
+   "ort_fazla_puan": 2.49,
+   "ortanca_fazla_puan": 2.33,
+   "ort_getiri_yuzde": -9.3
+  },
+  "canli": {
+   "gozlem": 0
+  },
+  "60": {
+   "gozlem": 0
+  },
+  "son_girisler": [
+   {
+    "tarih": "2026-11-12",
+    "kod": "MAVI",
+    "fazla_20": -11.66,
+    "fazla_60": null
+   },
+   {
+    "tarih": "2026-11-12",
+    "kod": "MGROS",
+    "fazla_20": -3.03,
+    "fazla_60": null
+   },
+   {
+    "tarih": "2026-11-12",
+    "kod": "THYAO",
+    "fazla_20": 16.97,
+    "fazla_60": null
+   },
+   {
+    "tarih": "2026-11-20",
+    "kod": "TRENJ",
+    "fazla_20": 7.68,
+    "fazla_60": null
+   },
+   {
+    "tarih": "2026-12-18",
+    "kod": "FROTO",
+    "fazla_20": null,
+    "fazla_60": null
+   },
+   {
+    "tarih": "2026-12-20",
+    "kod": "FONET",
+    "fazla_20": null,
+    "fazla_60": null
+   }
+  ]
+ },
+ "siralama": {
+  "ufuk": 20,
+  "gun": 12,
+  "bagimsiz_donem": 0.6,
+  "ic": {
+   "potansiyel": -0.277,
+   "momentum": 0.39
+  },
+  "hukum": "Ucuzluk sıralaması bu dönemde ters çalıştı (ucuz görünenler geride kaldı): ilişki -0.28; momentum +0.39. 0,6 bağımsız dönem var, hüküm için erken."
  }
 }
