@@ -156,6 +156,28 @@ class KanitTestleri(unittest.TestCase):
         self.assertIn("yansımamış", b.bolumKN(_kanit(), self.PF, self.AD, self.FS, "2026-01-06"))
         self.assertEqual(b.bolumKN(None, self.PF, None, None), "")
 
+    def test_main_uctan_uca(self):
+        """Bölüm fonksiyonları tek tek geçse de main() durabilir (25.12.2026: fs yüklenmeden K4'te kullanıldı)."""
+        import io
+        from contextlib import redirect_stdout
+        ad = {"hisseler": [{"kod": "XAAAA", "durum": "🟢 ucuz"}],
+              "one_cikanlar": [{"kod": "XAAAA", "sektor": "S", "aday": True, "kapanis": 1.0, "adil_baz": 2.0, "potansiyel_yuzde": 100.0}]}
+        with tempfile.TemporaryDirectory() as d:
+            arg = []
+            for a, v in (("latest", dict(LATEST, tarih="2026-01-05")), ("bulten-girdi", BG), ("portfoy", dict(PF, **self.PF)), ("adil", ad),
+                         ("faktor", self.FS), ("abd", ABD), ("kap", KAP), ("kanit", _kanit())):
+                with open(os.path.join(d, a), "w", encoding="utf-8") as f:
+                    json.dump(v, f)
+                arg += ["--" + a, os.path.join(d, a)]
+            with redirect_stdout(io.StringIO()) as cikti:
+                b.main(arg + ["--karar-masasi", "--karar-karti", "XAAAA", "--bugun", "2026-01-05", "--cikti", os.path.join(d, "c.html")])
+            with open(os.path.join(d, "c.html"), encoding="utf-8") as f:
+                h = f.read()
+        self.assertNotIn("UYARI", cikti.getvalue())
+        for x in ("3", "4", "7abc", "7g", "K4", "K5", "KP", "KM", "KK", "KN"):
+            self.assertIn("<!--BOLUM:%s-->" % x, h)
+        self.assertIn("<!--KOC:XAAAA-->", h)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -36,12 +36,12 @@ KURALLAR = {
                     "Yatırım tavsiyesi değildir", "{PORTFOY_DOSYA_ID}", "7f · 📺",
                     "KOÇ NOTLARI", "Yatırımcı Profili (Koç)", "YATIRIMCILARDAN ÖĞREN", "7g · 📐", "adil_deger.json", "ÖNE ÇIKAN 3 HİSSE", "OKUNABİLİRLİK KURALLARI", "son 10", "ÖRNEK MODEL SEPET", "ÖNERİ DEFTERİ", "OKUMA PROGRAMI — YAŞAR ERDİNÇ", "youtube_arsiv.json", "KOÇ'UN PORTFÖY ÖNERİLERİ", "VİDEO DEĞERLENDİRME HAFIZASI", "8.1 SINANACAK İDDİALAR",
                     "KOÇ PANELİ", "GÜNÜN TEK İPUCU", "KARAR KARTI + KARAR GÜNLÜĞÜ", "9. KARAR GÜNLÜĞÜ", "9.1 KOÇ ÖNERİ KARNESİ",
-                    "HAFTALIK KARAR MASASI", "AYLIK KARNE GÜNÜ", "koc_karnesi.json", "KANIT MASASI", "kanit.json", "KURAL KARNESİ", "7h · 🚀"],
+                    "HAFTALIK KARAR MASASI", "AYLIK KARNE GÜNÜ", "koc_karnesi.json", "KANIT MASASI", "kanit.json", "KURAL KARNESİ", "7h · 🚀", "includeTrash=true"],
         "ek_yasak": True,
     },
     "saglik_nobeti.md": {
         "min": 3000,   # 24.11.2026: veri denetimleri araclar/saglik.py'ye taşındı; görevde yalnız bülten kontrolü
-        "zorunlu": ["trig_01UjjJQe3p9x4D5SZc484Ryt", "trig_01DaVTFUontesJ7gXp78zAqV", "SABAH MODU", "fire_trigger", "PushNotification",
+        "zorunlu": ["trig_01UjjJQe3p9x4D5SZc484Ryt", "trig_01DaVTFUontesJ7gXp78zAqV", "SABAH MODU", "fire_trigger", "PushNotification", "includeTrash=true",
                     "Portföy Bülteni", "Sağlık Denetimi"],
         "ek_yasak": False,
     },
