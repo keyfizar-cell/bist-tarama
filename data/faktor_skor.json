@@ -1,6 +1,6 @@
 {
  "surum": "1.1",
- "tarih": "2026-12-25",
+ "tarih": "2026-12-26",
  "hata": null,
  "agirlik": {
   "buyume": 0.4,
@@ -3326,20 +3326,8 @@
    "sira_degisim": -4,
    "tms29_duzeltildi": true
   },
-  "RUBNS": {
-   "sira": 194,
-   "toplam": 46.1,
-   "buyume": 52.9,
-   "nakit": 26.8,
-   "degerleme": 49.5,
-   "borc": 63.7,
-   "momentum": 33.4,
-   "ana_liste": false,
-   "sira_degisim": 4,
-   "tms29_duzeltildi": true
-  },
   "BIGCH": {
-   "sira": 195,
+   "sira": 194,
    "toplam": 46.1,
    "buyume": 46.0,
    "nakit": 64.2,
@@ -3347,7 +3335,19 @@
    "borc": 36.1,
    "momentum": 6.5,
    "ana_liste": false,
-   "sira_degisim": 5,
+   "sira_degisim": 6,
+   "tms29_duzeltildi": true
+  },
+  "RUBNS": {
+   "sira": 195,
+   "toplam": 46.1,
+   "buyume": 52.9,
+   "nakit": 26.8,
+   "degerleme": 49.5,
+   "borc": 63.7,
+   "momentum": 33.4,
+   "ana_liste": false,
+   "sira_degisim": 3,
    "tms29_duzeltildi": true
   },
   "DOAS": {
@@ -6458,20 +6458,8 @@
    "sira_degisim": -22,
    "tms29_duzeltildi": true
   },
-  "BESTE": {
-   "sira": 455,
-   "toplam": 20.0,
-   "buyume": 11.8,
-   "nakit": 8.4,
-   "degerleme": 21.4,
-   "borc": 48.6,
-   "momentum": 44.9,
-   "ana_liste": false,
-   "sira_degisim": -41,
-   "tms29_duzeltildi": true
-  },
   "BIOEN": {
-   "sira": 456,
+   "sira": 455,
    "toplam": 20.0,
    "buyume": 18.3,
    "nakit": 15.4,
@@ -6479,7 +6467,19 @@
    "borc": 3.9,
    "momentum": 81.1,
    "ana_liste": true,
-   "sira_degisim": -22,
+   "sira_degisim": -21,
+   "tms29_duzeltildi": true
+  },
+  "BESTE": {
+   "sira": 456,
+   "toplam": 20.0,
+   "buyume": 11.8,
+   "nakit": 8.4,
+   "degerleme": 21.4,
+   "borc": 48.6,
+   "momentum": 44.9,
+   "ana_liste": false,
+   "sira_degisim": -42,
    "tms29_duzeltildi": true
   },
   "ALCAR": {
