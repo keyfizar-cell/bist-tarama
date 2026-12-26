@@ -1,5 +1,5 @@
 {
-  "uretim_zamani_utc": "2026-12-26T00:01:37.753401+00:00",
+  "uretim_zamani_utc": "2026-12-26T00:16:24.145504+00:00",
   "tarih": "2026-12-26",
   "baslangic": "2026-09-01",
   "kaynak": "KAP (kap-client liste + BildirimPdf/Word belge dışa-aktarma)",
@@ -7,21 +7,21 @@
   "detay_denendi": true,
   "detay_basari_sayisi": 167,
   "detay_kaynak_sayisi": {
-    "pdf": 94,
-    "html": 73,
+    "pdf": 79,
+    "html": 88,
     "word": 0
   },
   "detay_ornek": {
     "kod": "EKGYO",
     "no": 1707028,
-    "kaynak": "pdf",
-    "metin": "KAP'ta yayınlanma tarihi ve saati: 04.12.2026 20:15:35\nhttps://www.kap.org.tr/tr/Bildirim/1707028\nKAMUYU AYDINLATMA PLATFORMU\nEMLAK KONUT GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.\nPayların Geri Alınmasına İlişkin Bildirim\nPayların Geri Alınmasına İlişkin Bildirim\nÖzet Bilgi Pay Geri Alım Bildirimi 5\nYapılan Açıklama Güncelleme mi ? Evet\nYapılan Açıklama Düzeltme mi ? Hayır\nYapılan Açıklama Ertelenmiş Bir\nHayır\nAçıklama mı ?\nGeri Alım İşlemini Gerçekleştiren\nEMLAK KONUT GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.\nOrtaklık\nGeri Alım İşlemine Konu Ortaklık EMLAK KONUT GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.\nGeri Alım İşleminin Niteliği Geri Alım Programı Çerçevesinde\nYönetim Kurulu Karar Tarihi 21.04.2025\nVarsa Geri Alım Programının\n36 ay\nUygulanacağı Süre\nGeri Alıma Konu Azami Pay Miktarı\n380.000.000\n(Nominal TL)\nGeri Alım İçin Ayrılan Fonun\n1.000.000.000\nToplam Tutarı (TL)\nGeri Alım Yapılması Planlanan Dönem\nİşleme Konu Pay Başlangıç Tarihi Bitiş Tarihi Nominal Tutar (TL) Sermayeye Oranı (%)\nB Grubu, EKGYO, TREEGYO00017 14.05.2025 14.05.2028 380.000.000 10\nGeri Alım İşlemlerinin Detayları\nİşlem İşleme Konu Payların Sermayeye İşlem Fiyatı (TL/ Program Çerçevesinde Daha Önce Geri Alınan Varsa Bu Paylara Bağlı\nİşleme Konu Pay\nTarihi Nominal Tutarı (TL) Oranı (%) Adet) Payların Nominal Tutarı (TL) İmtiyazlar\nB Grubu, EKGYO,\n23.09.2026 450.000 0,01184 19,93 0\nTREEGYO00017\nB Grubu, EKGYO,\n25.09.2026 260.000 0,00684 19,23 450.000\nTREEGYO00017\nB Grubu, EKGYO,\n28.09.2026 265.500 0,00699 18,83 710.000\nTREEGYO00017\nB Grubu, EKGYO,\n29.09.2026 265.000 0,00697 18,79 975.500\nTREEGYO00017\nB Grubu, EKGYO,\n04.12.2026 1.627.844 0,04284 15,36 1.240.500\nTREEGYO00017\nEk Açıklamalar\n04.12.2026 tarihinde 15,31 - 15,42 fiyat aralığından (ağırlıklı ortalama 15,36 TL) 1.627.844 adet alış işlemi tarafımızca\ngerçekleştirilmiştir. Bu işlemle birlikte, Şirketimiz tarafından geri alım süreci çerçevesinde geri alınan payların toplam adedi\n7.418.635 paya ve geri alınan payların şirket sermayesine oranı %0,20 seviyesine ulaşmıştır.\nEklenen Dokümanlar\nEK: 1 Geri Alım Programı.pdf - Geri Alım Programı\nEK: 2 Share Buyback Program.pdf - Geri Alım Programı\nYukarıdaki açıklamalarımızın, Sermaye Piyasası Kurulu‘nun yürürlükteki Özel Durumlar Tebliğinde yer alan esaslara uygun olduğunu, bu\nkonuda/konularda tarafımıza ulaşan bilgileri tam olarak yansıttığını, bilgilerin defter, kayıt ve belgelerimize uygun olduğunu, konuyla ilgili\nbilgileri tam ve doğru olarak elde etmek için gerekli tüm çabaları gösterdiğimizi ve yapılan bu açıklamalardan sorumlu olduğumuzu beyan\nederiz."
+    "kaynak": "html",
+    "metin": "Özet Bilgi Pay Geri Alım Bildirimi 5\nYapılan Açıklama Güncelleme mi ? Evet\nYapılan Açıklama Düzeltme mi ? Hayır\nYapılan Açıklama Ertelenmiş Bir Açıklama mı ? Hayır\nGeri Alım İşlemini Gerçekleştiren Ortaklık EMLAK KONUT GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.\nGeri Alım İşlemine Konu Ortaklık EMLAK KONUT GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.\nGeri Alım İşleminin Niteliği Geri Alım Programı Çerçevesinde\nYönetim Kurulu Karar Tarihi 21.04.2025\nVarsa Geri Alım Programının Uygulanacağı Süre 36 ay\nGeri Alıma Konu Azami Pay Miktarı (Nominal TL) 380.000.000\nGeri Alım İçin Ayrılan Fonun Toplam Tutarı (TL) 1.000.000.000\nGeri Alım Yapılması Planlanan Dönem\nİşleme Konu Pay Başlangıç Tarihi Bitiş Tarihi Nominal Tutar (TL) Sermayeye Oranı (%)\nB Grubu, EKGYO, TREEGYO00017 14.05.2025 14.05.2028 380.000.000 10\nGeri Alım İşlemlerinin Detayları\nİşleme Konu Pay İşlem Tarihi İşleme Konu Payların Nominal Tutarı (TL) Sermayeye Oranı (%) İşlem Fiyatı (TL/Adet) Program Çerçevesinde Daha Önce Geri Alınan Payların Nominal Tutarı (TL) Varsa Bu Paylara Bağlı İmtiyazlar\nB Grubu, EKGYO, TREEGYO00017 23.09.2026 450.000 0,01184 19,93 0\nB Grubu, EKGYO, TREEGYO00017 25.09.2026 260.000 0,00684 19,23 450.000\nB Grubu, EKGYO, TREEGYO00017 28.09.2026 265.500 0,00699 18,83 710.000\nB Grubu, EKGYO, TREEGYO00017 29.09.2026 265.000 0,00697 18,79 975.500\nB Grubu, EKGYO, TREEGYO00017 04.12.2026 1.627.844 0,04284 15,36 1.240.500\nEk Açıklamalar\n04.12.2026 tarihinde 15,31 - 15,42 fiyat aralığından (ağırlıklı ortalama 15,36 TL) 1.627.844 adet alış işlemi tarafımızca gerçekleştirilmiştir. Bu işlemle birlikte, Şirketimiz tarafından geri alım süreci çerçevesinde geri alınan payların toplam adedi 7.418.635 paya ve geri alınan payların şirket sermayesine oranı %0,20 seviyesine ulaşmıştır.\nEklenen Dokümanlar\nEK: 1 Geri Alım Programı.pdf - Geri Alım Programı\nEK: 2 Share Buyback Program.pdf - Geri Alım Programı"
   },
   "detay_ornek_basarisiz": {
     "kod": "VAKBN",
     "no": 1688351,
-    "kaynak": "pdf",
-    "metin": "KAP'ta yayınlanma tarihi ve saati: 27.10.2026 18:18:14\nhttps://www.kap.org.tr/tr/Bildirim/1688351\nKAMUYU AYDINLATMA PLATFORMU\nTÜRKİYE VAKIFLAR BANKASI T.A.O.\nÖzel Durum Açıklaması (Genel)\nÖzet Bilgi\nBankalarda İyi Ücretlendirme Uygulamalarına İlişkin Rehber kapsamında geri alınan paylar\nÖzel Durum Açıklaması (Genel)\nİlgili Şirketler []\nİlgili Fonlar []\nÖzel Durum Açıklaması (Genel)\nYapılan Açıklama Güncelleme mi? Hayır (No)\nYapılan Açıklama Düzeltme mi? Hayır (No)\nKonuya İlişkin Daha Önce Yapılan Açıklamanın Tarihi -\nYapılan Açıklama Ertelenmiş Bir Açıklama mı? Hayır (No)\nBildirim İçeriği\nAçıklamalar\nBankamız Yönetim Kurulunun Kararıyla, Bankacılık Düzenleme ve Denetleme Kurulu tarafından yayınlanan \"Bankalarda İyi\nÜcretlendirme Uygulamalarına İlişkin Rehber\" kapsamında özellikli çalışanlara yapılacak değişken ödemelere ilişkin olarak 27 Ekim\n2026 tarihinde 29,98 TL ortalama fiyattan toplam 143.761 adet Bankamız hisse senedi geri alımı yapılmıştır.\nYukarıdaki açıklamalarımızın, Sermaye Piyasası Kurulu‘nun yürürlükteki Özel Durumlar Tebliğinde yer alan esaslara uygun olduğunu, bu\nkonuda/konularda tarafımıza ulaşan bilgileri tam olarak yansıttığını, bilgilerin defter, kayıt ve belgelerimize uygun olduğunu, konuyla ilgili\nbilgileri tam ve doğru olarak elde etmek için gerekli tüm çabaları gösterdiğimizi ve yapılan bu açıklamalardan sorumlu olduğumuzu beyan\nederiz."
+    "kaynak": "html",
+    "metin": "[CONSOLIDATION_METHOD_TITLE] [CONSOLIDATION_METHOD]\nİlgili Şirketler Related Companies []\nİlgili Fonlar Related Funds []\nTürkçe Turkish İngilizce English\noda_MaterialEventDisclosureGeneralAbstract|\nÖzel Durum Açıklaması (Genel) Material Event Disclosure General\noda_UpdateAnnouncementFlag|\nYapılan Açıklama Güncelleme mi? Update Notification Flag\nHayır (No) Hayır (No)\noda_CorrectionAnnouncementFlag|\nYapılan Açıklama Düzeltme mi? Correction Notification Flag\nHayır (No) Hayır (No)\noda_DateOfThePreviousNotificationAboutTheSameSubject|\nKonuya İlişkin Daha Önce Yapılan Açıklamanın Tarihi Date Of The Previous Notification About The Same Subject\n- -\noda_DelayedAnnouncementFlag|\nYapılan Açıklama Ertelenmiş Bir Açıklama mı? Postponed Notification Flag\nHayır (No) Hayır (No)\noda_AnnouncementContentSection|\nBildirim İçeriği Announcement Content\noda_ExplanationSection|\nAçıklamalar Explanations\noda_ExplanationTextBlock| Bankamız Yönetim Kurulunun Kararıyla, Bankacılık Düzenleme ve Denetleme Kurulu tarafından yayınlanan \"Bankalarda İyi Ücretlendirme Uygulamalarına İlişkin Rehber\" kapsamında özellikli çalışanlara yapılacak değişken ödemelere ilişkin olarak 27 Ekim 2026 tarihinde 29,98 TL ortalama fiyattan toplam 143.761 adet Bankamız hisse senedi geri alımı yapılmıştır. Within the Bank's Board of Directors' decision, VakıfBank bought back amounting in total 143,761 bank shares with a price of TL 29.98 dated October 27, 2026, regarding the variable disbursement for the special employees within the scope of Guide on Best Remuneration Practices at the Banks published by the Banking Regulation and Supervision Agency. According to CMB legislation, in case of a contradiction between the Turkish and English versions of this public disclosure, the Turkish version shall prevail."
   },
   "toplam_piyasa_satiri": 34660,
   "geri_alim_bildirim_sayisi": 3032,
@@ -975,7 +975,7 @@
             "zincir_tutarli": false,
             "beyan_lot": 440542505.0,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1717457,
             "bildirim_tarih": "2026-12-25"
           }
@@ -1612,7 +1612,7 @@
             "zincir_tutarli": false,
             "beyan_lot": 96986823.0,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1717458,
             "bildirim_tarih": "2026-12-25"
           }
@@ -3472,7 +3472,7 @@
             "zincir_tutarli": false,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1717481,
             "bildirim_tarih": "2026-12-25"
           }
@@ -3586,10 +3586,10 @@
             "satir": 11,
             "azami_pay": 30000000.0,
             "ayrilan_fon": 210000000.0,
-            "zincir_tutarli": false,
+            "zincir_tutarli": true,
             "beyan_lot": 27866314.0,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1699975,
             "bildirim_tarih": "2026-11-18"
           }
@@ -3729,7 +3729,7 @@
       "detay_durum": "ok",
       "program_kumulatif_lot": 27866314.0,
       "detay_bildirim_tarih": "2026-11-18",
-      "detay_zincir_tutarli": false,
+      "detay_zincir_tutarli": true,
       "kumulatif_kaynak": "sirket_beyani"
     },
     "INFO": {
@@ -4221,7 +4221,7 @@
             "zincir_tutarli": true,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1716253,
             "bildirim_tarih": "2026-12-24"
           }
@@ -4498,7 +4498,7 @@
             "zincir_tutarli": false,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1701819,
             "bildirim_tarih": "2026-11-24"
           }
@@ -4835,7 +4835,7 @@
             "zincir_tutarli": false,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1716104,
             "bildirim_tarih": "2026-12-23"
           }
@@ -5131,7 +5131,7 @@
             "zincir_tutarli": true,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1713880,
             "bildirim_tarih": "2026-12-18"
           }
@@ -5408,7 +5408,7 @@
             "zincir_tutarli": true,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1666350,
             "bildirim_tarih": "2026-09-21"
           }
@@ -5545,7 +5545,7 @@
             "zincir_tutarli": true,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1665628,
             "bildirim_tarih": "2026-09-20"
           }
@@ -5809,7 +5809,7 @@
             "zincir_tutarli": true,
             "beyan_lot": 21252584.0,
             "beyan_oran": null,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1657026,
             "bildirim_tarih": "2026-09-02"
           }
@@ -6173,7 +6173,7 @@
             "zincir_tutarli": false,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1717468,
             "bildirim_tarih": "2026-12-25"
           }
@@ -6810,7 +6810,7 @@
             "zincir_tutarli": true,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1716900,
             "bildirim_tarih": "2026-12-24"
           }
@@ -7117,7 +7117,7 @@
             "zincir_tutarli": false,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1711343,
             "bildirim_tarih": "2026-12-14"
           }
@@ -7590,7 +7590,7 @@
             "zincir_tutarli": true,
             "beyan_lot": 37446277.0,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1669747,
             "bildirim_tarih": "2026-09-29"
           }
@@ -7874,7 +7874,7 @@
             "zincir_tutarli": true,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1715373,
             "bildirim_tarih": "2026-12-22"
           }
@@ -8368,7 +8368,7 @@
             "zincir_tutarli": false,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1717479,
             "bildirim_tarih": "2026-12-25"
           }
@@ -8865,7 +8865,7 @@
             "zincir_tutarli": true,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1689965,
             "bildirim_tarih": "2026-10-30"
           }
@@ -9009,7 +9009,7 @@
             "zincir_tutarli": false,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1666328,
             "bildirim_tarih": "2026-09-21"
           }
@@ -9076,7 +9076,7 @@
             "zincir_tutarli": false,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1716907,
             "bildirim_tarih": "2026-12-24"
           }
@@ -9133,7 +9133,7 @@
             "zincir_tutarli": false,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1710152,
             "bildirim_tarih": "2026-12-10"
           }
@@ -9437,7 +9437,7 @@
             "zincir_tutarli": true,
             "beyan_lot": 109077384.386,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1717445,
             "bildirim_tarih": "2026-12-25"
           }
@@ -10024,7 +10024,7 @@
             "zincir_tutarli": false,
             "beyan_lot": 40072571.0,
             "beyan_oran": 6.6788,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1717469,
             "bildirim_tarih": "2026-12-25"
           }
@@ -10551,7 +10551,7 @@
             "zincir_tutarli": false,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1682339,
             "bildirim_tarih": "2026-10-14"
           }
@@ -10698,7 +10698,7 @@
             "zincir_tutarli": true,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1695537,
             "bildirim_tarih": "2026-11-09"
           }
@@ -11202,7 +11202,7 @@
             "zincir_tutarli": false,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1712651,
             "bildirim_tarih": "2026-12-16"
           }
@@ -11309,7 +11309,7 @@
             "zincir_tutarli": true,
             "beyan_lot": 6497527.0,
             "beyan_oran": 7.6441,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1717425,
             "bildirim_tarih": "2026-12-25"
           }
@@ -11716,7 +11716,7 @@
             "zincir_tutarli": false,
             "beyan_lot": null,
             "beyan_oran": 2.03765,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1702688,
             "bildirim_tarih": "2026-11-25"
           }
@@ -12063,7 +12063,7 @@
             "zincir_tutarli": true,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1700898,
             "bildirim_tarih": "2026-11-21"
           }
@@ -12477,7 +12477,7 @@
             "zincir_tutarli": false,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1666798,
             "bildirim_tarih": "2026-09-22"
           }
@@ -12534,7 +12534,7 @@
             "zincir_tutarli": true,
             "beyan_lot": 160125000.0,
             "beyan_oran": 5.0,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1686001,
             "bildirim_tarih": "2026-10-22"
           }
@@ -12711,7 +12711,7 @@
             "zincir_tutarli": true,
             "beyan_lot": 4329537.0,
             "beyan_oran": 0.839,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1716888,
             "bildirim_tarih": "2026-12-24"
           }
@@ -13078,7 +13078,7 @@
             "zincir_tutarli": true,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1717459,
             "bildirim_tarih": "2026-12-25"
           }
@@ -13415,7 +13415,7 @@
             "zincir_tutarli": false,
             "beyan_lot": 2040000.0,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1716170,
             "bildirim_tarih": "2026-12-23"
           }
@@ -14857,7 +14857,7 @@
             "zincir_tutarli": false,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1697806,
             "bildirim_tarih": "2026-11-12"
           }
@@ -15181,7 +15181,7 @@
             "zincir_tutarli": false,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1700821,
             "bildirim_tarih": "2026-11-20"
           }
@@ -15825,7 +15825,7 @@
             "zincir_tutarli": false,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1711316,
             "bildirim_tarih": "2026-12-14"
           }
@@ -16112,7 +16112,7 @@
             "zincir_tutarli": true,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1687549,
             "bildirim_tarih": "2026-10-26"
           }
@@ -16209,7 +16209,7 @@
             "zincir_tutarli": true,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1687549,
             "bildirim_tarih": "2026-10-26"
           }
@@ -16306,7 +16306,7 @@
             "zincir_tutarli": true,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1687549,
             "bildirim_tarih": "2026-10-26"
           }
@@ -16403,7 +16403,7 @@
             "zincir_tutarli": true,
             "beyan_lot": 7418635.0,
             "beyan_oran": 0.2,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1707028,
             "bildirim_tarih": "2026-12-04"
           }
@@ -17184,7 +17184,7 @@
             "zincir_tutarli": false,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1684567,
             "bildirim_tarih": "2026-10-20"
           }
@@ -17271,7 +17271,7 @@
             "zincir_tutarli": true,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1705601,
             "bildirim_tarih": "2026-12-02"
           }
@@ -17568,7 +17568,7 @@
             "zincir_tutarli": false,
             "beyan_lot": 1942307.0,
             "beyan_oran": 2.26,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1716279,
             "bildirim_tarih": "2026-12-24"
           }
@@ -17865,7 +17865,7 @@
             "zincir_tutarli": true,
             "beyan_lot": 6468629.0,
             "beyan_oran": null,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1705657,
             "bildirim_tarih": "2026-12-02"
           }
@@ -18466,7 +18466,7 @@
             "zincir_tutarli": false,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1694047,
             "bildirim_tarih": "2026-11-06"
           }
@@ -18790,7 +18790,7 @@
             "zincir_tutarli": true,
             "beyan_lot": 4540033.0,
             "beyan_oran": 0.6727,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1680622,
             "bildirim_tarih": "2026-10-13"
           }
@@ -18877,7 +18877,7 @@
             "zincir_tutarli": false,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1667405,
             "bildirim_tarih": "2026-09-23"
           }
@@ -18924,7 +18924,7 @@
             "zincir_tutarli": true,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1709556,
             "bildirim_tarih": "2026-12-09"
           }
@@ -18991,7 +18991,7 @@
             "zincir_tutarli": false,
             "beyan_lot": 15552357.0,
             "beyan_oran": null,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1713201,
             "bildirim_tarih": "2026-12-17"
           }
@@ -19198,7 +19198,7 @@
             "zincir_tutarli": true,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1672539,
             "bildirim_tarih": "2026-10-05"
           }
@@ -19275,7 +19275,7 @@
             "zincir_tutarli": false,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1701547,
             "bildirim_tarih": "2026-11-23"
           }
@@ -19399,7 +19399,7 @@
             "zincir_tutarli": false,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1706964,
             "bildirim_tarih": "2026-12-04"
           }
@@ -19763,7 +19763,7 @@
             "zincir_tutarli": false,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1715356,
             "bildirim_tarih": "2026-12-22"
           }
@@ -20464,7 +20464,7 @@
             "zincir_tutarli": true,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1697788,
             "bildirim_tarih": "2026-11-12"
           }
@@ -20808,7 +20808,7 @@
             "zincir_tutarli": true,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1716915,
             "bildirim_tarih": "2026-12-24"
           }
@@ -21195,7 +21195,7 @@
             "zincir_tutarli": false,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1716913,
             "bildirim_tarih": "2026-12-24"
           }
@@ -22249,7 +22249,7 @@
             "zincir_tutarli": false,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1717474,
             "bildirim_tarih": "2026-12-25"
           }
@@ -22646,7 +22646,7 @@
             "zincir_tutarli": false,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1691945,
             "bildirim_tarih": "2026-11-03"
           }
@@ -22903,7 +22903,7 @@
             "zincir_tutarli": false,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1717465,
             "bildirim_tarih": "2026-12-25"
           }
@@ -23080,7 +23080,7 @@
             "zincir_tutarli": true,
             "beyan_lot": 5158113.0,
             "beyan_oran": null,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1717478,
             "bildirim_tarih": "2026-12-25"
           }
@@ -23497,7 +23497,7 @@
             "zincir_tutarli": true,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1697758,
             "bildirim_tarih": "2026-11-12"
           }
@@ -23891,7 +23891,7 @@
             "zincir_tutarli": false,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1697814,
             "bildirim_tarih": "2026-11-12"
           }
@@ -24058,7 +24058,7 @@
             "zincir_tutarli": true,
             "beyan_lot": 5649668.0,
             "beyan_oran": 2.2599,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1710110,
             "bildirim_tarih": "2026-12-10"
           }
@@ -24165,7 +24165,7 @@
             "zincir_tutarli": true,
             "beyan_lot": 7279692.0,
             "beyan_oran": 1.8666,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1710659,
             "bildirim_tarih": "2026-12-11"
           }
@@ -25026,7 +25026,7 @@
             "zincir_tutarli": true,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1713947,
             "bildirim_tarih": "2026-12-18"
           }
@@ -25570,7 +25570,7 @@
             "zincir_tutarli": true,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1671637,
             "bildirim_tarih": "2026-10-02"
           }
@@ -26164,7 +26164,7 @@
             "zincir_tutarli": false,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1717440,
             "bildirim_tarih": "2026-12-25"
           }
@@ -26641,7 +26641,7 @@
             "zincir_tutarli": true,
             "beyan_lot": 4360372.0,
             "beyan_oran": 0.6382,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1671531,
             "bildirim_tarih": "2026-10-02"
           }
@@ -26708,7 +26708,7 @@
             "zincir_tutarli": false,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1716885,
             "bildirim_tarih": "2026-12-24"
           }
@@ -27085,7 +27085,7 @@
             "zincir_tutarli": true,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1686984,
             "bildirim_tarih": "2026-10-23"
           }
@@ -27359,7 +27359,7 @@
             "zincir_tutarli": true,
             "beyan_lot": null,
             "beyan_oran": 0.27,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1686964,
             "bildirim_tarih": "2026-10-23"
           }
@@ -27431,12 +27431,12 @@
             "tutar": 35341534.97,
             "sermaye_orani": 0.35,
             "satir": 3,
-            "azami_pay": 500000000.0,
-            "ayrilan_fon": 2000000000.0,
+            "azami_pay": null,
+            "ayrilan_fon": null,
             "zincir_tutarli": true,
-            "beyan_lot": 35000000.0,
-            "beyan_oran": 0.35,
-            "kaynak": "html",
+            "beyan_lot": null,
+            "beyan_oran": null,
+            "kaynak": "pdf",
             "bildirim_no": 1696949,
             "bildirim_tarih": "2026-11-11"
           }
@@ -27487,7 +27487,7 @@
       "program_kumulatif_lot": 35000000.0,
       "detay_bildirim_tarih": "2026-11-11",
       "detay_zincir_tutarli": true,
-      "kumulatif_kaynak": "sirket_beyani"
+      "kumulatif_kaynak": "tablo_program"
     },
     "ZERGY": {
       "kod": "ZERGY",
@@ -27513,7 +27513,7 @@
             "zincir_tutarli": false,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1717456,
             "bildirim_tarih": "2026-12-25"
           }
@@ -27826,7 +27826,7 @@
             "zincir_tutarli": true,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1687023,
             "bildirim_tarih": "2026-10-23"
           }
@@ -28040,7 +28040,7 @@
             "zincir_tutarli": true,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1669634,
             "bildirim_tarih": "2026-09-29"
           }
@@ -28695,7 +28695,7 @@
             "zincir_tutarli": false,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1705653,
             "bildirim_tarih": "2026-12-02"
           }
@@ -28752,7 +28752,7 @@
             "zincir_tutarli": true,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1713350,
             "bildirim_tarih": "2026-12-17"
           }
@@ -29089,7 +29089,7 @@
             "zincir_tutarli": false,
             "beyan_lot": 20000.0,
             "beyan_oran": 0.04348,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1702054,
             "bildirim_tarih": "2026-11-24"
           }
@@ -29273,7 +29273,7 @@
             "zincir_tutarli": true,
             "beyan_lot": 11513433.0,
             "beyan_oran": null,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1708091,
             "bildirim_tarih": "2026-12-07"
           }
@@ -29480,7 +29480,7 @@
             "zincir_tutarli": true,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1713386,
             "bildirim_tarih": "2026-12-17"
           }
@@ -29787,7 +29787,7 @@
             "zincir_tutarli": false,
             "beyan_lot": 876000.0,
             "beyan_oran": 0.04,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1688504,
             "bildirim_tarih": "2026-10-27"
           }
@@ -29972,7 +29972,7 @@
             "zincir_tutarli": true,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1709469,
             "bildirim_tarih": "2026-12-09"
           }
@@ -30279,7 +30279,7 @@
             "zincir_tutarli": false,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1716937,
             "bildirim_tarih": "2026-12-24"
           }
@@ -30516,7 +30516,7 @@
             "zincir_tutarli": false,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1717512,
             "bildirim_tarih": "2026-12-25"
           }
@@ -31080,7 +31080,7 @@
             "zincir_tutarli": true,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1717439,
             "bildirim_tarih": "2026-12-25"
           }
@@ -31387,7 +31387,7 @@
             "zincir_tutarli": false,
             "beyan_lot": 368668.0,
             "beyan_oran": 0.16127,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1715353,
             "bildirim_tarih": "2026-12-22"
           }
@@ -31801,7 +31801,7 @@
             "zincir_tutarli": false,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1717513,
             "bildirim_tarih": "2026-12-25"
           }
@@ -32038,7 +32038,7 @@
             "zincir_tutarli": false,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1713363,
             "bildirim_tarih": "2026-12-17"
           }
@@ -32215,7 +32215,7 @@
             "zincir_tutarli": true,
             "beyan_lot": 16645115.0,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1715417,
             "bildirim_tarih": "2026-12-22"
           }
@@ -32272,7 +32272,7 @@
             "zincir_tutarli": false,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1692762,
             "bildirim_tarih": "2026-11-04"
           }
@@ -32359,7 +32359,7 @@
             "zincir_tutarli": true,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1706946,
             "bildirim_tarih": "2026-12-04"
           }
@@ -32742,7 +32742,7 @@
             "zincir_tutarli": true,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1716278,
             "bildirim_tarih": "2026-12-24"
           }
@@ -32919,7 +32919,7 @@
             "zincir_tutarli": false,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1710694,
             "bildirim_tarih": "2026-12-11"
           }
@@ -33125,7 +33125,7 @@
             "zincir_tutarli": false,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1717503,
             "bildirim_tarih": "2026-12-25"
           }
@@ -33480,7 +33480,7 @@
             "zincir_tutarli": false,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1717447,
             "bildirim_tarih": "2026-12-25"
           }
@@ -34074,7 +34074,7 @@
             "zincir_tutarli": false,
             "beyan_lot": 54594148.0,
             "beyan_oran": 1.2999,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1713891,
             "bildirim_tarih": "2026-12-18"
           }
@@ -34401,7 +34401,7 @@
             "zincir_tutarli": false,
             "beyan_lot": 54594148.0,
             "beyan_oran": 1.2999,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1713891,
             "bildirim_tarih": "2026-12-18"
           }
@@ -34728,7 +34728,7 @@
             "zincir_tutarli": false,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1716940,
             "bildirim_tarih": "2026-12-25"
           }
@@ -34854,7 +34854,7 @@
             "zincir_tutarli": false,
             "beyan_lot": 1051355.0,
             "beyan_oran": 0.64,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1702116,
             "bildirim_tarih": "2026-11-24"
           }
@@ -35011,7 +35011,7 @@
             "zincir_tutarli": false,
             "beyan_lot": 450000.0,
             "beyan_oran": null,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1716849,
             "bildirim_tarih": "2026-12-24"
           }
@@ -35198,7 +35198,7 @@
             "zincir_tutarli": false,
             "beyan_lot": 16260605.0,
             "beyan_oran": 1.63,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1715377,
             "bildirim_tarih": "2026-12-22"
           }
@@ -35986,7 +35986,7 @@
             "zincir_tutarli": false,
             "beyan_lot": 555004.0,
             "beyan_oran": 0.11,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1716911,
             "bildirim_tarih": "2026-12-24"
           }
@@ -36093,7 +36093,7 @@
             "zincir_tutarli": false,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1712840,
             "bildirim_tarih": "2026-12-17"
           }
@@ -36280,7 +36280,7 @@
             "zincir_tutarli": false,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1702131,
             "bildirim_tarih": "2026-11-24"
           }
@@ -37068,7 +37068,7 @@
             "zincir_tutarli": true,
             "beyan_lot": null,
             "beyan_oran": null,
-            "kaynak": "html",
+            "kaynak": "pdf",
             "bildirim_no": 1713842,
             "bildirim_tarih": "2026-12-18"
           }
@@ -37165,7 +37165,7 @@
             "zincir_tutarli": true,
             "beyan_lot": 2030000.0,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1710635,
             "bildirim_tarih": "2026-12-11"
           }
@@ -37319,7 +37319,7 @@
             "zincir_tutarli": false,
             "beyan_lot": 621794179.31,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1717463,
             "bildirim_tarih": "2026-12-25"
           }
@@ -37473,7 +37473,7 @@
             "zincir_tutarli": false,
             "beyan_lot": 621794179.31,
             "beyan_oran": null,
-            "kaynak": "pdf",
+            "kaynak": "html",
             "bildirim_no": 1717463,
             "bildirim_tarih": "2026-12-25"
           }

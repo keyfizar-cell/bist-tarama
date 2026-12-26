@@ -1,7 +1,8 @@
 {
- "uretim_zamani_utc": "2026-12-26T00:02:21.661136+00:00",
+ "uretim_zamani_utc": "2026-12-26T00:17:07.953798+00:00",
  "tarih": "2026-12-26",
  "gun_penceresi_gun": 35,
+ "okuma": 2,
  "eslesen_satir": 64,
  "kodsuz_satir": 0,
  "kodlar": {
@@ -10,7 +11,8 @@
     "no": 1717446,
     "tarih": "2026-12-25",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": "2026-12-28",
+    "tur": "emir paketi",
+    "bitis": "2027-01-27",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1717446"
    }
@@ -20,6 +22,7 @@
     "no": 1716862,
     "tarih": "2026-12-24",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
+    "tur": "açığa satış",
     "bitis": "2027-01-22",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1716862"
@@ -30,6 +33,7 @@
     "no": 1716862,
     "tarih": "2026-12-24",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
+    "tur": "açığa satış",
     "bitis": "2027-01-22",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1716862"
@@ -40,6 +44,7 @@
     "no": 1716155,
     "tarih": "2026-12-23",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
+    "tur": "açığa satış",
     "bitis": "2027-01-22",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1716155"
@@ -50,6 +55,7 @@
     "no": 1716155,
     "tarih": "2026-12-23",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
+    "tur": "açığa satış",
     "bitis": "2027-01-22",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1716155"
@@ -60,8 +66,9 @@
     "no": 1715340,
     "tarih": "2026-12-22",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": "2026-12-23",
-    "aktif": false,
+    "tur": "açığa satış",
+    "bitis": "2027-01-22",
+    "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1715340"
    }
   ],
@@ -70,8 +77,9 @@
     "no": 1714557,
     "tarih": "2026-12-21",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": "2026-12-22",
-    "aktif": false,
+    "tur": "açığa satış",
+    "bitis": "2027-01-21",
+    "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1714557"
    }
   ],
@@ -80,6 +88,7 @@
     "no": 1714552,
     "tarih": "2026-12-21",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
+    "tur": "brüt takas",
     "bitis": "2027-01-21",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1714552"
@@ -88,6 +97,7 @@
     "no": 1710681,
     "tarih": "2026-12-11",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
+    "tur": "açığa satış",
     "bitis": "2027-01-13",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1710681"
@@ -98,6 +108,7 @@
     "no": 1714552,
     "tarih": "2026-12-21",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
+    "tur": "brüt takas",
     "bitis": "2027-01-21",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1714552"
@@ -106,6 +117,7 @@
     "no": 1709517,
     "tarih": "2026-12-09",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
+    "tur": "açığa satış",
     "bitis": "2027-01-08",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1709517"
@@ -116,6 +128,7 @@
     "no": 1714552,
     "tarih": "2026-12-21",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
+    "tur": "brüt takas",
     "bitis": "2027-01-21",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1714552"
@@ -124,7 +137,8 @@
     "no": 1702711,
     "tarih": "2026-11-25",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": null,
+    "tur": "açığa satış",
+    "bitis": "2026-12-25",
     "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1702711"
    }
@@ -134,6 +148,7 @@
     "no": 1713865,
     "tarih": "2026-12-18",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
+    "tur": "açığa satış",
     "bitis": "2027-01-20",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1713865"
@@ -144,6 +159,7 @@
     "no": 1713865,
     "tarih": "2026-12-18",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
+    "tur": "açığa satış",
     "bitis": "2027-01-20",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1713865"
@@ -154,6 +170,7 @@
     "no": 1713362,
     "tarih": "2026-12-17",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
+    "tur": "açığa satış",
     "bitis": "2027-01-15",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1713362"
@@ -162,6 +179,7 @@
     "no": 1710189,
     "tarih": "2026-12-10",
     "ozet": "Sermaye Piyasası Kurulu Tedbir Kararı",
+    "tur": null,
     "bitis": null,
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1710189"
@@ -172,6 +190,7 @@
     "no": 1713362,
     "tarih": "2026-12-17",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
+    "tur": "açığa satış",
     "bitis": "2027-01-15",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1713362"
@@ -182,6 +201,7 @@
     "no": 1713362,
     "tarih": "2026-12-17",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
+    "tur": "açığa satış",
     "bitis": "2027-01-15",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1713362"
@@ -192,15 +212,17 @@
     "no": 1713360,
     "tarih": "2026-12-17",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": "2026-12-18",
-    "aktif": false,
+    "tur": "brüt takas",
+    "bitis": "2027-01-15",
+    "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1713360"
    },
    {
     "no": 1703951,
     "tarih": "2026-11-30",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": null,
+    "tur": "açığa satış",
+    "bitis": "2026-12-31",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1703951"
    }
@@ -210,6 +232,7 @@
     "no": 1712689,
     "tarih": "2026-12-16",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
+    "tur": "açığa satış",
     "bitis": "2027-01-15",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1712689"
@@ -220,6 +243,7 @@
     "no": 1712689,
     "tarih": "2026-12-16",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
+    "tur": "açığa satış",
     "bitis": "2027-01-15",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1712689"
@@ -230,6 +254,7 @@
     "no": 1712046,
     "tarih": "2026-12-16",
     "ozet": "Sermaye Piyasası Kurulu Tedbir Kararı",
+    "tur": null,
     "bitis": null,
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1712046"
@@ -238,14 +263,16 @@
     "no": 1708873,
     "tarih": "2026-12-08",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": "2026-12-09",
-    "aktif": false,
+    "tur": "açığa satış",
+    "bitis": "2027-01-08",
+    "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1708873"
    },
    {
     "no": 1703138,
     "tarih": "2026-11-27",
     "ozet": "Yönetim Kurulu Başkanımız Hakkındaki Malvarlığı Tedbirlerinin Kaldırılması",
+    "tur": null,
     "bitis": null,
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1703138"
@@ -256,6 +283,7 @@
     "no": 1711972,
     "tarih": "2026-12-15",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
+    "tur": "açığa satış",
     "bitis": "2027-01-15",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1711972"
@@ -266,6 +294,7 @@
     "no": 1711972,
     "tarih": "2026-12-15",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
+    "tur": "açığa satış",
     "bitis": "2027-01-15",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1711972"
@@ -276,6 +305,7 @@
     "no": 1711972,
     "tarih": "2026-12-15",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
+    "tur": "açığa satış",
     "bitis": "2027-01-15",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1711972"
@@ -286,6 +316,7 @@
     "no": 1711972,
     "tarih": "2026-12-15",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
+    "tur": "açığa satış",
     "bitis": "2027-01-15",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1711972"
@@ -296,14 +327,16 @@
     "no": 1710682,
     "tarih": "2026-12-11",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": "2026-12-14",
-    "aktif": false,
+    "tur": "emir paketi",
+    "bitis": "2027-01-13",
+    "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1710682"
    },
    {
     "no": 1701581,
     "tarih": "2026-11-23",
     "ozet": "Sermaye Piyasası Kurulu Tedbir Kararı",
+    "tur": null,
     "bitis": null,
     "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1701581"
@@ -314,6 +347,7 @@
     "no": 1710681,
     "tarih": "2026-12-11",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
+    "tur": "açığa satış",
     "bitis": "2027-01-13",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1710681"
@@ -324,6 +358,7 @@
     "no": 1710681,
     "tarih": "2026-12-11",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
+    "tur": "açığa satış",
     "bitis": "2027-01-13",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1710681"
@@ -334,15 +369,17 @@
     "no": 1710680,
     "tarih": "2026-12-11",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": "2026-12-14",
-    "aktif": false,
+    "tur": "brüt takas",
+    "bitis": "2027-01-13",
+    "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1710680"
    },
    {
     "no": 1705626,
     "tarih": "2026-12-02",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": null,
+    "tur": "açığa satış",
+    "bitis": "2026-12-31",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1705626"
    }
@@ -352,6 +389,7 @@
     "no": 1710177,
     "tarih": "2026-12-10",
     "ozet": "\nŞirketimiz Hakkında Uygulanan Kayyımlık Tedbirinin Değiştirilmesi\n",
+    "tur": null,
     "bitis": null,
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1710177"
@@ -360,7 +398,8 @@
     "no": 1706959,
     "tarih": "2026-12-04",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": null,
+    "tur": "açığa satış",
+    "bitis": "2027-01-06",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1706959"
    }
@@ -370,6 +409,7 @@
     "no": 1710175,
     "tarih": "2026-12-10",
     "ozet": "Şirketimiz Hakkında Uygulanan Kayyımlık Tedbirinin Değiştirilmesi",
+    "tur": null,
     "bitis": null,
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1710175"
@@ -378,7 +418,8 @@
     "no": 1706959,
     "tarih": "2026-12-04",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": null,
+    "tur": "açığa satış",
+    "bitis": "2027-01-06",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1706959"
    }
@@ -388,6 +429,7 @@
     "no": 1710173,
     "tarih": "2026-12-10",
     "ozet": "Şirketimiz Hakkında Uygulanan Kayyımlık Tedbirinin Değiştirilmesi",
+    "tur": null,
     "bitis": null,
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1710173"
@@ -398,6 +440,7 @@
     "no": 1710171,
     "tarih": "2026-12-10",
     "ozet": "Şirketimiz Hakkında Uygulanan Kayyımlık Tedbirinin Değiştirilmesi",
+    "tur": null,
     "bitis": null,
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1710171"
@@ -408,6 +451,7 @@
     "no": 1710169,
     "tarih": "2026-12-10",
     "ozet": "Şirketimiz Hakkında Uygulanan Kayyımlık Tedbirinin Değiştirilmesi",
+    "tur": null,
     "bitis": null,
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1710169"
@@ -418,6 +462,7 @@
     "no": 1710167,
     "tarih": "2026-12-10",
     "ozet": "Şirketimiz Hakkında Uygulanan Kayyımlık Tedbirinin Değiştirilmesi",
+    "tur": null,
     "bitis": null,
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1710167"
@@ -428,8 +473,9 @@
     "no": 1710130,
     "tarih": "2026-12-10",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": "2026-12-11",
-    "aktif": false,
+    "tur": "açığa satış",
+    "bitis": "2027-01-08",
+    "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1710130"
    }
   ],
@@ -438,6 +484,7 @@
     "no": 1709517,
     "tarih": "2026-12-09",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
+    "tur": "açığa satış",
     "bitis": "2027-01-08",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1709517"
@@ -448,6 +495,7 @@
     "no": 1709517,
     "tarih": "2026-12-09",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
+    "tur": "açığa satış",
     "bitis": "2027-01-08",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1709517"
@@ -458,7 +506,8 @@
     "no": 1708036,
     "tarih": "2026-12-07",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": null,
+    "tur": "emir paketi",
+    "bitis": "2027-01-07",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1708036"
    },
@@ -466,7 +515,8 @@
     "no": 1704831,
     "tarih": "2026-12-01",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": null,
+    "tur": "brüt takas",
+    "bitis": "2026-12-31",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1704831"
    },
@@ -474,6 +524,7 @@
     "no": 1703474,
     "tarih": "2026-11-28",
     "ozet": "Sermaye Piyasası Kurulu Tedbir Kararı",
+    "tur": null,
     "bitis": null,
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1703474"
@@ -484,7 +535,8 @@
     "no": 1708031,
     "tarih": "2026-12-07",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": null,
+    "tur": "brüt takas",
+    "bitis": "2027-01-07",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1708031"
    }
@@ -494,7 +546,8 @@
     "no": 1706962,
     "tarih": "2026-12-04",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": null,
+    "tur": "brüt takas",
+    "bitis": "2027-01-06",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1706962"
    }
@@ -504,6 +557,7 @@
     "no": 1706449,
     "tarih": "2026-12-04",
     "ozet": "Sermaye Piyasası Kurulu Tedbir Kararı",
+    "tur": null,
     "bitis": null,
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1706449"
@@ -512,7 +566,8 @@
     "no": 1705626,
     "tarih": "2026-12-02",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": null,
+    "tur": "açığa satış",
+    "bitis": "2026-12-31",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1705626"
    }
@@ -522,6 +577,7 @@
     "no": 1706449,
     "tarih": "2026-12-04",
     "ozet": "Sermaye Piyasası Kurulu Tedbir Kararı",
+    "tur": null,
     "bitis": null,
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1706449"
@@ -532,7 +588,8 @@
     "no": 1706274,
     "tarih": "2026-12-03",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": null,
+    "tur": "açığa satış",
+    "bitis": "2026-12-31",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1706274"
    }
@@ -542,7 +599,8 @@
     "no": 1706274,
     "tarih": "2026-12-03",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": null,
+    "tur": "açığa satış",
+    "bitis": "2026-12-31",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1706274"
    },
@@ -550,6 +608,7 @@
     "no": 1702832,
     "tarih": "2026-11-26",
     "ozet": "Sermaye Piyasası Kurulu Tedbir Kararı",
+    "tur": null,
     "bitis": null,
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1702832"
@@ -560,7 +619,8 @@
     "no": 1706274,
     "tarih": "2026-12-03",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": null,
+    "tur": "açığa satış",
+    "bitis": "2026-12-31",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1706274"
    }
@@ -570,7 +630,8 @@
     "no": 1705628,
     "tarih": "2026-12-02",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": null,
+    "tur": "emir paketi",
+    "bitis": "2026-12-31",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1705628"
    }
@@ -580,7 +641,8 @@
     "no": 1705626,
     "tarih": "2026-12-02",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": null,
+    "tur": "açığa satış",
+    "bitis": "2026-12-31",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1705626"
    }
@@ -590,7 +652,8 @@
     "no": 1704828,
     "tarih": "2026-12-01",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": null,
+    "tur": "açığa satış",
+    "bitis": "2026-12-31",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1704828"
    }
@@ -600,6 +663,7 @@
     "no": 1704071,
     "tarih": "2026-12-01",
     "ozet": "Sermaye Piyasası Kurulu Tedbir Kararı",
+    "tur": null,
     "bitis": null,
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1704071"
@@ -610,6 +674,7 @@
     "no": 1704071,
     "tarih": "2026-12-01",
     "ozet": "Sermaye Piyasası Kurulu Tedbir Kararı",
+    "tur": null,
     "bitis": null,
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1704071"
@@ -620,6 +685,7 @@
     "no": 1704071,
     "tarih": "2026-12-01",
     "ozet": "Sermaye Piyasası Kurulu Tedbir Kararı",
+    "tur": null,
     "bitis": null,
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1704071"
@@ -630,6 +696,7 @@
     "no": 1704071,
     "tarih": "2026-12-01",
     "ozet": "Sermaye Piyasası Kurulu Tedbir Kararı",
+    "tur": null,
     "bitis": null,
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1704071"
@@ -640,6 +707,7 @@
     "no": 1704071,
     "tarih": "2026-12-01",
     "ozet": "Sermaye Piyasası Kurulu Tedbir Kararı",
+    "tur": null,
     "bitis": null,
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1704071"
@@ -648,7 +716,8 @@
     "no": 1703408,
     "tarih": "2026-11-27",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": null,
+    "tur": "brüt takas",
+    "bitis": "2026-12-29",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1703408"
    }
@@ -658,7 +727,8 @@
     "no": 1703956,
     "tarih": "2026-11-30",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": null,
+    "tur": "brüt takas",
+    "bitis": "2026-12-31",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1703956"
    },
@@ -666,7 +736,8 @@
     "no": 1701500,
     "tarih": "2026-11-23",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": null,
+    "tur": "açığa satış",
+    "bitis": "2026-12-23",
     "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1701500"
    }
@@ -676,7 +747,8 @@
     "no": 1703951,
     "tarih": "2026-11-30",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": null,
+    "tur": "açığa satış",
+    "bitis": "2026-12-31",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1703951"
    }
@@ -686,7 +758,8 @@
     "no": 1703951,
     "tarih": "2026-11-30",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": null,
+    "tur": "açığa satış",
+    "bitis": "2026-12-31",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1703951"
    }
@@ -696,6 +769,7 @@
     "no": 1703474,
     "tarih": "2026-11-28",
     "ozet": "Sermaye Piyasası Kurulu Tedbir Kararı",
+    "tur": null,
     "bitis": null,
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1703474"
@@ -704,7 +778,8 @@
     "no": 1702711,
     "tarih": "2026-11-25",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": null,
+    "tur": "açığa satış",
+    "bitis": "2026-12-25",
     "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1702711"
    }
@@ -714,6 +789,7 @@
     "no": 1703474,
     "tarih": "2026-11-28",
     "ozet": "Sermaye Piyasası Kurulu Tedbir Kararı",
+    "tur": null,
     "bitis": null,
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1703474"
@@ -724,6 +800,7 @@
     "no": 1703474,
     "tarih": "2026-11-28",
     "ozet": "Sermaye Piyasası Kurulu Tedbir Kararı",
+    "tur": null,
     "bitis": null,
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1703474"
@@ -732,7 +809,8 @@
     "no": 1702710,
     "tarih": "2026-11-25",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": null,
+    "tur": "emir paketi",
+    "bitis": "2026-12-25",
     "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1702710"
    }
@@ -742,8 +820,9 @@
     "no": 1703440,
     "tarih": "2026-11-27",
     "ozet": "Payların Yakın İzleme Pazarına Alınması",
-    "bitis": null,
-    "aktif": true,
+    "tur": "yakın izleme",
+    "bitis": "2026-12-01",
+    "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1703440"
    }
   ],
@@ -752,8 +831,9 @@
     "no": 1703438,
     "tarih": "2026-11-27",
     "ozet": "Payların Yakın İzleme Pazarı'na Alınması",
-    "bitis": null,
-    "aktif": true,
+    "tur": "yakın izleme",
+    "bitis": "2026-12-01",
+    "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1703438"
    }
   ],
@@ -762,8 +842,9 @@
     "no": 1703437,
     "tarih": "2026-11-27",
     "ozet": "Payların Yakın İzleme Pazarına Alınması",
-    "bitis": null,
-    "aktif": true,
+    "tur": "yakın izleme",
+    "bitis": "2026-12-01",
+    "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1703437"
    }
   ],
@@ -772,7 +853,8 @@
     "no": 1703408,
     "tarih": "2026-11-27",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": null,
+    "tur": "brüt takas",
+    "bitis": "2026-12-29",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1703408"
    }
@@ -782,7 +864,8 @@
     "no": 1703408,
     "tarih": "2026-11-27",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": null,
+    "tur": "brüt takas",
+    "bitis": "2026-12-29",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1703408"
    }
@@ -792,7 +875,8 @@
     "no": 1703408,
     "tarih": "2026-11-27",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": null,
+    "tur": "brüt takas",
+    "bitis": "2026-12-29",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1703408"
    }
@@ -802,7 +886,8 @@
     "no": 1703405,
     "tarih": "2026-11-27",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": null,
+    "tur": "açığa satış",
+    "bitis": "2026-12-29",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1703405"
    }
@@ -812,7 +897,8 @@
     "no": 1703405,
     "tarih": "2026-11-27",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": null,
+    "tur": "açığa satış",
+    "bitis": "2026-12-29",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1703405"
    }
@@ -822,6 +908,7 @@
     "no": 1703139,
     "tarih": "2026-11-27",
     "ozet": "Yönetim Kurulu Başkanımız Hakkındaki Malvarlığı Tedbirlerinin Kaldırılması",
+    "tur": null,
     "bitis": null,
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1703139"
@@ -832,6 +919,7 @@
     "no": 1702832,
     "tarih": "2026-11-26",
     "ozet": "Sermaye Piyasası Kurulu Tedbir Kararı",
+    "tur": null,
     "bitis": null,
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1702832"
@@ -840,7 +928,8 @@
     "no": 1701502,
     "tarih": "2026-11-23",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": null,
+    "tur": "emir paketi",
+    "bitis": "2026-12-23",
     "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1701502"
    }
@@ -850,6 +939,7 @@
     "no": 1702832,
     "tarih": "2026-11-26",
     "ozet": "Sermaye Piyasası Kurulu Tedbir Kararı",
+    "tur": null,
     "bitis": null,
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1702832"
@@ -860,6 +950,7 @@
     "no": 1702832,
     "tarih": "2026-11-26",
     "ozet": "Sermaye Piyasası Kurulu Tedbir Kararı",
+    "tur": null,
     "bitis": null,
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1702832"
@@ -868,7 +959,8 @@
     "no": 1702073,
     "tarih": "2026-11-24",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": null,
+    "tur": "açığa satış",
+    "bitis": "2026-12-24",
     "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1702073"
    }
@@ -878,7 +970,8 @@
     "no": 1702711,
     "tarih": "2026-11-25",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": null,
+    "tur": "açığa satış",
+    "bitis": "2026-12-25",
     "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1702711"
    }
@@ -888,7 +981,8 @@
     "no": 1702073,
     "tarih": "2026-11-24",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": null,
+    "tur": "açığa satış",
+    "bitis": "2026-12-24",
     "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1702073"
    }
@@ -898,7 +992,8 @@
     "no": 1702073,
     "tarih": "2026-11-24",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": null,
+    "tur": "açığa satış",
+    "bitis": "2026-12-24",
     "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1702073"
    }
@@ -908,7 +1003,8 @@
     "no": 1702073,
     "tarih": "2026-11-24",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": null,
+    "tur": "açığa satış",
+    "bitis": "2026-12-24",
     "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1702073"
    }
@@ -918,7 +1014,8 @@
     "no": 1702073,
     "tarih": "2026-11-24",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": null,
+    "tur": "açığa satış",
+    "bitis": "2026-12-24",
     "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1702073"
    }
@@ -928,7 +1025,8 @@
     "no": 1702070,
     "tarih": "2026-11-24",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": null,
+    "tur": "tek fiyat",
+    "bitis": "2026-12-24",
     "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1702070"
    }
@@ -938,7 +1036,8 @@
     "no": 1702065,
     "tarih": "2026-11-24",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": null,
+    "tur": "emir paketi",
+    "bitis": "2026-12-24",
     "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1702065"
    }
@@ -948,7 +1047,8 @@
     "no": 1701500,
     "tarih": "2026-11-23",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": null,
+    "tur": "açığa satış",
+    "bitis": "2026-12-23",
     "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1701500"
    }
@@ -958,7 +1058,8 @@
     "no": 1701500,
     "tarih": "2026-11-23",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": null,
+    "tur": "açığa satış",
+    "bitis": "2026-12-23",
     "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1701500"
    }
@@ -968,7 +1069,8 @@
     "no": 1701500,
     "tarih": "2026-11-23",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": null,
+    "tur": "açığa satış",
+    "bitis": "2026-12-23",
     "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1701500"
    }
@@ -978,7 +1080,8 @@
     "no": 1701500,
     "tarih": "2026-11-23",
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "bitis": null,
+    "tur": "açığa satış",
+    "bitis": "2026-12-23",
     "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1701500"
    }
@@ -988,7 +1091,6 @@
  "not": "bitis: duyuru metnindeki son tarih; null = okunamadı (duyurudan 30 gün aktif sayılır).",
  "ornek": {
   "no": 1717446,
-  "bitis": "2026-12-28",
   "metin": "KAP'ta yayınlanma tarihi ve saati: 25.12.2026 18:19:47\nhttps://www.kap.org.tr/tr/Bildirim/1717446\nKAMUYU AYDINLATMA PLATFORMU\nBORSA İSTANBUL A.Ş.\nBISTECH Pay Piyasası Alım Satım Sistemi Duyurusu\nÖzet Bilgi\nPay Piyasasında Volatilite Bazlı Tedbir Sistemi\nBISTECH Pay Piyasası Alım Satım Sistemi Duyurusu\nİlgili Şirketler [AKYHO]\nİlgili Fonlar []\nBISTECH Pay Piyasası Alım Satım Sistemi Duyurusu\nYapılan Açıklama Düzeltme mi? Hayır (No)\nKonuya İlişkin Daha Önce Yapılan Açıklamanın Tarihi -\nBildirim İçeriği\nAçıklamalar\nSermaye Piyasası Kurulu kararı uyarınca devreye alınan Volatilite Bazlı Tedbir Sistemi (VBTS) kapsamında AKYHO.E paylarında 28/12/2026 tarihli işlemlerden (seans başından) 27/\n01/2027 tarihli işlemlere (seans sonuna) kadar emir paketi tedbiri ile işlem görecektir. Emir paketi tedbiri, \"piyasa emri ve piyasadan limite emir girişinin kısıtlanması\", \"emir\niptalinin, emir miktar azaltımı ile emir fiyat kötüleştirmesinin yasaklanması\" ve \"emir toplama bilgi yayınının kısıtlanması\" uygulamalarını kapsamaktadır. İlgili payda halihazırda\nuygulanmakta olan ve VBTS kapsamında önceki aşamalarda tanımlanan tedbirler de (açığa satış ve kredili işlem yasağı ile brüt takas tedbirleri) emir paketi tedbirlerinin\nuygulandığı süre boyunca devam edecektir.\nNot: VBTS kapsamında getirilen tedbirler, payın işlem gördüğü pazarın/platformun işlem kuralları, pazar değişimi veya diğer nedenlerle uygulanan işlem esaslarından ayrı olarak\ndeğerlendirilir. Buna göre VBTS tedbirleri diğer düzenlemeler veya kararlarla uygulamaya alınan işlem esaslarının geçerlilik süresinden ayrı olarak tedbir süresinin sonuna kadar\nuygulanmaya devam eder.\nSPK'nın 05/12/2024 tarihli kararı uyarınca yalnızca BIST 50 endeksi kapsamında yer alan paylarda açığa satış yapılabilmektedir."
  }
 }

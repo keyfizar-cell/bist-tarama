@@ -1,5 +1,5 @@
 {
-  "uretim_zamani_utc": "2026-12-26T00:01:26.500200+00:00",
+  "uretim_zamani_utc": "2026-12-26T00:16:12.695738+00:00",
   "tarih": "2026-12-26",
   "gun_penceresi_gun": 4,
   "baslangic": "2026-12-22",
@@ -238,14 +238,14 @@
         "zaman": "2026-12-24T18:43:15",
         "tur": "CA",
         "konu": "Kar Payı Dağıtım İşlemlerine İlişkin Bildirim",
-        "ozet": "2025 Yılı Kar Payı Dağıtımına İlişkin Genel Kurul Kararı — brüt 0,0232721 TL/pay (net 0,0232721) · hak kullanım 28.12.2026",
+        "ozet": "2025 Yılı Kar Payı Dağıtımına İlişkin Genel Kurul Kararı — brüt 0,0232721 TL/pay (net 0,0197812) · hak kullanım 28.12.2026",
         "sirket": "ARD GRUP BİLİŞİM TEKNOLOJİLERİ A.Ş.",
         "kodlar": "ARDYZ",
         "gecikmeli": false,
         "duzeltme": false,
         "ek_var": true,
         "url": "https://www.kap.org.tr/tr/Bildirim/1716893",
-        "ek_bilgi": "brüt 0,0232721 TL/pay (net 0,0232721) · hak kullanım 28.12.2026"
+        "ek_bilgi": "brüt 0,0232721 TL/pay (net 0,0197812) · hak kullanım 28.12.2026"
       },
       {
         "no": 1716887,
@@ -13450,14 +13450,14 @@
         "zaman": "2026-12-25T14:04:46",
         "tur": "CA",
         "konu": "Kar Payı Dağıtım İşlemlerine İlişkin Bildirim",
-        "ozet": "Yönetim Kurulu'nun Kâr Payının ikinci ve üçüncü Taksit Dağıtım Tarihine İlişkin Kararı — brüt 0,0161327 TL/pay (net 0,0137127) + brüt 0,0161327 TL/pay (net 0,0137127) + brüt 0,0161327 TL/pay (net 0,0137127) · hak kullanım 06.08.2026, 22.02.2027, 22.03.2027",
+        "ozet": "Yönetim Kurulu'nun Kâr Payının ikinci ve üçüncü Taksit Dağıtım Tarihine İlişkin Kararı — 3 taksit, her biri brüt 0,0161327 TL/pay (net 0,0137127) · hak kullanım 06.08.2026, 22.02.2027, 22.03.2027",
         "sirket": "GEN İLAÇ VE SAĞLIK ÜRÜNLERİ SANAYİ VE TİCARET A.Ş.",
         "kodlar": "GENIL",
         "gecikmeli": false,
         "duzeltme": false,
         "ek_var": true,
         "url": "https://www.kap.org.tr/tr/Bildirim/1717169",
-        "ek_bilgi": "brüt 0,0161327 TL/pay (net 0,0137127) + brüt 0,0161327 TL/pay (net 0,0137127) + brüt 0,0161327 TL/pay (net 0,0137127) · hak kullanım 06.08.2026, 22.02.2027, 22.03.2027"
+        "ek_bilgi": "3 taksit, her biri brüt 0,0161327 TL/pay (net 0,0137127) · hak kullanım 06.08.2026, 22.02.2027, 22.03.2027"
       }
     ],
     "CONSE": [
@@ -13582,9 +13582,10 @@
     ]
   },
   "notlar": [],
+  "okuma": 2,
   "kar_payi_ornek": {
     "no": 1716893,
-    "sonuc": "brüt 0,0232721 TL/pay (net 0,0232721) · hak kullanım 28.12.2026",
+    "sonuc": "brüt 0,0232721 TL/pay (net 0,0197812) · hak kullanım 28.12.2026",
     "metin": "KAP'ta yayınlanma tarihi ve saati: 24.12.2026 18:43:14\nhttps://www.kap.org.tr/tr/Bildirim/1716893\nKAMUYU AYDINLATMA PLATFORMU\nARD GRUP BİLİŞİM TEKNOLOJİLERİ A.Ş.\nKar Payı Dağıtım İşlemlerine İlişkin Bildirim\nKar Payı Dağıtım İşlemlerine İlişkin Bildirim\nÖzet Bilgi 2025 Yılı Kar Payı Dağıtımına İlişkin Genel Kurul Kararı\nYapılan Açıklama Güncelleme mi ? Evet\nYapılan Açıklama Düzeltme mi ? Hayır\nYapılan Açıklama Ertelenmiş Bir\nHayır\nAçıklama mı ?\nKarar Tarihi 02.12.2026\nKonunun Gündemde Yer Aldığı\n24.12.2026\nGenel Kurul Tarihi\nKar Payı Dağıtımı Konusu\nGörüşüldü\nGörüşüldü mü?\nNakit Kar Payı Ödeme Şekli Peşin\nPara Birimi TRY\nPay Biçiminde Ödeme Ödenmeyecek\nNet Tutarın Hesaplanmasında\nYürürlükteki Genel Kar Payı Stopaj\nA Grubu pay sahibi tüzel kişilik olduğundan stopaja tabi değildir.\nOranından Daha Düşük Bir Oran\nUygulanmasının Nedeni\nGenel Kar Payı Stopaj Oranından\nDaha Düşük Bir Oranın Nasıl A Grubu pay sahibi tüzel kişilik olduğundan stopaja tabi değildir.\nHesaplandığına İlişkin Bilgi\nNakit Kar Payı Ödeme Tutar ve Oranları\n1 TL Nominal Değerli Paya 1 TL Nominal Değerli Paya Stopaj 1 TL Nominal Değerli Paya\n1 TL Nominal Değerli Paya\nPay Grup Bilgileri Ödeme Ödenecek Nakit Kar Payı - Brüt(TL Ödenecek Nakit Kar Payı - Brüt(% Oranı(% Ödenecek Nakit Kar Payı - Net(TL\nÖdenecek Nakit Kar Payı - Net(%)\n) ) ) )\nA Grubu, İşlem\nGörmüyor, Peşin 0,0232721 2,32721 0 0,0232721 2,32721\nTREARDY00015\nB Grubu, ARDYZ,\nPeşin 0,0232721 2,32721 15 0,0197812 1,97812\nTREARDY00023\nKar Payı Ödeme Tarihleri\nTeklif Edilen Kesinleşen\nÖdeme Ödeme Tarihi (3) Kayıt Tarihi (4)\nNakit Kar Payı Hak Kullanım Tarihi (1) Nakit Kar Payı Hak Kullanım Tarihi (2)\nPeşin 28.12.2026 28.12.2026 30.12.2026 29.12.2026\n(1) Kar payının şirket tarafından ödeneceği ve payın kar payı hakkı bulunmadan işlem görmeye başlayacağı tarih (teklif edilen).\n(2) Kar payının şirket tarafından ödeneceği ve payın kar payı hakkı bulunmadan işlem görmeye başlayacağı tarih (kesinleşen).\n(3) Payları Borsa‘da işlem gören pay sahiplerinin hesaplarına giriş yapılacağı tarih.\n(4) Borsada işlem gören tipteki payların hak sahiplerinin belirlendiği tarih.\nPay Olarak Kar Payı Ödeme Tutar ve Oranları\nPay Grup Bilgileri Pay Biçiminde Dağıtılacak Kar Payı Tutarı(TL) Pay Biçiminde Dağıtılacak Kar Payı Oranı(%)\nA Grubu, İşlem Görmüyor, TREARDY00015 0 0\nB Grubu, ARDYZ, TREARDY00023 0 0\nEk Açıklamalar\nŞirketimizin 2 Aralık 2026 tarihli Yönetim Kurulu Kararı ile; 2025 yılı hesap dönemi kâr dağıtımının tek seferde yapılması ve kâr dağıtım tarihinin 28 Aralık 2026 olarak belirlenmesi\nhususlarının, 24 Aralık 2026 tarihinde yapılan Olağan Genel Kurul Toplantısı'nda görüşülerek onaylanmıştır.\nEklenen Dökümanlar\nEK: 1 2025 Yılı Kar Payı Dağıtım Tablosu.pdf\nKAR PAYI DAĞITIM TABLOSU\nARD GRUP BİLİŞİM TEKNOLOJİLERİ A.Ş. 01.01.2025/31.12.2025 Dönemi Kâr Payı Dağıtım Tablosu (TL)\n1. Ödenmiş/Çıkarılmış Sermaye 322.274.085,57\n2. Genel Kanuni Yedek Akçe (Yasal\n64.454.817,11\nKayıtlara Göre)\nEsas sözleşme uyarınca kâr\ndağıtımında imtiyaz var ise söz Yoktur.\nkonusu imtiyaza ilişkin bilgi\n* SPK'ya Göre (TL) Yasal Kayıtlara (YK) Göre (TL)\n3. Dönem Kârı 610.851.997 454.948.376,57\n4. Vergiler ( - ) -99.162.786 0\n5. Net Dönem Kârı 511.689.211 454.948.376,57\n6. Geçmiş Yıllar Zararları ( - ) 0 0\n7. Genel Kanuni Yedek Akçe ( - ) 0 22.747.418,83\n8. Net Dağıtılabilir Dönem Karı 511.689.211 432.200.957,74\nYıl İçinde Dağıtılan Kar Payı Avansı (-) 0 0\nKar Payı Avansı Düşülmüş Net Dağıtılabilir Dönem Karı/Zararı 511.689.211 432.200.957,74\n9. Yıl İçinde Ya"
   },
   "toplam_piyasa_satiri": 2009,
