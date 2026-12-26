@@ -7,6 +7,16 @@
       "son_basarili_utc": "2026-12-24T15:28:40.836390+00:00",
       "videolar": [
         {
+          "video_id": "CSkk98ZOGLw",
+          "baslik": "Işık Ökte, Araştırma 360’ın yılbaşı özel yayınında yeni yıla ilişkin piyasa beklentilerini paylaştı.",
+          "kanal": "Matriks Trader",
+          "yayin_tarihi": "2026-12-25T16:00:37Z",
+          "url": "https://www.youtube.com/watch?v=CSkk98ZOGLw",
+          "canli": false,
+          "sure_dk": 1.3,
+          "atlandi": "sure 1 dk"
+        },
+        {
           "video_id": "X-Ibv7Ac75I",
           "baslik": "Işık Ökte:“Selçuk Bayraktar Bey’e buradan çağrı yapıyorum. Türkiye sermaye piyasalarını ayağa kaldı",
           "kanal": "MOR MENEKŞE",
@@ -372,12 +382,12 @@
           "islendi_utc": "2026-12-10T15:24:56.382654+00:00"
         }
       ],
-      "son_arama_utc": "2026-12-25T15:21:54.336964+00:00",
-      "aday_sayisi": 5
+      "son_arama_utc": "2026-12-26T16:26:58.095027+00:00",
+      "aday_sayisi": 6
     }
   },
   "hata": null,
   "surum": "1.0",
-  "uretim_zamani_utc": "2026-12-25T15:21:54.336976+00:00",
+  "uretim_zamani_utc": "2026-12-26T16:26:58.095037+00:00",
   "denemeler": []
 }
