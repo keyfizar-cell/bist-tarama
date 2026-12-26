@@ -101,8 +101,9 @@ GERI_ALIM_CIKTI = "data/geri_alim.json"
 CHUNK_GUN = 7
 SORGU_SINIRI = 1990                # KAP bir sorguda en çok 2000 satır verir, fazlasını (en eskileri) SESSİZCE atar
 TEDBIR_CIKTI = "data/tedbir.json"
+OKUMA_SURUM = 2                   # belge okuma kuralı değişince artır: eski çalışmadan taşınan sonuçlar yeniden okunur
 TEDBIR_GUN = 35                   # VBTS tedbirleri en çok ~1 ay sürer
-TEDBIR_BELGE, KAR_PAYI_BELGE = 25, 20   # çalışma başına belge (KAP hız sınırı); kalanlar sonraki çalışmada
+TEDBIR_BELGE, KAR_PAYI_BELGE = 70, 20   # çalışma başına belge (KAP hız sınırı); kalanlar sonraki çalışmada
 GA_BILDIRIM_LIMIT = 60
 
 # ── Tier-2 (lot/tutar ikinci yol: KAP belge dışa-aktarma) ──
@@ -216,12 +217,22 @@ def _kar_payi_coz(metin: str) -> str | None:
     """Kâr payı bildirimi metni -> "brüt 1,25 TL/pay (net 1,06) · hak kullanım 28.12.2026" ya da None (tahmin yok)."""
     satirlar = metin.split("\n")
     odeme = r"(Peşin|\d+\s*\.?\s*Taksit)"
-    para, gun = [], []
-    for s in sorted(satirlar, key=lambda x: "İşlem Görüyor" not in x):     # borsada işlem gören pay grubu önce
+    ham, gun, grup, gormuyor = [], [], "", False
+    for s in satirlar:                                  # grup adı ödeme satırından önceki satırlara bölünebilir
         m = re.search(odeme + r"\s+(\d[\d.]*,\d+)((?:\s+\d[\d.]*(?:,\d+)?)*)\s*$", s.strip())
-        if m and m.group(1) not in [p[0] for p in para]:
-            diger = m.group(3).split()
-            para.append((m.group(1), m.group(2), diger[2] if len(diger) >= 4 else None))
+        if not m:
+            grup += " " + s
+            continue
+        grup += " " + s[:s.index(m.group(1))]
+        if "Grubu" in grup or "İşlem" in grup:          # yeni pay grubu; değilse aynı grubun sonraki taksiti
+            gormuyor = re.search(r"İşlem\s+Görmüyor", grup) is not None
+        diger = m.group(3).split()
+        ham.append((gormuyor, m.group(1), m.group(2), diger[2] if len(diger) >= 4 else None))
+        grup = ""
+    para = []
+    for _, t, b, n in sorted(ham, key=lambda x: x[0]):  # borsada işlem gören grup önce
+        if t not in [p[0] for p in para]:
+            para.append((t, b, n))
     for s in satirlar:
         m = re.search(odeme + r"\s+(\d{2}\.\d{2}\.\d{4})(?:\s+(\d{2}\.\d{2}\.\d{4}))?", s)
         if m and m.group(1) not in [g[0] for g in gun]:
@@ -230,10 +241,11 @@ def _kar_payi_coz(metin: str) -> str | None:
     para = [p for p in para if _tr_sayi(p[1])]
     parca = []
     if para:
-        parca.append(" + ".join(f"brüt {kisa(b)} TL/pay" + (f" (net {kisa(n)})" if n else "") for _, b, n in para[:3]))
+        metinler = [f"brüt {kisa(b)} TL/pay" + (f" (net {kisa(n)})" if n else "") for _, b, n in para]
+        parca.append(f"{len(para)} taksit, her biri {metinler[0]}" if len(para) > 1 and len(set(metinler)) == 1 else " + ".join(metinler[:4]))
     if gun and para:
-        parca.append("hak kullanım " + ", ".join(t for _, t in gun[:3]))
-    if not parca and re.search(r"[öÖ]denmeyecek", metin):
+        parca.append("hak kullanım " + ", ".join(t for _, t in gun[:4]))
+    if not parca and re.search(r"Nakit Kar Payı Ödeme Şekli\s+Ödenmeyecek", metin):   # "Pay Biçiminde Ödeme Ödenmeyecek" ayrı satırdır
         return "nakit kâr payı ödenmeyecek"
     return " · ".join(parca) or None
 
@@ -242,10 +254,12 @@ def _kar_payi_ekle(cikti: dict, http) -> None:
     """Kâr payı bildirimlerinin özetine tutar ve tarih ekler (öneri 2026-H47-2). Okunmuş olanlar önceki dosyadan gelir."""
     try:
         with open(CIKTI, encoding="utf-8") as f:
-            eski = {x["no"]: x["ek_bilgi"] for v in json.load(f)["kodlar"].values() for x in v if x.get("ek_bilgi")}
+            j = json.load(f)
+            eski = {x["no"]: x["ek_bilgi"] for v in j["kodlar"].values() for x in v if x.get("ek_bilgi")} if j.get("okuma") == OKUMA_SURUM else {}
     except Exception:
         eski = {}
     okunan: dict = {}
+    cikti["okuma"] = OKUMA_SURUM
     for v in cikti["kodlar"].values():
         for x in v:
             if "Kar Payı" not in (x.get("konu") or "") or x.get("no") is None:
@@ -699,22 +713,34 @@ def _tedbir_kodlari(raw: dict, gecerli: set) -> list:
     return []
 
 
-def _tedbir_bitis(metin: str, zaman: str) -> str | None:
-    """Metindeki, duyurudan SONRAKİ en geç tarih (tedbirin son günü)."""
-    t = ["%s-%s-%s" % (y, a, g) for g, a, y in re.findall(r"\b(\d{2})[./](\d{2})[./](\d{4})\b", metin or "")]
+TEDBIR_TUR = ("emir paketi", "tek fiyat", "brüt takas", "açığa satış", "yakın izleme")
+
+
+def _tedbir_coz(metin: str, zaman: str, kod: str) -> tuple:
+    """(bitiş, tür): kodun geçtiği cümledeki, duyurudan SONRAKİ en geç tarih ve ilk anılan tedbir. Kod geçmiyorsa tüm metin.
+    PDF satır sonu tarihi bölebilir ("27/\\n01/2027")."""
+    m = re.sub(r"\s+", " ", metin or "")
+    m = m.split("Bildirim İçeriği", 1)[-1]
+    p = re.search(r"\b%s(?:\.E)?\b.*?(?=(?:kadar|itibaren)\b)(?:kadar|itibaren)[^.]*" % re.escape(kod), m)
+    bolum = p.group(0) if p else m
+    t = ["%s-%s-%s" % (y, a, g) for g, a, y in re.findall(r"\b(\d{2}) ?[./] ?(\d{2}) ?[./] ?(\d{4})\b", bolum)]
     ust = (date.fromisoformat(zaman[:10]) + timedelta(days=120)).isoformat() if zaman else "9999"
     t = [x for x in t if zaman[:10] < x <= ust]
-    return max(t) if t else None
+    alt = _tr_lower(bolum)
+    tur = sorted((alt.index(a), a) for a in TEDBIR_TUR if a in alt)
+    return (max(t) if t else None), (tur[0][1] if tur else None)
 
 
 def _tedbir_yaz(satirlar: list, gecerli: set, bugun: date, http=None) -> None:
     cikti: dict = {"uretim_zamani_utc": datetime.now(timezone.utc).isoformat(), "tarih": bugun.isoformat(),
-                   "gun_penceresi_gun": TEDBIR_GUN, "eslesen_satir": len(satirlar), "kodsuz_satir": 0, "kodlar": {}, "hata": None,
+                   "gun_penceresi_gun": TEDBIR_GUN, "okuma": OKUMA_SURUM, "eslesen_satir": len(satirlar), "kodsuz_satir": 0, "kodlar": {}, "hata": None,
                    "not": "bitis: duyuru metnindeki son tarih; null = okunamadı (duyurudan 30 gün aktif sayılır)."}
     try:
         try:
             with open(TEDBIR_CIKTI, encoding="utf-8") as f:
-                eski = {x["no"]: x["bitis"] for v in json.load(f)["kodlar"].values() for x in v if x.get("bitis")}
+                j = json.load(f)
+                eski = {(k, x["no"]): (x["bitis"], x.get("tur")) for k, v in j["kodlar"].items() for x in v if x.get("bitis")} \
+                    if j.get("okuma") == OKUMA_SURUM else {}
         except Exception:
             eski = {}
         belge = 0
@@ -728,21 +754,19 @@ def _tedbir_yaz(satirlar: list, gecerli: set, bugun: date, http=None) -> None:
                 if not kodlar and "kodsuz_ornek" not in cikti:
                     cikti["kodsuz_ornek"] = {k: str(v)[:200] for k, v in raw.items() if v}
                 continue
-            no, bitis = raw.get("disclosureIndex"), None
-            if no in eski:
-                bitis = eski[no]
-            elif belge < TEDBIR_BELGE:
+            no, metin = raw.get("disclosureIndex"), ""
+            if any((k, no) not in eski for k in kodlar) and belge < TEDBIR_BELGE:
                 belge += 1
                 metin, _ = _detay_getir(no, http)
                 time.sleep(BELGE_BEKLE)
-                bitis = _tedbir_bitis(metin, zaman)
                 if metin and "ornek" not in cikti:
-                    cikti["ornek"] = {"no": no, "bitis": bitis, "metin": metin[:2500]}
-            aktif = bitis >= bugun.isoformat() if bitis else zaman >= (bugun - timedelta(days=30)).isoformat()
+                    cikti["ornek"] = {"no": no, "metin": metin[:2500]}
             for k in kodlar:
+                bitis, tur = eski.get((k, no)) or (_tedbir_coz(metin, zaman, k) if metin else (None, None))
+                aktif = bitis >= bugun.isoformat() if bitis else zaman >= (bugun - timedelta(days=30)).isoformat()
                 cikti["kodlar"].setdefault(k, []).append({
-                    "no": no, "tarih": zaman, "ozet": (raw.get("summary") or raw.get("subject") or "")[:160], "bitis": bitis,
-                    "aktif": aktif, "url": f"{BASE_KAP}/tr/Bildirim/{no}"})
+                    "no": no, "tarih": zaman, "ozet": (raw.get("summary") or raw.get("subject") or "")[:160], "tur": tur,
+                    "bitis": bitis, "aktif": aktif, "url": f"{BASE_KAP}/tr/Bildirim/{no}"})
     except Exception as e:
         cikti["hata"] = repr(e)[:200]
     os.makedirs("data", exist_ok=True)
