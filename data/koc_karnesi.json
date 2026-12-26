@@ -1,13 +1,13 @@
 {
  "surum": "1.1",
- "tarih": "2026-12-25",
+ "tarih": "2026-12-26",
  "hata": null,
  "ufuklar_is_gunu": [
   20,
   60
  ],
  "not": "Gözlem = hissenin listeye girdiği gün. Fazla getiri = hisse − BIST evreni eşit ağırlıklı ortalama. Geçmiş isabet geleceği garanti etmez; yatırım tavsiyesi değildir.",
- "anlik_gun": 39,
+ "anlik_gun": 40,
  "one_cikanlar": {
   "giris_sayisi": 7,
   "20": {
