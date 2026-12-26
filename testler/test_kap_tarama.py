@@ -105,27 +105,38 @@ class TestSorguSiniri(unittest.TestCase):
 
 
 class TestKarPayi(unittest.TestCase):
-    def test_tutar_ve_tarih(self):
-        m = ("A Grubu, İşlem Görmüyor, TREXXXX00019 Peşin 9,0000000 900 15 7,6500000 765\n"
-             "B Grubu, İşlem Görüyor, XXXXX, TREXXXX00027 Peşin 1,2500000 125 15 1,0625000 106,25\n"
-             "Peşin 21.12.2026 28.12.2026 30.12.2026 29.12.2026")
-        self.assertEqual(kt._kar_payi_coz(m), "brüt 1,25 TL/pay (net 1,0625) · hak kullanım 28.12.2026")
+    def test_gercek_belge_duzeni(self):
+        # KAP 1716893 düzeni: grup adı satırlara bölünür; A grubu işlem görmez ve stopajsızdır
+        m = ("Nakit Kar Payı Ödeme Şekli Peşin\nPay Biçiminde Ödeme Ödenmeyecek\nA Grubu, İşlem\nGörmüyor, Peşin 0,0232721 2,32721 0 0,0232721 2,32721\n"
+             "TREARDY00015\nB Grubu, ARDYZ,\nPeşin 0,0232721 2,32721 15 0,0197812 1,97812\nTREARDY00023\n"
+             "Peşin 28.12.2026 28.12.2026 30.12.2026 29.12.2026\nA Grubu, İşlem Görmüyor, TREARDY00015 0 0")
+        self.assertEqual(kt._kar_payi_coz(m), "brüt 0,0232721 TL/pay (net 0,0197812) · hak kullanım 28.12.2026")
+
+    def test_taksitler(self):
+        m = ("B Grubu, İşlem Görüyor, 1. Taksit 1,5000000 150 15 1,2750000 127,5\n2. Taksit 1,5000000 150 15 1,2750000 127,5\n"
+             "1. Taksit 06.01.2027 06.01.2027 08.01.2027 07.01.2027\n2. Taksit 22.02.2027 24.02.2027 23.02.2027")
+        self.assertEqual(kt._kar_payi_coz(m), "2 taksit, her biri brüt 1,5 TL/pay (net 1,275) · hak kullanım 06.01.2027, 24.02.2027")
 
     def test_odenmeyecek_ve_okunamayan(self):
         self.assertEqual(kt._kar_payi_coz("Nakit Kar Payı Ödeme Şekli Ödenmeyecek"), "nakit kâr payı ödenmeyecek")
-        self.assertIsNone(kt._kar_payi_coz("Yönetim kurulu toplandı."))
+        self.assertIsNone(kt._kar_payi_coz("Pay Biçiminde Ödeme Ödenmeyecek"))      # nakit için kanıt değil
 
 
 class TestTedbir(unittest.TestCase):
-    def test_secim_kod_ve_bitis(self):
+    def test_secim_ve_kod(self):
         r = {"subject": "Duyuru", "summary": "Volatilite Bazlı Tedbir Sistemi", "relatedStocks": "AAAAA.E, BBBBB.E", "stockCodes": "XBORS"}
         self.assertTrue(kt._tedbir_mi(r))
         self.assertFalse(kt._tedbir_mi({"summary": "Şirket aleyhine ihtiyati tedbir kararı"}))
         self.assertFalse(kt._tedbir_mi({"summary": "Pay geri alımı"}))
         self.assertEqual(kt._tedbir_kodlari(r, {"AAAAA", "CCCCC"}), ["AAAAA"])
-        m = "AAAAA.E payları 28/12/2026 işlemlerinden 27/01/2027 (seans sonuna) kadar; 01.01.2030 sayılı"
-        self.assertEqual(kt._tedbir_bitis(m, "2026-12-25"), "2027-01-27")
-        self.assertIsNone(kt._tedbir_bitis("25.12.2026 tarihli duyuru", "2026-12-25"))
+
+    def test_bitis_bolunmus_tarih_ve_kod_basina(self):
+        m = ("İlgili Şirketler [AAAAA, BBBBB]\nBildirim İçeriği\nAAAAA.E paylarında 28/12/2026 tarihli işlemlerden (seans başından) 27/\n"
+             "01/2027 tarihli işlemlere (seans sonuna) kadar emir paketi tedbiri ile işlem görecektir. BBBBB.E paylarında 28/12/2026 tarihli "
+             "işlemlerden 12/01/2027 tarihli işlemlere (seans sonuna) kadar brüt takas uygulanacaktır.")
+        self.assertEqual(kt._tedbir_coz(m, "2026-12-25", "AAAAA"), ("2027-01-27", "emir paketi"))
+        self.assertEqual(kt._tedbir_coz(m, "2026-12-25", "BBBBB"), ("2027-01-12", "brüt takas"))
+        self.assertEqual(kt._tedbir_coz("25.12.2026 tarihli duyuru", "2026-12-25", "AAAAA"), (None, None))
 
     def test_dosya_ve_aktiflik(self):
         import tempfile

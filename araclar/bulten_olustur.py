@@ -104,7 +104,7 @@ def aktif_tedbir(td):
         a = [x for x in v if x.get("aktif")]
         if a:
             b = max((x["bitis"] for x in a if x.get("bitis")), default=None)
-            out[k] = f'<a href="{html.escape(a[0]["url"])}">⛔ borsa tedbiri</a>' + (f" ({tr_tarih(b)}'e kadar)" if b else " (bitişi okunamadı)")
+            out[k] = f'<a href="{html.escape(a[0]["url"])}">⛔ {html.escape(a[0].get("tur") or "borsa")} tedbiri</a>' + (f" ({tr_tarih(b)}'e kadar)" if b else " (bitişi okunamadı)")
     return out
 
 
