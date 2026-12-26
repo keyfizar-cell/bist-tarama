@@ -39,5 +39,14 @@ class TestPiyasa(unittest.TestCase):
         self.assertEqual(a.piyasa_durumu({}, 1), "")
 
 
+class TradingViewYedegi(unittest.TestCase):
+    def test_ozet_ve_bos(self):
+        import abd_fiyat as a
+        o = a.ozet_tv("NVO", {"data": [{"d": [39.61, 0.84, 47.93, -0.35, -0.2, 64.16, 35.12, "USD", "Novo"]}]})
+        self.assertEqual((o["son"], o["onceki_kapanis"], o["macd"]["yon"], o["kaynak"]), (39.61, 39.28, "negatif", "TradingView"))
+        with self.assertRaises(ValueError):
+            a.ozet_tv("NVO", {"data": [{"d": [None] * 9}]})
+
+
 if __name__ == "__main__":
     unittest.main()

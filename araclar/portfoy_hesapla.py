@@ -45,7 +45,7 @@ import datetime as dt
 import json
 import sys
 
-SURUM = "1.4"
+SURUM = "1.5"
 KOD_ESLEME = {"ALTIN.S1": "ALTIN"}  # dosyadaki kod → tarama (latest.json) kodu
 YENI_POZISYON_GUN = 7
 GUNLUK_SAYFA, GUNLUK_ILK_SATIR = "Değer Günlüğü", 8   # A..I ham değer (kod yazar); J..N sayfadaki formüller
@@ -423,6 +423,16 @@ def hesapla(wb, bugun, latest=None, kodlar_7c=None, tufe=None, mevduat_yillik=No
             uyarilar.append("%s: DB - VEri sayfasında yok; ortalama/maliyet işlem defterinden hesaplandı" % kod)
         if p["tur"] == "Kripto":
             d["ortalama_birimi"] = "TL"
+            k = ((kripto or {}).get("fiyatlar") or {}).get(kod) or {}
+            adet = sum(x["adet"] for x in satirlar if x["kod"] == kod and x["sonuc"] == "Açık" and x["islem"] == "Alış" and sayi(x["adet"]))
+            if not (sayi(d.get("guncel_tl_dosya")) and d["guncel_tl_dosya"] > 0) and sayi(k.get("tl")) and not k.get("bayat") and adet:
+                # öneri 2026-H48-2: tablo "Kripto hatası" verince değer 0 kalıyordu
+                d["guncel_tl_dosya"] = yuv(adet * k["tl"])
+                if sayi(d.get("maliyet_tl")) and d["maliyet_tl"]:
+                    d["kz_tl_dosya"] = yuv(d["guncel_tl_dosya"] - d["maliyet_tl"])
+                    d["kz_yuzde_dosya"] = yuv(100.0 * (d["guncel_tl_dosya"] / d["maliyet_tl"] - 1))
+                d["fiyat_kaynagi"] = "kripto.json (tabloda fiyat hatası)"
+                uyarilar.append("%s: tabloda fiyat yok; güncel değer kripto.json'dan hesaplandı" % kod)
         h = fiyat.get(KOD_ESLEME.get(kod, kod))
         bugunku = None
         d["tarama_kodu"] = KOD_ESLEME.get(kod, kod)
@@ -430,6 +440,13 @@ def hesapla(wb, bugun, latest=None, kodlar_7c=None, tufe=None, mevduat_yillik=No
             bugunku = {"kapanis": h["kapanis"], "gunluk_yuzde": yuv(h.get("gunluk_yuzde")),
                        "maliyete_gore_kz_yuzde": yuv(100.0 * (h["kapanis"] / d["ortalama"] - 1))}
         pozisyonlar.append(dict(p, **d, bugun=bugunku))
+    # öneri 2026-H46-1: ağırlık TÜM varlıklar üzerinden ("DB - VEri" payı listede olmayan pozisyonu saymaz)
+    deger = {p["kod"]: p["guncel_tl_dosya"] if sayi(p.get("guncel_tl_dosya")) and p["guncel_tl_dosya"] > 0 else p.get("maliyet_tl")
+             for p in pozisyonlar}
+    toplam_deger = sum(v for v in deger.values() if sayi(v))
+    for p in pozisyonlar:
+        p["pay_yuzde_dosya"] = p.get("pay_yuzde")
+        p["pay_yuzde"] = yuv(100.0 * deger[p["kod"]] / toplam_deger) if toplam_deger and sayi(deger[p["kod"]]) else None
     sayim = {}
     for p in acik:
         sayim[p["tur"] or "?"] = sayim.get(p["tur"] or "?", 0) + 1

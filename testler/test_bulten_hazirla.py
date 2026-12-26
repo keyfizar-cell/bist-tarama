@@ -122,5 +122,13 @@ class GercekVeri(unittest.TestCase):
             self.assertTrue(bizim <= tarama, bizim - tarama)
 
 
+class PiyasaKiyasi(unittest.TestCase):
+    def test_piyasa_getirisi(self):
+        import bulten_hazirla as bh
+        bugun = {"A": {"kapanis": 11.0}, "B": {"kapanis": 9.0}, "C": {"kapanis": 13.0}, "BOL": {"kapanis": 1.0}}
+        self.assertEqual(bh.piyasa_getirisi({"A": 10.0, "B": 10.0, "C": 10.0, "BOL": 10.0, "YOK": 5.0}, bugun), 10.0)
+        self.assertIsNone(bh.piyasa_getirisi({"YOK": 5.0}, bugun))
+
+
 if __name__ == "__main__":
     unittest.main()

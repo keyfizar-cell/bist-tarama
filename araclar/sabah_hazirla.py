@@ -22,7 +22,7 @@ import json
 import os
 import sys
 
-SURUM = "1.2"
+SURUM = "1.3"
 TATIL = {"2026-10-29", "2027-01-01", "2027-03-10", "2027-03-11", "2027-03-12", "2027-04-23",
          "2027-05-17", "2027-05-18", "2027-05-19", "2027-07-15", "2027-08-30", "2027-10-29"}
 EUROBOND = ["DBH", "FPE", "GPA", "YBE", "FUB", "AKE", "IPV", "TPL"]
@@ -201,6 +201,7 @@ def main(argv=None):
     # hisse satırları + izlenecek adayları
     oz.append("\n## HİSSELER (kapanış %s)\nKOD | ağırlık | ort.maliyet | kapanış | gün%% | maliyete K/Z%% | RSI | 52H dip/zirve (dibe uzaklık) | hacim x10g | TV | bizim" % latest.get("tarih"))
     aday = []
+    tedbir = (oku(os.path.join(d, "tedbir.json")) or {}).get("kodlar") or {}
     for p in poz:
         if p.get("tur") != "Hisse":
             continue
@@ -234,6 +235,9 @@ def main(argv=None):
             neden.append("gün %+.1f%%" % gy)
         if sayi(c.get("hacim_orani")) and c["hacim_orani"] >= 2:
             neden.append("hacim %.1fx" % c["hacim_orani"])
+        td = [x for x in tedbir.get(k.split(".")[0], []) if x.get("aktif")]
+        if td:
+            neden.append("⛔ borsa tedbiri: %s (bitiş %s) %s" % (td[0].get("ozet"), td[0].get("bitis") or "okunamadı", td[0].get("url")))
         if neden:
             aday.append((k, w or 0, neden))
 

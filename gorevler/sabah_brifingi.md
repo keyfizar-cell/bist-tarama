@@ -40,8 +40,8 @@ Genel kurallar:
 
 ═══ ADIM 0: VERİYİ TEK BASH ÇAĞRISIYLA HAZIRLA ═══
  a) Portföy: mcp__Google_Drive__download_file_content(fileId="{PORTFOY_DOSYA_ID}", exportMimeType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet") → dönen dosya yolunu /tmp/p.xlsx'e kopyala.
- b) TEK Bash çağrısında: veri dosyalarını çek (latest, kap, fon, abd, adil_deger, faktor_skor, kanit → /tmp/*.json; kanit.json'u OKUMA, yalnız betik kullanır), iki betiği çek (araclar/portfoy_hesapla.py, araclar/sabah_hazirla.py → /tmp), sonra:
-    `python3 -I /tmp/portfoy_hesapla.py --xlsx /tmp/p.xlsx --latest /tmp/latest.json --cikti /tmp/ph.json && python3 -I /tmp/sabah_hazirla.py --ph /tmp/ph.json --dir /tmp`
+ b) TEK Bash çağrısında: veri dosyalarını çek (latest, kap, fon, abd, adil_deger, faktor_skor, kanit, tedbir, kripto → /tmp/*.json; kanit.json'u OKUMA, yalnız betik kullanır), iki betiği çek (araclar/portfoy_hesapla.py, araclar/sabah_hazirla.py → /tmp), sonra:
+    `python3 -I /tmp/portfoy_hesapla.py --xlsx /tmp/p.xlsx --latest /tmp/latest.json --kripto /tmp/kripto.json --cikti /tmp/ph.json && python3 -I /tmp/sabah_hazirla.py --ph /tmp/ph.json --dir /tmp`
  c) `/tmp/sabah_ozet.md` ve `/tmp/sabah_parcalar.html` dosyalarını Read ile oku. Başka keşif yok.
  • AÇIK POZİSYON = "Kar-Zarar" sayfasında "İlk Alım" DOLU satırlar (betik bunu uygular). Başlıktaki sayıları (X hisse, Y kripto, Z fon) özetteki "## PORTFÖY" satırından aynen al.
  • Portföy okunamazsa (özet "PORTFÖY OKUNAMADI" der): YEDEK LİSTE {YEDEK_LISTE} kullanılır ve e-posta başına "⚠️ portföy dosyası okunamadı" yazılır.

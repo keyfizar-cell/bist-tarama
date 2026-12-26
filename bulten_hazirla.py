@@ -25,10 +25,11 @@ import datetime as dt
 import glob
 import json
 import os
+import statistics
 import sys
 import traceback
 
-SURUM = "1.0"
+SURUM = "1.1"
 VERI = "data"
 CIKTI = os.path.join(VERI, "bulten_girdi.json")
 
@@ -200,8 +201,18 @@ def yakin_adaylar(lt, tum_harita, adet=2):
     return out
 
 
+def piyasa_getirisi(gun_kapanis, tum_harita):
+    """O gün kapanışından bugüne BIST hisselerinin ortalama getirisi (%); 3 katı aşan/üçte birine inen = sermaye işlemi, dışarıda."""
+    g = []
+    for k, k0 in gun_kapanis.items():
+        k1 = (tum_harita.get(k) or {}).get("kapanis")
+        if sayi(k0) and sayi(k1) and k0 > 0 and 1 / 3 < k1 / k0 < 3:
+            g.append(k1 / k0 - 1)
+    return round(100.0 * sum(g) / len(g), 2) if len(g) >= 2 else None
+
+
 def sinyal_gecmisi(dosyalar, tum_harita, bugun_tarih):
-    kayit = {}
+    kayit, piyasa = {}, {}
     for t, yol in dosyalar:
         try:
             d = yukle(yol)
@@ -212,6 +223,8 @@ def sinyal_gecmisi(dosyalar, tum_harita, bugun_tarih):
                 continue
             r = kayit.setdefault(h["kod"], {"ilk_sinyal": t, "ilk_kapanis": h.get("kapanis"), "gunler": set()})
             r["gunler"].add(t)
+            if r["ilk_sinyal"] == t and t not in piyasa:
+                piyasa[t] = piyasa_getirisi({x["kod"]: x.get("kapanis") for x in d["tum_hisseler"] if x.get("kod")}, tum_harita)
     satirlar = []
     for kod, r in kayit.items():
         bugun = tum_harita.get(kod) or {}
@@ -222,6 +235,8 @@ def sinyal_gecmisi(dosyalar, tum_harita, bugun_tarih):
             "grup": watchlist_grubu(bugun) or "watchlist dışı",
             "sinyal_gunu_kapanis": yuvarla(k0, 4), "bugun_kapanis": yuvarla(k1, 4),
             "sinyalden_bu_yana_yuzde": getiri,
+            "piyasaya_gore_puan": round(getiri - piyasa[r["ilk_sinyal"]], 2)
+            if getiri is not None and piyasa.get(r["ilk_sinyal"]) is not None and r["ilk_sinyal"] < bugun_tarih else None,
             "hacim_ort10_mn_tl": hacim_mn_tl(bugun),
             "hacim_ort10_mn_lot": round(bugun["hacim_ort10"] / 1e6, 2) if sayi(bugun.get("hacim_ort10")) else None,
             "sinyal_sayisi": len(r["gunler"]),
@@ -229,6 +244,7 @@ def sinyal_gecmisi(dosyalar, tum_harita, bugun_tarih):
         })
     satirlar.sort(key=lambda s: s["ilk_sinyal"])
     g = [s["sinyalden_bu_yana_yuzde"] for s in satirlar if s["sinyalden_bu_yana_yuzde"] is not None]
+    f = [s["piyasaya_gore_puan"] for s in satirlar if s["piyasaya_gore_puan"] is not None]
     en_iyi = max((s for s in satirlar if s["sinyalden_bu_yana_yuzde"] is not None),
                  key=lambda s: s["sinyalden_bu_yana_yuzde"], default=None)
     return {
@@ -239,6 +255,9 @@ def sinyal_gecmisi(dosyalar, tum_harita, bugun_tarih):
         "ozet": {"toplam": len(satirlar), "pozitif": sum(1 for x in g if x > 0),
                  "negatif": sum(1 for x in g if x < 0),
                  "ortalama_getiri_yuzde": round(sum(g) / len(g), 2) if g else None,
+                 "ortanca_getiri_yuzde": round(statistics.median(g), 2) if g else None,
+                 "ort_fark_puan": round(sum(f) / len(f), 2) if f else None,
+                 "piyasayi_gecen": sum(1 for x in f if x > 0), "karsilastirilan": len(f),
                  "en_iyi": {"kod": en_iyi["kod"], "ilk_sinyal": en_iyi["ilk_sinyal"],
                             "getiri_yuzde": en_iyi["sinyalden_bu_yana_yuzde"]} if en_iyi else None},
         "not": "Portföy Kâr % / TL sütunu portföy dosyasından (Drive) bültende hesaplanır.",
