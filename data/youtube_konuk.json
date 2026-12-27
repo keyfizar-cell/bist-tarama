@@ -382,12 +382,12 @@
           "islendi_utc": "2026-12-10T15:24:56.382654+00:00"
         }
       ],
-      "son_arama_utc": "2026-12-26T16:26:58.095027+00:00",
-      "aday_sayisi": 6
+      "son_arama_utc": "2026-12-27T16:58:04.665002+00:00",
+      "aday_sayisi": 3
     }
   },
   "hata": null,
   "surum": "1.0",
-  "uretim_zamani_utc": "2026-12-26T16:26:58.095037+00:00",
+  "uretim_zamani_utc": "2026-12-27T16:58:04.665010+00:00",
   "denemeler": []
 }
