@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """kanit_motoru.py testleri — ağ yok, rastgele yürüyüş verisi."""
 import datetime as dt
+import json
 import unittest
 
 try:
@@ -106,19 +107,54 @@ class Testler(unittest.TestCase):
         self.assertEqual(k.yarim_gun(dt.datetime(2026, 1, 5, 12, 0, tzinfo=u)), "2026-01-05")
         self.assertIsNone(k.yarim_gun(dt.datetime(2026, 1, 5, 15, 30, tzinfo=u)))
 
-    def test_dusuk_fiyat_yalniz_ayni_gun_sirasi(self):
-        """dusuk_fiyat: her gün evrenin en ucuz ~%20'si; gelecek fiyat değişince geçmiş sinyal değişmez; bültene girmez."""
+    def test_dusuk_nominal_yalniz_ayni_gun_sirasi(self):
+        """dusuk_nominal: her gün evrenin en ucuz ~%20'si; gelecek fiyat değişince geçmiş sinyal değişmez; bültene girmez."""
         n, m = 120, 50
         C = np.tile(np.arange(1, m + 1, dtype=float), (n, 1))     # hisse j her gün j+1 TL: en ucuz 10 hisse
         V = np.full_like(C, 1e7); E = np.ones_like(C, bool)
         with np.errstate(all="ignore"):
             D, _ = k.durumlar(C, V, k.getiri(C), E)
-            self.assertEqual(int(D["dusuk_fiyat"][60].sum()), 10)    # sıra<=0.2: 49*0.2=9.8 -> j=0..9 (10 hisse)
+            self.assertEqual(int(D["dusuk_nominal"][60].sum()), 10)    # sıra<=0.2: 49*0.2=9.8 -> j=0..9 (10 hisse)
             C2 = C.copy(); C2[100:] *= 5
             D2, _ = k.durumlar(C2, V, k.getiri(C2), E)
-        self.assertTrue((D["dusuk_fiyat"][:100] == D2["dusuk_fiyat"][:100]).all())
-        self.assertIn("dusuk_fiyat", k.DURUM_DISI)
-        self.assertIn("dusuk_fiyat", k.DURUMLAR)
+        self.assertTrue((D["dusuk_nominal"][:100] == D2["dusuk_nominal"][:100]).all())
+        self.assertIn("dusuk_nominal", k.DURUM_DISI)
+        self.assertIn("dusuk_nominal", k.DURUMLAR)
+
+    def test_nominal_bolunmeyi_geri_alir(self):
+        gun = [f"2026-01-{i + 1:02d}" for i in range(20)]
+        ham = np.full((20, 3), 100.0); ham[10:, 0] = 25.0                 # A: 4'e 1; Yahoo geriye düzeltmiş
+        C = ham.copy(); C[:10, 0] = 25.0
+        C[10:, 1] = 25.0; ham[10:, 1] = 25.0                              # B: 4'e 1; Yahoo fiyatı düzeltmemiş (kopuk duruyor)
+        C[9:11, 0] = np.nan                                               # bölünme günü çevresinde eksik veri
+        N = k.nominal(C, gun, ["A", "B", "C"], {"A": {gun[10]: 4.0}, "B": {gun[10]: 4.0}})
+        self.assertTrue(np.allclose(np.nan_to_num(N, nan=-1), np.where(np.isnan(C), -1, ham)))
+
+    def test_dusuk_nominal_gelecekteki_bedelsizi_bilmez(self):
+        """Bugün 50 TL olan pay, ileride 10'a 1 bölünecek diye geçmişte 'ucuz' sayılmaz; seri + bölünme uçtan uca."""
+        r, n, m = self.r, 330, 40
+        gun = [(dt.date(2025, 1, 1) + dt.timedelta(i)).isoformat() for i in range(n)]
+        C = np.linspace(20, 60, m) * np.exp(np.cumsum(r.normal(0, .001, (n, m)), 0)); C[:, 30] /= 10     # düzeltilmiş seri
+        E = np.ones_like(C, bool); kod = [f"H{j}" for j in range(m)]
+        with np.errstate(all="ignore"):
+            yanli, _ = k.durumlar(C, C, k.getiri(C), E)
+            dogru, _ = k.durumlar(C, C, k.getiri(C), E, k.nominal(C, gun, kod, {"H30": {gun[320]: 10.0}}))
+        self.assertTrue(yanli["dusuk_nominal"][:320, 30].all())
+        self.assertFalse(dogru["dusuk_nominal"][:320, 30].any())
+        self.assertTrue(dogru["dusuk_nominal"][320:, 30].all())           # bölündükten sonra gerçekten ucuz
+
+    def test_nominal_denetimi_kotu_veride_sonuc_vermez(self):
+        gun = [f"2026-01-{i + 1:02d}" for i in range(10)]
+        C = np.full((10, 200), 10.0); kod = [f"H{j}" for j in range(200)]
+        o_gun = {gun[0]: {k_: 10.0 for k_ in kod}}; o_gun[gun[0]]["H0"] = 40.0          # H0 sonradan 4'e 1 bölündü
+        dogru = k.nominal_uyum(k.nominal(C, gun, kod, {"H0": {gun[5]: 4.0}}), C, gun, kod, o_gun)
+        self.assertEqual((dogru["gereken"], dogru["duzelen"], dogru["bozulan"], dogru["gecti"]), (1, 1, 0, True))
+        eksik = k.nominal_uyum(C, C, gun, kod, o_gun)                                   # Yahoo kaydı yok
+        self.assertEqual((eksik["gecti"], eksik["tutmayan"]), (False, ["H0"]))
+        yanlis = k.nominal_uyum(k.nominal(C, gun, kod, {x: {gun[5]: 4.0} for x in kod[:9]}), C, gun, kod, o_gun)
+        json.dumps([dogru, eksik, yanlis])                                              # kanit.json'a yazılabilir
+        self.assertFalse(yanlis["gecti"])                                               # olmayan bölünmeler fiyatı bozdu
+        self.assertFalse(k.nominal_uyum(C, C, gun, kod, {})["gecti"])                   # karşılaştırma yoksa sonuç yok
 
 
 if __name__ == "__main__":
