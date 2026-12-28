@@ -1,0 +1,517 @@
+{
+"surum": "1.0",
+"tarih": "2026-12-28",
+"uretim_zamani_utc": "2026-12-28T01:43:58+00:00",
+"hata": null,
+"sorunlu": [],
+"taranan": 530,
+"kuyruk": 474,
+"hafta": [
+ {
+  "grup": "yerel",
+  "ad": "themuhammedguler/Financial-Analyst-ChatBot-Project",
+  "yildiz": 6,
+  "catal": 1,
+  "acilis": "2025-10-22",
+  "son": "2026-12-27",
+  "lisans": "yok",
+  "dil": "Python",
+  "aciklama": "AI Financial Analyst for BIST 100 stocks. Analyzes KAP reports & balance sheets with Hybrid Search (FAISS + BM25), Gemini 3.1 Flash, and Kelly Criterion decision engine.",
+  "konular": [
+   "bist100",
+   "borsa-istanbul",
+   "faiss",
+   "fastapi",
+   "financial-analysis",
+   "fintech"
+  ],
+  "sorgular": [
+   "bist",
+   "bist-kisa",
+   "tefas",
+   "kap"
+  ],
+  "gunluk_artis": null
+ },
+ {
+  "grup": "yerel",
+  "ad": "3rt4nm4n/turkish-apis",
+  "yildiz": 525,
+  "catal": 44,
+  "acilis": "2021-11-17",
+  "son": "2026-11-24",
+  "lisans": "MIT",
+  "dil": null,
+  "aciklama": "List of Turkish APIs. Türk API'leri",
+  "konular": [
+   "api",
+   "apis",
+   "btcturk",
+   "collection",
+   "developer-productivity",
+   "english"
+  ],
+  "sorgular": [
+   "bist",
+   "tcmb",
+   "kap"
+  ],
+  "gunluk_artis": null
+ },
+ {
+  "grup": "yerel",
+  "ad": "saidsurucu/borsaci",
+  "yildiz": 296,
+  "catal": 40,
+  "acilis": "2025-10-25",
+  "son": "2026-07-13",
+  "lisans": "MIT",
+  "dil": "Python",
+  "aciklama": "AI Agent for Istanbul Stock Exchange and Turkish Investment Fund Data",
+  "konular": [],
+  "sorgular": [
+   "bist",
+   "bist-kisa",
+   "tefas"
+  ],
+  "gunluk_artis": null
+ },
+ {
+  "grup": "yerel",
+  "ad": "mesutpiskin/borsajs",
+  "yildiz": 35,
+  "catal": 2,
+  "acilis": "2026-01-02",
+  "son": "2026-11-30",
+  "lisans": "Apache-2.0",
+  "dil": "TypeScript",
+  "aciklama": "About JS library for Turkish financial markets - BIST stocks, forex, crypto, funds, inflation",
+  "konular": [
+   "bist",
+   "borsa-istanbul",
+   "financial",
+   "forex",
+   "kap",
+   "kripto-para"
+  ],
+  "sorgular": [
+   "bist",
+   "tefas",
+   "tcmb"
+  ],
+  "gunluk_artis": null
+ },
+ {
+  "grup": "yukselen",
+  "ad": "Jakeschincariol/day-trader-skill",
+  "yildiz": 13576,
+  "catal": 3310,
+  "acilis": "2026-10-20",
+  "son": "2026-10-20",
+  "lisans": "MIT",
+  "dil": "Python",
+  "aciklama": "11 Claude skills for day trading: scan thousands of charts, track breaking news, time every entry and exit, and replay every outcome before you risk a dollar.",
+  "konular": [
+   "backtesting",
+   "claude",
+   "claude-skills",
+   "day-trading",
+   "stock-market"
+  ],
+  "sorgular": [
+   "hisse",
+   "geriye-sinama",
+   "finans-skill"
+  ],
+  "gunluk_artis": 196.8
+ },
+ {
+  "grup": "yukselen",
+  "ad": "Jakeschincariol/trader-skill",
+  "yildiz": 2783,
+  "catal": 595,
+  "acilis": "2026-10-14",
+  "son": "2026-10-14",
+  "lisans": "MIT",
+  "dil": "Python",
+  "aciklama": "11 Claude skills that copy the investors you trust, watch the news and Congress, size every trade to your budget, and never place an order without your yes.",
+  "konular": [
+   "13f",
+   "claude",
+   "claude-skills",
+   "investing",
+   "stock-market"
+  ],
+  "sorgular": [
+   "hisse",
+   "finans-skill"
+  ],
+  "gunluk_artis": 37.1
+ },
+ {
+  "grup": "yukselen",
+  "ad": "noqter/QUANT",
+  "yildiz": 375,
+  "catal": 39,
+  "acilis": "2026-12-15",
+  "son": "2026-12-24",
+  "lisans": "MIT",
+  "dil": "Rust",
+  "aciklama": "Open-source toolkit for Windows 10 and 11. Record game clips, translate on-screen text, connect your phone, monitor downloads and convert media. Built with Rust and C++.",
+  "konular": [
+   "audio-mixer",
+   "auto-clicker",
+   "desktop-app",
+   "disk-space-analyzer",
+   "file-organizer",
+   "file-transfer"
+  ],
+  "sorgular": [
+   "quant-ad"
+  ],
+  "gunluk_artis": 28.8
+ },
+ {
+  "grup": "yukselen",
+  "ad": "Carm1ne6/quant-strategies",
+  "yildiz": 508,
+  "catal": 84,
+  "acilis": "2026-12-10",
+  "son": "2026-12-11",
+  "lisans": "MIT",
+  "dil": "Python",
+  "aciklama": "The quant playbook your AI runs: a GPT-6.3 Astra agent that works the desk alone, 14 strategies AQR, Bridgewater & WorldQuant published, 10 bots on SEC 13F & CFTC hedge fund data and 10 desks. Codex, Claude Code & Grok B",
+  "konular": [
+   "agent-skills",
+   "algorithmic-trading",
+   "claude-code",
+   "codex",
+   "factor-investing",
+   "grok-bot"
+  ],
+  "sorgular": [
+   "quant",
+   "algo",
+   "fon-ajan",
+   "quant-ad"
+  ],
+  "gunluk_artis": 28.2
+ },
+ {
+  "grup": "yukselen",
+  "ad": "51bodila/hedge-funds-trading-algorithms",
+  "yildiz": 73,
+  "catal": 51,
+  "acilis": "2026-12-25",
+  "son": "2026-12-25",
+  "lisans": "NOASSERTION",
+  "dil": "Python",
+  "aciklama": "252 trading algorithms: 101 hedge fund formulas as Python code + 151 strategies in plain words. Give them to your AI agent and test them on real prices.",
+  "konular": [],
+  "sorgular": [
+   "fon-ajan",
+   "islem-ajan"
+  ],
+  "gunluk_artis": 24.3
+ },
+ {
+  "grup": "yukselen",
+  "ad": "maxdeg0/opus-5.6",
+  "yildiz": 115,
+  "catal": 40,
+  "acilis": "2026-12-22",
+  "son": "2026-12-22",
+  "lisans": "MIT",
+  "dil": "Python",
+  "aciklama": "Turn Claude Opus 5.6 into a 24/7 autonomous trader that learns: multi-agent strategy discovery loop, luck-bar promotion gates, Rust engine and a locked risk wall. Paper trading / educational.",
+  "konular": [],
+  "sorgular": [
+   "islem-ajan"
+  ],
+  "gunluk_artis": 19.2
+ },
+ {
+  "grup": "yukselen",
+  "ad": "mistralai/timestral",
+  "yildiz": 1318,
+  "catal": 114,
+  "acilis": "2026-10-15",
+  "son": "2026-11-22",
+  "lisans": "Apache-2.0",
+  "dil": "Python",
+  "aciklama": "Repository for Timestral, the time-series foundation model by Mistral AI",
+  "konular": [],
+  "sorgular": [
+   "zaman-serisi-model"
+  ],
+  "gunluk_artis": 17.8
+ },
+ {
+  "grup": "yukselen",
+  "ad": "open-net-worth-ai/open-net-worth",
+  "yildiz": 1092,
+  "catal": 68,
+  "acilis": "2026-10-15",
+  "son": "2026-12-26",
+  "lisans": "AGPL-3.0",
+  "dil": "Python",
+  "aciklama": "Self-hosted alternative to Claude and ChatGPT Personal Finance. An AI agent that manages your budget and investments, and can place trades.",
+  "konular": [
+   "agentic-trader",
+   "agentic-trading-team",
+   "ai-agent",
+   "budgeting",
+   "envelope-budgeting",
+   "investment-tracker"
+  ],
+  "sorgular": [
+   "claude-finans"
+  ],
+  "gunluk_artis": 14.8
+ },
+ {
+  "grup": "koklu",
+  "ad": "OpenByteInc/QuantDinger",
+  "yildiz": 14707,
+  "catal": 2989,
+  "acilis": "2025-12-28",
+  "son": "2026-12-27",
+  "lisans": "Apache-2.0",
+  "dil": "Python",
+  "aciklama": "The most complete open-source, self-hosted Agentic Trading OS—AI research, Python strategies, factor discovery, backtesting, optimization, paper/live multi-asset execution, risk controls, monitoring, MCP, and multi-tenan",
+  "konular": [
+   "agentic-ai",
+   "ai-agents",
+   "backtesting",
+   "crypto",
+   "finance",
+   "fintech"
+  ],
+  "sorgular": [
+   "quant",
+   "hisse",
+   "geriye-sinama",
+   "teknik",
+   "islem-ajan",
+   "quant-ad"
+  ],
+  "gunluk_artis": null
+ },
+ {
+  "grup": "koklu",
+  "ad": "Fincept-Corporation/FinceptTerminal",
+  "yildiz": 35150,
+  "catal": 5020,
+  "acilis": "2024-08-29",
+  "son": "2026-12-25",
+  "lisans": "AGPL-3.0",
+  "dil": "C++",
+  "aciklama": "FinceptTerminal is a modern finance application offering advanced market analytics, investment research, and economic data tools, designed for interactive exploration and data-driven decision-making in a user-friendly en",
+  "konular": [
+   "agent",
+   "agents",
+   "ai-agents",
+   "algorithmic-trading",
+   "bloomberg-terminal",
+   "finance"
+  ],
+  "sorgular": [
+   "quant",
+   "algo",
+   "ticaret",
+   "hisse",
+   "islem-ajan"
+  ],
+  "gunluk_artis": null
+ },
+ {
+  "grup": "koklu",
+  "ad": "JerBouma/FinanceToolkit",
+  "yildiz": 5707,
+  "catal": 689,
+  "acilis": "2019-04-08",
+  "son": "2026-12-27",
+  "lisans": "MIT",
+  "dil": "Python",
+  "aciklama": "Transparent, open-source financial analysis in Python with 1,400+ metrics for ratios, valuation models, risk, performance, technical indicators, options, bonds, econometrics and macroeconomics from 30+ sources, every for",
+  "konular": [
+   "algorithmic-trading",
+   "equities",
+   "factor-analysis",
+   "finance",
+   "financial-analysis",
+   "financial-data"
+  ],
+  "sorgular": [
+   "quant",
+   "algo",
+   "teknik",
+   "finans-veri",
+   "finans-ad",
+   "claude-finans"
+  ],
+  "gunluk_artis": null
+ },
+ {
+  "grup": "koklu",
+  "ad": "zvtvz/zvt",
+  "yildiz": 4383,
+  "catal": 1015,
+  "acilis": "2019-04-04",
+  "son": "2026-07-01",
+  "lisans": "MIT",
+  "dil": "Python",
+  "aciklama": "modular quant framework.",
+  "konular": [
+   "algorithmic-trading",
+   "backtesting",
+   "cryptocurrency",
+   "fintech",
+   "fundamental-analysis",
+   "machine-learning"
+  ],
+  "sorgular": [
+   "quant",
+   "algo",
+   "hisse",
+   "geriye-sinama",
+   "teknik"
+  ],
+  "gunluk_artis": null
+ },
+ {
+  "grup": "koklu",
+  "ad": "stefan-jansen/machine-learning-for-trading",
+  "yildiz": 22771,
+  "catal": 5920,
+  "acilis": "2018-05-09",
+  "son": "2026-12-24",
+  "lisans": "MIT",
+  "dil": "Jupyter Notebook",
+  "aciklama": "Code for Machine Learning for Trading, 3rd edition — from data sourcing to live execution.",
+  "konular": [
+   "algorithmic-trading",
+   "artificial-intelligence",
+   "backtesting",
+   "data-science",
+   "deep-learning",
+   "finance"
+  ],
+  "sorgular": [
+   "quant",
+   "algo",
+   "ticaret",
+   "geriye-sinama"
+  ],
+  "gunluk_artis": null
+ },
+ {
+  "grup": "koklu",
+  "ad": "wshobson/maverick-mcp",
+  "yildiz": 746,
+  "catal": 180,
+  "acilis": "2025-08-24",
+  "son": "2026-12-25",
+  "lisans": "MIT",
+  "dil": "Python",
+  "aciklama": "Stock market MCP server with Yahoo Finance data for Claude, Codex, and Cursor. Look up options, earnings, and SEC filings, run stock screens and technical analysis, track a portfolio, and backtest trading strategies. Run",
+  "konular": [
+   "ai-agents",
+   "backtesting",
+   "claude",
+   "finance",
+   "financial-analysis",
+   "investing"
+  ],
+  "sorgular": [
+   "quant",
+   "hisse",
+   "geriye-sinama",
+   "teknik",
+   "bildirim",
+   "claude-finans"
+  ],
+  "gunluk_artis": null
+ },
+ {
+  "grup": "koklu",
+  "ad": "The-Swarm-Corporation/AutoHedge",
+  "yildiz": 6840,
+  "catal": 996,
+  "acilis": "2024-12-10",
+  "son": "2026-05-11",
+  "lisans": "MIT",
+  "dil": "Python",
+  "aciklama": "Build your autonomous hedge fund in minutes. AutoHedge harnesses the power of swarm intelligence and AI agents to automate market analysis, risk management, and trade execution.",
+  "konular": [
+   "ai",
+   "blackrock",
+   "finance",
+   "goldmansachs",
+   "hedgefund",
+   "jpmorgan"
+  ],
+  "sorgular": [
+   "quant",
+   "ticaret",
+   "fon-ajan",
+   "islem-ajan"
+  ],
+  "gunluk_artis": null
+ },
+ {
+  "grup": "koklu",
+  "ad": "shashankvemuri/Finance",
+  "yildiz": 4455,
+  "catal": 399,
+  "acilis": "2020-02-09",
+  "son": "2026-09-12",
+  "lisans": "MIT",
+  "dil": "Python",
+  "aciklama": "Python toolkit for quantitative finance: stock analysis, technical indicators, strategy backtesting, portfolio optimization, and financial modeling.",
+  "konular": [
+   "algorithmic-trading",
+   "data-science",
+   "finance",
+   "machine-learning",
+   "pandas",
+   "python"
+  ],
+  "sorgular": [
+   "quant",
+   "algo",
+   "hisse",
+   "finans-ad"
+  ],
+  "gunluk_artis": null
+ },
+ {
+  "grup": "model",
+  "ad": "hf:amazon/chronos-3-base",
+  "begeni": 118,
+  "indirme": 32383,
+  "acilis": "2026-11-30",
+  "lisans": "apache-2.0",
+  "tur": "time-series-forecasting"
+ },
+ {
+  "grup": "model",
+  "ad": "hf:mistralai/Timestral-209M",
+  "begeni": 498,
+  "indirme": 27497,
+  "acilis": "2026-10-14",
+  "lisans": "other",
+  "tur": "time-series-forecasting"
+ },
+ {
+  "grup": "model",
+  "ad": "hf:ibm-granite/granite-timeseries-ttm-r2",
+  "begeni": 172,
+  "indirme": 141859,
+  "acilis": "2024-10-08",
+  "lisans": "apache-2.0",
+  "tur": "time-series-forecasting"
+ }
+],
+"gorulen": {"openbq-org/OpenBB":{"y":77072,"t":"2026-12-28","h":null},"microsoft/qlib":{"y":51609,"t":"2026-12-28","h":null},"HKUDS/Vibe-Trading":{"y":44315,"t":"2026-12-28","h":null},"Fincept-Corporation/FinceptTerminal":{"y":35150,"t":"2026-12-28","h":null,"g":"2026-12-28","gh":null},"stefan-jansen/machine-learning-for-trading":{"y":22771,"t":"2026-12-28","h":null,"g":"2026-12-28","gh":null},"questdb/questdb":{"y":17621,"t":"2026-12-28","h":null},"OpenByteInc/QuantDinger":{"y":14707,"t":"2026-12-28","h":null,"g":"2026-12-28","gh":null},"TA-Lib/ta-lib-python":{"y":12585,"t":"2026-12-28","h":null},"je-suis-tm/quant-trading":{"y":11524,"t":"2026-12-28","h":null},"polakowo/vectorbt":{"y":10337,"t":"2026-12-28","h":null},"jesse-ai/jesse":{"y":8956,"t":"2026-12-28","h":null},"ranaroussi/quantstats":{"y":8153,"t":"2026-12-28","h":null},"lballabio/QuantLib":{"y":7981,"t":"2026-12-28","h":null},"cantaro86/Financial-Models-Numerical-Methods":{"y":7803,"t":"2026-12-28","h":null},"The-Swarm-Corporation/AutoHedge":{"y":6840,"t":"2026-12-28","h":null,"g":"2026-12-28","gh":null},"PyPortfolio/PyPortfolioOpt":{"y":6278,"t":"2026-12-28","h":null},"google/tf-quant-finance":{"y":5721,"t":"2026-12-28","h":null},"JerBouma/FinanceToolkit":{"y":5707,"t":"2026-12-28","h":null,"g":"2026-12-28","gh":null},"dcajasn/Riskfolio-Lib":{"y":4720,"t":"2026-12-28","h":null},"shashankvemuri/Finance":{"y":4455,"t":"2026-12-28","h":null,"g":"2026-12-28","gh":null},"zvtvz/zvt":{"y":4383,"t":"2026-12-28","h":null,"g":"2026-12-28","gh":null},"cybergeekgyan/Quant-Developers-Resources":{"y":4317,"t":"2026-12-28","h":null},"51bodila/quant-trading-math":{"y":4188,"t":"2026-12-28","h":220.4},"edtechre/pybroker":{"y":3757,"t":"2026-12-28","h":null},"LLMQuant/quant-mind":{"y":3316,"t":"2026-12-28","h":null},"FinancePy-Org/FinancePy":{"y":3300,"t":"2026-12-28","h":null},"man-group/ArcticDB":{"y":3153,"t":"2026-12-28","h":null},"skfolio/skfolio":{"y":2838,"t":"2026-12-28","h":null},"barter-rs/barter-rs":{"y":2410,"t":"2026-12-28","h":null},"coding-kitties/investing-algorithm-framework":{"y":2312,"t":"2026-12-28","h":null},"ranaroussi/qtpylib":{"y":2268,"t":"2026-12-28","h":null},"avhz/RustQuant":{"y":1864,"t":"2026-12-28","h":null},"enzoampil/fastquant":{"y":1768,"t":"2026-12-28","h":null},"alpacahq/alpaca-py":{"y":1658,"t":"2026-12-28","h":null},"thinh-vu/vnstock":{"y":1428,"t":"2026-12-28","h":null},"gnzsnz/ib-gateway-docker":{"y":1345,"t":"2026-12-28","h":null},"whchien/ai-trader":{"y":1153,"t":"2026-12-28","h":null},"OpenSourceAP/CrossSection":{"y":1116,"t":"2026-12-28","h":null},"LuxAlgo/PineTS":{"y":1096,"t":"2026-12-28","h":null},"kyky2347/ALTA":{"y":1085,"t":"2026-12-28","h":8.8},"TreborNamor/strategy-workbench-ml":{"y":1034,"t":"2026-12-28","h":null},"tradingtechnologies/Strata":{"y":1020,"t":"2026-12-28","h":null},"quickfixgo/quickfix":{"y":908,"t":"2026-12-28","h":null},"OpenSourceRisk/Engine":{"y":859,"t":"2026-12-28","h":null},"jianweiweng05/qsx-strategy-score":{"y":852,"t":"2026-12-28","h":null},"rolling-panda-san/notebooks":{"y":793,"t":"2026-12-28","h":null},"QuantJourneyOrg/quantjourney-bt":{"y":763,"t":"2026-12-28","h":null},"wshobson/maverick-mcp":{"y":746,"t":"2026-12-28","h":null,"g":"2026-12-28","gh":null},"underloam/xbbg":{"y":691,"t":"2026-12-28","h":null},"banbox/banbot":{"y":690,"t":"2026-12-28","h":null},"ArturSepp/QuantInvestStrats":{"y":682,"t":"2026-12-28","h":null},"JasGujral/Quantsbin":{"y":668,"t":"2026-12-28","h":null},"kieranjwood/trading-momentum-transformer":{"y":649,"t":"2026-12-28","h":null},"finmath/finmath-lib":{"y":594,"t":"2026-12-28","h":null},"AgriQuantAI/AgriQuant-AI":{"y":581,"t":"2026-12-28","h":null},"Miasyster/QuantGPT":{"y":544,"t":"2026-12-28","h":null},"fbertram/TuringTrader":{"y":543,"t":"2026-12-28","h":null},"NVIDIA-AI-Blueprints/portfolio-optimization":{"y":523,"t":"2026-12-28","h":null},"Carm1ne6/quant-strategies":{"y":508,"t":"2026-12-28","h":28.2,"g":"2026-12-28","gh":28.2},"longsurf-ai/openchart":{"y":502,"t":"2026-12-28","h":6.0},"fidetolabs/qanat":{"y":341,"t":"2026-12-28","h":3.0},"aowang-ai/jev-trade":{"y":235,"t":"2026-12-28","h":2.3},"DipperPol/quant-formulas-trading":{"y":209,"t":"2026-12-28","h":11.6},"shawn-tangsc/MacroBay":{"y":162,"t":"2026-12-28","h":2.5},"residual-lab/alpha-harness":{"y":156,"t":"2026-12-28","h":1.4},"theonetrade/pynecore-strategies":{"y":117,"t":"2026-12-28","h":2.2},"heranliu/AlphaResearchOS":{"y":98,"t":"2026-12-28","h":1.0},"Alan-su712/PrismQuant":{"y":75,"t":"2026-12-28","h":3.4},"voyager67/JaneStreet-Agentic-Skills":{"y":64,"t":"2026-12-28","h":1.4},"ronielambrosio/openbb-finance":{"y":61,"t":"2026-12-28","h":0.9},"BijectiveLabs/bitra":{"y":59,"t":"2026-12-28","h":0.8},"GouveRoger12/milan-capital":{"y":59,"t":"2026-12-28","h":0.9},"EdoMarto/momentum-vs-index":{"y":53,"t":"2026-12-28","h":0.9},"HMphysics/Strategies-OMA-Quant":{"y":53,"t":"2026-12-28","h":1.6},"PkLavc/Autotrader":{"y":51,"t":"2026-12-28","h":0.6},"ProjectDXAI/continuous-record-llm-trading-agents":{"y":50,"t":"2026-12-28","h":0.4},"davidalmeida90/quant-models":{"y":42,"t":"2026-12-28","h":0.4},"pgmergulhao75-dot/openbb-calvona-market-research":{"y":41,"t":"2026-12-28","h":1.0},"piyushverse001/quantconnect-lean-selvon-research":{"y":41,"t":"2026-12-28","h":1.0},"MrDunum9/stock-ai-lab":{"y":41,"t":"2026-12-28","h":4.1},"huuan26/polars-anta":{"y":38,"t":"2026-12-28","h":0.6},"JoaoSilvaIT/Markov-Polo":{"y":35,"t":"2026-12-28","h":0.4},"GSX-Eis/alphakiln":{"y":34,"t":"2026-12-28","h":0.7},"yz3639-gif/rebalance-review":{"y":33,"t":"2026-12-28","h":0.4},"naturalintell/open-financial-data":{"y":33,"t":"2026-12-28","h":4.1},"william05c/NQ-EQ-indicator":{"y":32,"t":"2026-12-28","h":0.5},"mlangsfinance-stack/MiniFondoCueva":{"y":31,"t":"2026-12-28","h":0.3},"ramuza0113-sketch/lumina-ai-hedge-fund":{"y":30,"t":"2026-12-28","h":0.4},"AI4Finance-Foundation/FinRL":{"y":17412,"t":"2026-12-28","h":null},"kernc/backtesting.py":{"y":9544,"t":"2026-12-28","h":null},"tradytics/eiten":{"y":3346,"t":"2026-12-28","h":null},"marketcalls/openalgo":{"y":3234,"t":"2026-12-28","h":null},"asavinov/intelligent-trading-bot":{"y":1924,"t":"2026-12-28","h":null},"TA-Lib/ta-lib":{"y":1794,"t":"2026-12-28","h":null},"goldspanlabs/optopsy":{"y":1555,"t":"2026-12-28","h":null},"AlexWan/OsEngine":{"y":1080,"t":"2026-12-28","h":null},"merovinh/best-of-algorithmic-trading":{"y":1072,"t":"2026-12-28","h":null},"Heerozh/spectre":{"y":986,"t":"2026-12-28","h":null},"joshuaulrich/quantmod":{"y":912,"t":"2026-12-28","h":null},"Adamant-im/adamant-tradebot":{"y":876,"t":"2026-12-28","h":null},"cm45t3r/candlestick":{"y":551,"t":"2026-12-28","h":null},"dylanpersonguy/OpenCharts":{"y":545,"t":"2026-12-28","h":null},"timkpaine/tdameritrade":{"y":513,"t":"2026-12-28","h":null},"alexanderwanyoike/the0":{"y":444,"t":"2026-12-28","h":null},"0xethanq/astra-quant-agent":{"y":436,"t":"2026-12-28","h":3.6},"cporter202/stock-market-signal-automation":{"y":434,"t":"2026-12-28","h":null},"Ashutosh0x/rust-finance":{"y":434,"t":"2026-12-28","h":null},"TorchTrade/torchtrade":{"y":432,"t":"2026-12-28","h":null},"AmpyFin/ampyfin":{"y":430,"t":"2026-12-28","h":null},"wboayue/rust-ibapi":{"y":417,"t":"2026-12-28","h":null},"Blave-TW/blave-agent":{"y":414,"t":"2026-12-28","h":null},"extrange/ibkr-docker":{"y":395,"t":"2026-12-28","h":null},"tradingstrategy-ai/trading-strategy":{"y":387,"t":"2026-12-28","h":null},"arturoabreuhd/pinescript-ai":{"y":379,"t":"2026-12-28","h":null},"bevry-trading/automated-trading":{"y":377,"t":"2026-12-28","h":null},"himanshu2406/Algo.Py":{"y":368,"t":"2026-12-28","h":null},"joshuaulrich/TTR":{"y":353,"t":"2026-12-28","h":null},"francomascareloai/EA_SCALPER_XAUUSD":{"y":346,"t":"2026-12-28","h":null},"YizhiSong/FriesTrader":{"y":337,"t":"2026-12-28","h":2.1},"BichengWang/RL-pricing":{"y":335,"t":"2026-12-28","h":null},"PyneSys/pynecore":{"y":332,"t":"2026-12-28","h":null},"quantrocket-llc/moonshot":{"y":302,"t":"2026-12-28","h":null},"ralphtradesz/trading-hub":{"y":179,"t":"2026-12-28","h":2.5},"blsssdsavip/ai-trading-desk":{"y":153,"t":"2026-12-28","h":9.0},"davidalmeida90/glassbench":{"y":53,"t":"2026-12-28","h":0.5},"Viprasol-Tech/tradingview-indicators":{"y":49,"t":"2026-12-28","h":1.1},"tbraman-dev/nt8-mcp":{"y":38,"t":"2026-12-28","h":0.4},"DelphiMan68/PineEngine":{"y":36,"t":"2026-12-28","h":0.4},"TauricResearch/TradingAgents":{"y":127587,"t":"2026-12-28","h":null},"nautechsystems/nautilus_trader":{"y":32907,"t":"2026-12-28","h":null},"QuantConnect/Lean":{"y":23196,"t":"2026-12-28","h":null},"tradermonty/claude-trading-skills":{"y":11327,"t":"2026-12-28","h":null},"ghostfolio/ghostfolio":{"y":9908,"t":"2026-12-28","h":null},"ricequant/rqalpha":{"y":6959,"t":"2026-12-28","h":null},"Mathieu2301/TickWire":{"y":6201,"t":"2026-12-28","h":null},"freqtrade/freqtrade-strategies":{"y":5757,"t":"2026-12-28","h":null},"bukosabino/ta":{"y":5305,"t":"2026-12-28","h":null},"fasiondog/hikyuu":{"y":3891,"t":"2026-12-28","h":null},"himself65/finance-skills":{"y":3752,"t":"2026-12-28","h":null},"ta4j/ta4j":{"y":2558,"t":"2026-12-28","h":null},"ginlix-ai/LangAlpha":{"y":2450,"t":"2026-12-28","h":null},"joshyattridge/smart-money-concepts":{"y":2379,"t":"2026-12-28","h":null},"mop-tracker/mop":{"y":2219,"t":"2026-12-28","h":null},"fabston/TradingView-Webhook-Bot":{"y":1938,"t":"2026-12-28","h":null},"tradytics/surpriver":{"y":1895,"t":"2026-12-28","h":null},"ib-api-reloaded/ib_async":{"y":1849,"t":"2026-12-28","h":null},"LuxAlgo/Vela":{"y":1818,"t":"2026-12-28","h":10.8},"ScottfreeLLC/AlphaPy":{"y":1797,"t":"2026-12-28","h":null},"koreainvestment/open-trading-api":{"y":1712,"t":"2026-12-28","h":null},"massive-com/client-python":{"y":1524,"t":"2026-12-28","h":null},"mnemox-ai/tradememory-protocol":{"y":1489,"t":"2026-12-28","h":null},"tcgdex/cards-database":{"y":1253,"t":"2026-12-28","h":null},"visualHFT/VisualHFT":{"y":1243,"t":"2026-12-28","h":null},"bwjoke/BTC-Trading-Since-2020":{"y":1236,"t":"2026-12-28","h":null},"freqtrade/frequi":{"y":1145,"t":"2026-12-28","h":null},"chronoxor/CppTrader":{"y":1109,"t":"2026-12-28","h":null},"freqtrade/technical":{"y":1050,"t":"2026-12-28","h":null},"bennycode/trading-signals":{"y":1017,"t":"2026-12-28","h":null},"uniswap-python/uniswap-python":{"y":1015,"t":"2026-12-28","h":null},"everget/tradingview-pinescript-indicators":{"y":998,"t":"2026-12-28","h":null},"TalyxTerminal/TalyxTerminal":{"y":432,"t":"2026-12-28","h":11.4},"simonro/edge-scanner":{"y":209,"t":"2026-12-28","h":2.1},"simonro/edge-trader-for-schwab":{"y":169,"t":"2026-12-28","h":2.7},"simonro/Trading-Journal-AI":{"y":158,"t":"2026-12-28","h":1.4},"funnest-xyz/funnest-charts":{"y":140,"t":"2026-12-28","h":2.9},"GigLaboCom/gpui-kit-grid":{"y":101,"t":"2026-12-28","h":2.2},"wasif-exe/wire":{"y":93,"t":"2026-12-28","h":0.9},"lunarresearcher/copy":{"y":86,"t":"2026-12-28","h":0.8},"carreypro/ict-trading-model":{"y":79,"t":"2026-12-28","h":1.0},"YavuzAkbay/TickerGlass":{"y":72,"t":"2026-12-28","h":1.1},"deepentropy/opentrader":{"y":70,"t":"2026-12-28","h":0.8},"Roboquant-AI/tradingview-optimizer":{"y":62,"t":"2026-12-28","h":0.6},"swen-chan/trader-trainer":{"y":62,"t":"2026-12-28","h":4.4},"kxngHADES/SMC-Marking":{"y":57,"t":"2026-12-28","h":0.6},"greeksoup/greeksoup-desk":{"y":48,"t":"2026-12-28","h":0.4},"0xh0ll0w/ChartDesk":{"y":46,"t":"2026-12-28","h":2.2},"caiovicentino/eikos":{"y":45,"t":"2026-12-28","h":0.5},"xAmped/Vest-Copier":{"y":42,"t":"2026-12-28","h":0.5},"oilcorporatebarn/aegis-skinfees":{"y":33,"t":"2026-12-28","h":0.6},"KuroHere/NoLineLimit":{"y":33,"t":"2026-12-28","h":1.8},"Open-Dev-Society/OpenStock":{"y":22691,"t":"2026-12-28","h":null},"Jakeschincariol/day-trader-skill":{"y":13576,"t":"2026-12-28","h":196.8,"g":"2026-12-28","gh":196.8},"ValueCell-ai/valuecell":{"y":11083,"t":"2026-12-28","h":null},"Jakeschincariol/trader-skill":{"y":2783,"t":"2026-12-28","h":37.1,"g":"2026-12-28","gh":37.1},"exchange-core/exchange-core":{"y":2702,"t":"2026-12-28","h":null},"cinar/indicator":{"y":1960,"t":"2026-12-28","h":null},"akfamily/aktools":{"y":1615,"t":"2026-12-28","h":null},"fja05680/sp500":{"y":988,"t":"2026-12-28","h":null},"SamPom100/UnusualVolumeDetector":{"y":970,"t":"2026-12-28","h":null},"alpha-miner/Finance-Python":{"y":928,"t":"2026-12-28","h":null},"tylerebowers/Schwabdev":{"y":923,"t":"2026-12-28","h":null},"sdcoffey/techan":{"y":906,"t":"2026-12-28","h":null},"twelvedata/twelvedata-python":{"y":804,"t":"2026-12-28","h":null},"jadchaar/sec-edgar-downloader":{"y":735,"t":"2026-12-28","h":null},"alpacahq/alpaca-backtrader-api":{"y":709,"t":"2026-12-28","h":null},"cinar/indicatorts":{"y":486,"t":"2026-12-28","h":null},"Tpessia/dados-financeiros":{"y":482,"t":"2026-12-28","h":null},"facioquo/stock-indicators-python":{"y":408,"t":"2026-12-28","h":null},"NGYB/Stocks":{"y":382,"t":"2026-12-28","h":null},"spacious-team/investbook":{"y":337,"t":"2026-12-28","h":null},"scheb/yahoo-finance-api":{"y":328,"t":"2026-12-28","h":null},"ryantcullen/stock-bot":{"y":322,"t":"2026-12-28","h":null},"Glyphack/pytse-client":{"y":320,"t":"2026-12-28","h":null},"fja05680/pinkfish":{"y":311,"t":"2026-12-28","h":null},"yennanliu/InvestSkill":{"y":309,"t":"2026-12-28","h":null},"YSLAB-ai/scenario-lab":{"y":307,"t":"2026-12-28","h":null},"msmahdinejad/iran-bourse-mcp":{"y":115,"t":"2026-12-28","h":2.1},"matheusmongarde/carteirada":{"y":47,"t":"2026-12-28","h":5.2},"evan-kolberg/prediction-market-backtesting":{"y":1327,"t":"2026-12-28","h":null},"tradoor-terminal/tradoor":{"y":632,"t":"2026-12-28","h":9.7},"jrmeier/fast-trade":{"y":611,"t":"2026-12-28","h":null},"josephchenhk/qtrader":{"y":549,"t":"2026-12-28","h":null},"neurallayer/roboquant":{"y":473,"t":"2026-12-28","h":null},"koreal6803/finlab-ai":{"y":430,"t":"2026-12-28","h":null},"algorover/algorover-hub":{"y":361,"t":"2026-12-28","h":6.0},"kay-ou/SimTradeLab":{"y":358,"t":"2026-12-28","h":null},"sirnfs/OptionSuite":{"y":308,"t":"2026-12-28","h":null},"vegaalgos/pyalgotrading":{"y":301,"t":"2026-12-28","h":null},"ahaan-shah/opentern":{"y":118,"t":"2026-12-28","h":1.6},"zadescoxp/Jev-Trades":{"y":93,"t":"2026-12-28","h":0.9},"theinvinciblepanther/etf-rotation-paper-bot":{"y":59,"t":"2026-12-28","h":0.9},"ziyangliu-666/FastMM":{"y":58,"t":"2026-12-28","h":0.5},"AI4Finance-Foundation/FinGPT":{"y":21867,"t":"2026-12-28","h":null},"lit26/finvizfinance":{"y":1851,"t":"2026-12-28","h":null},"markcheno/go-talib":{"y":944,"t":"2026-12-28","h":null},"kylejusticemagnuson/pyti":{"y":667,"t":"2026-12-28","h":null},"kand-ta/kand":{"y":559,"t":"2026-12-28","h":null},"zhaokg/Rbeast":{"y":383,"t":"2026-12-28","h":null},"deepentropy/lightweight-charts-indicators":{"y":379,"t":"2026-12-28","h":null},"Hazrat-Ali9/Technical-Architecture-Engineering-Decision-Making":{"y":67,"t":"2026-12-28","h":3.7},"ordercraft-hq/terminal":{"y":40,"t":"2026-12-28","h":0.7},"panikimalinamail631-stack/TradingView-Pro-Charts":{"y":33,"t":"2026-12-28","h":0.4},"google-research/timesfm":{"y":36710,"t":"2026-12-28","h":null},"meta/prophet":{"y":20574,"t":"2026-12-28","h":null},"sktime/sktime":{"y":10169,"t":"2026-12-28","h":null},"unit8co/darts":{"y":9642,"t":"2026-12-28","h":null},"amazon-science/chronos-forecasting":{"y":6636,"t":"2026-12-28","h":null},"facebookresearch/Kats":{"y":6543,"t":"2026-12-28","h":null},"timeseriesAI/tsai":{"y":6166,"t":"2026-12-28","h":null},"awslabs/gluonts":{"y":5278,"t":"2026-12-28","h":null},"sktime/pytorch-forecasting":{"y":5038,"t":"2026-12-28","h":null},"Nixtla/nixtla":{"y":4073,"t":"2026-12-28","h":null},"shankarpandala/lazypredict":{"y":3358,"t":"2026-12-28","h":null},"ddz16/TSFpaper":{"y":3210,"t":"2026-12-28","h":null},"AIStream-Peelout/flow-forecast":{"y":2313,"t":"2026-12-28","h":null},"WenjieDu/PyPOTS":{"y":2107,"t":"2026-12-28","h":null},"GestaltCogTeam/BasicTS":{"y":1850,"t":"2026-12-28","h":null},"decisionintelligence/TFB":{"y":1775,"t":"2026-12-28","h":null},"alkaline-ml/pmdarima":{"y":1744,"t":"2026-12-28","h":null},"SalesforceAIResearch/uni2ts":{"y":1644,"t":"2026-12-28","h":null},"skforecast/skforecast":{"y":1561,"t":"2026-12-28","h":null},"aeon-toolkit/aeon":{"y":1508,"t":"2026-12-28","h":null},"winedarksea/AutoTS":{"y":1437,"t":"2026-12-28","h":null},"Nixtla/mlforecast":{"y":1331,"t":"2026-12-28","h":null},"functime-org/functime":{"y":1194,"t":"2026-12-28","h":null},"robjhyndman/forecast":{"y":1188,"t":"2026-12-28","h":null},"moment-timeseries-foundation-model/moment":{"y":898,"t":"2026-12-28","h":null},"LongxingTan/Time-series-prediction":{"y":894,"t":"2026-12-28","h":null},"valeman/Transformers_And_LLM_Are_What_You_Dont_Need":{"y":869,"t":"2026-12-28","h":null},"DaoSword/Time-Series-Forecasting-and-Deep-Learning":{"y":816,"t":"2026-12-28","h":null},"zillow/luminaire":{"y":809,"t":"2026-12-28","h":null},"TimeCopilot/timecopilot":{"y":649,"t":"2026-12-28","h":null},"tidyverts/fable":{"y":595,"t":"2026-12-28","h":null},"business-science/modeltime":{"y":587,"t":"2026-12-28","h":null},"PacktPublishing/Modern-Time-Series-Forecasting-with-Python":{"y":567,"t":"2026-12-28","h":null},"PaddlePaddle/PaddleTS":{"y":546,"t":"2026-12-28","h":null},"Luciferbobo/KiT":{"y":522,"t":"2026-12-28","h":5.7},"PriorLabs/tabpfn-time-series":{"y":487,"t":"2026-12-28","h":null},"antoinecarme/pyaf":{"y":467,"t":"2026-12-28","h":null},"Nixtla/tsfeatures":{"y":458,"t":"2026-12-28","h":null},"ankane/prophet-ruby":{"y":435,"t":"2026-12-28","h":null},"nityansuman/warren":{"y":363,"t":"2026-12-28","h":null},"decisionintelligence/DUET":{"y":308,"t":"2026-12-28","h":null},"continuousintelligence/ci":{"y":104,"t":"2026-12-28","h":2.2},"dreamers-laboratory/timeseries-atlas":{"y":89,"t":"2026-12-28","h":0.8},"birla-ai-labs/yug":{"y":76,"t":"2026-12-28","h":0.9},"azencot-group/KGO":{"y":62,"t":"2026-12-28","h":1.1},"Abel-ai-lab/Simons":{"y":33,"t":"2026-12-28","h":0.7},"shiyu-coder/Kronos":{"y":50732,"t":"2026-12-28","h":null},"AI4Finance-Foundation/FinRobot":{"y":8656,"t":"2026-12-28","h":null},"microsoft/MarS":{"y":1908,"t":"2026-12-28","h":null},"mistralai/timestral":{"y":1318,"t":"2026-12-28","h":17.8,"g":"2026-12-28","gh":17.8},"ant-intl/Falcon-TST":{"y":1239,"t":"2026-12-28","h":null},"Time-MoE/Time-MoE":{"y":1017,"t":"2026-12-28","h":null},"ucam-eo/tessera":{"y":938,"t":"2026-12-28","h":null},"ibm-granite/granite-tsfm":{"y":928,"t":"2026-12-28","h":null},"microsoft/MIRA":{"y":430,"t":"2026-12-28","h":null},"SII-fkchen/SOTER":{"y":90,"t":"2026-12-28","h":0.8},"Forgis-Labs/Saturn":{"y":39,"t":"2026-12-28","h":1.2},"ranaroussi/yfinance":{"y":26283,"t":"2026-12-28","h":null},"RomelTorres/alpha_vantage":{"y":4950,"t":"2026-12-28","h":null},"pydata/pandas-datareader":{"y":3291,"t":"2026-12-28","h":null},"alvarobartt/investpy":{"y":1873,"t":"2026-12-28","h":null},"business-science/tidyquant":{"y":921,"t":"2026-12-28","h":null},"defeat-beta/defeatbeta-api":{"y":832,"t":"2026-12-28","h":null},"alexgolec/schwab-py":{"y":506,"t":"2026-12-28","h":null},"SimFin/simfin":{"y":338,"t":"2026-12-28","h":null},"SEC-API-io/sec-api-python":{"y":328,"t":"2026-12-28","h":null},"SEC-API-io/sec-api-node":{"y":316,"t":"2026-12-28","h":null},"virattt/dexter":{"y":28121,"t":"2026-12-28","h":null},"AlphaGBM/skills":{"y":3581,"t":"2026-12-28","h":null},"zubair-trabzada/ai-trading-claude":{"y":366,"t":"2026-12-28","h":null},"RUC-NLPIR/FinSight":{"y":281,"t":"2026-12-28","h":null},"Chen-zexi/LangAlpha":{"y":279,"t":"2026-12-28","h":null},"agentii-ai/agentii-investment-intelligence":{"y":219,"t":"2026-12-28","h":null},"hedgehog-finance/HogAgent":{"y":85,"t":"2026-12-28","h":0.9},"virattt/ai-hedge-fund":{"y":65308,"t":"2026-12-28","h":null},"olaxbt/ai-market-maker":{"y":2066,"t":"2026-12-28","h":null},"jackson-video-resources/markov-hedge-fund-method":{"y":513,"t":"2026-12-28","h":null},"51bodila/hedge-funds-trading-algorithms":{"y":73,"t":"2026-12-28","h":24.3,"g":"2026-12-28","gh":24.3},"HKUDS/AI-Trader":{"y":23813,"t":"2026-12-28","h":null},"tensortrade-org/tensortrade":{"y":7380,"t":"2026-12-28","h":null},"chrisworsey55/atlas-gic":{"y":2475,"t":"2026-12-28","h":null},"ZhangJinHaHaHa/AgentLens":{"y":1013,"t":"2026-12-28","h":null},"Open-Finance-Lab/AgenticTrading":{"y":951,"t":"2026-12-28","h":null},"ygwyg/MAHORAGA":{"y":872,"t":"2026-12-28","h":null},"TauricResearch/Trading-R1":{"y":854,"t":"2026-12-28","h":null},"galleonlabs/hypergrok-trading-desk":{"y":792,"t":"2026-12-28","h":5.9},"MobiusQuant/OpenMobius-skill":{"y":760,"t":"2026-12-28","h":null},"ericrisco/rsc-harness":{"y":753,"t":"2026-12-28","h":null},"okx/agent-trade-kit":{"y":547,"t":"2026-12-28","h":null},"danilobatson/ai-trading-agent-gemini":{"y":544,"t":"2026-12-28","h":null},"jason8745/llm-agent-trader":{"y":519,"t":"2026-12-28","h":null},"roan-maverick/tradingview-indicator-for-ai-agents":{"y":502,"t":"2026-12-28","h":11.2},"51bodila/Gemini-TradingAgents":{"y":455,"t":"2026-12-28","h":13.8},"netzpirat/openclaw-trading-agent":{"y":451,"t":"2026-12-28","h":null},"brainbytes-dev/everything-claude-trading":{"y":430,"t":"2026-12-28","h":null},"sanketagarwal/hyperliquid-trading-agent":{"y":411,"t":"2026-12-28","h":null},"Minara-AI/minara-skills":{"y":407,"t":"2026-12-28","h":null},"moss-site/moss-trade-bot-skills":{"y":392,"t":"2026-12-28","h":null},"Oft3r/agentic-trading-desk":{"y":354,"t":"2026-12-28","h":2.0},"ChatAndBuild/non-fungible-agents-BAP-578":{"y":351,"t":"2026-12-28","h":null},"vongchu/TradingAgents_TauricResearch":{"y":308,"t":"2026-12-28","h":1.8},"hummingbot/condor":{"y":302,"t":"2026-12-28","h":null},"nicepkg/ai-workflow":{"y":301,"t":"2026-12-28","h":null},"roan-maverick/Grok-Bot-Trader":{"y":245,"t":"2026-12-28","h":8.8},"permitzip/mutinybim":{"y":243,"t":"2026-12-28","h":5.0},"mogons/noraz-agent":{"y":170,"t":"2026-12-28","h":1.6},"Krexa-xyz/skills":{"y":119,"t":"2026-12-28","h":1.6},"maxdeg0/opus-5.6":{"y":115,"t":"2026-12-28","h":19.2,"g":"2026-12-28","gh":19.2},"roan-maverick/ai-trading-strategy-agents":{"y":86,"t":"2026-12-28","h":2.8},"zzl0720-2025/tevnnis_v0":{"y":68,"t":"2026-12-28","h":0.6},"KDZZZZZZ/sesame":{"y":52,"t":"2026-12-28","h":0.6},"thogard785/monad-execution-skills":{"y":47,"t":"2026-12-28","h":2.5},"koko2376/lulux-eta":{"y":30,"t":"2026-12-28","h":0.4},"goldmansachs/gs-quant":{"y":15193,"t":"2026-12-28","h":null},"lucidrains/vector-quantize-pytorch":{"y":4039,"t":"2026-12-28","h":null},"Y-Research-SBU/QuantHarness":{"y":2933,"t":"2026-12-28","h":null},"KlausSchaefers/quant-ux":{"y":2787,"t":"2026-12-28","h":null},"northwesternfintech/2027QuantInternships":{"y":2550,"t":"2026-12-28","h":null},"QuantEcon/QuantEcon.py":{"y":2452,"t":"2026-12-28","h":null},"QuantaAlpha/QuantaAlpha":{"y":1745,"t":"2026-12-28","h":null},"romanmichaelpaolucci/Quant-Guild-Library":{"y":1704,"t":"2026-12-28","h":null},"huggingface/optimum-quanto":{"y":1061,"t":"2026-12-28","h":null},"quanteda/quanteda":{"y":901,"t":"2026-12-28","h":null},"Ckend/pythondict-quant":{"y":880,"t":"2026-12-28","h":null},"quant-sentiment-ai/claude-equity-research":{"y":783,"t":"2026-12-28","h":null},"quantrocket-codeload/quant-finance-lectures":{"y":742,"t":"2026-12-28","h":null},"frank-quant/ai-trading-videos":{"y":729,"t":"2026-12-28","h":4.7},"datawhalechina/quant-for-beginners":{"y":711,"t":"2026-12-28","h":null},"understandable-machine-intelligence-lab/Quantus":{"y":682,"t":"2026-12-28","h":null},"QuantMLResearch/quant-handbook":{"y":578,"t":"2026-12-28","h":9.3},"ilyakurdyukov/jpeg-quantsmooth":{"y":567,"t":"2026-12-28","h":null},"QuantEcon/QuantEcon.jl":{"y":558,"t":"2026-12-28","h":null},"waylandzhang/ai-quant-book":{"y":511,"t":"2026-12-28","h":null},"localai-org/apex-quant":{"y":497,"t":"2026-12-28","h":null},"quantalogic/quantalogic":{"y":472,"t":"2026-12-28","h":null},"metrics-rs/quanta":{"y":441,"t":"2026-12-28","h":null},"brainbrick-trades/The-Quant-Trading-Vault":{"y":438,"t":"2026-12-28","h":4.8},"lballabio/QuantLib-SWIG":{"y":411,"t":"2026-12-28","h":null},"TraderAlice/Auto-Quant":{"y":405,"t":"2026-12-28","h":null},"gentooboontoo/js-quantities":{"y":398,"t":"2026-12-28","h":null},"noqter/QUANT":{"y":375,"t":"2026-12-28","h":28.8,"g":"2026-12-28","gh":28.8},"Menooker/KunQuant":{"y":339,"t":"2026-12-28","h":null},"YunGou-Group/yg_quant":{"y":271,"t":"2026-12-28","h":2.4},"GiacomoGhi/ath-quant-desk":{"y":198,"t":"2026-12-28","h":4.1},"ForeverBlue816/PrismQuant":{"y":166,"t":"2026-12-28","h":1.4},"ChungKit-WAN/Quant-research-lab":{"y":161,"t":"2026-12-28","h":2.3},"SophonticAI/Quantitative-Symbolic-Dynamics":{"y":146,"t":"2026-12-28","h":8.1},"leapquant/LeapQuant":{"y":75,"t":"2026-12-28","h":1.6},"brainbrick-trades/Quant-Trading-Strategies":{"y":68,"t":"2026-12-28","h":0.7},"MiaAI-Lab/exl3-fast-quant":{"y":65,"t":"2026-12-28","h":2.6},"cair-vinuni/FoldQuantVLA":{"y":63,"t":"2026-12-28","h":0.5},"Bit1Zhou/QuantWAMs":{"y":49,"t":"2026-12-28","h":4.1},"reverse-distill-computer-textbooks/computer_architecture_a_quantitative_approach":{"y":49,"t":"2026-12-28","h":0.9},"IST-DASLab/disaggregated-quantization":{"y":48,"t":"2026-12-28","h":0.5},"Dao-AILab/sealkv-kv-quant-inference":{"y":39,"t":"2026-12-28","h":1.9},"0xmeataxe/cadre-quantlib":{"y":39,"t":"2026-12-28","h":0.8},"YellowPancake/quant-autoresearch":{"y":33,"t":"2026-12-28","h":0.3},"sinajr2011-prog/Quanta":{"y":31,"t":"2026-12-28","h":0.3},"jgt87/quant-terminal":{"y":30,"t":"2026-12-28","h":0.5},"ykdotdev/QuantOS":{"y":30,"t":"2026-12-28","h":2.0},"raindrop668/quantified-self-keto-protocol":{"y":30,"t":"2026-12-28","h":0.3},"securo-finance/securo":{"y":4991,"t":"2026-12-28","h":null},"FinanceData/FinanceDataReader":{"y":1596,"t":"2026-12-28","h":null},"Hvass-Labs/Finance-Research":{"y":1138,"t":"2026-12-28","h":null},"yorkeccak/finance":{"y":931,"t":"2026-12-28","h":null},"hananedupouy/LLMs-in-Finance":{"y":900,"t":"2026-12-28","h":null},"gadicc/yahoo-finance2":{"y":826,"t":"2026-12-28","h":null},"PacktPublishing/Python-for-Finance-Cookbook":{"y":802,"t":"2026-12-28","h":null},"jamesmawm/mastering-python-for-finance-second-edition":{"y":472,"t":"2026-12-28","h":null},"PacktPublishing/Machine-Learning-for-Finance":{"y":394,"t":"2026-12-28","h":null},"Alex2Yang97/yahoo-finance-mcp":{"y":381,"t":"2026-12-28","h":null},"AojdevStudio/Finance-Guru":{"y":337,"t":"2026-12-28","h":null},"LosaLosSantos/aurelio-finance":{"y":325,"t":"2026-12-28","h":3.9},"JoelLewis/finance_skills":{"y":316,"t":"2026-12-28","h":null},"cesaroeduardo/clara-finance":{"y":316,"t":"2026-12-28","h":6.6},"cdinnison/ray-finance":{"y":315,"t":"2026-12-28","h":null},"apelabs-dev/hermes-finance":{"y":140,"t":"2026-12-28","h":2.2},"gillespiejameson/personal-finance-tracker":{"y":62,"t":"2026-12-28","h":0.7},"Ciss31/kist-finance":{"y":58,"t":"2026-12-28","h":0.9},"carlosandreasa/PMO-Accelerator-Finances":{"y":53,"t":"2026-12-28","h":0.5},"MiniMax-AI/Finance-Last-Exam":{"y":44,"t":"2026-12-28","h":1.6},"BigoudOps/Libre-financement":{"y":43,"t":"2026-12-28","h":0.5},"mehmetsongur/Machine-Learning-in-Economics-and-Finance":{"y":34,"t":"2026-12-28","h":0.6},"andreworia/claude-finance-skills":{"y":32,"t":"2026-12-28","h":0.3},"moeckjeremy/ledger-home-finance":{"y":30,"t":"2026-12-28","h":0.9},"Natan-Mohart/24-finance-skills-for-claude":{"y":30,"t":"2026-12-28","h":0.3},"anthropics/financial-services":{"y":42317,"t":"2026-12-28","h":null},"lmammino/financial":{"y":727,"t":"2026-12-28","h":null},"OCA/account-financial-tools":{"y":450,"t":"2026-12-28","h":null},"yuedai-pbc/FINESSE-Financial-Reasoning-Agent":{"y":433,"t":"2026-12-28","h":3.4},"numpy/numpy-financial":{"y":418,"t":"2026-12-28","h":null},"PacktPublishing/Hands-On-Financial-Trading-with-Python":{"y":408,"t":"2026-12-28","h":null},"OCA/account-financial-reporting":{"y":324,"t":"2026-12-28","h":null},"razorpay/go-financial":{"y":319,"t":"2026-12-28","h":null},"anthropics/claude-for-financial-advisors":{"y":230,"t":"2026-12-28","h":2.2},"vitor1914/Business-Financial-Management":{"y":91,"t":"2026-12-28","h":1.3},"siqiwang0712-commits/financial-risk-agent":{"y":73,"t":"2026-12-28","h":0.6},"blessingyakubu400-art/coregold-usdt-vcc-ey-survey-99-percent-ai-agent-near-misses-financial-guardrails-guide":{"y":73,"t":"2026-12-28","h":5.6},"mattlorig/intro-financial-derivatives":{"y":47,"t":"2026-12-28","h":0.8},"Barry81-666/MultiAgent-financial-analyst":{"y":36,"t":"2026-12-28","h":3.6},"Barry81-666/AgenticRag-financial-hybrid-parser":{"y":33,"t":"2026-12-28","h":3.3},"Emmanuel2520/financial-data-availability-monitor":{"y":31,"t":"2026-12-28","h":0.4},"Barry81-666/Gnudash-financial-data-visualization":{"y":31,"t":"2026-12-28","h":3.1},"volatilityfoundation/volatility3":{"y":4726,"t":"2026-12-28","h":null},"wesammustafa/Claude-Code-Quest":{"y":3790,"t":"2026-12-28","h":null},"jtsylve/LiME":{"y":2070,"t":"2026-12-28","h":null},"bashtage/arch":{"y":1752,"t":"2026-12-28","h":null},"microsoft/avml":{"y":1148,"t":"2026-12-28","h":null},"nix-community/preservation":{"y":401,"t":"2026-12-28","h":null},"kevthehermit/VolUtility":{"y":387,"t":"2026-12-28","h":null},"Abyss-W4tcher/volatility3-symbols":{"y":333,"t":"2026-12-28","h":null},"AtlasFO/Atlas-Community":{"y":99,"t":"2026-12-28","h":1.1},"joshuaccchan/bvar-toolkit":{"y":72,"t":"2026-12-28","h":0.6},"jeromykovatana/opengate-studio":{"y":65,"t":"2026-12-28","h":1.9},"joshuaccchan/statespace-toolkit":{"y":32,"t":"2026-12-28","h":0.3},"chenxluo/tu102-22g-uefi-unlock":{"y":31,"t":"2026-12-28","h":0.5},"dgunning/edgartools":{"y":3106,"t":"2026-12-28","h":null},"freelawproject/courtlistener":{"y":1102,"t":"2026-12-28","h":null},"jc2744-fintech/taxguard-xai":{"y":982,"t":"2026-12-28","h":null},"AlphaGBM/investment-masters":{"y":640,"t":"2026-12-28","h":null},"datasets/edgar":{"y":357,"t":"2026-12-28","h":null},"eddmpython/dartlab":{"y":233,"t":"2026-12-28","h":null},"joaquimmj/deskstack":{"y":144,"t":"2026-12-28","h":2.9},"Alif1642/sec-filings-rag-intelligence":{"y":64,"t":"2026-12-28","h":0.6},"alirezarezvani/claude-skills":{"y":31693,"t":"2026-12-28","h":null},"LeoYeAI/agent-master-skills":{"y":2288,"t":"2026-12-28","h":null},"open-net-worth-ai/open-net-worth":{"y":1092,"t":"2026-12-28","h":14.8,"g":"2026-12-28","gh":14.8},"get-zeked/perplexity-super-skills":{"y":420,"t":"2026-12-28","h":null},"letehaha/moneymatter":{"y":347,"t":"2026-12-28","h":null},"ALAGENT-HKU/x2strategy":{"y":288,"t":"2026-12-28","h":null},"franklee16/academic-research-skills":{"y":266,"t":"2026-12-28","h":null},"Kiwoom-Securities/Kiwoom-REST-API":{"y":214,"t":"2026-12-28","h":null},"calebl/ynab-mcp-server":{"y":178,"t":"2026-12-28","h":null},"ahacker-1/cre-agent-skills":{"y":168,"t":"2026-12-28","h":null},"openaccountant/skills":{"y":166,"t":"2026-12-28","h":null},"zoharbabin/due-diligence-agents":{"y":151,"t":"2026-12-28","h":null},"chrisryugj/korean-dart-mcp":{"y":136,"t":"2026-12-28","h":null},"mfwarren/entrepreneur-claude-skills":{"y":104,"t":"2026-12-28","h":null},"Sigillion-AI/sigillion":{"y":36,"t":"2026-12-28","h":0.5},"senlindesign/taste-skill":{"y":618,"t":"2026-12-28","h":null},"staskh/trading_skills":{"y":443,"t":"2026-12-28","h":null},"saidsurucu/borsapy":{"y":768,"t":"2026-12-28","h":null},"saidsurucu/borsa-mcp":{"y":748,"t":"2026-12-28","h":null},"3rt4nm4n/turkish-apis":{"y":525,"t":"2026-12-28","h":null,"g":"2026-12-28","gh":null},"saidsurucu/borsaci":{"y":296,"t":"2026-12-28","h":null,"g":"2026-12-28","gh":null},"agmmnn/turkish-nlp-resources":{"y":199,"t":"2026-12-28","h":null},"bakinazik/rss":{"y":160,"t":"2026-12-28","h":null},"ozancanozdemir/Turkiye-deki-Acik-Veri-Portallari-Open-Data-Portals-in-Turkey-":{"y":110,"t":"2026-12-28","h":null},"cemsinano/pykap":{"y":66,"t":"2026-12-28","h":null},"mesutpiskin/borsajs":{"y":35,"t":"2026-12-28","h":null,"g":"2026-12-28","gh":null},"yagiz-dev/open-data-turkey":{"y":33,"t":"2026-12-28","h":null},"Safa675/bist-quant":{"y":28,"t":"2026-12-28","h":null},"finmap-org/finmap-org":{"y":24,"t":"2026-12-28","h":null},"finmap-org/mcp-server":{"y":15,"t":"2026-12-28","h":null},"bugraguclu/hisse-analizi-dashboard":{"y":14,"t":"2026-12-28","h":null},"octacity-org/vigil":{"y":12,"t":"2026-12-28","h":0.2},"mdenizcoskun/vwap-vp-based-algorithm-for-BIST":{"y":9,"t":"2026-12-28","h":0.1},"Enesp4rl4k/bist-trader-mcp":{"y":8,"t":"2026-12-28","h":null},"Omerli-Faruk/yarmak-portfoy":{"y":7,"t":"2026-12-28","h":0.1},"ITheClixs/Prediction-System-for-Istanbul-Stock-Exchange":{"y":7,"t":"2026-12-28","h":null},"muhammedaksam/borsats":{"y":6,"t":"2026-12-28","h":null},"halilbeytorun/Algorithmic_Trading_in_Turkey":{"y":6,"t":"2026-12-28","h":null},"themuhammedguler/Financial-Analyst-ChatBot-Project":{"y":6,"t":"2026-12-28","h":null,"g":"2026-12-28","gh":null},"sametakan29/burkut-sdks":{"y":5,"t":"2026-12-28","h":0.0},"TaridaG/Toyota-32Bit-Finance-Platform":{"y":5,"t":"2026-12-28","h":null},"burakyilmaz321/tefas-crawler":{"y":128,"t":"2026-12-28","h":null},"urazakgul/tefasfon":{"y":56,"t":"2026-12-28","h":null},"ahmethakanbesel/finance-api":{"y":41,"t":"2026-12-28","h":null},"maku-cpu/fonlar-mcp":{"y":23,"t":"2026-12-28","h":null},"mirzazad/pytefas":{"y":22,"t":"2026-12-28","h":null},"eneshikmetkayim/Tefas-API":{"y":11,"t":"2026-12-28","h":null},"YakupEmreYerli/mcp-midas":{"y":7,"t":"2026-12-28","h":0.1},"develooper1994/tefas_scraper":{"y":6,"t":"2026-12-28","h":null},"sidekick2809/TEFAS-Takip":{"y":4,"t":"2026-12-28","h":null},"firatsivrikaya/outpace":{"y":4,"t":"2026-12-28","h":0.1},"ozturkergin/tefas":{"y":3,"t":"2026-12-28","h":null},"Yigtwxx/OracleX":{"y":3,"t":"2026-12-28","h":null},"ViberProDevAI/portfoy-yonetimi":{"y":3,"t":"2026-12-28","h":null},"hakyemezi/turkeyfundsdata":{"y":3,"t":"2026-12-28","h":null},"wal3ska/risk-terminali":{"y":3,"t":"2026-12-28","h":0.0},"ViberProDevAI/bes-pilot":{"y":3,"t":"2026-12-28","h":null},"fatihmete/evds":{"y":65,"t":"2026-12-28","h":null},"kaymal/tcmb-py":{"y":17,"t":"2026-12-28","h":null},"mdenizcoskun/turkiye-housing-real-return-timing":{"y":9,"t":"2026-12-28","h":0.1},"SermetPekin/evdspy-repo":{"y":8,"t":"2026-12-28","h":null},"Framras/trtcmb":{"y":7,"t":"2026-12-28","h":null},"denizgolbas/laravel-tcmb-evds":{"y":4,"t":"2026-12-28","h":null},"hrn-erdgn/kartalgozu":{"y":4,"t":"2026-12-28","h":null},"orhoncan/evds-analiz-skill":{"y":4,"t":"2026-12-28","h":null},"muend/turkiye-housing-prices-pandemic":{"y":4,"t":"2026-12-28","h":null},"Yusufygc/PortfoySimulasyonu":{"y":4,"t":"2026-12-28","h":null},"orhoncan/evds-mcp":{"y":3,"t":"2026-12-28","h":null},"onatozmenn/sold":{"y":3,"t":"2026-12-28","h":0.0},"ahmthamza/turkiye-veri-mcp":{"y":3,"t":"2026-12-28","h":0.0},"mertkrgl/ThesisForge-btk-hackathon-26":{"y":3,"t":"2026-12-28","h":null},"aliemre2023/bist_airflow":{"y":3,"t":"2026-12-28","h":null},"Huveee/sayman-finansal-asistan":{"y":3,"t":"2026-12-28","h":0.1},"MatriksData/matriks-mask":{"y":43,"t":"2026-12-28","h":0.8},"hf:amazon/chronos-3":{"g":"2026-12-28","gh":null},"hf:mistralai/Timestral":{"g":"2026-12-28","gh":null},"hf:ibm-granite/granite-timeseries-ttm-r2":{"g":"2026-12-28","gh":null}}
+}
