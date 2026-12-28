@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-kanit_motoru.py  v1.5  (2026-12-28; v1.4: 2026-12-28; v1.3: 2026-12-25; v1.0-1.2: 2026-12-22, Alpay isteği "bana daha çok ipucu ver, alım satım kararıma yardımcı ol")
+kanit_motoru.py  v1.6  (2026-12-28; v1.3: 2026-12-25; v1.0-1.2: 2026-12-22, Alpay isteği "bana daha çok ipucu ver, alım satım kararıma yardımcı ol")
 
 Soru: bültende görünen teknik durumlar BIST'te geçmişte gerçekten işe yaradı mı?
 Yahoo'dan 5 yıllık günlük fiyatla (tüm hisseler) her durumun SONRAKİ getirisi ölçülür -> data/kanit.json
@@ -23,20 +23,12 @@ v1.2 CANLI DEFTER (data/kural_karnesi.json): sinyal yalnız çıktığı gün ek
   yokken +2 çıkma %31. Bu yüzden ELEME en erken 30, GÜVEN en erken 100 sonuçlanmış sinyalde. Eşikler değiştirilmez.
 v1.3 data/model_izleme.json'daki son kontrol noktası (Chronos-2 sessiz izlemesi) kanit.json "model_izleme" alanına geçer;
   bülten yalnız karar haftasında tek kutu gösterir.
-v1.5 DÜŞÜK FİYAT, NOMİNAL (dusuk_nominal; yalnız geçmiş sınaması): o günkü pay fiyatı likit evrenin en düşük %20'sinde.
-  v1.4'teki dusuk_fiyat'ın yerine geçti: o sıra geriye düzeltilmiş fiyatla kuruluyordu, sonradan bedelsiz yapan (çoğu yükselmiş)
-  hisse geçmişte ucuz görünüyordu (gelecek bilgisi). Son sonucu +0,71 puan, t=2,26 "orta ↑" idi; kanıt sayılmaz.
-  Nominal fiyat Yahoo'nun bölünme kayıtlarından geri kurulur; her çalışmada taramanın o gün kaydettiği kapanışlarla denetlenir
-  (nominal_uyum). Denetim geçmezse karar "veri yetersiz" olur. SINIR: denetim yalnız 21.09.2026 sonrasını görür; daha eski
-  bölünmelerde Yahoo kaydı eksikse yanlılık kısmen sürer. Eşikler (%20 dilim, 20 gün, ertesi gün giriş, denetim oranları) sonuç
-  görülmeden sabittir. Canlı karneye ve hisse başına "durum" listesine GİRMEZ; yalnız durumlar{} ve haftalık karne tablosunda çıkar.
-  Kaynak fikir: Kaldırım 2017 (BIST 100, 2008-2015); arama özetine göre o çalışma düşük fiyat için bulgu elde edemedi (doğrulanmadı).
+v1.4-1.5 (2026-12-28) düşük fiyat kuralı sınandı ve elendi, v1.6 çıkardı; hesap v1.3 ile aynı (SISTEM_DURUMU 6.2). Pay fiyatının
+  DÜZEYİNE bakan bir kural burada sınanamaz: Yahoo fiyatı bedelsize göre geriye düzeltilmiştir, düzey gelecek bilgisi taşır.
 Sınırlar: bugün işlem gören hisselerle sınanır (borsadan çıkanlar yok -> sonuçlar biraz iyimser); işlem maliyeti yok.
 Her durumda JSON yazar, exit(0). Portföy bilgisi KULLANMAZ. Yatırım tavsiyesi değildir.
 """
-import bisect
 import datetime as dt
-import glob
 import json
 import math
 import os
@@ -48,7 +40,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 
-SURUM = "1.5"
+SURUM = "1.6"
 CIKTI = os.path.join("data", "kanit.json")
 UFUKLAR = (5, 20, 60)
 KARAR_UFKU = 20
@@ -61,8 +53,6 @@ CANLI_KURAL = ("bozkurt", "guc_kirilimi")
 IZLEME_GUN = 60
 DEFTER = os.path.join("data", "kural_karnesi.json")
 KONTROLLER = (30, 60, 100, 200)
-NOMINAL_DUZELEN, NOMINAL_BOZULAN = 0.90, 0.01     # nominal fiyat denetimi; sonuç görülmeden sabitlendi (28.12.2026)
-DURUM_DISI = {"dusuk_nominal"}   # yalnız karne; hisse başına durum listesine girmez
 ONSEL = {"guc_kirilimi": (0.9, 1.0), "bozkurt": (-0.4, 1.0)}     # geçmiş ortalamanın yarısı (puan), standart sapma
 SINYAL_SAPMA, MALIYET = 20.0, 0.5
 GUVEN_ESIK, ELEME_ESIK, GUVEN_MIN, ELEME_MIN = 85, 40, 100, 30
@@ -87,7 +77,6 @@ DURUMLAR = {
     # 7a/7b kuralının çekirdeği (tarama.py TAM_KURULUM; RSI/MACD uyumsuzluğu ve piyasa değeri süzgeci hariç)
     "bozkurt": "Emir Bozkurt kurulumu (aşırı satım + MACD dönüşü + hacim ≥2 kat)",
     "guc_kirilimi": "Güç kırılımı (52 hafta zirvesi + 6 ayda ilk %30 + 50G>200G + son 3 günde +%5'lik gün yok)",
-    "dusuk_nominal": "O günkü pay fiyatı likit evrenin en düşük %20'lik diliminde (yalnız geçmiş sınaması)",
 }
 
 
@@ -98,20 +87,15 @@ def yarim_gun(simdi=None):
     return simdi.date().isoformat() if (simdi.hour, simdi.minute) < (15, 10) else None
 
 
-def yahoo(sembol, aralik="5y", deneme=3, bolunme=None):
-    """{gun: (c,h,l,v)}; bolunme sözlüğü verilirse {gun: oran} olarak bölünme/bedelsiz kayıtlarını da doldurur."""
-    u = f"https://query1.finance.yahoo.com/v8/finance/chart/{sembol}?range={aralik}&interval=1d&events=split"
+def yahoo(sembol, aralik="5y", deneme=3):
+    u = f"https://query1.finance.yahoo.com/v8/finance/chart/{sembol}?range={aralik}&interval=1d"
     for i in range(deneme):
         try:
             r = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
             with urllib.request.urlopen(r, timeout=25) as f:
                 j = json.load(f)["chart"]["result"][0]
             q = j["indicators"]["quote"][0]
-            tarih = lambda t: dt.datetime.fromtimestamp(t + 10800, dt.timezone.utc).date().isoformat()  # noqa: E731
-            gun = [tarih(t) for t in j["timestamp"]]
-            if bolunme is not None:
-                bolunme.update({tarih(b["date"]): b["numerator"] / b["denominator"]
-                                for b in ((j.get("events") or {}).get("splits") or {}).values() if b.get("numerator") and b.get("denominator")})
+            gun = [dt.datetime.fromtimestamp(t + 10800, dt.timezone.utc).date().isoformat() for t in j["timestamp"]]
             return {g: (c, h, l, v) for g, c, h, l, v in zip(gun, q["close"], q["high"], q["low"], q["volume"])
                     if c and g != yarim_gun()}
         except Exception:  # noqa: BLE001
@@ -177,40 +161,6 @@ def duzelt(C, G):
     return np.where(np.isnan(C), np.nan, son * np.exp(S - S[-1]))
 
 
-def nominal(C, gunler, kodlar, bolunme):
-    """Geriye düzeltilmiş kapanıştan o günkü pay fiyatı: her bölünmeden ÖNCEKİ günler oranla çarpılır.
-    Yahoo o bölünmeyi fiyata işlememişse (kapanışta kopuk duruyorsa) fiyat zaten nominaldir, çarpılmaz."""
-    N = C.copy()
-    for j, k in enumerate(kodlar):
-        for g, oran in (bolunme.get(k) or {}).items():
-            i = bisect.bisect_left(gunler, g)
-            once, sonra = C[:i, j][~np.isnan(C[:i, j])], C[i:, j][~np.isnan(C[i:, j])]
-            if len(once) and len(sonra):
-                r = sonra[0] / once[-1]
-                if abs(r - 1) > KOPUK and abs(np.log(r * oran)) < abs(np.log(r)):
-                    continue
-            N[:i, j] *= oran
-    return N
-
-
-def nominal_uyum(N, C, gunler, kodlar, gunluk):
-    """Kurulan nominal fiyat, taramanın o gün kaydettiği kapanışla (gunluk = {gun: {kod: kapanis}}) tutuyor mu? (±%2)
-    gereken: düzeltilmiş fiyatın tutmadığı kayıtlar; duzelen: bunlardan nominalin tutturduğu; bozulan: nominalin bozduğu."""
-    yer, sut = {g: i for i, g in enumerate(gunler)}, {k: j for j, k in enumerate(kodlar)}
-    top = gereken = duzelen = bozulan = 0
-    kotu = set()
-    for g, fiyat in gunluk.items():
-        for k, f in fiyat.items():
-            if g not in yer or k not in sut or not f or np.isnan(C[yer[g], sut[k]]):
-                continue
-            c, n = (bool(abs(X[yer[g], sut[k]] / f - 1) <= 0.02) for X in (C, N))
-            top, gereken, duzelen, bozulan = top + 1, gereken + (not c), duzelen + (n and not c), bozulan + (c and not n)
-            if not n:
-                kotu.add(k)
-    return {"kayit": top, "gereken": gereken, "duzelen": duzelen, "bozulan": bozulan, "tutmayan": sorted(kotu)[:20],
-            "gecti": bool(gereken and duzelen >= NOMINAL_DUZELEN * gereken and bozulan <= NOMINAL_BOZULAN * top)}
-
-
 def rsi(G, n=14):
     yuk, dus = ussel(np.where(np.isnan(G), np.nan, np.maximum(G, 0)), 1 / n), ussel(np.where(np.isnan(G), np.nan, np.maximum(-G, 0)), 1 / n)
     return 100 * yuk / (yuk + dus)
@@ -226,8 +176,7 @@ def yuzdelik_sira(X, evren):
     return Y
 
 
-def durumlar(C, V, G, evren, N=None):
-    """N: o günkü pay fiyatı (nominal); yalnız dusuk_nominal kullanır, verilmezse C."""
+def durumlar(C, V, G, evren):
     s50, s200 = pencere(C, 50, np.mean), pencere(C, 200, np.mean)
     r = rsi(G)
     zir, dip = pencere(C, 250, np.max), pencere(C, 250, np.min)
@@ -235,7 +184,6 @@ def durumlar(C, V, G, evren, N=None):
     hat = ussel(C, 2 / 13) - ussel(C, 2 / 27)
     sin = ussel(hat, 2 / 10)
     m6 = yuzdelik_sira(C / kay(C, 126) - 1, evren)
-    fs = yuzdelik_sira(C if N is None else N, evren)      # günlük fiyat sırası (0 = en ucuz)
     b20, sd20 = pencere(C, 20, np.mean), pencere(C, 20, np.std)
     hac10 = V / kay(pencere(V, 10, np.mean), 1)
     son3 = pencere(np.nan_to_num(G), 3, np.max)
@@ -259,7 +207,6 @@ def durumlar(C, V, G, evren, N=None):
             "zayif_momentum": m6 <= 0.1,
             "macd_al": kes(hat, sin) & (hat > 0),
             "bozkurt": ((C <= b20 - 2 * sd20) | (r < 30)) & (hat > sin) & (hac10 >= 2),
-            "dusuk_nominal": fs <= 0.2,
             "guc_kirilimi": (C >= zir) & (m6 >= 0.7) & (s50 > s200) & ~(son3 >= 0.05),
         }, {"rsi": r, "s50": s50, "s200": s200, "m6": m6}
 
@@ -401,7 +348,7 @@ def defter_isle(defter, M, F, FE, gunler, kodlar):
 
 
 # ---------- ana ----------
-def hesapla(seriler, defter=None, bolunme=None, gunluk=None):
+def hesapla(seriler, defter=None):
     gunler, kodlar, C, H, L, V = matrisler(seriler)
     with warnings.catch_warnings(), np.errstate(all="ignore"):
         warnings.simplefilter("ignore")
@@ -409,9 +356,7 @@ def hesapla(seriler, defter=None, bolunme=None, gunluk=None):
         evren = kay(pencere(C * V, 60, np.median), 1) >= LIKIT_TL
         A = duzelt(C, G)
         L = L * A / C
-        N = nominal(C, gunler, kodlar, bolunme or {})
-        uyum = nominal_uyum(N, C, gunler, kodlar, gunluk or {})
-        D, g = durumlar(A, V, G, evren, N)
+        D, g = durumlar(A, V, G, evren)
         ay = np.array([int(x[:4]) * 12 + int(x[5:7]) for x in gunler])
         tablo = {k: {"ad": DURUMLAR[k]} for k in D}
         taban = {}
@@ -427,8 +372,6 @@ def hesapla(seriler, defter=None, bolunme=None, gunluk=None):
             tablo[k]["karar"] = karar(tablo[k][str(KARAR_UFKU)])
         # aynı geçmişten SEÇİLDİĞİ için kendi 5 yıllık sonucu iyimserdir: "güçlü" etiketi alamaz
         tablo["guc_kirilimi"]["karar"] = tablo["guc_kirilimi"]["karar"].replace("güçlü", "orta")
-        if not uyum["gecti"]:
-            tablo["dusuk_nominal"]["karar"] = "veri yetersiz"
         vol = oynaklik(G)
         F20 = ileri(G, KARAR_UFKU)
         defter = defter_isle(defter if defter is not None else {}, {k: seyrelt(D[k] & evren) for k in CANLI_KURAL},
@@ -451,7 +394,7 @@ def hesapla(seriler, defter=None, bolunme=None, gunluk=None):
             haf = [LG[son - 5 * i - 4: son - 5 * i + 1, j] for i in range(HAFTA) if son - 5 * i - 4 >= 0]
             hisseler[kod] = {
                 "kapanis": round(float(C[son, j]), 2), "likit": bool(evren[son, j]),
-                "durum": [k for k in D if k not in DURUM_DISI and D[k][son, j]],
+                "durum": [k for k in D if D[k][son, j]],
                 "aralik20": [round(100 * float(np.expm1(car[q] * v)), 1) for q in ("alt", "orta", "ust")],
                 "aralik1": [round(100 * float(np.expm1(q * vol[son, j])), 1) for q in q1],
                 "gurultu20": round(100 * float(np.expm1(car["gurultu"] * v)), 1),
@@ -463,7 +406,7 @@ def hesapla(seriler, defter=None, bolunme=None, gunluk=None):
             "genislik50_yuzde": genislik, "canli_ilk": CANLI_ILK,
             "izleme": {k: {"liste": v, "son60": karne(v)} for k, v in izleme.items()},
             "canli": {k: dict(v["ozet"], kontroller=v["kontroller"]) for k, v in defter["kurallar"].items()},
-            "nominal_uyum": uyum, "taban": taban, "durumlar": tablo, "hisseler": hisseler,
+            "taban": taban, "durumlar": tablo, "hisseler": hisseler,
             "not": "Fazla getiri = aynı gün likit BIST ortalamasına göre puan. Geçmiş geleceği garanti etmez; "
                    "borsadan çıkan hisseler ve işlem maliyeti yok. Yatırım tavsiyesi değildir."}
 
@@ -477,34 +420,20 @@ def model_kontrolu(yol=os.path.join("data", "model_izleme.json")):
         return None
 
 
-def gunluk_kapanis(klasor="data", ara=10):
-    """Taramanın o gün kaydettiği kapanışlar (her 10 dosyadan biri yeter: bölünme o günden sonraysa düzeltme sınanmış olur)."""
-    out = {}
-    for yol in sorted(glob.glob(os.path.join(klasor, "20??-??-??.json")))[::ara]:
-        try:
-            with open(yol, encoding="utf-8") as f:
-                d = json.load(f)
-            out[d["tarih"]] = {h["kod"]: h.get("kapanis") for h in d["tum_hisseler"]}
-        except Exception:  # noqa: BLE001 — tek bozuk dosya denetimi durdurmaz
-            continue
-    return out
-
-
 def main():
     sonuc = {"surum": SURUM, "hata": None}
     try:
         with open(os.path.join("data", "latest.json"), encoding="utf-8") as f:
             kodlar = sorted({h["kod"] for h in json.load(f)["tum_hisseler"] if h.get("kod")})
         with ThreadPoolExecutor(6) as p:
-            bolunme = {k: {} for k in kodlar}
-            seriler = {k: s for k, s in zip(kodlar, p.map(lambda k: yahoo(k + ".IS", bolunme=bolunme[k]), kodlar)) if s}
+            seriler = {k: s for k, s in zip(kodlar, p.map(lambda k: yahoo(k + ".IS"), kodlar)) if s}
         if len(seriler) < 0.6 * len(kodlar):
             raise RuntimeError(f"Yahoo yalnız {len(seriler)}/{len(kodlar)} hisse verdi")
         defter = {}
         if os.path.exists(DEFTER):                      # bozuksa hata ver: canlı kaydın üstüne ASLA boş defter yazma
             with open(DEFTER, encoding="utf-8") as f:
                 defter = json.load(f)
-        sonuc = dict(hesapla(seriler, defter, bolunme, gunluk_kapanis()), hata=None, model_izleme=model_kontrolu())
+        sonuc = dict(hesapla(seriler, defter), hata=None, model_izleme=model_kontrolu())
         with open(DEFTER + ".yeni", "w", encoding="utf-8") as f:
             json.dump(defter, f, ensure_ascii=False, indent=1)
         os.replace(DEFTER + ".yeni", DEFTER)
