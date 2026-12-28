@@ -1,20 +1,26 @@
 {
  "surum": "1.0",
- "uretim_zamani_utc": "2026-12-25T15:30:47.711444+00:00",
+ "uretim_zamani_utc": "2026-12-28T15:46:03.767321+00:00",
  "hesaplar": {
   "Cy_bist": {
    "ad": "Çağkan Yapıcı",
    "kaynak": "https://t.me/Cy_bist",
    "yazilar": [
     {
-     "zaman": "2026-12-25T07:25:59+00:00",
-     "metin": "https://x.com/Cy_bist/status/2136362732844876204?SJ=mwFdApsIM2967INog_I&s=19",
-     "url": "https://t.me/Cy_bist/278",
+     "zaman": "2026-12-28T08:36:36+00:00",
+     "metin": "https://x.com/Cy_bist/status/2137467404074840266?Ob=W2MAKp5a5aHpJwP2b-4&s=19",
+     "url": "https://t.me/Cy_bist/280",
+     "hisseler": []
+    },
+    {
+     "zaman": "2026-12-27T06:36:06+00:00",
+     "metin": "https://x.com/Cy_bist/status/2137074695648280617?RO=ful1vOhbJFYUdGTVe6I&s=19",
+     "url": "https://t.me/Cy_bist/279",
      "hisseler": []
     }
    ],
    "hata": null,
-   "son_yazi": "2026-12-25T07:25:59+00:00"
+   "son_yazi": "2026-12-28T08:36:36+00:00"
   }
  },
  "hata": null
