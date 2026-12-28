@@ -11,11 +11,16 @@
      "kod": "REEDR",
      "sinyal": "2026-12-23",
      "fazla20": null
+    },
+    {
+     "kod": "ARASE",
+     "sinyal": "2026-12-28",
+     "fazla20": null
     }
    ],
    "kontroller": [],
    "ozet": {
-    "toplam": 2,
+    "toplam": 3,
     "sonuclanan": 0,
     "veri_yok": 0,
     "ort_fazla": null,
@@ -46,5 +51,5 @@
    }
   }
  },
- "son_gun": "2026-12-25"
+ "son_gun": "2026-12-28"
 }
