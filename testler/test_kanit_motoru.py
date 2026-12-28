@@ -106,6 +106,20 @@ class Testler(unittest.TestCase):
         self.assertEqual(k.yarim_gun(dt.datetime(2026, 1, 5, 12, 0, tzinfo=u)), "2026-01-05")
         self.assertIsNone(k.yarim_gun(dt.datetime(2026, 1, 5, 15, 30, tzinfo=u)))
 
+    def test_dusuk_fiyat_yalniz_ayni_gun_sirasi(self):
+        """dusuk_fiyat: her gün evrenin en ucuz ~%20'si; gelecek fiyat değişince geçmiş sinyal değişmez; bültene girmez."""
+        n, m = 120, 50
+        C = np.tile(np.arange(1, m + 1, dtype=float), (n, 1))     # hisse j her gün j+1 TL: en ucuz 10 hisse
+        V = np.full_like(C, 1e7); E = np.ones_like(C, bool)
+        with np.errstate(all="ignore"):
+            D, _ = k.durumlar(C, V, k.getiri(C), E)
+            self.assertEqual(int(D["dusuk_fiyat"][60].sum()), 10)    # sıra<=0.2: 49*0.2=9.8 -> j=0..9 (10 hisse)
+            C2 = C.copy(); C2[100:] *= 5
+            D2, _ = k.durumlar(C2, V, k.getiri(C2), E)
+        self.assertTrue((D["dusuk_fiyat"][:100] == D2["dusuk_fiyat"][:100]).all())
+        self.assertIn("dusuk_fiyat", k.DURUM_DISI)
+        self.assertIn("dusuk_fiyat", k.DURUMLAR)
+
 
 if __name__ == "__main__":
     unittest.main()

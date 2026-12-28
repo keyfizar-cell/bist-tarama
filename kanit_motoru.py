@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-kanit_motoru.py  v1.3  (2026-12-25; v1.0-1.2: 2026-12-22, Alpay isteği "bana daha çok ipucu ver, alım satım kararıma yardımcı ol")
+kanit_motoru.py  v1.4  (2026-12-28; v1.3: 2026-12-25; v1.0-1.2: 2026-12-22, Alpay isteği "bana daha çok ipucu ver, alım satım kararıma yardımcı ol")
 
 Soru: bültende görünen teknik durumlar BIST'te geçmişte gerçekten işe yaradı mı?
 Yahoo'dan 5 yıllık günlük fiyatla (tüm hisseler) her durumun SONRAKİ getirisi ölçülür -> data/kanit.json
@@ -23,6 +23,17 @@ v1.2 CANLI DEFTER (data/kural_karnesi.json): sinyal yalnız çıktığı gün ek
   yokken +2 çıkma %31. Bu yüzden ELEME en erken 30, GÜVEN en erken 100 sonuçlanmış sinyalde. Eşikler değiştirilmez.
 v1.3 data/model_izleme.json'daki son kontrol noktası (Chronos-2 sessiz izlemesi) kanit.json "model_izleme" alanına geçer;
   bülten yalnız karar haftasında tek kutu gösterir.
+v1.4 DÜŞÜK FİYAT (19. durum, yalnız geçmiş sınaması): likit evrende kapanış fiyatı o günkü sıralamanın en düşük %20'sinde.
+  Kaynak fikir: BIST 100'de düşük fiyat anomalisi (Kaldırım, 2017, DergiPark; 2008-2015). Arama özetine göre o çalışma bu anomali için
+  bulgu ELDE EDEMEDİ (birincil sayfa açılamadı, doğrulanmadı). Eşikler (%20 dilim, 20 gün, ertesi gün giriş)
+  sonuç görülmeden sabittir ve DEĞİŞTİRİLMEZ. Bu durum canlı karneye (CANLI_KURAL) ve hisse başına "durum" listesine GİRMEZ
+  (DURUM_DISI); karnesi yalnız data/kanit.json durumlar{} içinde ve haftalık "Bütün durumların karnesi" tablosunda çıkar. Sonuç "güçlü/orta" çıksa bile
+  önce canlı karne tarihi belirlenip yeni adla başlatılır; bu karar Alpay'ındır. SINIR: Yahoo kapanışları bölünme/bedelsiz için
+  geriye düzeltilmiştir ve duzelt() kopukları ayıklar; geçmiş fiyatlar o günkü NOMİNAL fiyat değil bugünkü pay birimiyle ölçülür.
+  Bu yüzden sıra, "pay başına düşük fiyat" fikrinin yaklaşığıdır (bedelsiz çok yapan hisse geçmişte daha ucuz görünür).
+  YUKARI YANLI: bedelsiz çoğunlukla yükselişten sonra geldiği için bu sıra gelecek bilgisi taşır. Avantajsız kurgusal veride (28.12.2026)
+  8 denemenin 5'i "güçlü ↑" çıktı (ort. +0,5 puan, t=3,2); o günkü nominal fiyatla 0'ı. "↑" sonuç bu yüzden kanıt SAYILMAZ.
+  18 -> 19 durum: t eşiği (|t|>=3) aynı kalır.
 Sınırlar: bugün işlem gören hisselerle sınanır (borsadan çıkanlar yok -> sonuçlar biraz iyimser); işlem maliyeti yok.
 Her durumda JSON yazar, exit(0). Portföy bilgisi KULLANMAZ. Yatırım tavsiyesi değildir.
 """
@@ -38,7 +49,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 
-SURUM = "1.3"
+SURUM = "1.4"
 CIKTI = os.path.join("data", "kanit.json")
 UFUKLAR = (5, 20, 60)
 KARAR_UFKU = 20
@@ -51,6 +62,7 @@ CANLI_KURAL = ("bozkurt", "guc_kirilimi")
 IZLEME_GUN = 60
 DEFTER = os.path.join("data", "kural_karnesi.json")
 KONTROLLER = (30, 60, 100, 200)
+DURUM_DISI = {"dusuk_fiyat"}   # yalnız karne; hisse başına durum listesine girmez
 ONSEL = {"guc_kirilimi": (0.9, 1.0), "bozkurt": (-0.4, 1.0)}     # geçmiş ortalamanın yarısı (puan), standart sapma
 SINYAL_SAPMA, MALIYET = 20.0, 0.5
 GUVEN_ESIK, ELEME_ESIK, GUVEN_MIN, ELEME_MIN = 85, 40, 100, 30
@@ -75,6 +87,7 @@ DURUMLAR = {
     # 7a/7b kuralının çekirdeği (tarama.py TAM_KURULUM; RSI/MACD uyumsuzluğu ve piyasa değeri süzgeci hariç)
     "bozkurt": "Emir Bozkurt kurulumu (aşırı satım + MACD dönüşü + hacim ≥2 kat)",
     "guc_kirilimi": "Güç kırılımı (52 hafta zirvesi + 6 ayda ilk %30 + 50G>200G + son 3 günde +%5'lik gün yok)",
+    "dusuk_fiyat": "Kapanış fiyatı likit evrenin en düşük %20'lik diliminde (yalnız geçmiş sınaması; ↑ sonuç yanlı, kanıt sayılmaz)",
 }
 
 
@@ -182,6 +195,7 @@ def durumlar(C, V, G, evren):
     hat = ussel(C, 2 / 13) - ussel(C, 2 / 27)
     sin = ussel(hat, 2 / 10)
     m6 = yuzdelik_sira(C / kay(C, 126) - 1, evren)
+    fs = yuzdelik_sira(C, evren)             # günlük fiyat sırası (0 = en ucuz); geriye düzeltilmiş fiyatla, bkz. v1.4 YUKARI YANLI
     b20, sd20 = pencere(C, 20, np.mean), pencere(C, 20, np.std)
     hac10 = V / kay(pencere(V, 10, np.mean), 1)
     son3 = pencere(np.nan_to_num(G), 3, np.max)
@@ -205,6 +219,7 @@ def durumlar(C, V, G, evren):
             "zayif_momentum": m6 <= 0.1,
             "macd_al": kes(hat, sin) & (hat > 0),
             "bozkurt": ((C <= b20 - 2 * sd20) | (r < 30)) & (hat > sin) & (hac10 >= 2),
+            "dusuk_fiyat": fs <= 0.2,
             "guc_kirilimi": (C >= zir) & (m6 >= 0.7) & (s50 > s200) & ~(son3 >= 0.05),
         }, {"rsi": r, "s50": s50, "s200": s200, "m6": m6}
 
@@ -392,7 +407,7 @@ def hesapla(seriler, defter=None):
             haf = [LG[son - 5 * i - 4: son - 5 * i + 1, j] for i in range(HAFTA) if son - 5 * i - 4 >= 0]
             hisseler[kod] = {
                 "kapanis": round(float(C[son, j]), 2), "likit": bool(evren[son, j]),
-                "durum": [k for k in D if D[k][son, j]],
+                "durum": [k for k in D if k not in DURUM_DISI and D[k][son, j]],
                 "aralik20": [round(100 * float(np.expm1(car[q] * v)), 1) for q in ("alt", "orta", "ust")],
                 "aralik1": [round(100 * float(np.expm1(q * vol[son, j])), 1) for q in q1],
                 "gurultu20": round(100 * float(np.expm1(car["gurultu"] * v)), 1),
