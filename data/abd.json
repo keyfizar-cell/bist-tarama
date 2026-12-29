@@ -1,91 +1,91 @@
 {
  "surum": "1.1",
- "uretim_zamani_utc": "2026-12-28T15:21:59.122502+00:00",
+ "uretim_zamani_utc": "2026-12-29T00:17:32.568080+00:00",
  "kaynak": "Yahoo Finance chart API",
  "veriler": {
   "NVO": {
    "sembol": "NVO",
    "ad": "Novo Nordisk A/S",
    "para": "USD",
-   "son": 40.21,
+   "son": 40.55,
    "onceki_kapanis": 39.61,
-   "gunluk_yuzde": 1.52,
+   "gunluk_yuzde": 2.37,
    "son_mum_tarihi": "2026-12-28",
    "h52_zirve": 64.16,
    "h52_dip": 35.12,
-   "zirveye_uzaklik_yuzde": -37.3,
-   "rsi14": 51.7,
+   "zirveye_uzaklik_yuzde": -36.8,
+   "rsi14": 53.6,
    "macd": {
-    "macd": -0.272,
-    "sinyal": -0.212,
-    "histogram": -0.06,
+    "macd": -0.245,
+    "sinyal": -0.207,
+    "histogram": -0.039,
     "yon": "negatif"
    },
-   "piyasa_durumu": "REGULAR",
-   "guncelleme_utc": "2026-12-28T15:21:59.122502+00:00"
+   "piyasa_durumu": "KAPALI",
+   "guncelleme_utc": "2026-12-29T00:17:32.568080+00:00"
   },
   "SPY": {
    "sembol": "SPY",
    "ad": "State Street SPDR S&P 500 ETF Trust",
    "para": "USD",
-   "son": 737.18,
+   "son": 738.58,
    "onceki_kapanis": 740.23,
-   "gunluk_yuzde": -0.41,
+   "gunluk_yuzde": -0.22,
    "son_mum_tarihi": "2026-12-28",
    "h52_zirve": 781.62,
    "h52_dip": 629.28,
-   "zirveye_uzaklik_yuzde": -5.7,
-   "rsi14": 55.1,
+   "zirveye_uzaklik_yuzde": -5.5,
+   "rsi14": 55.9,
    "macd": {
-    "macd": -0.843,
-    "sinyal": -5.345,
-    "histogram": 4.503,
+    "macd": -0.731,
+    "sinyal": -5.323,
+    "histogram": 4.592,
     "yon": "pozitif"
    },
-   "piyasa_durumu": "REGULAR",
-   "guncelleme_utc": "2026-12-28T15:21:59.122502+00:00"
+   "piyasa_durumu": "KAPALI",
+   "guncelleme_utc": "2026-12-29T00:17:32.568080+00:00"
   },
   "QQQ": {
    "sembol": "QQQ",
    "ad": "Invesco QQQ Trust",
    "para": "USD",
-   "son": 676.42,
+   "son": 678.67,
    "onceki_kapanis": 680.84,
-   "gunluk_yuzde": -0.65,
+   "gunluk_yuzde": -0.32,
    "son_mum_tarihi": "2026-12-28",
    "h52_zirve": 762.86,
    "h52_dip": 555.6,
-   "zirveye_uzaklik_yuzde": -11.3,
-   "rsi14": 54.8,
+   "zirveye_uzaklik_yuzde": -11.0,
+   "rsi14": 55.7,
    "macd": {
-    "macd": 2.178,
-    "sinyal": -3.218,
-    "histogram": 5.396,
+    "macd": 2.358,
+    "sinyal": -3.182,
+    "histogram": 5.54,
     "yon": "pozitif"
    },
-   "piyasa_durumu": "REGULAR",
-   "guncelleme_utc": "2026-12-28T15:21:59.122502+00:00"
+   "piyasa_durumu": "KAPALI",
+   "guncelleme_utc": "2026-12-29T00:17:32.568080+00:00"
   },
   "DIA": {
    "sembol": "DIA",
    "ad": "State Street SPDR Dow Jones Industrial Average ETF Trust",
    "para": "USD",
-   "son": 503.62,
+   "son": 504.08,
    "onceki_kapanis": 504.53,
-   "gunluk_yuzde": -0.18,
+   "gunluk_yuzde": -0.09,
    "son_mum_tarihi": "2026-12-28",
    "h52_zirve": 546.75,
    "h52_dip": 450.44,
-   "zirveye_uzaklik_yuzde": -7.9,
-   "rsi14": 52.7,
+   "zirveye_uzaklik_yuzde": -7.8,
+   "rsi14": 53.1,
    "macd": {
-    "macd": -2.482,
-    "sinyal": -4.423,
-    "histogram": 1.941,
+    "macd": -2.445,
+    "sinyal": -4.416,
+    "histogram": 1.97,
     "yon": "pozitif"
    },
-   "piyasa_durumu": "REGULAR",
-   "guncelleme_utc": "2026-12-28T15:21:59.122502+00:00"
+   "piyasa_durumu": "KAPALI",
+   "guncelleme_utc": "2026-12-29T00:17:32.568080+00:00"
   }
  },
  "hatalar": {}
