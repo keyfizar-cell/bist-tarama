@@ -36,11 +36,16 @@
      "kod": "AHGAZ",
      "sinyal": "2026-12-24",
      "fazla20": null
+    },
+    {
+     "kod": "USDTR",
+     "sinyal": "2026-12-30",
+     "fazla20": null
     }
    ],
    "kontroller": [],
    "ozet": {
-    "toplam": 1,
+    "toplam": 2,
     "sonuclanan": 0,
     "veri_yok": 0,
     "ort_fazla": null,
@@ -51,5 +56,5 @@
    }
   }
  },
- "son_gun": "2026-12-29"
+ "son_gun": "2026-12-30"
 }
