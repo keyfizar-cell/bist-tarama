@@ -1,6 +1,6 @@
 {
- "uretim_zamani_utc": "2026-12-29T15:22:35.375972+00:00",
- "tarih": "2026-12-29",
+ "uretim_zamani_utc": "2026-12-30T15:22:50.660097+00:00",
+ "tarih": "2026-12-30",
  "gun_penceresi_gun": 35,
  "okuma": 2,
  "eslesen_satir": 54,
@@ -742,7 +742,7 @@
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
     "tur": "brüt takas",
     "bitis": "2026-12-29",
-    "aktif": true,
+    "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1703408"
    }
   ],
@@ -870,7 +870,7 @@
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
     "tur": "brüt takas",
     "bitis": "2026-12-29",
-    "aktif": true,
+    "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1703408"
    }
   ],
@@ -881,7 +881,7 @@
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
     "tur": "brüt takas",
     "bitis": "2026-12-29",
-    "aktif": true,
+    "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1703408"
    }
   ],
@@ -892,7 +892,7 @@
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
     "tur": "brüt takas",
     "bitis": "2026-12-29",
-    "aktif": true,
+    "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1703408"
    }
   ],
@@ -903,7 +903,7 @@
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
     "tur": "açığa satış",
     "bitis": "2026-12-29",
-    "aktif": true,
+    "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1703405"
    }
   ],
@@ -914,7 +914,7 @@
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
     "tur": "açığa satış",
     "bitis": "2026-12-29",
-    "aktif": true,
+    "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1703405"
    }
   ],
@@ -960,15 +960,6 @@
     "bitis": null,
     "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1702832"
-   },
-   {
-    "no": 1702073,
-    "tarih": "2026-11-24",
-    "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "tur": "açığa satış",
-    "bitis": "2026-12-24",
-    "aktif": false,
-    "url": "https://www.kap.org.tr/tr/Bildirim/1702073"
    }
   ],
   "TKNKA": [
@@ -981,78 +972,12 @@
     "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1702711"
    }
-  ],
-  "DUNYH": [
-   {
-    "no": 1702073,
-    "tarih": "2026-11-24",
-    "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "tur": "açığa satış",
-    "bitis": "2026-12-24",
-    "aktif": false,
-    "url": "https://www.kap.org.tr/tr/Bildirim/1702073"
-   }
-  ],
-  "KARCL": [
-   {
-    "no": 1702073,
-    "tarih": "2026-11-24",
-    "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "tur": "açığa satış",
-    "bitis": "2026-12-24",
-    "aktif": false,
-    "url": "https://www.kap.org.tr/tr/Bildirim/1702073"
-   }
-  ],
-  "LYDHO": [
-   {
-    "no": 1702073,
-    "tarih": "2026-11-24",
-    "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "tur": "açığa satış",
-    "bitis": "2026-12-24",
-    "aktif": false,
-    "url": "https://www.kap.org.tr/tr/Bildirim/1702073"
-   }
-  ],
-  "ODINE": [
-   {
-    "no": 1702073,
-    "tarih": "2026-11-24",
-    "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "tur": "açığa satış",
-    "bitis": "2026-12-24",
-    "aktif": false,
-    "url": "https://www.kap.org.tr/tr/Bildirim/1702073"
-   }
-  ],
-  "IDGYO": [
-   {
-    "no": 1702070,
-    "tarih": "2026-11-24",
-    "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "tur": "tek fiyat",
-    "bitis": "2026-12-24",
-    "aktif": false,
-    "url": "https://www.kap.org.tr/tr/Bildirim/1702070"
-   }
-  ],
-  "DOGUB": [
-   {
-    "no": 1702065,
-    "tarih": "2026-11-24",
-    "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "tur": "emir paketi",
-    "bitis": "2026-12-24",
-    "aktif": false,
-    "url": "https://www.kap.org.tr/tr/Bildirim/1702065"
-   }
   ]
  },
  "hata": null,
  "not": "bitis: duyuru metnindeki son tarih; null = okunamadı (duyurudan 30 gün aktif sayılır).",
  "ornek": {
-  "no": 1718908,
-  "metin": "KAP'ta yayınlanma tarihi ve saati: 29.12.2026 18:18:51\nhttps://www.kap.org.tr/tr/Bildirim/1718908\nKAMUYU AYDINLATMA PLATFORMU\nBORSA İSTANBUL A.Ş.\nBISTECH Pay Piyasası Alım Satım Sistemi Duyurusu\nÖzet Bilgi\nPay Piyasasında Volatilite Bazlı Tedbir Sistemi\nBISTECH Pay Piyasası Alım Satım Sistemi Duyurusu\nİlgili Şirketler [DZGYO]\nİlgili Fonlar []\nBISTECH Pay Piyasası Alım Satım Sistemi Duyurusu\nYapılan Açıklama Düzeltme mi? Hayır (No)\nKonuya İlişkin Daha Önce Yapılan Açıklamanın Tarihi -\nBildirim İçeriği\nAçıklamalar\nSermaye Piyasası Kurulu kararı uyarınca devreye alınan Volatilite Bazlı Tedbir Sistemi (VBTS) kapsamında DZGYO.E payları 30/12/2026 tarihli işlemlerden (seans başından) 29/01/\n2027 tarihli işlemlere (seans sonuna) kadar açığa satışa ve kredili işlemlere konu edilemeyecektir.\nNot: VBTS kapsamında getirilen tedbirler, payın işlem gördüğü pazarın/platformun işlem kuralları, pazar değişimi veya diğer nedenlerle uygulanan işlem esaslarından ayrı olarak\ndeğerlendirilir. Buna göre VBTS tedbirleri diğer düzenlemeler veya kararlarla uygulamaya alınan işlem esaslarının geçerlilik süresinden ayrı olarak tedbir süresinin sonuna kadar\nuygulanmaya devam eder.\nSPK'nın 05/12/2024 tarihli kararı uyarınca yalnızca BIST 50 endeksi kapsamında yer alan paylarda açığa satış yapılabilmektedir."
+  "no": 1712046,
+  "metin": "KAP'ta yayınlanma tarihi ve saati: 16.12.2026 08:56:47\nhttps://www.kap.org.tr/tr/Bildirim/1712046\nKAMUYU AYDINLATMA PLATFORMU\nKAMUYU AYDINLATMA PLATFORMU\nSermaye Piyasası Kurulu Tedbir Kararı\nÖzet Bilgi\nSermaye Piyasası Kurulu Tedbir Kararı\nSermaye Piyasası Kurulu Tedbir Kararı\nİlgili Şirketler [KGYO]\nİlgili Fonlar []\nSermaye Piyasası Kurulu Tedbir Kararı\nYapılan Açıklama Düzeltme mi? Hayır (No)\nKonuya İlişkin Daha Önce Yapılan Açıklamanın Tarihi -\nBildirim İçeriği\nAçıklamalar\nSermaye Piyasası Kurulu'nun tedbir ve işlem yasaklarına ilişkin kararları 16.12.2026 tarih ve 2026/91 sayılı Bültende\nduyurulmuştur. Sermaye Piyasası Kurulu Bültenine ait bağlantı aşağıda yer almaktadır.\nhttps://spk.gov.tr/data/6b21b2748f95db085cb3c92e/2026-91.pdf"
  }
 }
