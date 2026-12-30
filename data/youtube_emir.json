@@ -1,5 +1,5 @@
 {
-  "uretim_zamani_utc": "2026-12-29T15:23:18.336037+00:00",
+  "uretim_zamani_utc": "2026-12-30T15:22:00.223446+00:00",
   "kanal": "Emir Bozkurt | Stratejik Yatirim",
   "channel_id": "UChiWzAwOe7J67dd5PmmUnnA",
   "video_liste_kaynagi": "rss_kanal",
@@ -72,7 +72,7 @@
     ]
   },
   "transkript_var": true,
-  "son_basarili_utc": "2026-12-29T15:23:18.336059+00:00",
+  "son_basarili_utc": "2026-12-30T15:22:00.223471+00:00",
   "son_videolar": [
     {
       "baslik": "1.804 ABD Hissesini Taradım! 2027 İçin Seçtiğim 10 Hisse",
@@ -118,15 +118,7 @@
   "hata": null,
   "surum": "2.7",
   "denemeler": [
-    "Gemini gemini-3.8-flash hata: HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "Gemini gemini-3-flash-preview: 19610 karakter, bitis=STOP"
+    "Ayni video icin transkript zaten var; yeniden cekilmedi."
   ],
-  "gemini_kullanim": {
-    "gemini-3-flash-preview": {
-      "istek": 1,
-      "giris": 39037,
-      "cikti": 6203,
-      "dusunce": 1660
-    }
-  }
+  "gemini_kullanim": {}
 }
