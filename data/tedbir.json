@@ -1,11 +1,31 @@
 {
- "uretim_zamani_utc": "2026-12-30T15:22:50.660097+00:00",
- "tarih": "2026-12-30",
+ "uretim_zamani_utc": "2026-12-31T15:22:32.325965+00:00",
+ "tarih": "2026-12-31",
  "gun_penceresi_gun": 35,
  "okuma": 2,
- "eslesen_satir": 54,
+ "eslesen_satir": 56,
  "kodsuz_satir": 0,
  "kodlar": {
+  "PAPIL": [
+   {
+    "no": 1720082,
+    "tarih": "2026-12-31",
+    "ozet": "Paylarımızın Yakın İzleme Pazarı'na Alınması ve İşlem Sırasının Yeniden Açılması Hakkında",
+    "tur": "yakın izleme",
+    "bitis": "2027-01-04",
+    "aktif": true,
+    "url": "https://www.kap.org.tr/tr/Bildirim/1720082"
+   },
+   {
+    "no": 1719735,
+    "tarih": "2026-12-30",
+    "ozet": "Payların Yakın İzleme Pazarı'na Alınması",
+    "tur": "yakın izleme",
+    "bitis": null,
+    "aktif": true,
+    "url": "https://www.kap.org.tr/tr/Bildirim/1719735"
+   }
+  ],
   "DZGYO": [
    {
     "no": 1718908,
@@ -165,15 +185,6 @@
     "bitis": "2027-01-21",
     "aktif": true,
     "url": "https://www.kap.org.tr/tr/Bildirim/1714552"
-   },
-   {
-    "no": 1702711,
-    "tarih": "2026-11-25",
-    "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "tur": "açığa satış",
-    "bitis": "2026-12-25",
-    "aktif": false,
-    "url": "https://www.kap.org.tr/tr/Bildirim/1702711"
    }
   ],
   "AVGYO": [
@@ -788,15 +799,6 @@
     "bitis": null,
     "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1703474"
-   },
-   {
-    "no": 1702711,
-    "tarih": "2026-11-25",
-    "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "tur": "açığa satış",
-    "bitis": "2026-12-25",
-    "aktif": false,
-    "url": "https://www.kap.org.tr/tr/Bildirim/1702711"
    }
   ],
   "PEKGY": [
@@ -819,15 +821,6 @@
     "bitis": null,
     "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1703474"
-   },
-   {
-    "no": 1702710,
-    "tarih": "2026-11-25",
-    "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "tur": "emir paketi",
-    "bitis": "2026-12-25",
-    "aktif": false,
-    "url": "https://www.kap.org.tr/tr/Bildirim/1702710"
    }
   ],
   "TUCLK": [
@@ -961,23 +954,12 @@
     "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1702832"
    }
-  ],
-  "TKNKA": [
-   {
-    "no": 1702711,
-    "tarih": "2026-11-25",
-    "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
-    "tur": "açığa satış",
-    "bitis": "2026-12-25",
-    "aktif": false,
-    "url": "https://www.kap.org.tr/tr/Bildirim/1702711"
-   }
   ]
  },
  "hata": null,
  "not": "bitis: duyuru metnindeki son tarih; null = okunamadı (duyurudan 30 gün aktif sayılır).",
  "ornek": {
-  "no": 1712046,
-  "metin": "KAP'ta yayınlanma tarihi ve saati: 16.12.2026 08:56:47\nhttps://www.kap.org.tr/tr/Bildirim/1712046\nKAMUYU AYDINLATMA PLATFORMU\nKAMUYU AYDINLATMA PLATFORMU\nSermaye Piyasası Kurulu Tedbir Kararı\nÖzet Bilgi\nSermaye Piyasası Kurulu Tedbir Kararı\nSermaye Piyasası Kurulu Tedbir Kararı\nİlgili Şirketler [KGYO]\nİlgili Fonlar []\nSermaye Piyasası Kurulu Tedbir Kararı\nYapılan Açıklama Düzeltme mi? Hayır (No)\nKonuya İlişkin Daha Önce Yapılan Açıklamanın Tarihi -\nBildirim İçeriği\nAçıklamalar\nSermaye Piyasası Kurulu'nun tedbir ve işlem yasaklarına ilişkin kararları 16.12.2026 tarih ve 2026/91 sayılı Bültende\nduyurulmuştur. Sermaye Piyasası Kurulu Bültenine ait bağlantı aşağıda yer almaktadır.\nhttps://spk.gov.tr/data/6b21b2748f95db085cb3c92e/2026-91.pdf"
+  "no": 1720082,
+  "metin": "KAP'ta yayınlanma tarihi ve saati: 31.12.2026 14:44:59\nhttps://www.kap.org.tr/tr/Bildirim/1720082\nKAMUYU AYDINLATMA PLATFORMU\nPAPİLON SAVUNMA TEKNOLOJİ VE TİCARET A.Ş.\nÖzel Durum Açıklaması\nÖzet Bilgi\nPaylarımızın Yakın İzleme Pazarı'na Alınması ve İşlem Sırasının Yeniden Açılması Hakkında\nÖzel Durum Açıklaması (Genel)\nİlgili Şirketler []\nİlgili Fonlar []\nÖzel Durum Açıklaması (Genel)\nYapılan Açıklama Güncelleme mi? Hayır (No)\nYapılan Açıklama Düzeltme mi? Hayır (No)\nKonuya İlişkin Daha Önce Yapılan Açıklamanın Tarihi YOK\nYapılan Açıklama Ertelenmiş Bir Açıklama mı? Hayır (No)\nBildirim İçeriği\nAçıklamalar\nBorsa İstanbul A.Ş. Kotasyon Direktörlüğünün 31.12.2026 tarihli ve E-18454353-100.06-55182 sayılı yazısı ile;\nAna Pazar'da işlem gören Şirketimiz paylarının Kotasyon Yönergesi'nin 35/1-d maddesi kapsamında Yakın İzleme\nPazarı'na alınmasına,\nAnılan Yönerge'nin 23/1-a maddesi kapsamında Şirketimizin uyarılmasına,\nŞirketimiz paylarının işlem sırasının 31.12.2026 tarihinde kapalı kalmasına ve 04.01.2027 tarihinden itibaren Yakın\nİzleme Pazarı'nda yeniden işleme açılmasına\nkarar verildiği Şirketimize bildirilmiştir.\nKamuoyunun ve yatırımcılarımızın bilgisine saygıyla sunarız.\nYukarıdaki açıklamalarımızın, Sermaye Piyasası Kurulu‘nun yürürlükteki Özel Durumlar Tebliğinde yer alan esaslara uygun olduğunu, bu\nkonuda/konularda tarafımıza ulaşan bilgileri tam olarak yansıttığını, bilgilerin defter, kayıt ve belgelerimize uygun olduğunu, konuyla ilgili\nbilgileri tam ve doğru olarak elde etmek için gerekli tüm çabaları gösterdiğimizi ve yapılan bu açıklamalardan sorumlu olduğumuzu beyan\nederiz."
  }
 }
