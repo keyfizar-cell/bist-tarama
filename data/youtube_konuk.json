@@ -7,6 +7,16 @@
       "son_basarili_utc": "2026-12-31T15:23:43.821563+00:00",
       "videolar": [
         {
+          "video_id": "WRweJEnpQDg",
+          "baslik": "Işık Ökte: İnanılmaz Bir Potansiyelimiz Var! #shorts",
+          "kanal": "CNBC-e",
+          "yayin_tarihi": "2027-01-01T09:00:16Z",
+          "url": "https://www.youtube.com/watch?v=WRweJEnpQDg",
+          "canli": false,
+          "sure_dk": 1.0,
+          "atlandi": "sure 1 dk"
+        },
+        {
           "video_id": "_5hWMUHEFgI",
           "baslik": "Işık Ökte: 2027'nin İçinde Çok Fırsatlar Barındıran Bir Yıl Olduğuna İnanıyorum!",
           "kanal": "CNBC-e",
@@ -442,14 +452,12 @@
           "islendi_utc": "2026-12-10T15:24:56.382654+00:00"
         }
       ],
-      "son_arama_utc": "2026-12-31T15:23:43.821589+00:00",
-      "aday_sayisi": 3
+      "son_arama_utc": "2027-01-01T15:21:36.164564+00:00",
+      "aday_sayisi": 4
     }
   },
   "hata": null,
   "surum": "1.0",
-  "uretim_zamani_utc": "2026-12-31T15:23:43.821596+00:00",
-  "denemeler": [
-    "Gemini gemini-3.8-flash: 34313 karakter, bitis=STOP"
-  ]
+  "uretim_zamani_utc": "2027-01-01T15:21:36.164572+00:00",
+  "denemeler": []
 }
