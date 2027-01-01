@@ -1,6 +1,6 @@
 {
-  "uretim_zamani_utc": "2026-12-31T15:21:48.131527+00:00",
-  "tarih": "2026-12-31",
+  "uretim_zamani_utc": "2027-01-01T15:21:43.463929+00:00",
+  "tarih": "2027-01-01",
   "kaynak": "tefasmak>pytefas",
   "aciklama": "BIST portföy + eurobond + TL borçlanma fonları (TEFAS). Ana taramadan bağımsız üretilir.",
   "fonlar": {
@@ -18,11 +18,7 @@
       "fiyat_tarih": "2026-12-31",
       "getiri_1a": 2.93,
       "getiri_1y": 20.65,
-      "icerik": {
-        "Yatırım Fonları Katılma Payları": 83.55,
-        "Yabancı Hisse Senedi": 14.76,
-        "Vadeli İşlemler Nakit Teminatları": 1.51
-      }
+      "icerik_hata": "'NoneType' object has no attribute 'get'"
     },
     "IBB": {
       "fon_kodu": "IBB",
@@ -38,13 +34,7 @@
       "fiyat_tarih": "2026-12-31",
       "getiri_1a": -2.03,
       "getiri_1y": 14.59,
-      "icerik": {
-        "Yabancı Kamu Borçlanma": 43.38,
-        "Hisse Senedi": 30.38,
-        "Ters Repo": 9.82,
-        "Vadeli İşlemler Nakit Teminatları": 9.74,
-        "Yatırım Fonları Katılma Payları": 6.26
-      }
+      "icerik_hata": "'NoneType' object has no attribute 'get'"
     },
     "IJC": {
       "fon_kodu": "IJC",
@@ -60,12 +50,7 @@
       "fiyat_tarih": "2026-12-31",
       "getiri_1a": 5.29,
       "getiri_1y": 38.78,
-      "icerik": {
-        "Yabancı Hisse Senedi": 62.66,
-        "Hisse Senedi": 31.72,
-        "Ters Repo": 4.18,
-        "Yatırım Fonları Katılma Payları": 1.03
-      }
+      "icerik_hata": "'NoneType' object has no attribute 'get'"
     },
     "TI2": {
       "fon_kodu": "TI2",
@@ -81,12 +66,7 @@
       "fiyat_tarih": "2026-12-31",
       "getiri_1a": 2.83,
       "getiri_1y": 1.86,
-      "icerik": {
-        "Hisse Senedi": 93.25,
-        "Vadeli İşlemler Nakit Teminatları": 3.56,
-        "Yatırım Fonları Katılma Payları": 2.53,
-        "Ters Repo": 0.66
-      }
+      "icerik_hata": "'NoneType' object has no attribute 'get'"
     },
     "ZBJ": {
       "fon_kodu": "ZBJ",
@@ -102,16 +82,7 @@
       "fiyat_tarih": "2026-12-31",
       "getiri_1a": 3.01,
       "getiri_1y": 45.98,
-      "icerik": {
-        "TL Vadeli Mevduat": 36.35,
-        "Ters Repo": 24.37,
-        "Devlet Tahvili": 18.83,
-        "Takasbank Para Piyasası": 9.18,
-        "Özel Sektör Tahvili": 7.25,
-        "TL Katılma Hesabı": 2.0,
-        "Finansman Bonosu": 1.44,
-        "Vadeli Mevduat": 0.58
-      }
+      "icerik_hata": "'NoneType' object has no attribute 'get'"
     },
     "DIP": {
       "fon_kodu": "DIP",
@@ -127,12 +98,7 @@
       "fiyat_tarih": "2026-12-31",
       "getiri_1a": 3.07,
       "getiri_1y": 47.01,
-      "icerik": {
-        "TL Vadeli Mevduat": 81.15,
-        "TL Katılma Hesabı": 8.58,
-        "Ters Repo": 8.38,
-        "Özel Sektör Tahvili": 1.89
-      }
+      "icerik_hata": "'NoneType' object has no attribute 'get'"
     },
     "VPS": {
       "fon_kodu": "VPS",
@@ -148,11 +114,7 @@
       "fiyat_tarih": "2026-12-31",
       "getiri_1a": 1.32,
       "getiri_1y": null,
-      "icerik": {
-        "Hisse Senedi": 86.31,
-        "Takasbank Para Piyasası": 7.07,
-        "Vadeli İşlemler Nakit Teminatları": 6.62
-      }
+      "icerik_hata": "'NoneType' object has no attribute 'get'"
     },
     "DBH": {
       "fon_kodu": "DBH",
@@ -168,12 +130,7 @@
       "fiyat_tarih": "2026-12-31",
       "getiri_1a": 2.4,
       "getiri_1y": 22.02,
-      "icerik": {
-        "Özel Sektör Dövize Endeksli": 47.99,
-        "Kamu Borçlanma Aracı": 34.44,
-        "Kira Sertifikası İhracı Borçlanma": 11.09,
-        "Yatırım Fonları Katılma Payları": 6.39
-      }
+      "icerik_hata": "'NoneType' object has no attribute 'get'"
     },
     "FPE": {
       "fon_kodu": "FPE",
@@ -189,11 +146,7 @@
       "fiyat_tarih": "2026-12-31",
       "getiri_1a": 1.91,
       "getiri_1y": 18.28,
-      "icerik": {
-        "Özel Sektör Dövize Endeksli": 50.74,
-        "Kamu Borçlanma Aracı": 42.76,
-        "Yabancı Özel Sektör Borçlanma": 6.17
-      }
+      "icerik_hata": "'NoneType' object has no attribute 'get'"
     },
     "GPA": {
       "fon_kodu": "GPA",
@@ -209,13 +162,7 @@
       "fiyat_tarih": "2026-12-31",
       "getiri_1a": 2.27,
       "getiri_1y": 20.39,
-      "icerik": {
-        "Kamu Borçlanma Aracı": 63.79,
-        "Özel Sektör Dövize Endeksli": 21.26,
-        "Ters Repo": 7.64,
-        "Vadeli İşlemler Nakit Teminatları": 5.8,
-        "Döviz Vadeli Mevduat": 1.5
-      }
+      "icerik_hata": "'NoneType' object has no attribute 'get'"
     },
     "YBE": {
       "fon_kodu": "YBE",
@@ -231,12 +178,7 @@
       "fiyat_tarih": "2026-12-31",
       "getiri_1a": 1.73,
       "getiri_1y": 19.19,
-      "icerik": {
-        "Kamu Borçlanma Aracı": 62.57,
-        "Özel Sektör Dövize Endeksli": 30.59,
-        "Yatırım Fonları Katılma Payları": 5.16,
-        "Hisse Senedi": 1.51
-      }
+      "icerik_hata": "'NoneType' object has no attribute 'get'"
     },
     "FUB": {
       "fon_kodu": "FUB",
@@ -252,12 +194,7 @@
       "fiyat_tarih": "2026-12-31",
       "getiri_1a": 2.46,
       "getiri_1y": 18.86,
-      "icerik": {
-        "Kamu Borçlanma Aracı": 83.06,
-        "Ters Repo": 10.26,
-        "Özel Sektör Dövize Endeksli": 5.26,
-        "Vadeli İşlemler Nakit Teminatları": 1.37
-      }
+      "icerik_hata": "'NoneType' object has no attribute 'get'"
     },
     "AKE": {
       "fon_kodu": "AKE",
@@ -273,12 +210,7 @@
       "fiyat_tarih": "2026-12-31",
       "getiri_1a": 1.99,
       "getiri_1y": 18.11,
-      "icerik": {
-        "Kamu Borçlanma Aracı": 65.99,
-        "Özel Sektör Dövize Endeksli": 24.36,
-        "Ters Repo": 8.29,
-        "Vadeli İşlemler Nakit Teminatları": 0.94
-      }
+      "icerik_hata": "'NoneType' object has no attribute 'get'"
     },
     "IPV": {
       "fon_kodu": "IPV",
@@ -294,12 +226,7 @@
       "fiyat_tarih": "2026-12-31",
       "getiri_1a": 1.45,
       "getiri_1y": 21.53,
-      "icerik": {
-        "Özel Sektör Dövize Endeksli": 65.82,
-        "Kamu Borçlanma Aracı": 23.58,
-        "Özel Sektör Kira Sert. (YD)": 8.86,
-        "Ters Repo": 1.72
-      }
+      "icerik_hata": "'NoneType' object has no attribute 'get'"
     },
     "TPL": {
       "fon_kodu": "TPL",
@@ -315,14 +242,7 @@
       "fiyat_tarih": "2026-12-31",
       "getiri_1a": 2.0,
       "getiri_1y": 18.97,
-      "icerik": {
-        "Özel Sektör Dövize Endeksli": 47.0,
-        "Kamu Borçlanma Aracı": 37.28,
-        "Ters Repo": 9.94,
-        "Vadeli İşlemler Nakit Teminatları": 3.74,
-        "TL Vadeli Mevduat": 1.04,
-        "Devlet Tahvili": 1.0
-      }
+      "icerik_hata": "'NoneType' object has no attribute 'get'"
     },
     "TZV": {
       "fon_kodu": "TZV",
@@ -338,13 +258,7 @@
       "fiyat_tarih": "2026-12-31",
       "getiri_1a": 2.91,
       "getiri_1y": 41.77,
-      "icerik": {
-        "Devlet Tahvili": 47.19,
-        "Finansman Bonosu": 19.74,
-        "Özel Sektör Tahvili": 18.09,
-        "TL Vadeli Mevduat": 8.87,
-        "Ters Repo": 6.1
-      }
+      "icerik_hata": "'NoneType' object has no attribute 'get'"
     },
     "TSI": {
       "fon_kodu": "TSI",
@@ -360,16 +274,7 @@
       "fiyat_tarih": "2026-12-31",
       "getiri_1a": 2.86,
       "getiri_1y": 41.67,
-      "icerik": {
-        "Devlet Tahvili": 44.75,
-        "Özel Sektör Tahvili": 27.42,
-        "Finansman Bonosu": 14.17,
-        "TL Vadeli Mevduat": 5.84,
-        "Özel Sektör Kira Sertifikası": 3.02,
-        "Hazine Bonosu": 2.34,
-        "Kamu Kira Sertifikası (TL)": 1.29,
-        "Ters Repo": 1.17
-      }
+      "icerik_hata": "'NoneType' object has no attribute 'get'"
     }
   },
   "basari_sayisi": 17,
