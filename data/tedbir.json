@@ -1,6 +1,6 @@
 {
- "uretim_zamani_utc": "2026-12-31T15:22:32.325965+00:00",
- "tarih": "2026-12-31",
+ "uretim_zamani_utc": "2027-01-01T15:22:33.095118+00:00",
+ "tarih": "2027-01-01",
  "gun_penceresi_gun": 35,
  "okuma": 2,
  "eslesen_satir": 56,
@@ -267,7 +267,7 @@
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
     "tur": "açığa satış",
     "bitis": "2026-12-31",
-    "aktif": true,
+    "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1703951"
    }
   ],
@@ -415,7 +415,7 @@
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
     "tur": "açığa satış",
     "bitis": "2026-12-31",
-    "aktif": true,
+    "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1705626"
    }
   ],
@@ -552,7 +552,7 @@
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
     "tur": "brüt takas",
     "bitis": "2026-12-31",
-    "aktif": true,
+    "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1704831"
    },
    {
@@ -603,7 +603,7 @@
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
     "tur": "açığa satış",
     "bitis": "2026-12-31",
-    "aktif": true,
+    "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1705626"
    }
   ],
@@ -625,7 +625,7 @@
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
     "tur": "açığa satış",
     "bitis": "2026-12-31",
-    "aktif": true,
+    "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1706274"
    }
   ],
@@ -636,17 +636,8 @@
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
     "tur": "açığa satış",
     "bitis": "2026-12-31",
-    "aktif": true,
-    "url": "https://www.kap.org.tr/tr/Bildirim/1706274"
-   },
-   {
-    "no": 1702832,
-    "tarih": "2026-11-26",
-    "ozet": "Sermaye Piyasası Kurulu Tedbir Kararı",
-    "tur": null,
-    "bitis": null,
     "aktif": false,
-    "url": "https://www.kap.org.tr/tr/Bildirim/1702832"
+    "url": "https://www.kap.org.tr/tr/Bildirim/1706274"
    }
   ],
   "SKTAS": [
@@ -656,7 +647,7 @@
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
     "tur": "açığa satış",
     "bitis": "2026-12-31",
-    "aktif": true,
+    "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1706274"
    }
   ],
@@ -667,7 +658,7 @@
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
     "tur": "emir paketi",
     "bitis": "2026-12-31",
-    "aktif": true,
+    "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1705628"
    }
   ],
@@ -678,7 +669,7 @@
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
     "tur": "açığa satış",
     "bitis": "2026-12-31",
-    "aktif": true,
+    "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1705626"
    }
   ],
@@ -689,7 +680,7 @@
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
     "tur": "açığa satış",
     "bitis": "2026-12-31",
-    "aktif": true,
+    "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1704828"
    }
   ],
@@ -700,7 +691,7 @@
     "ozet": "Sermaye Piyasası Kurulu Tedbir Kararı",
     "tur": null,
     "bitis": null,
-    "aktif": true,
+    "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1704071"
    }
   ],
@@ -711,7 +702,7 @@
     "ozet": "Sermaye Piyasası Kurulu Tedbir Kararı",
     "tur": null,
     "bitis": null,
-    "aktif": true,
+    "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1704071"
    }
   ],
@@ -722,7 +713,7 @@
     "ozet": "Sermaye Piyasası Kurulu Tedbir Kararı",
     "tur": null,
     "bitis": null,
-    "aktif": true,
+    "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1704071"
    }
   ],
@@ -733,7 +724,7 @@
     "ozet": "Sermaye Piyasası Kurulu Tedbir Kararı",
     "tur": null,
     "bitis": null,
-    "aktif": true,
+    "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1704071"
    }
   ],
@@ -744,7 +735,7 @@
     "ozet": "Sermaye Piyasası Kurulu Tedbir Kararı",
     "tur": null,
     "bitis": null,
-    "aktif": true,
+    "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1704071"
    },
    {
@@ -764,7 +755,7 @@
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
     "tur": "brüt takas",
     "bitis": "2026-12-31",
-    "aktif": true,
+    "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1703956"
    }
   ],
@@ -775,7 +766,7 @@
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
     "tur": "açığa satış",
     "bitis": "2026-12-31",
-    "aktif": true,
+    "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1703951"
    }
   ],
@@ -786,7 +777,7 @@
     "ozet": "Pay Piyasasında Volatilite Bazlı Tedbir Sistemi",
     "tur": "açığa satış",
     "bitis": "2026-12-31",
-    "aktif": true,
+    "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1703951"
    }
   ],
@@ -921,45 +912,12 @@
     "aktif": false,
     "url": "https://www.kap.org.tr/tr/Bildirim/1703139"
    }
-  ],
-  "IHEVA": [
-   {
-    "no": 1702832,
-    "tarih": "2026-11-26",
-    "ozet": "Sermaye Piyasası Kurulu Tedbir Kararı",
-    "tur": null,
-    "bitis": null,
-    "aktif": false,
-    "url": "https://www.kap.org.tr/tr/Bildirim/1702832"
-   }
-  ],
-  "SMRVA": [
-   {
-    "no": 1702832,
-    "tarih": "2026-11-26",
-    "ozet": "Sermaye Piyasası Kurulu Tedbir Kararı",
-    "tur": null,
-    "bitis": null,
-    "aktif": false,
-    "url": "https://www.kap.org.tr/tr/Bildirim/1702832"
-   }
-  ],
-  "SVGYO": [
-   {
-    "no": 1702832,
-    "tarih": "2026-11-26",
-    "ozet": "Sermaye Piyasası Kurulu Tedbir Kararı",
-    "tur": null,
-    "bitis": null,
-    "aktif": false,
-    "url": "https://www.kap.org.tr/tr/Bildirim/1702832"
-   }
   ]
  },
  "hata": null,
  "not": "bitis: duyuru metnindeki son tarih; null = okunamadı (duyurudan 30 gün aktif sayılır).",
  "ornek": {
-  "no": 1720082,
-  "metin": "KAP'ta yayınlanma tarihi ve saati: 31.12.2026 14:44:59\nhttps://www.kap.org.tr/tr/Bildirim/1720082\nKAMUYU AYDINLATMA PLATFORMU\nPAPİLON SAVUNMA TEKNOLOJİ VE TİCARET A.Ş.\nÖzel Durum Açıklaması\nÖzet Bilgi\nPaylarımızın Yakın İzleme Pazarı'na Alınması ve İşlem Sırasının Yeniden Açılması Hakkında\nÖzel Durum Açıklaması (Genel)\nİlgili Şirketler []\nİlgili Fonlar []\nÖzel Durum Açıklaması (Genel)\nYapılan Açıklama Güncelleme mi? Hayır (No)\nYapılan Açıklama Düzeltme mi? Hayır (No)\nKonuya İlişkin Daha Önce Yapılan Açıklamanın Tarihi YOK\nYapılan Açıklama Ertelenmiş Bir Açıklama mı? Hayır (No)\nBildirim İçeriği\nAçıklamalar\nBorsa İstanbul A.Ş. Kotasyon Direktörlüğünün 31.12.2026 tarihli ve E-18454353-100.06-55182 sayılı yazısı ile;\nAna Pazar'da işlem gören Şirketimiz paylarının Kotasyon Yönergesi'nin 35/1-d maddesi kapsamında Yakın İzleme\nPazarı'na alınmasına,\nAnılan Yönerge'nin 23/1-a maddesi kapsamında Şirketimizin uyarılmasına,\nŞirketimiz paylarının işlem sırasının 31.12.2026 tarihinde kapalı kalmasına ve 04.01.2027 tarihinden itibaren Yakın\nİzleme Pazarı'nda yeniden işleme açılmasına\nkarar verildiği Şirketimize bildirilmiştir.\nKamuoyunun ve yatırımcılarımızın bilgisine saygıyla sunarız.\nYukarıdaki açıklamalarımızın, Sermaye Piyasası Kurulu‘nun yürürlükteki Özel Durumlar Tebliğinde yer alan esaslara uygun olduğunu, bu\nkonuda/konularda tarafımıza ulaşan bilgileri tam olarak yansıttığını, bilgilerin defter, kayıt ve belgelerimize uygun olduğunu, konuyla ilgili\nbilgileri tam ve doğru olarak elde etmek için gerekli tüm çabaları gösterdiğimizi ve yapılan bu açıklamalardan sorumlu olduğumuzu beyan\nederiz."
+  "no": 1719735,
+  "metin": "KAP'ta yayınlanma tarihi ve saati: 30.12.2026 18:59:03\nhttps://www.kap.org.tr/tr/Bildirim/1719735\nKAMUYU AYDINLATMA PLATFORMU\nBORSA İSTANBUL A.Ş.\nBorsa İstanbul A.Ş. Duyurusu\nÖzet Bilgi\nPayların Yakın İzleme Pazarı'na Alınması\nBorsa İstanbul A.Ş. Duyurusu\nİlgili Şirketler [PAPIL]\nİlgili Fonlar []\nBorsa İstanbul A.Ş. Duyurusu\nYapılan Açıklama Düzeltme mi? Hayır (No)\nKonuya İlişkin Daha Önce Yapılan Açıklamanın Tarihi -\nBildirim İçeriği\nAçıklamalar\nAna Pazar'da işlem gören Papilon Savunma Teknoloji ve Ticaret A.Ş. (Şirket) paylarının, Kotasyon Yönergesi'nin (Yönerge) 35/1-d maddesi kapsamında Yakın İzleme Pazarı'na\nalınmasına ve Yönerge'nin 23. maddesinin birinci fıkrasının (a) bendi kapsamında Şirketin uyarılmasına karar verilmiştir."
  }
 }
