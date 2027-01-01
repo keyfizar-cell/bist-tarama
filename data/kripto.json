@@ -1,42 +1,42 @@
 {
  "surum": "1.0",
- "uretim_zamani_utc": "2027-01-01T02:53:18.818768+00:00",
+ "uretim_zamani_utc": "2027-01-01T15:21:35.796154+00:00",
  "usdt_try": 51.779,
  "fiyatlar": {
   "AVAX": {
-   "tl": 284.93,
-   "usd": 5.50281,
-   "gun24_yuzde": -3.07,
-   "hafta_yuzde": -6.8,
+   "tl": 292.36,
+   "usd": 5.6463,
+   "gun24_yuzde": 1.7,
+   "hafta_yuzde": -4.37,
    "kaynak": "BTCTurk",
-   "zaman_utc": "2027-01-01T02:53:18.818768+00:00",
+   "zaman_utc": "2027-01-01T15:21:35.796154+00:00",
    "bayat": false
   },
   "XRP": {
-   "tl": 38.371,
-   "usd": 0.741053,
-   "gun24_yuzde": -2.49,
-   "hafta_yuzde": -9.08,
+   "tl": 38.7,
+   "usd": 0.747407,
+   "gun24_yuzde": 0.23,
+   "hafta_yuzde": -8.3,
    "kaynak": "BTCTurk",
-   "zaman_utc": "2027-01-01T02:53:18.818768+00:00",
+   "zaman_utc": "2027-01-01T15:21:35.796154+00:00",
    "bayat": false
   },
   "FLOKI": {
-   "tl": 0.00074922,
-   "usd": 1.44696e-05,
-   "gun24_yuzde": -2.98,
-   "hafta_yuzde": -7.16,
+   "tl": 0.000754,
+   "usd": 1.45619e-05,
+   "gun24_yuzde": -0.84,
+   "hafta_yuzde": -6.57,
    "kaynak": "BTCTurk",
-   "zaman_utc": "2027-01-01T02:53:18.818768+00:00",
+   "zaman_utc": "2027-01-01T15:21:35.796154+00:00",
    "bayat": false
   },
   "BTC": {
-   "tl": 2553700.0,
-   "usd": 49319.2,
-   "gun24_yuzde": -1.93,
-   "hafta_yuzde": -0.65,
+   "tl": 2544440.0,
+   "usd": 49140.3,
+   "gun24_yuzde": -1.95,
+   "hafta_yuzde": -1.01,
    "kaynak": "BTCTurk",
-   "zaman_utc": "2027-01-01T02:53:18.818768+00:00",
+   "zaman_utc": "2027-01-01T15:21:35.796154+00:00",
    "bayat": false
   }
  },
