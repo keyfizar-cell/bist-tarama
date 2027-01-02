@@ -1,15 +1,15 @@
 {
  "surum": "1.1",
- "tarih": "2026-12-26",
+ "tarih": "2027-01-02",
  "hata": null,
  "ufuklar_is_gunu": [
   20,
   60
  ],
  "not": "Gözlem = hissenin listeye girdiği gün. Fazla getiri = hisse − BIST evreni eşit ağırlıklı ortalama. Geçmiş isabet geleceği garanti etmez; yatırım tavsiyesi değildir.",
- "anlik_gun": 40,
+ "anlik_gun": 46,
  "one_cikanlar": {
-  "giris_sayisi": 7,
+  "giris_sayisi": 8,
   "20": {
    "gozlem": 4,
    "isabet_yuzde": 25.0,
@@ -65,17 +65,23 @@
     "kod": "FONET",
     "fazla_20": null,
     "fazla_60": null
+   },
+   {
+    "tarih": "2027-01-01",
+    "kod": "ISGSY",
+    "fazla_20": null,
+    "fazla_60": null
    }
   ]
  },
  "adaylar": {
-  "giris_sayisi": 17,
+  "giris_sayisi": 19,
   "20": {
-   "gozlem": 13,
-   "isabet_yuzde": 46.2,
-   "ort_fazla_puan": -0.99,
-   "ortanca_fazla_puan": -2.11,
-   "ort_getiri_yuzde": -11.61
+   "gozlem": 15,
+   "isabet_yuzde": 40.0,
+   "ort_fazla_puan": -1.59,
+   "ortanca_fazla_puan": -3.35,
+   "ort_getiri_yuzde": -10.65
   },
   "canli": {
    "gozlem": 0
@@ -84,18 +90,6 @@
    "gozlem": 0
   },
   "son_girisler": [
-   {
-    "tarih": "2026-11-11",
-    "kod": "MAVI",
-    "fazla_20": -10.15,
-    "fazla_60": null
-   },
-   {
-    "tarih": "2026-11-11",
-    "kod": "MGROS",
-    "fazla_20": -5.3,
-    "fazla_60": null
-   },
    {
     "tarih": "2026-11-11",
     "kod": "THYAO",
@@ -135,13 +129,13 @@
    {
     "tarih": "2026-12-03",
     "kod": "KRDMD",
-    "fazla_20": null,
+    "fazla_20": -7.68,
     "fazla_60": null
    },
    {
     "tarih": "2026-12-04",
     "kod": "AEFES",
-    "fazla_20": null,
+    "fazla_20": -3.35,
     "fazla_60": null
    },
    {
@@ -155,11 +149,23 @@
     "kod": "FONET",
     "fazla_20": null,
     "fazla_60": null
+   },
+   {
+    "tarih": "2026-12-31",
+    "kod": "FROTO",
+    "fazla_20": null,
+    "fazla_60": null
+   },
+   {
+    "tarih": "2027-01-01",
+    "kod": "ISGSY",
+    "fazla_20": null,
+    "fazla_60": null
    }
   ]
  },
  "golge": {
-  "giris_sayisi": 6,
+  "giris_sayisi": 7,
   "20": {
    "gozlem": 4,
    "isabet_yuzde": 50.0,
@@ -209,17 +215,23 @@
     "kod": "FONET",
     "fazla_20": null,
     "fazla_60": null
+   },
+   {
+    "tarih": "2027-01-01",
+    "kod": "ISGSY",
+    "fazla_20": null,
+    "fazla_60": null
    }
   ]
  },
  "siralama": {
   "ufuk": 20,
-  "gun": 12,
-  "bagimsiz_donem": 0.6,
+  "gun": 17,
+  "bagimsiz_donem": 0.8,
   "ic": {
-   "potansiyel": -0.277,
-   "momentum": 0.39
+   "potansiyel": -0.264,
+   "momentum": 0.353
   },
-  "hukum": "Ucuzluk sıralaması bu dönemde ters çalıştı (ucuz görünenler geride kaldı): ilişki -0.28; momentum +0.39. 0,6 bağımsız dönem var, hüküm için erken."
+  "hukum": "Ucuzluk sıralaması bu dönemde ters çalıştı (ucuz görünenler geride kaldı): ilişki -0.26; momentum +0.35. 0,8 bağımsız dönem var, hüküm için erken."
  }
 }
